@@ -1,10 +1,15 @@
 from constance.data import (
+    load_bis_credit_gap,
+    load_bis_eer_panel,
+    load_bis_long_cpi,
     load_bis_policy_rates,
     load_eu_nuts3,
     load_india_monthly,
     load_india_rebase_gva,
     load_india_states,
+    load_owid_co2,
     load_us_counties,
+    load_us_county_income,
     load_world_panel,
 )
 
@@ -56,3 +61,16 @@ def test_india_monthly_snapshot():
     df = load_india_monthly()
     assert len(df) >= 140
     assert {"cpi_general_infl", "cpi_food_infl", "cpi_misc_infl", "iip_general_growth", "repo_rate"}.issubset(df.columns)
+
+
+def test_extended_keyless_snapshots():
+    cg = load_bis_credit_gap()
+    assert len(cg) >= 4000 and {"credit_gap", "fwd_gdp_growth", "econ_group"}.issubset(cg.columns)
+    lc = load_bis_long_cpi()
+    assert len(lc) >= 8000 and {"cpi_yoy", "lag_cpi_yoy", "era"}.issubset(lc.columns)
+    ee = load_bis_eer_panel()
+    assert len(ee) >= 4000 and {"fx_dep_yoy", "cpi_yoy", "econ_group"}.issubset(ee.columns)
+    co = load_owid_co2()
+    assert len(co) >= 10000 and {"log_gdp_pc", "log_co2_pc", "log_gdp_pc_sq"}.issubset(co.columns)
+    ui = load_us_county_income()
+    assert len(ui) >= 30000 and {"log_pc_income", "income_growth_ann", "region_name"}.issubset(ui.columns)

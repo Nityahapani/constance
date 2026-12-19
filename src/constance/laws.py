@@ -47,7 +47,20 @@ def validate_law_dir(directory: Path | str, data_dir: Path | str | None = None) 
     datasets: dict[str, set[str]] = {}
     if data_dir is not None:
         dd = Path(data_dir)
-        for name in ("world_panel", "india_states", "us_counties", "eu_nuts3", "india_rebase_gva", "bis_policy_rates", "india_monthly"):
+        for name in (
+            "world_panel",
+            "india_states",
+            "us_counties",
+            "eu_nuts3",
+            "india_rebase_gva",
+            "bis_policy_rates",
+            "india_monthly",
+            "bis_credit_gap",
+            "bis_long_cpi",
+            "bis_eer_panel",
+            "owid_co2_panel",
+            "us_county_income",
+        ):
             p = dd / f"{name}.csv"
             if p.exists():
                 import pandas as pd

@@ -28,6 +28,14 @@ WB_INDICATORS: dict[str, str] = {
     "price_level_ratio": "PA.NUS.PPPC.RF",
     "fdi_gdp": "BX.KLT.DINV.WD.GD.ZS",
     "trade_gdp": "NE.TRD.GNFS.ZS",
+    "private_credit_gdp": "FS.AST.PRVT.GD.ZS",
+    "gini": "SI.POV.GINI",
+    "female_lfpr": "SL.TLF.CACT.FE.ZS",
+    "life_expectancy": "SP.DYN.LE00.IN",
+    "infant_mortality": "SP.DYN.IMRT.IN",
+    "agri_share_gdp": "NV.AGR.TOTL.ZS",
+    "secondary_enroll": "SE.SEC.ENRR",
+    "fx_reserves_months": "FI.RES.TOTL.MO",
 }
 
 BIS_TO_ISO3: dict[str, str] = {
@@ -745,4 +753,251 @@ def load_india_rebase_gva(path: Path | str | None = None) -> pd.DataFrame:
     src = Path(path) if path else DATA_DIR / "india_rebase_gva.csv"
     if not src.exists():
         raise FileNotFoundError(f"India rebase GVA snapshot not found at {src}. Run `constance fetch --dataset rebase`.")
+    return pd.read_csv(src)
+
+
+def fetch_bis_credit_gap(
+    out_path: Path | str | None = None,
+    world_panel_path: Path | str | None = None,
+    start_period: str = "1990-Q1",
+) -> pd.DataFrame:
+    r = _http_get(
+        "https://stats.bis.org/api/v2/data/dataflow/BIS/WS_CREDIT_GAP/1.0/Q..P.A.C",
+        params={"startPeriod": start_period, "format": "csv"},
+        timeout=45,
+    )
+    raw = pd.read_csv(io.StringIO(r.text))
+    raw["bis_area"] = raw["BORROWERS_CTY"].astype(str)
+    raw["credit_gap"] = pd.to_numeric(raw["OBS_VALUE"], errors="coerce")
+    raw["time_period"] = raw["TIME_PERIOD"].astype(str)
+    raw["year"] = pd.to_numeric(raw["time_period"].str.slice(0, 4), errors="coerce").astype("Int64")
+    raw["quarter"] = pd.to_numeric(raw["time_period"].str.slice(6, 7), errors="coerce").astype("Int64")
+    df = raw[["bis_area", "time_period", "year", "quarter", "credit_gap"]].dropna(subset=["year", "quarter", "credit_gap"]).copy()
+    df["year"] = df["year"].astype(int)
+    df["quarter"] = df["quarter"].astype(int)
+    df["iso3"] = df["bis_area"].map(BIS_TO_ISO3)
+    df["econ_group"] = np.where(df["bis_area"].isin(BIS_AE_CODES), "AE", "EM")
+    # Annualized snapshot (Q4 or latest quarter) joined with WB growth/inflation for credit-cycle laws.
+    df = df.sort_values(["bis_area", "year", "quarter"]).reset_index(drop=True)
+    df["lag_credit_gap"] = df.groupby("bis_area")["credit_gap"].shift(4)
+    df["d_credit_gap_yoy"] = df["credit_gap"] - df["lag_credit_gap"]
+    df["time_index"] = df["year"] + (df["quarter"] - 1) / 4.0
+    df["era"] = np.where(df["year"] < 2008, "pre_2008", np.where(df["year"] < 2020, "2008_2019", "2020_2025"))
+
+    wp_src = Path(world_panel_path) if world_panel_path else DATA_DIR / "world_panel.csv"
+    if wp_src.exists():
+        wp = pd.read_csv(wp_src, usecols=["iso3", "year", "gdp_growth", "inflation", "real_rate"])
+        wp = wp.rename(columns={"gdp_growth": "wb_gdp_growth", "inflation": "wb_inflation", "real_rate": "wb_real_rate"})
+        df = df.merge(wp, on=["iso3", "year"], how="left")
+        df = df.sort_values(["bis_area", "year", "quarter"]).reset_index(drop=True)
+        # Forward 1-year GDP growth aligns Q4 credit boom with next year's macro outcome.
+        wp_next = wp.copy()
+        wp_next["year"] = wp_next["year"] - 1
+        wp_next = wp_next.rename(columns={"wb_gdp_growth": "fwd_gdp_growth", "wb_inflation": "fwd_inflation"})
+        df = df.merge(wp_next[["iso3", "year", "fwd_gdp_growth", "fwd_inflation"]], on=["iso3", "year"], how="left")
+
+    if out_path is not None:
+        dest = Path(out_path)
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        df.to_csv(dest, index=False)
+    return df
+
+
+def fetch_bis_long_cpi(
+    out_path: Path | str | None = None,
+    areas: str = "IN+US+GB+DE+FR+JP+CA+AU+BR+MX+KR+ID+TR+ZA+XM",
+    start_period: str = "1970-01",
+) -> pd.DataFrame:
+    r = _http_get(
+        f"https://stats.bis.org/api/v2/data/dataflow/BIS/WS_LONG_CPI/1.0/M.{areas}",
+        params={"startPeriod": start_period, "format": "csv"},
+        timeout=45,
+    )
+    raw = pd.read_csv(io.StringIO(r.text))
+    raw["bis_area"] = raw["REF_AREA"].astype(str)
+    raw["time_period"] = raw["TIME_PERIOD"].astype(str)
+    raw["cpi_index"] = pd.to_numeric(raw["OBS_VALUE"], errors="coerce")
+    # Filter to index units (628) if multiple units appear; keep unique area-month via mean.
+    if "UNIT_MEASURE" in raw.columns and "628" in set(raw["UNIT_MEASURE"].astype(str)):
+        raw = raw[raw["UNIT_MEASURE"].astype(str) == "628"]
+    df = raw.groupby(["bis_area", "time_period"], as_index=False)["cpi_index"].mean()
+    df["year"] = df["time_period"].str.slice(0, 4).astype(int)
+    df["month"] = df["time_period"].str.slice(5, 7).astype(int)
+    df = df.sort_values(["bis_area", "year", "month"]).reset_index(drop=True)
+    df["cpi_yoy"] = df.groupby("bis_area")["cpi_index"].pct_change(12, fill_method=None) * 100.0
+    df["lag_cpi_yoy"] = df.groupby("bis_area")["cpi_yoy"].shift(1)
+    df["lag12_cpi_yoy"] = df.groupby("bis_area")["cpi_yoy"].shift(12)
+    df["d_cpi_yoy"] = df["cpi_yoy"] - df["lag_cpi_yoy"]
+    df["econ_group"] = np.where(df["bis_area"].isin(BIS_AE_CODES), "AE", "EM")
+    df["time_index"] = df["year"] + (df["month"] - 1) / 12.0
+    df["era"] = np.select(
+        [df["year"] < 1985, df["year"] < 2000, df["year"] < 2008, df["year"] < 2020],
+        ["1970_1984", "1985_1999", "2000_2007", "2008_2019"],
+        default="2020_2025",
+    )
+    if out_path is not None:
+        dest = Path(out_path)
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        df.to_csv(dest, index=False)
+    return df
+
+
+def fetch_bis_eer_panel(
+    out_path: Path | str | None = None,
+    long_cpi_path: Path | str | None = None,
+    start_period: str = "1994-01",
+) -> pd.DataFrame:
+    r = _http_get(
+        "https://stats.bis.org/api/v2/data/dataflow/BIS/WS_EER/1.0/M.N.B.",
+        params={"startPeriod": start_period, "format": "csv"},
+        timeout=45,
+    )
+    raw = pd.read_csv(io.StringIO(r.text))
+    raw["bis_area"] = raw["REF_AREA"].astype(str)
+    raw["time_period"] = raw["TIME_PERIOD"].astype(str)
+    raw["neer_index"] = pd.to_numeric(raw["OBS_VALUE"], errors="coerce")
+    df = raw.groupby(["bis_area", "time_period"], as_index=False)["neer_index"].mean()
+    df["year"] = df["time_period"].str.slice(0, 4).astype(int)
+    df["month"] = df["time_period"].str.slice(5, 7).astype(int)
+    df = df.sort_values(["bis_area", "year", "month"]).reset_index(drop=True)
+    # Positive neer_dep_yoy means currency depreciation (falling NEER) to read ERPT directly.
+    df["neer_yoy"] = df.groupby("bis_area")["neer_index"].pct_change(12, fill_method=None) * 100.0
+    df["fx_dep_yoy"] = -df["neer_yoy"]
+    df["lag_fx_dep_yoy"] = df.groupby("bis_area")["fx_dep_yoy"].shift(3)
+    df["econ_group"] = np.where(df["bis_area"].isin(BIS_AE_CODES), "AE", "EM")
+    df["time_index"] = df["year"] + (df["month"] - 1) / 12.0
+    df["era"] = np.where(df["year"] < 2008, "pre_2008", np.where(df["year"] < 2020, "2008_2019", "2020_2025"))
+
+    cpi_src = Path(long_cpi_path) if long_cpi_path else DATA_DIR / "bis_long_cpi.csv"
+    if cpi_src.exists():
+        cpi = pd.read_csv(cpi_src, usecols=["bis_area", "time_period", "cpi_yoy", "lag_cpi_yoy"])
+        df = df.merge(cpi, on=["bis_area", "time_period"], how="inner")
+
+    if out_path is not None:
+        dest = Path(out_path)
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        df.to_csv(dest, index=False)
+    return df
+
+
+def fetch_owid_co2(
+    out_path: Path | str | None = None,
+    world_panel_path: Path | str | None = None,
+    start_year: int = 1960,
+) -> pd.DataFrame:
+    r = _http_get(
+        "https://raw.githubusercontent.com/owid/co2-data/master/owid-co2-data.csv",
+        timeout=60,
+    )
+    usecols = [
+        "iso_code", "country", "year", "population", "gdp", "co2",
+        "co2_per_capita", "co2_per_gdp", "energy_per_capita", "energy_per_gdp",
+    ]
+    raw = pd.read_csv(io.StringIO(r.text), usecols=usecols)
+    df = raw[raw["iso_code"].notna() & (raw["iso_code"].astype(str).str.len() == 3) & (raw["year"] >= start_year)].copy()
+    df = df.rename(columns={"iso_code": "iso3"})
+    df["gdp_pc"] = np.where(df["population"] > 0, df["gdp"] / df["population"], np.nan)
+    df["log_gdp_pc"] = np.log(np.where(df["gdp_pc"] > 0, df["gdp_pc"], np.nan))
+    df["log_co2_pc"] = np.log(np.where(df["co2_per_capita"] > 0, df["co2_per_capita"], np.nan))
+    df["log_gdp_pc_sq"] = df["log_gdp_pc"] ** 2
+    df = df.sort_values(["iso3", "year"]).reset_index(drop=True)
+    df["d_log_gdp_pc"] = df.groupby("iso3")["log_gdp_pc"].diff() * 100.0
+    df["d_log_co2_pc"] = df.groupby("iso3")["log_co2_pc"].diff() * 100.0
+    df["period"] = np.select(
+        [df["year"] < 1990, df["year"] < 2005, df["year"] < 2016],
+        ["1960-1989", "1990-2004", "2005-2015"],
+        default="2016-2025",
+    )
+
+    wp_src = Path(world_panel_path) if world_panel_path else DATA_DIR / "world_panel.csv"
+    if wp_src.exists():
+        meta = pd.read_csv(wp_src, usecols=["iso3", "income_group"]).drop_duplicates("iso3")
+        df = df.merge(meta, on="iso3", how="left")
+    else:
+        df["income_group"] = "All"
+
+    if out_path is not None:
+        dest = Path(out_path)
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        df.to_csv(dest, index=False)
+    return df
+
+
+def fetch_us_county_income(
+    out_path: Path | str | None = None,
+    step_years: int = 5,
+) -> pd.DataFrame:
+    """US BEA CAINC1 county personal income & population on 5-year convergence waves (1970-2025)."""
+    r = _http_get("https://apps.bea.gov/regional/zip/CAINC1.zip", timeout=60)
+    zf = zipfile.ZipFile(io.BytesIO(r.content))
+    target_csv = next(n for n in zf.namelist() if "ALL_AREAS" in n and n.endswith(".csv"))
+    raw = pd.read_csv(zf.open(target_csv), encoding="latin-1", low_memory=False)
+    raw["GeoFIPS"] = raw["GeoFIPS"].astype(str).str.strip().str.strip('"')
+    raw["LineCode"] = pd.to_numeric(raw["LineCode"], errors="coerce")
+    # Keep county rows only (exclude national/state aggregates ending in '000').
+    raw = raw[~raw["GeoFIPS"].str.endswith("000") & raw["LineCode"].isin([1, 2, 3])].copy()
+    yr_cols = [c for c in raw.columns if c.isdigit() and int(c) >= 1970 and (int(c) - 1970) % step_years == 0]
+    melted = raw.melt(
+        id_vars=["GeoFIPS", "GeoName", "Region", "LineCode"],
+        value_vars=yr_cols,
+        var_name="year",
+        value_name="val",
+    )
+    melted["year"] = melted["year"].astype(int)
+    melted["val"] = pd.to_numeric(melted["val"], errors="coerce")
+    piv = melted.pivot_table(index=["GeoFIPS", "GeoName", "Region", "year"], columns="LineCode", values="val", aggfunc="first").reset_index()
+    piv = piv.rename(columns={1: "personal_income_k", 2: "population", 3: "pc_income"})
+    piv = piv.sort_values(["GeoFIPS", "year"]).reset_index(drop=True)
+    piv["log_pc_income"] = np.log(np.where(piv["pc_income"] > 0, piv["pc_income"], np.nan))
+    piv["log_population"] = np.log(np.where(piv["population"] > 0, piv["population"], np.nan))
+    piv["lag_log_pc_income"] = piv.groupby("GeoFIPS")["log_pc_income"].shift(1)
+    piv["income_growth_ann"] = ((piv["log_pc_income"] - piv["lag_log_pc_income"]) / step_years) * 100.0
+    piv["lag_income_growth"] = piv.groupby("GeoFIPS")["income_growth_ann"].shift(1)
+    piv["period"] = np.select(
+        [piv["year"] <= 1985, piv["year"] <= 2000, piv["year"] <= 2015],
+        ["1970-1985", "1990-2000", "2005-2015"],
+        default="2020-2025",
+    )
+    region_map = {1: "NewEngland", 2: "Mideast", 3: "GreatLakes", 4: "Plains", 5: "Southeast", 6: "Southwest", 7: "RockyMtn", 8: "FarWest"}
+    piv["region_name"] = pd.to_numeric(piv["Region"], errors="coerce").map(region_map).fillna("Other")
+    piv = piv.dropna(subset=["pc_income", "population"])
+    if out_path is not None:
+        dest = Path(out_path)
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        piv.to_csv(dest, index=False)
+    return piv
+
+
+def load_bis_credit_gap(path: Path | str | None = None) -> pd.DataFrame:
+    src = Path(path) if path else DATA_DIR / "bis_credit_gap.csv"
+    if not src.exists():
+        raise FileNotFoundError(f"BIS credit gap snapshot not found at {src}.")
+    return pd.read_csv(src)
+
+
+def load_bis_long_cpi(path: Path | str | None = None) -> pd.DataFrame:
+    src = Path(path) if path else DATA_DIR / "bis_long_cpi.csv"
+    if not src.exists():
+        raise FileNotFoundError(f"BIS long CPI snapshot not found at {src}.")
+    return pd.read_csv(src)
+
+
+def load_bis_eer_panel(path: Path | str | None = None) -> pd.DataFrame:
+    src = Path(path) if path else DATA_DIR / "bis_eer_panel.csv"
+    if not src.exists():
+        raise FileNotFoundError(f"BIS EER snapshot not found at {src}.")
+    return pd.read_csv(src)
+
+
+def load_owid_co2(path: Path | str | None = None) -> pd.DataFrame:
+    src = Path(path) if path else DATA_DIR / "owid_co2_panel.csv"
+    if not src.exists():
+        raise FileNotFoundError(f"OWID CO2 snapshot not found at {src}.")
+    return pd.read_csv(src)
+
+
+def load_us_county_income(path: Path | str | None = None) -> pd.DataFrame:
+    src = Path(path) if path else DATA_DIR / "us_county_income.csv"
+    if not src.exists():
+        raise FileNotFoundError(f"US county income snapshot not found at {src}.")
     return pd.read_csv(src)

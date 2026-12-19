@@ -13,19 +13,29 @@ from constance.bench import run_real_discovery_suite, run_real_transfer_benchmar
 from constance.counterfactual import simulate_shift
 from constance.data import (
     DATA_DIR,
+    fetch_bis_credit_gap,
+    fetch_bis_eer_panel,
+    fetch_bis_long_cpi,
     fetch_bis_policy_rates,
     fetch_eu_nuts3,
     fetch_india_monthly,
     fetch_india_rebase_gva,
     fetch_india_states,
+    fetch_owid_co2,
     fetch_us_counties,
+    fetch_us_county_income,
     fetch_world_panel,
+    load_bis_credit_gap,
+    load_bis_eer_panel,
+    load_bis_long_cpi,
     load_bis_policy_rates,
     load_eu_nuts3,
     load_india_monthly,
     load_india_rebase_gva,
     load_india_states,
+    load_owid_co2,
     load_us_counties,
+    load_us_county_income,
     load_world_panel,
 )
 from constance.invariance import audit_law
@@ -64,6 +74,16 @@ def _load_dataset(name: str, data_dir: Path) -> pd.DataFrame:
         return load_bis_policy_rates(data_dir / "bis_policy_rates.csv")
     if name == "india_monthly":
         return load_india_monthly(data_dir / "india_monthly.csv")
+    if name == "bis_credit_gap":
+        return load_bis_credit_gap(data_dir / "bis_credit_gap.csv")
+    if name == "bis_long_cpi":
+        return load_bis_long_cpi(data_dir / "bis_long_cpi.csv")
+    if name == "bis_eer_panel":
+        return load_bis_eer_panel(data_dir / "bis_eer_panel.csv")
+    if name == "owid_co2_panel":
+        return load_owid_co2(data_dir / "owid_co2_panel.csv")
+    if name == "us_county_income":
+        return load_us_county_income(data_dir / "us_county_income.csv")
     raise ValueError(f"Unknown dataset: {name!r}")
 
 
@@ -155,6 +175,21 @@ def _cmd_fetch(args: argparse.Namespace) -> int:
     if args.dataset in ("all", "india_monthly"):
         df_m = fetch_india_monthly(out_dir / "india_monthly.csv")
         print(f"india_monthly: {len(df_m)} rows -> {out_dir / 'india_monthly.csv'}")
+    if args.dataset in ("all", "credit_gap"):
+        df_cg = fetch_bis_credit_gap(out_dir / "bis_credit_gap.csv", world_panel_path=out_dir / "world_panel.csv")
+        print(f"bis_credit_gap: {len(df_cg)} rows, {df_cg['bis_area'].nunique()} economies -> {out_dir / 'bis_credit_gap.csv'}")
+    if args.dataset in ("all", "long_cpi"):
+        df_lc = fetch_bis_long_cpi(out_dir / "bis_long_cpi.csv")
+        print(f"bis_long_cpi: {len(df_lc)} rows, {df_lc['bis_area'].nunique()} economies -> {out_dir / 'bis_long_cpi.csv'}")
+    if args.dataset in ("all", "eer"):
+        df_ee = fetch_bis_eer_panel(out_dir / "bis_eer_panel.csv", long_cpi_path=out_dir / "bis_long_cpi.csv")
+        print(f"bis_eer_panel: {len(df_ee)} rows, {df_ee['bis_area'].nunique()} economies -> {out_dir / 'bis_eer_panel.csv'}")
+    if args.dataset in ("all", "co2"):
+        df_co = fetch_owid_co2(out_dir / "owid_co2_panel.csv", world_panel_path=out_dir / "world_panel.csv")
+        print(f"owid_co2_panel: {len(df_co)} rows, {df_co['iso3'].nunique()} countries -> {out_dir / 'owid_co2_panel.csv'}")
+    if args.dataset in ("all", "us_income"):
+        df_ui = fetch_us_county_income(out_dir / "us_county_income.csv")
+        print(f"us_county_income: {len(df_ui)} rows, {df_ui['GeoFIPS'].nunique()} counties -> {out_dir / 'us_county_income.csv'}")
     return 0
 
 
@@ -292,7 +327,11 @@ def build_parser() -> argparse.ArgumentParser:
     sub = parser.add_subparsers(dest="command", required=True)
 
     p_fetch = sub.add_parser("fetch", help="Download public macro panels (World Bank, MoSPI, NASA POWER, BEA, Eurostat).")
-    p_fetch.add_argument("--dataset", choices=["all", "world", "india", "us", "eu", "rebase", "bis", "india_monthly"], default="all")
+    p_fetch.add_argument(
+        "--dataset",
+        choices=["all", "world", "india", "us", "eu", "rebase", "bis", "india_monthly", "credit_gap", "long_cpi", "eer", "co2", "us_income"],
+        default="all",
+    )
     p_fetch.add_argument("--data-dir", default=str(DATA_DIR))
     p_fetch.add_argument("--start-year", type=int, default=1970)
     p_fetch.add_argument("--end-year", type=int, default=2025)
