@@ -6,12 +6,17 @@ from constance.conformal import (
     split_conformal_interval,
 )
 from constance.counterfactual import simulate_shift
+from constance.did import callaway_santanna, event_study
+from constance.invariant_ml import fit_group_dro_linear, fit_irm_linear
 from constance.invariance import anchor_regression, audit_law, icp, nonlinear_icp, select_anchor_gamma
 from constance.ols import chow_test, fit_ols, sup_wald_test
 from constance.panel import fit_2sls, fit_panel_fe, wild_cluster_bootstrap
 from constance.phase import phase_diagram, rolling_slope
+from constance.quantile import fit_quantile, quantile_invariance_profile
+from constance.regimes import bai_perron_breaks, local_projections, state_dependent_lp
+from constance.robustness import benjamini_hochberg, holm_bonferroni, jackknife_env_sensitivity, spec_curve
 
-__version__ = "0.3.0"
+__version__ = "0.4.0"
 
 __all__ = [
     "__version__",
@@ -21,6 +26,19 @@ __all__ = [
     "wild_cluster_bootstrap",
     "chow_test",
     "sup_wald_test",
+    "bai_perron_breaks",
+    "local_projections",
+    "state_dependent_lp",
+    "event_study",
+    "callaway_santanna",
+    "fit_quantile",
+    "quantile_invariance_profile",
+    "benjamini_hochberg",
+    "holm_bonferroni",
+    "jackknife_env_sensitivity",
+    "spec_curve",
+    "fit_irm_linear",
+    "fit_group_dro_linear",
     "icp",
     "nonlinear_icp",
     "anchor_regression",
