@@ -484,6 +484,72 @@ def _svg_revisions(series: list[dict[str, Any]]) -> str:
     return "".join(parts)
 
 
+def _svg_svar_irf(irf_med: list[float], irf_lo: list[float], irf_hi: list[float], label: str) -> str:
+    if not irf_med:
+        return ""
+    w, h, pl, pr, pt_pad, pb = 420, 175, 44, 14, 20, 26
+    pw, ph = w - pl - pr, h - pt_pad - pb
+    vals = list(irf_lo) + list(irf_hi) + [0.0]
+    lo, hi = min(vals), max(vals)
+    span = max(hi - lo, 1e-6)
+    lo -= 0.08 * span
+    hi += 0.08 * span
+
+    def xp(i: int) -> float:
+        return pl + (i / max(len(irf_med) - 1, 1)) * pw
+
+    def yp(v: float) -> float:
+        return pt_pad + (1.0 - (v - lo) / (hi - lo)) * ph
+
+    poly_hi = [f"{xp(i):.1f},{yp(v):.1f}" for i, v in enumerate(irf_hi)]
+    poly_lo = [f"{xp(i):.1f},{yp(v):.1f}" for i, v in reversed(list(enumerate(irf_lo)))]
+    med_pts = " ".join(f"{xp(i):.1f},{yp(v):.1f}" for i, v in enumerate(irf_med))
+    return (
+        f'<svg viewBox="0 0 {w} {h}" width="100%" style="max-width:{w}px" role="img">'
+        f'<line x1="{pl}" y1="{yp(0.0):.1f}" x2="{w - pr}" y2="{yp(0.0):.1f}" stroke="#a4262c" stroke-dasharray="3,2"/>'
+        f'<polygon points="{" ".join(poly_hi + poly_lo)}" fill="#1f4f78" fill-opacity="0.18"/>'
+        f'<polyline fill="none" stroke="#1f4f78" stroke-width="2" points="{med_pts}"/>'
+        f'<text x="{pl + 4}" y="{pt_pad + 10}" font-size="9.5" fill="var(--ink)">{html.escape(label)}</text>'
+        f'<text x="{pl - 5}" y="{pt_pad + 8}" text-anchor="end" font-size="8.5" fill="var(--muted)">{hi:.3f}</text>'
+        f'<text x="{pl - 5}" y="{pt_pad + ph}" text-anchor="end" font-size="8.5" fill="var(--muted)">{lo:.3f}</text>'
+        f'<text x="{pl}" y="{h - 6}" font-size="8.5" fill="var(--muted)">h=0</text>'
+        f'<text x="{w - pr}" y="{h - 6}" text-anchor="end" font-size="8.5" fill="var(--muted)">h={len(irf_med) - 1}</text>'
+        "</svg>"
+    )
+
+
+def _svg_tvp_path(times: list[float], beta: list[float], se: list[float], label: str) -> str:
+    if len(times) < 5 or len(beta) != len(times):
+        return ""
+    w, h, pl, pr, pt_pad, pb = 620, 200, 48, 16, 22, 28
+    pw, ph = w - pl - pr, h - pt_pad - pb
+    hi_arr = [b + 1.96 * s for b, s in zip(beta, se)]
+    lo_arr = [b - 1.96 * s for b, s in zip(beta, se)]
+    lo, hi = min(lo_arr + [0.0]), max(hi_arr + [0.0])
+    span = max(hi - lo, 1e-6)
+
+    def xp(i: int) -> float:
+        return pl + (i / max(len(beta) - 1, 1)) * pw
+
+    def yp(v: float) -> float:
+        return pt_pad + (1.0 - (v - lo) / span) * ph
+
+    poly = [f"{xp(i):.1f},{yp(v):.1f}" for i, v in enumerate(hi_arr)] + [f"{xp(i):.1f},{yp(v):.1f}" for i, v in reversed(list(enumerate(lo_arr)))]
+    pts = " ".join(f"{xp(i):.1f},{yp(v):.1f}" for i, v in enumerate(beta))
+    return (
+        f'<svg viewBox="0 0 {w} {h}" width="100%" style="max-width:{w}px" role="img">'
+        f'<line x1="{pl}" y1="{yp(0.0):.1f}" x2="{w - pr}" y2="{yp(0.0):.1f}" stroke="#bbb" stroke-dasharray="3,2"/>'
+        f'<polygon points="{" ".join(poly)}" fill="#1f6f54" fill-opacity="0.16"/>'
+        f'<polyline fill="none" stroke="#1f6f54" stroke-width="2" points="{pts}"/>'
+        f'<text x="{pl + 6}" y="{pt_pad + 10}" font-size="10" fill="#1f6f54">{html.escape(label)} (95% RTS band)</text>'
+        f'<text x="{pl - 6}" y="{pt_pad + 8}" text-anchor="end" font-size="9" fill="var(--muted)">{hi:.2f}</text>'
+        f'<text x="{pl - 6}" y="{pt_pad + ph}" text-anchor="end" font-size="9" fill="var(--muted)">{lo:.2f}</text>'
+        f'<text x="{pl}" y="{h - 7}" font-size="9" fill="var(--muted)">{times[0]:.1f}</text>'
+        f'<text x="{w - pr}" y="{h - 7}" text-anchor="end" font-size="9" fill="var(--muted)">{times[-1]:.1f}</text>'
+        "</svg>"
+    )
+
+
 def render_atlas_html(
     audits: list[dict[str, Any]],
     bench: dict[str, Any] | None = None,
@@ -491,6 +557,8 @@ def render_atlas_html(
     discoveries: list[dict[str, Any]] | None = None,
     diagnostics: dict[str, Any] | None = None,
     cases: dict[str, Any] | None = None,
+    advanced: dict[str, Any] | None = None,
+    manifest: dict[str, Any] | None = None,
     title: str = "constance — empirical invariance atlas",
 ) -> str:
     rows_html, details_html, cf_rows_html = [], [], []
@@ -785,12 +853,123 @@ def render_atlas_html(
             f'<table><thead><tr><th>pair</th><th>stat</th><th>approx p</th><th>coint (5%)</th><th>y / x</th></tr></thead><tbody>{c_rows}</tbody></table>'
         )
 
+    svar_html = "<p>Run with <code>--include-advanced</code> to populate.</p>"
+    tvp_html = "<p>Run with <code>--include-advanced</code> to populate.</p>"
+    pcausal_html = "<p>Run with <code>--include-advanced</code> to populate.</p>"
+    if advanced:
+        sv = advanced.get("svar_india_cholesky") or {}
+        ss = advanced.get("svar_india_sign") or {}
+        ps = advanced.get("proxy_svar_us_jst") or {}
+        bv = advanced.get("bvar_india") or {}
+        sv_cards = []
+        if sv.get("irf"):
+            irf_arr = sv["irf"]
+            lo_arr = sv["irf_p16"]
+            hi_arr = sv["irf_p84"]
+            sv_cards.append(
+                '<section class="card"><h3>India Monthly Cholesky SVAR (repo_rate shock &rarr; CPI, IIP, repo)</h3>'
+                f'<p class="small mono">p={sv["p"]} | n={sv["n_obs"]} | max_eig={sv["max_eig"]} | stable={sv["stable"]} | AIC={sv["aic"]}</p>'
+                + "".join(
+                    f'<div class="svg-wrap">{_svg_svar_irf([irf_arr[h][ri][2] for h in range(len(irf_arr))], [lo_arr[h][ri][2] for h in range(len(lo_arr))], [hi_arr[h][ri][2] for h in range(len(hi_arr))], f"Response of {nm} to repo_rate shock")}</div>'
+                    for ri, nm in enumerate(sv["names"])
+                )
+                + "</section>"
+            )
+        if ss.get("n_draws"):
+            sv_cards.append(
+                f'<section class="card"><h3>Uhlig/RWZ Sign-Restricted SVAR (India monetary tightening)</h3>'
+                f'<p class="small mono">accepted={ss["n_accepted"]}/{ss["n_draws"]} ({ss["acceptance_rate"] * 100:.1f}%) | shock={html.escape(ss["names"][ss["shock_idx"]])}</p></section>'
+            )
+        if ps.get("names"):
+            sv_cards.append(
+                f'<section class="card"><h3>US 150-year External-Instrument Proxy-SVAR (JSTtrilemmaIV)</h3>'
+                f'<p class="small mono">n={ps["n_obs"]} | first-stage F={ps["first_stage_f"]} (p={ps["first_stage_p"]}) | weak_iv={ps["weak_iv_warning"]} | impact={ps["impact_vector"]}</p></section>'
+            )
+        if bv.get("names"):
+            sv_cards.append(
+                f'<section class="card"><h3>Minnesota-prior Bayesian VAR (India monthly)</h3>'
+                f'<p class="small mono">lam1={bv["lam1"]} | lam2={bv["lam2"]} | max_eig={bv["max_eig"]} | stable={bv["stable"]} | in-sample RMSE={bv["in_sample_rmse"]}</p></section>'
+            )
+        svar_html = '<h2>Structural &amp; Bayesian VARs (Cholesky, Sign-Restricted, Proxy-SVAR, Minnesota BVAR)</h2>' + "".join(sv_cards)
+
+        tv = advanced.get("tvp_us_deflator") or {}
+        dfm = advanced.get("dfm_us_gdp_nowcast") or {}
+        aci = advanced.get("aci_rtdsm_deflator") or {}
+        tvp_parts = []
+        if tv.get("beta_path") and tv.get("time_index"):
+            bp = tv["beta_path"]
+            sp = tv["se_path"]
+            ts = tv["time_index"]
+            idx_lag = tv["names"].index("lag_defl") if "lag_defl" in tv["names"] else 1
+            tvp_parts.append(
+                '<section class="card"><h3>US GDP Deflator Time-Varying Persistence (Kalman + RTS smoother)</h3>'
+                f'<p class="small mono">q_rel={tv["best_q_rel"]} | LR vs const={tv["lr_vs_const"]} | preferred={tv["time_varying_preferred"]} | RMSE OLS={tv["rmse_ols"]} &rarr; TVP={tv["rmse_tvp"]}</p>'
+                f'<div class="svg-wrap">{_svg_tvp_path(ts, [r[idx_lag] for r in bp], [r[idx_lag] for r in sp], "lag_defl persistence beta_t")}</div></section>'
+            )
+        if dfm.get("oos_rmse_dfm") is not None:
+            tvp_parts.append(
+                '<section class="card"><h3>Dynamic Factor Model (DFM) Nowcast — US Real GDP</h3>'
+                f'<p class="small mono">var_exp={dfm["factor_var_explained"]} | AR(1)={dfm["factor_ar1"]} | OOS RMSE={dfm["oos_rmse_dfm"]} vs mean baseline {dfm["oos_rmse_mean_baseline"]} (R2={dfm["oos_r2_dfm"]})</p></section>'
+            )
+        if aci.get("aci_coverage") is not None:
+            tvp_parts.append(
+                '<section class="card"><h3>Adaptive Conformal Inference (ACI, Gibbs-Cand&egrave;s 2021)</h3>'
+                f'<p class="small mono">target={aci["target_coverage"] * 100:.0f}% | static={aci["static_coverage"] * 100:.1f}% (w={aci["static_mean_width"]}) &rarr; ACI=<strong>{aci["aci_coverage"] * 100:.1f}%</strong> (w={aci["aci_mean_width"]}) | gain={aci["coverage_gain_pp"]:+.2f} pp</p></section>'
+            )
+        tvp_html = '<h2>State-Space TVP-Regression, DFM Nowcasting &amp; Adaptive Conformal Inference</h2>' + "".join(tvp_parts)
+
+        sd = advanced.get("synthetic_did_it") or {}
+        hf = advanced.get("honest_did_flci_it") or {}
+        gm = advanced.get("gmm_jst_inflation") or {}
+        dm = advanced.get("dml_jst_credit_growth") or {}
+        pc_m = advanced.get("pcmci_india") or {}
+        si_m = advanced.get("sindy_india") or {}
+        pc_rows = "".join(
+            f'<tr><td class="mono small">{html.escape(e["source"])}(t-{e["lag"]}) &rarr; {html.escape(e["target"])}</td><td class="num">{e["env_freq"]:.2f}</td><td>{"yes" if e["invariant"] else "no"}</td></tr>'
+            for e in pc_m.get("edges", [])[:15]
+        )
+        si_rows = "".join(
+            f'<tr><td class="mono small">{html.escape(eq["lhs"])}</td><td class="mono small">{html.escape(eq["expression"])}</td><td class="num">{eq["worst_env_rmse"]:.4f}</td></tr>'
+            for eq in si_m.get("equations", [])
+        )
+        pcausal_html = (
+            '<h2>Modern Panel Causal, PCMCI Lagged Discovery &amp; SINDy Dynamics</h2>'
+            f'<section class="card"><h3>Synthetic DiD (Inflation Targeting, Arkhangelsky et al. 2021)</h3>'
+            f'<p class="small mono">treated={sd.get("n_treated", "n/a")} | controls={sd.get("n_control", "n/a")} | ATT={sd.get("att", "n/a")} | placebo SE={sd.get("se_placebo", "n/a")} | p={sd.get("pvalue", "n/a")}</p></section>'
+            f'<section class="card"><h3>HonestDiD FLCI (&Delta;<sup>SD</sup>(M) smoothness, IT)</h3>'
+            f'<p class="small mono">point={hf.get("point_est", "n/a")} | se={hf.get("se", "n/a")} | breakdown M*_SD={hf.get("breakdown_m_sd", "n/a")}</p></section>'
+            f'<section class="card"><h3>Arellano-Bond Difference GMM (150-yr JST inflation)</h3>'
+            f'<p class="small mono">n={gm.get("n_obs", "n/a")} | entities={gm.get("n_entities", "n/a")} | coefs={gm.get("coef", "n/a")} | Hansen J={gm.get("hansen_j", "n/a")} (p={gm.get("hansen_p", "n/a")}) | AR(1) p={gm.get("ar1_p", "n/a")} | AR(2) p={gm.get("ar2_p", "n/a")}</p></section>'
+            f'<section class="card"><h3>Double/Debiased ML + Linear CATE (150-yr credit growth &rarr; fwd GDP)</h3>'
+            f'<p class="small mono">n={dm.get("n_obs", "n/a")} | ATE={dm.get("ate", "n/a")} (se={dm.get("se", "n/a")}, p={dm.get("pvalue", "n/a")}) | moderator={html.escape(str(dm.get("cate_moderator", "n/a")))} interaction={dm.get("cate_interaction_std", "n/a")} (p={dm.get("cate_interaction_p", "n/a")})</p></section>'
+            '<h3>PCMCI invariant lagged causal edges (India monthly)</h3>'
+            f'<table><thead><tr><th>edge</th><th>env freq</th><th>invariant</th></tr></thead><tbody>{pc_rows}</tbody></table>'
+            '<h3>SINDy invariant difference equations (India monthly)</h3>'
+            f'<table><thead><tr><th>lhs</th><th>equation</th><th>worst env rmse</th></tr></thead><tbody>{si_rows}</tbody></table>'
+        )
+
+    man_rows = ""
+    if manifest and manifest.get("datasets"):
+        man_rows = "".join(
+            f'<tr><td class="mono small">{html.escape(d["file"])}</td><td class="num">{d["rows"]:,}</td><td class="num">{d["cols"]}</td>'
+            f'<td class="num">{d["bytes"] / 1024:,.1f} KB</td><td class="mono small">{html.escape(d["sha256"][:16])}&hellip;</td><td class="small">{html.escape(d["source"])}</td></tr>'
+            for d in manifest["datasets"]
+        )
+    api_html = (
+        '<h2>Static JSON API (<code>docs/api/v1/</code>), Data Manifest &amp; LucasBench v2 Submissions</h2>'
+        '<section class="card"><h3>REST-like static endpoints (zero backend)</h3>'
+        '<ul class="small mono"><li>api/v1/index.json</li><li>api/v1/laws.json</li><li>api/v1/laws/{id}.json</li><li>api/v1/leaderboard.json</li><li>api/v1/lucasbench.json</li><li>api/v1/diagnostics.json</li><li>api/v1/advanced.json</li><li>api/v1/manifest.json</li></ul>'
+        '<p class="small">Score any external model on 42 synthetic macro worlds: <code>constance score-submission --path submissions/example_ridge.py</code></p></section>'
+        f'<h3>SHA-256 dataset manifest ({manifest.get("dataset_count", 0) if manifest else 0} datasets, {manifest.get("total_rows", 0) if manifest else 0:,} rows)</h3>'
+        f'<table><thead><tr><th>file</th><th>rows</th><th>cols</th><th>size</th><th>sha256</th><th>source</th></tr></thead><tbody>{man_rows}</tbody></table>'
+    )
+
     ds_opts = "".join(f'<option value="{html.escape(d)}">{html.escape(d)}</option>' for d in datasets)
     v_opts = "".join(f'<option value="{html.escape(v)}">{html.escape(v)}</option>' for v in verdicts)
     counts = {v: sum(1 for a in audits if a["verdict"] == v) for v in verdicts}
     stat_pills = " ".join(f'<span class="tag tag-{html.escape(v)}">{html.escape(v)}: {n}</span>' for v, n in counts.items())
     payload_json = json.dumps(
-        {"audits": audits, "bench": bench, "leaderboard": leaderboard, "discoveries": discoveries, "diagnostics": diagnostics, "cases": cases},
+        {"audits": audits, "bench": bench, "leaderboard": leaderboard, "discoveries": discoveries, "diagnostics": diagnostics, "cases": cases, "advanced": advanced},
         default=_json_default,
     ).replace("</", "<\\/")
 
@@ -868,6 +1047,10 @@ def render_atlas_html(
     <button class="tab" data-tab="discover">AutoLaw</button>
     <button class="tab" data-tab="counterfactuals">Counterfactuals</button>
     <button class="tab" data-tab="bench">Synthetic Bench</button>
+    <button class="tab" data-tab="svar">SVAR &amp; BVAR</button>
+    <button class="tab" data-tab="tvp">TVP &amp; DFM</button>
+    <button class="tab" data-tab="pcausal">Panel Causal</button>
+    <button class="tab" data-tab="api">API &amp; Registry</button>
   </div>
 
   <div class="panel active" id="tab-laws">
@@ -895,6 +1078,10 @@ def render_atlas_html(
   <div class="panel" id="tab-discover">{disc_html}</div>
   <div class="panel" id="tab-counterfactuals">{cf_section_html}</div>
   <div class="panel" id="tab-bench">{bench_html}</div>
+  <div class="panel" id="tab-svar">{svar_html}</div>
+  <div class="panel" id="tab-tvp">{tvp_html}</div>
+  <div class="panel" id="tab-pcausal">{pcausal_html}</div>
+  <div class="panel" id="tab-api">{api_html}</div>
 </main>
 <script>
 window.__CONSTANCE_DATA__ = {payload_json};
@@ -982,12 +1169,21 @@ def write_atlas(
     discoveries: list[dict[str, Any]] | None = None,
     diagnostics: dict[str, Any] | None = None,
     cases: dict[str, Any] | None = None,
+    advanced: dict[str, Any] | None = None,
+    manifest: dict[str, Any] | None = None,
 ) -> Path:
     dest = Path(out_path)
     dest.parent.mkdir(parents=True, exist_ok=True)
     dest.write_text(
         render_atlas_html(
-            audits, bench=bench, leaderboard=leaderboard, discoveries=discoveries, diagnostics=diagnostics, cases=cases
+            audits,
+            bench=bench,
+            leaderboard=leaderboard,
+            discoveries=discoveries,
+            diagnostics=diagnostics,
+            cases=cases,
+            advanced=advanced,
+            manifest=manifest,
         ),
         encoding="utf-8",
     )

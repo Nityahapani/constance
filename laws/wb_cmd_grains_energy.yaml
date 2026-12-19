@@ -1,0 +1,12 @@
+id: wb_cmd_grains_energy
+title: Direct energy-to-grains price passthrough (Pink Sheet)
+dataset: wb_commodities_monthly
+target: grains_yoy
+predictors:
+- energy_yoy
+- lag_grains_yoy
+env_col: era
+time_col: time_index
+expected_signs:
+  energy_yoy: 1
+notes: Ethanol/diesel channel linking crude energy to world grain prices.

@@ -1,0 +1,15 @@
+id: wb_cmd_decomp
+title: Aggregate commodity index decomposition (Pink Sheet)
+dataset: wb_commodities_monthly
+target: total_yoy
+predictors:
+- energy_yoy
+- food_yoy
+- metals_yoy
+env_col: era
+time_col: time_index
+expected_signs:
+  energy_yoy: 1
+  food_yoy: 1
+  metals_yoy: 1
+notes: Stability of implicit index weights across 1960-2024.

@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT / "src") not in sys.path:
     sys.path.insert(0, str(ROOT / "src"))
 
-from constance.atlas import (
+from constance.atlas import (  # noqa: E402
     _svg_calibration,
     _svg_dm_heatmap,
     _svg_event_study,

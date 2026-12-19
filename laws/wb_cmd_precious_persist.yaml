@@ -1,0 +1,11 @@
+id: wb_cmd_precious_persist
+title: Precious metals YoY inflation persistence (Pink Sheet)
+dataset: wb_commodities_monthly
+target: precious_yoy
+predictors:
+- lag_precious_yoy
+env_col: era
+time_col: time_index
+expected_signs:
+  lag_precious_yoy: 1
+notes: Momentum/persistence of gold & precious-metal returns across 1960-2024.

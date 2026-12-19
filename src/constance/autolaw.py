@@ -423,3 +423,49 @@ def discover_laws(
         "unit_check": check_unit_tags(best.terms, units) if units else None,
         "selection_freq": stability,
     }
+
+
+def discover_sindy_dynamics(
+    df: pd.DataFrame,
+    state_cols: list[str],
+    env_col: str,
+    time_col: str,
+    entity_col: str | None = None,
+    max_terms: int = 3,
+    include_interactions: bool = False,
+) -> dict[str, Any]:
+    """SINDy-style invariant sparse difference-equation discovery: Δx_{i,t} = f(x_{t-1})."""
+    cols = list(dict.fromkeys([time_col, env_col] + list(state_cols) + ([entity_col] if entity_col else [])))
+    sort_cols = [entity_col, time_col] if entity_col else [time_col]
+    work = df[cols].dropna().sort_values(sort_cols).copy()
+    grp = work.groupby(entity_col, sort=False) if entity_col else None
+    lag_names: list[str] = []
+    for s in state_cols:
+        lag_c = f"lag_{s}"
+        work[lag_c] = grp[s].shift(1) if grp is not None else work[s].shift(1)
+        work[f"d_{s}"] = work[s] - work[lag_c]
+        lag_names.append(lag_c)
+    work = work.dropna().reset_index(drop=True)
+
+    equations: list[dict[str, Any]] = []
+    for s in state_cols:
+        d_col = f"d_{s}"
+        res = discover_laws(
+            work,
+            target=d_col,
+            predictors=lag_names,
+            env_col=env_col,
+            max_terms=max_terms,
+            include_interactions=include_interactions,
+        )
+        best = res["best"]
+        equations.append({
+            "state": s,
+            "lhs": f"d_{s}",
+            "expression": best.expression,
+            "terms": best.terms,
+            "mean_env_rmse": best.mean_env_rmse,
+            "worst_env_rmse": best.worst_env_rmse,
+            "coef_dispersion": best.coef_dispersion,
+        })
+    return {"states": list(state_cols), "env_col": env_col, "n_obs": int(len(work)), "equations": equations}

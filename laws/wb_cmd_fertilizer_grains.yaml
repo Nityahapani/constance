@@ -1,0 +1,13 @@
+id: wb_cmd_fertilizer_grains
+title: Fertilizer-to-grains price passthrough (Pink Sheet)
+dataset: wb_commodities_monthly
+target: grains_yoy
+predictors:
+- fertilizer_yoy
+- lag_grains_yoy
+env_col: era
+time_col: time_index
+expected_signs:
+  fertilizer_yoy: 1
+  lag_grains_yoy: 1
+notes: Agricultural input cost transmission into world grain inflation.

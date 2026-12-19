@@ -1,0 +1,19 @@
+id: jst_fx_inflation_eras
+title: 150-year FX depreciation and inflation (JST)
+dataset: jst_macrohistory
+target: inflation
+predictors:
+- fx_dep
+- excess_money_growth
+env_col: era
+time_col: year
+expected_signs:
+  fx_dep: 1
+filters:
+  inflation_min: -20
+  inflation_max: 30
+  fx_dep_min: -40
+  fx_dep_max: 60
+  excess_money_growth_min: -30
+  excess_money_growth_max: 40
+notes: Historical exchange-rate passthrough across exchange regimes.

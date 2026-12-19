@@ -1,0 +1,18 @@
+id: jst_credit_boom_slowdown
+title: Schularick-Taylor credit growth and forward GDP (JST)
+dataset: jst_macrohistory
+target: fwd_gdp_growth
+predictors:
+- credit_growth
+- lag_gdp_growth
+env_col: era
+time_col: year
+expected_signs:
+  credit_growth: -1
+filters:
+  fwd_gdp_growth_min: -20
+  fwd_gdp_growth_max: 20
+  credit_growth_min: -30
+  credit_growth_max: 60
+notes: Tests whether rapid bank credit expansion predicts slower subsequent growth
+  (Schularick & Taylor 2012).

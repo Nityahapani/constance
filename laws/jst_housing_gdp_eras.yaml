@@ -1,0 +1,16 @@
+id: jst_housing_gdp_eras
+title: Real house price growth and GDP growth (JST)
+dataset: jst_macrohistory
+target: gdp_growth
+predictors:
+- real_hp_growth
+env_col: era
+time_col: year
+expected_signs:
+  real_hp_growth: 1
+filters:
+  gdp_growth_min: -20
+  gdp_growth_max: 20
+  real_hp_growth_min: -40
+  real_hp_growth_max: 50
+notes: Housing wealth/collateral cycle across eras.

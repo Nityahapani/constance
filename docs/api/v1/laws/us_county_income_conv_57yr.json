@@ -1,0 +1,373 @@
+{
+  "name": "us_county_income_conv_57yr",
+  "target": "income_growth_ann",
+  "predictors": [
+    "lag_log_pc_income"
+  ],
+  "env_col": "period",
+  "n_obs": 34140,
+  "n_envs": 4,
+  "verdict": "fragile",
+  "autonomy_score": 0.1876,
+  "score_components": {
+    "transfer": 0.0,
+    "sign_stability": 0.75,
+    "slope_constancy": 0.0,
+    "time_stability": 0.0012,
+    "icp_support": 0.0
+  },
+  "pooled": {
+    "names": [
+      "intercept",
+      "lag_log_pc_income"
+    ],
+    "coef": [
+      26.52238706708675,
+      -2.186954775530715
+    ],
+    "se": [
+      0.1500798543182599,
+      0.0154069394609392
+    ],
+    "tstat": [
+      176.72183377019596,
+      -141.9460874156897
+    ],
+    "pvalue": [
+      0.0,
+      0.0
+    ],
+    "cov_type": "hc1",
+    "n_obs": 34140,
+    "df_resid": 34138,
+    "r2": 0.43049536148130774,
+    "adj_r2": 0.4304786790559014,
+    "rss": 155773.398003912,
+    "rmse": 2.1360670872351055
+  },
+  "fixed_effects": {
+    "names": [
+      "lag_log_pc_income"
+    ],
+    "coef": [
+      -1.8162049065746115
+    ],
+    "se": [
+      0.04138156293029474
+    ],
+    "tstat": [
+      -43.88922935641463
+    ],
+    "pvalue": [
+      0.0
+    ],
+    "cov_type": "hc1",
+    "n_obs": 34140,
+    "df_resid": 34139,
+    "r2": 0.08429370642017309,
+    "adj_r2": 0.08429370642017309,
+    "rss": 127595.12709227775,
+    "rmse": 1.9332378349361872
+  },
+  "icp": {
+    "predictors": [
+      "lag_log_pc_income"
+    ],
+    "estimate": null,
+    "accepted_sets": [],
+    "predictor_pvalues": {
+      "lag_log_pc_income": 0.0
+    },
+    "set_pvalues": {
+      "<empty>": 0.0,
+      "lag_log_pc_income": 0.0
+    },
+    "n_environments": 4,
+    "alpha": 0.05,
+    "status": "rejected"
+  },
+  "anchor_curve": [
+    {
+      "gamma": 0.0,
+      "coef": {
+        "lag_log_pc_income": -1.8162
+      },
+      "rmse_in": 2.15915,
+      "worst_env_rmse": 2.62433
+    },
+    {
+      "gamma": 0.5,
+      "coef": {
+        "lag_log_pc_income": -2.14011
+      },
+      "rmse_in": 2.13644,
+      "worst_env_rmse": 2.47883
+    },
+    {
+      "gamma": 1.0,
+      "coef": {
+        "lag_log_pc_income": -2.18695
+      },
+      "rmse_in": 2.13607,
+      "worst_env_rmse": 2.46235
+    },
+    {
+      "gamma": 2.0,
+      "coef": {
+        "lag_log_pc_income": -2.21586
+      },
+      "rmse_in": 2.13621,
+      "worst_env_rmse": 2.45279
+    },
+    {
+      "gamma": 5.0,
+      "coef": {
+        "lag_log_pc_income": -2.23546
+      },
+      "rmse_in": 2.13646,
+      "worst_env_rmse": 2.44658
+    },
+    {
+      "gamma": 10.0,
+      "coef": {
+        "lag_log_pc_income": -2.24244
+      },
+      "rmse_in": 2.13659,
+      "worst_env_rmse": 2.44442
+    },
+    {
+      "gamma": 25.0,
+      "coef": {
+        "lag_log_pc_income": -2.24673
+      },
+      "rmse_in": 2.13667,
+      "worst_env_rmse": 2.4431
+    },
+    {
+      "gamma": 100.0,
+      "coef": {
+        "lag_log_pc_income": -2.24891
+      },
+      "rmse_in": 2.13671,
+      "worst_env_rmse": 2.44244
+    }
+  ],
+  "sign_flip_gamma": null,
+  "break_test": {
+    "test": "sup_wald",
+    "stat": 6345.617280174897,
+    "pvalue": 0.00024993751562109475,
+    "break_index": 12379,
+    "break_value": "1995",
+    "critical_5pct": 10.92738430110867,
+    "n_obs": 34140,
+    "n_params": 2
+  },
+  "env_table": [
+    {
+      "env": "1970-1985",
+      "n_obs": 9277,
+      "r2": 0.1815,
+      "rmse": 2.3637,
+      "loeo_r2": -1.7496,
+      "sign_match": 1.0,
+      "coef_lag_log_pc_income": -2.53448,
+      "se_lag_log_pc_income": 0.05842
+    },
+    {
+      "env": "1990-2000",
+      "n_obs": 9318,
+      "r2": 0.0624,
+      "rmse": 1.6222,
+      "loeo_r2": -0.5599,
+      "sign_match": 1.0,
+      "coef_lag_log_pc_income": -1.48536,
+      "se_lag_log_pc_income": 0.0707
+    },
+    {
+      "env": "2005-2015",
+      "n_obs": 9328,
+      "r2": 0.0453,
+      "rmse": 1.8569,
+      "loeo_r2": -0.2483,
+      "sign_match": 1.0,
+      "coef_lag_log_pc_income": -1.53637,
+      "se_lag_log_pc_income": 0.09645
+    },
+    {
+      "env": "2020-2025",
+      "n_obs": 6217,
+      "r2": 0.0042,
+      "rmse": 1.6094,
+      "loeo_r2": -2.5998,
+      "sign_match": 0.0,
+      "coef_lag_log_pc_income": 0.42076,
+      "se_lag_log_pc_income": 0.13371
+    }
+  ],
+  "loeo_r2_mean": -1.2894,
+  "loeo_r2_min": -2.5998,
+  "heterogeneity_q": 461.1955,
+  "heterogeneity_p": 0.0,
+  "expected_signs": {
+    "lag_log_pc_income": -1
+  },
+  "title": "US county personal income convergence (1970-2025, 5-yr waves)",
+  "dataset": "us_county_income",
+  "phase": {
+    "target": "income_growth_ann",
+    "predictor": "lag_log_pc_income",
+    "regime_col": "log_population",
+    "controls": [],
+    "pooled_coef": -2.18695,
+    "ref_sign": -1,
+    "cells": [
+      {
+        "bin": "(4.12, 9.09]",
+        "n_obs": 6828,
+        "coef": -2.03087,
+        "se": 0.04851,
+        "pvalue": 0.0,
+        "r2": 0.2322,
+        "same_sign": true,
+        "status": "holds"
+      },
+      {
+        "bin": "(9.09, 9.78]",
+        "n_obs": 6828,
+        "coef": -2.29087,
+        "se": 0.03144,
+        "pvalue": 0.0,
+        "r2": 0.4932,
+        "same_sign": true,
+        "status": "holds"
+      },
+      {
+        "bin": "(9.78, 10.43]",
+        "n_obs": 6828,
+        "coef": -2.30407,
+        "se": 0.02905,
+        "pvalue": 0.0,
+        "r2": 0.5672,
+        "same_sign": true,
+        "status": "holds"
+      },
+      {
+        "bin": "(10.43, 11.31]",
+        "n_obs": 6828,
+        "coef": -2.33487,
+        "se": 0.02747,
+        "pvalue": 0.0,
+        "r2": 0.5851,
+        "same_sign": true,
+        "status": "holds"
+      },
+      {
+        "bin": "(11.31, 16.13]",
+        "n_obs": 6828,
+        "coef": -2.12968,
+        "se": 0.02774,
+        "pvalue": 0.0,
+        "r2": 0.513,
+        "same_sign": true,
+        "status": "holds"
+      }
+    ]
+  },
+  "counterfactual": {
+    "target": "income_growth_ann",
+    "predictors": [
+      "lag_log_pc_income"
+    ],
+    "env_col": "period",
+    "baseline_env": "sample_mean",
+    "shocks": {
+      "lag_log_pc_income": 0.5
+    },
+    "gamma": 5.0,
+    "coverage_target": 0.9,
+    "pooled_ols": {
+      "coef": {
+        "lag_log_pc_income": -2.18695
+      },
+      "baseline_pred": 5.33965,
+      "shocked_pred": 4.24617,
+      "delta": -1.09348,
+      "shocked_interval": [
+        1.17133,
+        7.32102
+      ]
+    },
+    "anchor": {
+      "coef": {
+        "lag_log_pc_income": -2.23546
+      },
+      "baseline_pred": 5.33965,
+      "shocked_pred": 4.22192,
+      "delta": -1.11773,
+      "shocked_interval": [
+        1.13665,
+        7.30719
+      ]
+    },
+    "icp": null,
+    "sign_disagreement": false,
+    "relative_delta_gap": 0.0222
+  },
+  "rolling": [
+    {
+      "start": 1975,
+      "end": 2000,
+      "mid": 1987.5,
+      "n_obs": 18595,
+      "coef": -3.22651,
+      "se": 0.02398,
+      "r2": 0.501
+    },
+    {
+      "start": 1980,
+      "end": 2005,
+      "mid": 1992.5,
+      "n_obs": 18604,
+      "coef": -3.35917,
+      "se": 0.02916,
+      "r2": 0.4597
+    },
+    {
+      "start": 1985,
+      "end": 2010,
+      "mid": 1997.5,
+      "n_obs": 18627,
+      "coef": -2.68776,
+      "se": 0.03423,
+      "r2": 0.3188
+    },
+    {
+      "start": 1990,
+      "end": 2015,
+      "mid": 2002.5,
+      "n_obs": 18646,
+      "coef": -1.61373,
+      "se": 0.03507,
+      "r2": 0.1292
+    },
+    {
+      "start": 1995,
+      "end": 2020,
+      "mid": 2007.5,
+      "n_obs": 18656,
+      "coef": -0.86704,
+      "se": 0.03838,
+      "r2": 0.0367
+    },
+    {
+      "start": 2000,
+      "end": 2025,
+      "mid": 2012.5,
+      "n_obs": 18655,
+      "coef": -0.0115,
+      "se": 0.04314,
+      "r2": 0.0
+    }
+  ]
+}

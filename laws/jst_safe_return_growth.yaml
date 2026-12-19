@@ -1,0 +1,15 @@
+id: jst_safe_return_growth
+title: Safe-asset returns and real GDP growth (JST)
+dataset: jst_macrohistory
+target: safe_tr
+predictors:
+- gdp_growth
+- inflation
+env_col: era
+time_col: year
+filters:
+  gdp_growth_min: -20
+  gdp_growth_max: 20
+  inflation_min: -20
+  inflation_max: 30
+notes: Tests r ~ g relationship on safe bill/bond total returns (Jorda et al. 2019).

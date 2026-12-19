@@ -4,10 +4,10 @@
 
 ## 1. Summary
 
-This brief audits **83 macroeconomic relationships** across **15 official keyless datasets** (World Bank, BIS, Philadelphia Fed RTDSM, US BEA, Eurostat, MoSPI eSankhyiki, NASA POWER, and Our World in Data).
+This brief audits **150 macroeconomic relationships** across **19 official keyless datasets** (World Bank, BIS, Philadelphia Fed RTDSM, US BEA, Eurostat, MoSPI eSankhyiki, NASA POWER, and Our World in Data).
 
-- Verdict distribution: `conditional`: 41, `fragile`: 20, `spurious`: 20, `unidentified`: 2.
-- Multiple testing (Benjamini-Hochberg on slope heterogeneity): **58 / 83** reject homogeneity at FDR < 5%.
+- Verdict distribution: `conditional`: 64, `fragile`: 47, `spurious`: 37, `unidentified`: 2.
+- Multiple testing (Benjamini-Hochberg on slope heterogeneity): **105 / 150** reject homogeneity at FDR < 5%.
 - Sign flips between pooled OLS and Anchor regression (`gamma=5`): **3** (`india_phillips_monthly`, `india_rebase_gva`, `trade_growth`).
 
 ## 2. Highest- and Lowest-Scoring Relationships
@@ -16,17 +16,17 @@ This brief audits **83 macroeconomic relationships** across **15 official keyles
 | --- | --- | --- | ---: | ---: | ---: | ---: | --- |
 | `india_taylor_rule` | `india_monthly` | conditional | 0.86 | 142 | +0.934 | 2022.33 | identified |
 | `bis_dsr_persistence` | `bis_dsr` | conditional | 0.80 | 3380 | +1.000 | 2020 | identified |
+| `bis_tc_persistence` | `bis_total_credit` | conditional | 0.75 | 2225 | +0.982 | 2016.75 | rejected |
 | `eu_hicp_food_to_core` | `eu_hicp` | conditional | 0.75 | 853 | +0.527 | 2022 | rejected |
 | `eu_hicp_persistence` | `eu_hicp` | conditional | 0.75 | 961 | +0.543 | 2021 | rejected |
 | `taylor_rule_eras` | `bis_policy_rates` | conditional | 0.75 | 919 | +0.841 | 2008 | rejected |
-| `credit_gap_inflation` | `bis_credit_gap` | conditional | 0.71 | 892 | +0.439 | 2020.75 | rejected |
-| `india_iip_decomp` | `india_monthly` | conditional | 0.70 | 155 | +0.955 | 2015.33 | identified |
-| `long_inflation_persistence` | `bis_long_cpi` | conditional | 0.69 | 9056 | +0.976 | 1995.92 | rejected |
-| `phillips_curve` | `world_panel` | conditional | 0.68 | 5503 | +0.472 | 2012 | rejected |
-| `eu_hicp_core_second_round` | `eu_hicp` | conditional | 0.65 | 862 | +0.736 | 2021 | rejected |
-| `india_phillips_monthly` | `india_monthly` | spurious | 0.08 | 138 | -0.402 | 2018.25 | rejected |
+| `wb_cmd_precious_persist` | `wb_commodities_monthly` | conditional | 0.75 | 767 | +0.862 | 1980.08 | rejected |
+| `wb_cmd_total_persist` | `wb_commodities_monthly` | conditional | 0.75 | 767 | +0.894 | 1974.08 | rejected |
+| `wb_cmd_energy_metals` | `wb_commodities_monthly` | conditional | 0.72 | 767 | +0.899 | 1988.50 | rejected |
+| `wb_cmd_energy_food` | `wb_commodities_monthly` | spurious | 0.72 | 767 | +0.910 | 1973.58 | rejected |
 | `bis_policy_real_rate_growth` | `bis_policy_rates` | spurious | 0.05 | 954 | -0.159 | 2008 | rejected |
 | `wagner_law` | `world_panel` | spurious | 0.01 | 7814 | +0.018 | 2019 | rejected |
+| `bis_tc_real_rate` | `bis_total_credit` | spurious | 0.01 | 851 | -0.013 | 2018.75 | rejected |
 | `co2_intensity_income` | `owid_co2_panel` | spurious | 0.00 | 9800 | -0.398 | 2002 | rejected |
 | `us_county_convergence` | `us_counties` | spurious | 0.00 | 35946 | -0.004 | 2021 | rejected |
 
@@ -119,28 +119,28 @@ This brief audits **83 macroeconomic relationships** across **15 official keyles
 - **bis_taylor_rule** (holdout `EM`): `-0.5399 + 0.7855*(lag_policy_rate) + 0.2848*(inflation) + 0.1603*(gdp_growth)` (RMSE = `1.73489`, R2 = `0.82601`).
 - **owid_emissions_growth** (holdout `2016-2025`): `-0.03575 + 0.5587*(d_log_gdp_pc)` (RMSE = `8.48219`, R2 = `0.16367`).
 
-## 11. Real-Data Zero-Shot OOD Leaderboard (14 tasks, equal task weight)
+## 11. Real-Data Zero-Shot OOD Leaderboard (18 tasks, equal task weight)
 
 | Model | Mean OOD RMSE | Mean OOD R2 | Median R2 | 90% Cov. | Wilcoxon p | DM W/T/L | 95% CI (dRMSE) |
 | --- | ---: | ---: | ---: | ---: | ---: | --- | --- |
-| `fixed_effects` | 3.2157 | +0.4566 | +0.6048 | 0.830 | 0.6121 | 2/10/2 | [-0.0019, 0.0016] |
-| `anchor_cv` | 3.2157 | +0.4566 | +0.6048 | 0.830 | 0.6121 | 2/10/2 | [-0.0017, 0.0013] |
-| `pooled_ols` | 3.2158 | +0.4565 | +0.6054 | 0.831 | 1.0000 | 0/0/0 | [0.0, 0.0] |
-| `ridge` | 3.2162 | +0.4564 | +0.6054 | 0.831 | 0.5754 | 5/5/4 | [-0.0001, 0.0011] |
-| `group_dro` | 3.2249 | +0.4457 | +0.5799 | 0.825 | 0.9515 | 5/5/4 | [-0.0194, 0.0538] |
-| `irm_linear` | 3.2328 | +0.4516 | +0.6063 | 0.825 | 0.5147 | 4/6/4 | [-0.0179, 0.0573] |
-| `autolaw` | 3.2700 | +0.4454 | +0.6053 | 0.833 | 0.1614 | 4/7/3 | [-0.0001, 0.1407] |
-| `hist_gbm` | 3.8915 | +0.2073 | +0.0738 | 0.776 | 0.0134 | 1/5/8 | [0.1122, 1.4102] |
+| `pooled_ols` | 3.3363 | +0.1834 | +0.2112 | 0.836 | 1.0000 | 0/0/0 | [0.0, 0.0] |
+| `ridge` | 3.3366 | +0.1832 | +0.2112 | 0.836 | 0.7989 | 7/7/4 | [-0.0001, 0.0008] |
+| `fixed_effects` | 3.3374 | +0.1796 | +0.2111 | 0.835 | 0.6784 | 2/13/3 | [-0.0009, 0.0043] |
+| `anchor_cv` | 3.3374 | +0.1796 | +0.2111 | 0.835 | 0.6784 | 2/13/3 | [-0.001, 0.0042] |
+| `irm_linear` | 3.3560 | +0.1581 | +0.2116 | 0.832 | 0.4236 | 5/8/5 | [-0.0089, 0.0509] |
+| `group_dro` | 3.3577 | +0.1253 | +0.2152 | 0.832 | 0.7337 | 7/6/5 | [-0.0139, 0.0652] |
+| `autolaw` | 3.3893 | +0.1364 | +0.2112 | 0.838 | 0.1688 | 6/7/5 | [0.0014, 0.1384] |
+| `hist_gbm` | 3.7973 | +0.1443 | +0.0590 | 0.789 | 0.0987 | 2/8/8 | [0.0167, 1.0455] |
 
 ### Conformal Coverage Calibration (Macro-Averaged 1/K per Task)
 
 | Model | 50% | 70% | 80% | 90% | 95% |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| `pooled_ols` | 40.3% | 58.9% | 70.6% | 83.1% | 89.6% |
-| `fixed_effects` | 40.2% | 59.0% | 70.7% | 83.0% | 89.6% |
-| `anchor_cv` | 40.2% | 59.0% | 70.7% | 83.0% | 89.6% |
-| `group_dro` | 41.3% | 59.5% | 70.5% | 82.5% | 89.3% |
-| `hist_gbm` | 35.7% | 52.7% | 63.1% | 77.6% | 84.5% |
+| `pooled_ols` | 41.3% | 61.1% | 72.2% | 83.6% | 89.8% |
+| `fixed_effects` | 41.3% | 61.2% | 72.2% | 83.5% | 89.8% |
+| `anchor_cv` | 41.3% | 61.2% | 72.2% | 83.5% | 89.8% |
+| `group_dro` | 42.2% | 61.5% | 72.1% | 83.2% | 89.6% |
+| `hist_gbm` | 37.8% | 55.9% | 65.8% | 78.9% | 85.5% |
 
 ## 12. Synthetic LucasBench (12 worlds)
 
@@ -163,6 +163,22 @@ This brief audits **83 macroeconomic relationships** across **15 official keyles
 - **`fit_cce` vs `fit_ccemg`:** `CCEP` assumes homogeneous slopes across entities; `CCEMG` relaxes homogeneity at the cost of requiring longer per-entity histories.
 - **`honest_did_bounds`:** implements a relative-magnitude `Delta^RM(M)` bound using the maximum consecutive pre-trend jump rather than full covariance-matrix FLCI optimization.
 - **`unidentified` verdicts:** reflect genuine ambiguity (multiple non-overlapping invariant sets or fewer than two environments meeting `min_env_obs`), not software errors.
+
+## 14. Flagship Econometrics (SVAR, Proxy-SVAR, TVP, DFM, SDID, GMM, FLCI, DML, ACI, PCMCI, SINDy)
+
+- **India Cholesky SVAR(`p=2`, `n=142`)**: stable=`True` (`max_eig=0.96433`), AIC=`-1.44153`, BIC=`-1.0044`.
+- **India Sign-Restricted SVAR (RWZ Haar QR)**: accepted **`61/600`** (`10.2%`).
+- **US 150-year Proxy-SVAR (`JSTtrilemmaIV`)**: `n=41`, first-stage `F=3.0479` (`p=0.088718`, weak_iv=`True`).
+- **India Minnesota BVAR (`lam1=0.2`)**: stable=`True` (`max_eig=0.9636`), RMSE=[0.67022, 4.28695, 0.16273].
+- **US Deflator TVP-Regression (Kalman + RTS)**: `q_rel=0.0001`, `LR=15.346` (preferred=`True`), RMSE OLS `1.1629` -> TVP `1.06753`, `lag_defl`: `0.86249 -> 0.67314`.
+- **US GDP Dynamic Factor Nowcast (DFM, real-time first-release indicators -> final vintage)**: `var_exp=0.4612`, `AR(1)=-0.0708`, OOS RMSE `1.28784` vs mean baseline `6.03023` (`R2=0.9542`).
+- **Adaptive Conformal Inference (ACI, Gibbs-Candes 2021)** on RTDSM deflator shift (`target=90%`): static **`89.1%`** -> ACI **`88.2%`** (`-0.91 pp`, width `3.6529 -> 4.8681`).
+- **Synthetic DiD (Inflation Targeting, balanced `1985-2012`)**: `n_treated=9`, `n_control=72`, `ATT=-5.05547` (`placebo SE=0.97929`, `p=0.0`).
+- **HonestDiD FLCI (`Delta^SD(M)`, IT)**: `point=-1.15403`, `se=0.73822`, breakdown `M*_SD=0.0`.
+- **Arellano-Bond Difference GMM (150-yr JST inflation)**: `n=2540`, `entities=18`, `coefs={'lag_inflation': 0.259943, 'gdp_growth': -0.334832}`, `Hansen J=15.0192` (`p=0.03575`), `AR(1) p=0.0681`, `AR(2) p=0.00064`.
+- **DML + Linear CATE (150-yr credit growth -> fwd GDP)**: `ATE=0.026078` (`se=0.014309`, `p=0.068387`), debt/GDP moderator interaction `0.012313` (`p=0.28392`).
+- **PCMCI Invariant Lagged Graph (India monthly)**: `9` edges (`6` invariant >=60%: cpi_food_infl(t-1)->cpi_food_infl, cpi_misc_infl(t-1)->cpi_misc_infl, cpi_food_infl(t-2)->cpi_food_infl, iip_general_growth(t-1)->iip_general_growth, cpi_food_infl(t-2)->iip_general_growth, repo_rate(t-1)->repo_rate).
+- **SINDy Difference Equations (India monthly)**: `d_cpi_general_infl = 0.4321 - 0.09886*(lag_cpi_general_infl)`; `d_iip_general_growth = 1.693 - 0.4412*(lag_iip_general_growth)`; `d_repo_rate = 0.08497 - 0.0169*(lag_repo_rate)`.
 
 ## Reproducibility
 

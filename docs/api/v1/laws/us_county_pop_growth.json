@@ -1,0 +1,395 @@
+{
+  "name": "us_county_pop_growth",
+  "target": "income_growth_ann",
+  "predictors": [
+    "log_population",
+    "lag_log_pc_income"
+  ],
+  "env_col": "region_name",
+  "n_obs": 34140,
+  "n_envs": 8,
+  "verdict": "conditional",
+  "autonomy_score": 0.5101,
+  "score_components": {
+    "transfer": 0.8667,
+    "sign_stability": 1.0,
+    "slope_constancy": 0.0,
+    "time_stability": 0.0012,
+    "icp_support": 0.0
+  },
+  "pooled": {
+    "names": [
+      "intercept",
+      "log_population",
+      "lag_log_pc_income"
+    ],
+    "coef": [
+      26.188214989086262,
+      0.041604609082441,
+      -2.196301152327521
+    ],
+    "se": [
+      0.1748428600692762,
+      0.010798884064911354,
+      0.015643185579023892
+    ],
+    "tstat": [
+      149.78143790778742,
+      3.85267670551499,
+      -140.39986556654827
+    ],
+    "pvalue": [
+      0.0,
+      0.00011704710126625849,
+      0.0
+    ],
+    "cov_type": "hc1",
+    "n_obs": 34140,
+    "df_resid": 34137,
+    "r2": 0.4309234231471699,
+    "adj_r2": 0.4308900823980206,
+    "rss": 155656.31270602925,
+    "rmse": 2.135264161097938
+  },
+  "fixed_effects": {
+    "names": [
+      "log_population",
+      "lag_log_pc_income"
+    ],
+    "coef": [
+      0.05431375774760259,
+      -2.2150854986114363
+    ],
+    "se": [
+      0.011273416198288299,
+      0.015803414483149418
+    ],
+    "tstat": [
+      4.817861488680719,
+      -140.16499415194724
+    ],
+    "pvalue": [
+      1.4572717508531276e-06,
+      0.0
+    ],
+    "cov_type": "hc1",
+    "n_obs": 34140,
+    "df_resid": 34138,
+    "r2": 0.4329418651939313,
+    "adj_r2": 0.4329418651939313,
+    "rss": 154834.9809495467,
+    "rmse": 2.129623272470124
+  },
+  "icp": {
+    "predictors": [
+      "log_population",
+      "lag_log_pc_income"
+    ],
+    "estimate": null,
+    "accepted_sets": [],
+    "predictor_pvalues": {
+      "log_population": 3.934567168420393e-89,
+      "lag_log_pc_income": 3.934567168420393e-89
+    },
+    "set_pvalues": {
+      "<empty>": 3.934567168420393e-89,
+      "log_population": 3.2575413379028435e-91,
+      "lag_log_pc_income": 1.0166028768328992e-284,
+      "log_population,lag_log_pc_income": 2.37597956162992e-289
+    },
+    "n_environments": 8,
+    "alpha": 0.05,
+    "status": "rejected"
+  },
+  "anchor_curve": [
+    {
+      "gamma": 0.0,
+      "coef": {
+        "log_population": 0.05431,
+        "lag_log_pc_income": -2.21509
+      },
+      "rmse_in": 2.13538,
+      "worst_env_rmse": 2.73092
+    },
+    {
+      "gamma": 0.5,
+      "coef": {
+        "log_population": 0.0473,
+        "lag_log_pc_income": -2.20555
+      },
+      "rmse_in": 2.13529,
+      "worst_env_rmse": 2.72973
+    },
+    {
+      "gamma": 1.0,
+      "coef": {
+        "log_population": 0.0416,
+        "lag_log_pc_income": -2.1963
+      },
+      "rmse_in": 2.13526,
+      "worst_env_rmse": 2.72879
+    },
+    {
+      "gamma": 2.0,
+      "coef": {
+        "log_population": 0.03288,
+        "lag_log_pc_income": -2.17845
+      },
+      "rmse_in": 2.13534,
+      "worst_env_rmse": 2.72737
+    },
+    {
+      "gamma": 5.0,
+      "coef": {
+        "log_population": 0.01752,
+        "lag_log_pc_income": -2.12866
+      },
+      "rmse_in": 2.13619,
+      "worst_env_rmse": 2.72515
+    },
+    {
+      "gamma": 10.0,
+      "coef": {
+        "log_population": 0.00514,
+        "lag_log_pc_income": -2.05438
+      },
+      "rmse_in": 2.1389,
+      "worst_env_rmse": 2.72444
+    },
+    {
+      "gamma": 25.0,
+      "coef": {
+        "log_population": -0.01014,
+        "lag_log_pc_income": -1.87541
+      },
+      "rmse_in": 2.15259,
+      "worst_env_rmse": 2.73046
+    },
+    {
+      "gamma": 100.0,
+      "coef": {
+        "log_population": -0.03144,
+        "lag_log_pc_income": -1.42683
+      },
+      "rmse_in": 2.23134,
+      "worst_env_rmse": 2.78435
+    }
+  ],
+  "sign_flip_gamma": null,
+  "break_test": {
+    "test": "sup_wald",
+    "stat": 7077.938721342953,
+    "pvalue": 0.00024993751562109475,
+    "break_index": 15485,
+    "break_value": "2000",
+    "critical_5pct": 13.773675247871262,
+    "n_obs": 34140,
+    "n_params": 3
+  },
+  "env_table": [
+    {
+      "env": "Southeast",
+      "n_obs": 11385,
+      "r2": 0.5913,
+      "rmse": 1.7047,
+      "loeo_r2": 0.5739,
+      "sign_match": 1.0,
+      "coef_log_population": 0.17342,
+      "se_log_population": 0.01682,
+      "coef_lag_log_pc_income": -2.41966,
+      "se_lag_log_pc_income": 0.02129
+    },
+    {
+      "env": "FarWest",
+      "n_obs": 1964,
+      "r2": 0.3497,
+      "rmse": 2.1791,
+      "loeo_r2": 0.3447,
+      "sign_match": 1.0,
+      "coef_log_population": 0.05503,
+      "se_log_population": 0.03084,
+      "coef_lag_log_pc_income": -2.03268,
+      "se_lag_log_pc_income": 0.07543
+    },
+    {
+      "env": "Southwest",
+      "n_obs": 4152,
+      "r2": 0.3166,
+      "rmse": 2.6172,
+      "loeo_r2": 0.3126,
+      "sign_match": 1.0,
+      "coef_log_population": -0.05836,
+      "se_log_population": 0.03553,
+      "coef_lag_log_pc_income": -2.0868,
+      "se_lag_log_pc_income": 0.05452
+    },
+    {
+      "env": "RockyMtn",
+      "n_obs": 2368,
+      "r2": 0.2705,
+      "rmse": 2.5449,
+      "loeo_r2": 0.26,
+      "sign_match": 1.0,
+      "coef_log_population": 0.09994,
+      "se_log_population": 0.03842,
+      "coef_lag_log_pc_income": -1.88597,
+      "se_lag_log_pc_income": 0.07834
+    },
+    {
+      "env": "NewEngland",
+      "n_obs": 729,
+      "r2": 0.553,
+      "rmse": 1.6019,
+      "loeo_r2": 0.5021,
+      "sign_match": 1.0,
+      "coef_log_population": 0.13693,
+      "se_log_population": 0.05325,
+      "coef_lag_log_pc_income": -2.06005,
+      "se_lag_log_pc_income": 0.07547
+    },
+    {
+      "env": "Mideast",
+      "n_obs": 1956,
+      "r2": 0.6045,
+      "rmse": 1.4608,
+      "loeo_r2": 0.5878,
+      "sign_match": 1.0,
+      "coef_log_population": 0.22597,
+      "se_log_population": 0.0302,
+      "coef_lag_log_pc_income": -2.18536,
+      "se_lag_log_pc_income": 0.04079
+    },
+    {
+      "env": "GreatLakes",
+      "n_obs": 4802,
+      "r2": 0.5964,
+      "rmse": 1.5334,
+      "loeo_r2": 0.5908,
+      "sign_match": 1.0,
+      "coef_log_population": 0.11336,
+      "se_log_population": 0.02105,
+      "coef_lag_log_pc_income": -2.32891,
+      "se_lag_log_pc_income": 0.03126
+    },
+    {
+      "env": "Plains",
+      "n_obs": 6784,
+      "r2": 0.3085,
+      "rmse": 2.7165,
+      "loeo_r2": 0.2948,
+      "sign_match": 1.0,
+      "coef_log_population": -0.09453,
+      "se_log_population": 0.0322,
+      "coef_lag_log_pc_income": -2.12997,
+      "se_lag_log_pc_income": 0.04362
+    }
+  ],
+  "loeo_r2_mean": 0.4334,
+  "loeo_r2_min": 0.26,
+  "heterogeneity_q": 215.0094,
+  "heterogeneity_p": 0.0,
+  "expected_signs": {
+    "lag_log_pc_income": -1
+  },
+  "title": "US county income growth vs urban scale and initial income (1970-2025)",
+  "dataset": "us_county_income",
+  "counterfactual": {
+    "target": "income_growth_ann",
+    "predictors": [
+      "log_population",
+      "lag_log_pc_income"
+    ],
+    "env_col": "region_name",
+    "baseline_env": "sample_mean",
+    "shocks": {
+      "log_population": 1.0
+    },
+    "gamma": 5.0,
+    "coverage_target": 0.9,
+    "pooled_ols": {
+      "coef": {
+        "log_population": 0.0416,
+        "lag_log_pc_income": -2.1963
+      },
+      "baseline_pred": 5.33965,
+      "shocked_pred": 5.38125,
+      "delta": 0.0416,
+      "shocked_interval": [
+        2.45478,
+        8.30773
+      ]
+    },
+    "anchor": {
+      "coef": {
+        "log_population": 0.01752,
+        "lag_log_pc_income": -2.12866
+      },
+      "baseline_pred": 5.33965,
+      "shocked_pred": 5.35717,
+      "delta": 0.01752,
+      "shocked_interval": [
+        2.41649,
+        8.29784
+      ]
+    },
+    "icp": null,
+    "sign_disagreement": false,
+    "relative_delta_gap": 0.579
+  },
+  "rolling": [
+    {
+      "start": 1975,
+      "end": 2000,
+      "mid": 1987.5,
+      "n_obs": 18595,
+      "coef": 0.27452,
+      "se": 0.0145,
+      "r2": 0.5165
+    },
+    {
+      "start": 1980,
+      "end": 2005,
+      "mid": 1992.5,
+      "n_obs": 18604,
+      "coef": 0.27243,
+      "se": 0.01413,
+      "r2": 0.478
+    },
+    {
+      "start": 1985,
+      "end": 2010,
+      "mid": 1997.5,
+      "n_obs": 18627,
+      "coef": 0.06765,
+      "se": 0.0136,
+      "r2": 0.3205
+    },
+    {
+      "start": 1990,
+      "end": 2015,
+      "mid": 2002.5,
+      "n_obs": 18646,
+      "coef": -0.03089,
+      "se": 0.01389,
+      "r2": 0.1298
+    },
+    {
+      "start": 1995,
+      "end": 2020,
+      "mid": 2007.5,
+      "n_obs": 18656,
+      "coef": -0.07772,
+      "se": 0.01361,
+      "r2": 0.0406
+    },
+    {
+      "start": 2000,
+      "end": 2025,
+      "mid": 2012.5,
+      "n_obs": 18655,
+      "coef": -0.17671,
+      "se": 0.01342,
+      "r2": 0.0199
+    }
+  ]
+}

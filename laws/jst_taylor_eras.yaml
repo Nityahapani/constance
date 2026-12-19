@@ -1,0 +1,19 @@
+id: jst_taylor_eras
+title: 150-year Taylor-style short-rate rule (JST)
+dataset: jst_macrohistory
+target: stir
+predictors:
+- inflation
+- gdp_growth
+- lag_stir
+env_col: era
+time_col: year
+expected_signs:
+  inflation: 1
+  lag_stir: 1
+filters:
+  inflation_min: -20
+  inflation_max: 30
+  gdp_growth_min: -20
+  gdp_growth_max: 20
+notes: Inertial policy-rate response from gold standard through inflation targeting.

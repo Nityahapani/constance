@@ -1,0 +1,237 @@
+{
+  "name": "india_iip_mfg_electricity",
+  "target": "iip_manufacturing_growth",
+  "predictors": [
+    "iip_electricity_growth",
+    "iip_mining_growth"
+  ],
+  "env_col": "regime",
+  "n_obs": 155,
+  "n_envs": 3,
+  "verdict": "fragile",
+  "autonomy_score": 0.2505,
+  "score_components": {
+    "transfer": 0.0,
+    "sign_stability": 1.0,
+    "slope_constancy": 0.002,
+    "time_stability": 0.0012,
+    "icp_support": 0.0
+  },
+  "pooled": {
+    "names": [
+      "intercept",
+      "iip_electricity_growth",
+      "iip_mining_growth"
+    ],
+    "coef": [
+      -1.2185448060391986,
+      0.5147976685376329,
+      0.5383554415844902
+    ],
+    "se": [
+      1.3113786464632957,
+      0.14585792648052245,
+      0.14278558585703163
+    ],
+    "tstat": [
+      -0.9292089735680353,
+      3.5294459544259174,
+      3.7703766689974914
+    ],
+    "pvalue": [
+      0.35425410212537256,
+      0.0005512584836126662,
+      0.00023285828826059404
+    ],
+    "cov_type": "hc1",
+    "n_obs": 155,
+    "df_resid": 152,
+    "r2": 0.5399973875811559,
+    "adj_r2": 0.5339447216282764,
+    "rss": 5276.068399655625,
+    "rmse": 5.834308096554395
+  },
+  "fixed_effects": {
+    "names": [
+      "iip_electricity_growth",
+      "iip_mining_growth"
+    ],
+    "coef": [
+      0.49631113400377697,
+      0.5554943327462676
+    ],
+    "se": [
+      0.14641971274802418,
+      0.15270095578367476
+    ],
+    "tstat": [
+      3.389646958657036,
+      3.6377921139748057
+    ],
+    "pvalue": [
+      0.0008903162758552239,
+      0.0003753451502720591
+    ],
+    "cov_type": "hc1",
+    "n_obs": 155,
+    "df_resid": 153,
+    "r2": 0.5425098053728582,
+    "adj_r2": 0.5425098053728582,
+    "rss": 5217.484101520622,
+    "rmse": 5.801826242808892
+  },
+  "icp": {
+    "predictors": [
+      "iip_electricity_growth",
+      "iip_mining_growth"
+    ],
+    "estimate": null,
+    "accepted_sets": [],
+    "predictor_pvalues": {
+      "iip_electricity_growth": 1.4999063503401892e-07,
+      "iip_mining_growth": 1.9998793969185047e-08
+    },
+    "set_pvalues": {
+      "<empty>": 6.186955598086052e-25,
+      "iip_electricity_growth": 1.9998793969185047e-08,
+      "iip_mining_growth": 1.4999063503401892e-07,
+      "iip_electricity_growth,iip_mining_growth": 1.9813938516330516e-05
+    },
+    "n_environments": 3,
+    "alpha": 0.05,
+    "status": "rejected"
+  },
+  "anchor_curve": [
+    {
+      "gamma": 0.0,
+      "coef": {
+        "iip_electricity_growth": 0.49631,
+        "iip_mining_growth": 0.55549
+      },
+      "rmse_in": 5.83547,
+      "worst_env_rmse": 7.276
+    },
+    {
+      "gamma": 0.5,
+      "coef": {
+        "iip_electricity_growth": 0.50647,
+        "iip_mining_growth": 0.54612
+      },
+      "rmse_in": 5.83454,
+      "worst_env_rmse": 7.27127
+    },
+    {
+      "gamma": 1.0,
+      "coef": {
+        "iip_electricity_growth": 0.5148,
+        "iip_mining_growth": 0.53836
+      },
+      "rmse_in": 5.83431,
+      "worst_env_rmse": 7.26795
+    },
+    {
+      "gamma": 2.0,
+      "coef": {
+        "iip_electricity_growth": 0.52759,
+        "iip_mining_growth": 0.5262
+      },
+      "rmse_in": 5.83488,
+      "worst_env_rmse": 7.26396
+    },
+    {
+      "gamma": 5.0,
+      "coef": {
+        "iip_electricity_growth": 0.54954,
+        "iip_mining_growth": 0.50413
+      },
+      "rmse_in": 5.83865,
+      "worst_env_rmse": 7.26161
+    },
+    {
+      "gamma": 10.0,
+      "coef": {
+        "iip_electricity_growth": 0.56499,
+        "iip_mining_growth": 0.48586
+      },
+      "rmse_in": 5.84399,
+      "worst_env_rmse": 7.26736
+    },
+    {
+      "gamma": 25.0,
+      "coef": {
+        "iip_electricity_growth": 0.57581,
+        "iip_mining_growth": 0.46219
+      },
+      "rmse_in": 5.85246,
+      "worst_env_rmse": 7.29672
+    },
+    {
+      "gamma": 100.0,
+      "coef": {
+        "iip_electricity_growth": 0.55652,
+        "iip_mining_growth": 0.4088
+      },
+      "rmse_in": 5.88656,
+      "worst_env_rmse": 7.48085
+    }
+  ],
+  "sign_flip_gamma": null,
+  "break_test": {
+    "test": "sup_wald",
+    "stat": 40.524832094706724,
+    "pvalue": 0.00024993751562109475,
+    "break_index": 86,
+    "break_value": "2020.1666666666667",
+    "critical_5pct": 13.773675247871262,
+    "n_obs": 155,
+    "n_params": 3
+  },
+  "env_table": [
+    {
+      "env": "pre_it_2013_2015",
+      "n_obs": 36,
+      "r2": 0.1167,
+      "rmse": 3.0323,
+      "loeo_r2": -1.8355,
+      "sign_match": 1.0,
+      "coef_iip_electricity_growth": 0.08143,
+      "se_iip_electricity_growth": 0.07555,
+      "coef_iip_mining_growth": 0.17379,
+      "se_iip_mining_growth": 0.1422
+    },
+    {
+      "env": "it_2016_2019",
+      "n_obs": 48,
+      "r2": 0.3205,
+      "rmse": 2.7434,
+      "loeo_r2": -0.5603,
+      "sign_match": 1.0,
+      "coef_iip_electricity_growth": 0.44029,
+      "se_iip_electricity_growth": 0.10514,
+      "coef_iip_mining_growth": -0.02466,
+      "se_iip_mining_growth": 0.11537
+    },
+    {
+      "env": "post_2020_2025",
+      "n_obs": 71,
+      "r2": 0.6718,
+      "rmse": 6.966,
+      "loeo_r2": 0.2798,
+      "sign_match": 1.0,
+      "coef_iip_electricity_growth": 0.72909,
+      "se_iip_electricity_growth": 0.22571,
+      "coef_iip_mining_growth": 0.58681,
+      "se_iip_mining_growth": 0.18677
+    }
+  ],
+  "loeo_r2_mean": -0.7054,
+  "loeo_r2_min": -1.8355,
+  "heterogeneity_q": 20.5172,
+  "heterogeneity_p": 0.000395,
+  "expected_signs": {
+    "iip_electricity_growth": 1
+  },
+  "title": "India IIP manufacturing vs electricity and mining",
+  "dataset": "india_monthly",
+  "rolling": []
+}

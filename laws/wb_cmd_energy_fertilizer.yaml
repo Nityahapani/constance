@@ -1,0 +1,13 @@
+id: wb_cmd_energy_fertilizer
+title: Energy-to-fertilizer price passthrough (Pink Sheet)
+dataset: wb_commodities_monthly
+target: fertilizer_yoy
+predictors:
+- energy_yoy
+- lag_fertilizer_yoy
+env_col: era
+time_col: time_index
+expected_signs:
+  energy_yoy: 1
+  lag_fertilizer_yoy: 1
+notes: Natural-gas feedstock passthrough into global fertilizer indices.

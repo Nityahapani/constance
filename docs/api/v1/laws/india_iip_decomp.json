@@ -1,0 +1,287 @@
+{
+  "name": "india_iip_decomp",
+  "target": "iip_general_growth",
+  "predictors": [
+    "iip_manufacturing_growth",
+    "iip_electricity_growth"
+  ],
+  "env_col": "regime",
+  "n_obs": 155,
+  "n_envs": 3,
+  "verdict": "conditional",
+  "autonomy_score": 0.704,
+  "score_components": {
+    "transfer": 1.0,
+    "sign_stability": 1.0,
+    "slope_constancy": 0.0192,
+    "time_stability": 0.0012,
+    "icp_support": 1.0
+  },
+  "pooled": {
+    "names": [
+      "intercept",
+      "iip_manufacturing_growth",
+      "iip_electricity_growth"
+    ],
+    "coef": [
+      0.0015069229583226605,
+      0.8249157084216725,
+      0.12261054776450495
+    ],
+    "se": [
+      0.06765618986828177,
+      0.008053072852151767,
+      0.011336584718613667
+    ],
+    "tstat": [
+      0.02227324596990243,
+      102.43489951804627,
+      10.81547492545875
+    ],
+    "pvalue": [
+      0.9822592026154368,
+      3.7214442481524704e-142,
+      1.411208846827994e-20
+    ],
+    "cov_type": "hc1",
+    "n_obs": 155,
+    "df_resid": 152,
+    "r2": 0.9926482830256198,
+    "adj_r2": 0.9925515499075358,
+    "rss": 67.15522912911626,
+    "rmse": 0.658224538260685
+  },
+  "fixed_effects": {
+    "names": [
+      "iip_manufacturing_growth",
+      "iip_electricity_growth"
+    ],
+    "coef": [
+      0.8201888573274524,
+      0.13509487415599036
+    ],
+    "se": [
+      0.007328651058129679,
+      0.009586574047472483
+    ],
+    "tstat": [
+      111.91539218088657,
+      14.092091031374066
+    ],
+    "pvalue": [
+      1.139869476145872e-148,
+      1.9416663540192228e-29
+    ],
+    "cov_type": "hc1",
+    "n_obs": 155,
+    "df_resid": 153,
+    "r2": 0.9935925978160588,
+    "adj_r2": 0.9935925978160588,
+    "rss": 58.28860034893298,
+    "rmse": 0.6132336309451303
+  },
+  "icp": {
+    "predictors": [
+      "iip_manufacturing_growth",
+      "iip_electricity_growth"
+    ],
+    "estimate": [
+      "iip_manufacturing_growth"
+    ],
+    "accepted_sets": [
+      [
+        "iip_manufacturing_growth"
+      ]
+    ],
+    "predictor_pvalues": {
+      "iip_manufacturing_growth": 1.9394709392817237e-09,
+      "iip_electricity_growth": 0.18984474224384856
+    },
+    "set_pvalues": {
+      "<empty>": 7.716227027908671e-24,
+      "iip_manufacturing_growth": 0.18984474224384856,
+      "iip_electricity_growth": 1.9394709392817237e-09,
+      "iip_manufacturing_growth,iip_electricity_growth": 0.00023022920131867124
+    },
+    "n_environments": 3,
+    "alpha": 0.05,
+    "status": "identified"
+  },
+  "anchor_curve": [
+    {
+      "gamma": 0.0,
+      "coef": {
+        "iip_manufacturing_growth": 0.82019,
+        "iip_electricity_growth": 0.13509
+      },
+      "rmse_in": 0.66152,
+      "worst_env_rmse": 0.79486
+    },
+    {
+      "gamma": 0.5,
+      "coef": {
+        "iip_manufacturing_growth": 0.82265,
+        "iip_electricity_growth": 0.12861
+      },
+      "rmse_in": 0.65899,
+      "worst_env_rmse": 0.77447
+    },
+    {
+      "gamma": 1.0,
+      "coef": {
+        "iip_manufacturing_growth": 0.82492,
+        "iip_electricity_growth": 0.12261
+      },
+      "rmse_in": 0.65822,
+      "worst_env_rmse": 0.75745
+    },
+    {
+      "gamma": 2.0,
+      "coef": {
+        "iip_manufacturing_growth": 0.82892,
+        "iip_electricity_growth": 0.11188
+      },
+      "rmse_in": 0.66067,
+      "worst_env_rmse": 0.73179
+    },
+    {
+      "gamma": 5.0,
+      "coef": {
+        "iip_manufacturing_growth": 0.83785,
+        "iip_electricity_growth": 0.08714
+      },
+      "rmse_in": 0.68459,
+      "worst_env_rmse": 0.77417
+    },
+    {
+      "gamma": 10.0,
+      "coef": {
+        "iip_manufacturing_growth": 0.84661,
+        "iip_electricity_growth": 0.06082
+      },
+      "rmse_in": 0.73607,
+      "worst_env_rmse": 0.84242
+    },
+    {
+      "gamma": 25.0,
+      "coef": {
+        "iip_manufacturing_growth": 0.85557,
+        "iip_electricity_growth": 0.02475
+      },
+      "rmse_in": 0.8452,
+      "worst_env_rmse": 0.96908
+    },
+    {
+      "gamma": 100.0,
+      "coef": {
+        "iip_manufacturing_growth": 0.84711,
+        "iip_electricity_growth": -0.0076
+      },
+      "rmse_in": 1.01142,
+      "worst_env_rmse": 1.17728
+    }
+  ],
+  "sign_flip_gamma": 100.0,
+  "break_test": {
+    "test": "sup_wald",
+    "stat": 50.629781518671685,
+    "pvalue": 0.00024993751562109475,
+    "break_index": 28,
+    "break_value": "2015.3333333333333",
+    "critical_5pct": 13.773675247871262,
+    "n_obs": 155,
+    "n_params": 3
+  },
+  "env_table": [
+    {
+      "env": "pre_it_2013_2015",
+      "n_obs": 36,
+      "r2": 0.9572,
+      "rmse": 0.6154,
+      "loeo_r2": 0.8929,
+      "sign_match": 1.0,
+      "coef_iip_manufacturing_growth": 0.83645,
+      "se_iip_manufacturing_growth": 0.0311,
+      "coef_iip_electricity_growth": 0.09907,
+      "se_iip_electricity_growth": 0.01406
+    },
+    {
+      "env": "it_2016_2019",
+      "n_obs": 48,
+      "r2": 0.9816,
+      "rmse": 0.4172,
+      "loeo_r2": 0.9765,
+      "sign_match": 1.0,
+      "coef_iip_manufacturing_growth": 0.77245,
+      "se_iip_manufacturing_growth": 0.02298,
+      "coef_iip_electricity_growth": 0.16659,
+      "se_iip_electricity_growth": 0.01627
+    },
+    {
+      "env": "post_2020_2025",
+      "n_obs": 71,
+      "r2": 0.9961,
+      "rmse": 0.6788,
+      "loeo_r2": 0.9948,
+      "sign_match": 1.0,
+      "coef_iip_manufacturing_growth": 0.81138,
+      "se_iip_manufacturing_growth": 0.00779,
+      "coef_iip_electricity_growth": 0.15588,
+      "se_iip_electricity_growth": 0.01554
+    }
+  ],
+  "loeo_r2_mean": 0.9547,
+  "loeo_r2_min": 0.8929,
+  "heterogeneity_q": 15.4624,
+  "heterogeneity_p": 0.003832,
+  "expected_signs": {
+    "iip_manufacturing_growth": 1,
+    "iip_electricity_growth": 1
+  },
+  "title": "India monthly IIP decomposition (manufacturing and electricity)",
+  "dataset": "india_monthly",
+  "counterfactual": {
+    "target": "iip_general_growth",
+    "predictors": [
+      "iip_manufacturing_growth",
+      "iip_electricity_growth"
+    ],
+    "env_col": "regime",
+    "baseline_env": "sample_mean",
+    "shocks": {
+      "iip_manufacturing_growth": 5.0
+    },
+    "gamma": 5.0,
+    "coverage_target": 0.9,
+    "pooled_ols": {
+      "coef": {
+        "iip_manufacturing_growth": 0.82492,
+        "iip_electricity_growth": 0.12261
+      },
+      "baseline_pred": 3.26,
+      "shocked_pred": 7.38458,
+      "delta": 4.12458,
+      "shocked_interval": [
+        6.38309,
+        8.38607
+      ]
+    },
+    "anchor": {
+      "coef": {
+        "iip_manufacturing_growth": 0.83785,
+        "iip_electricity_growth": 0.08714
+      },
+      "baseline_pred": 3.26,
+      "shocked_pred": 7.44923,
+      "delta": 4.18923,
+      "shocked_interval": [
+        6.43247,
+        8.466
+      ]
+    },
+    "icp": null,
+    "sign_disagreement": false,
+    "relative_delta_gap": 0.0157
+  },
+  "rolling": []
+}

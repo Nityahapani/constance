@@ -1,0 +1,367 @@
+{
+  "name": "india_phillips_monthly",
+  "target": "cpi_misc_infl",
+  "predictors": [
+    "lag_cpi_general_infl",
+    "iip_general_growth",
+    "cpi_fuel_infl"
+  ],
+  "env_col": "regime",
+  "n_obs": 138,
+  "n_envs": 3,
+  "verdict": "spurious",
+  "autonomy_score": 0.0835,
+  "score_components": {
+    "transfer": 0.0,
+    "sign_stability": 0.3333,
+    "slope_constancy": 0.0,
+    "time_stability": 0.0012,
+    "icp_support": 0.0
+  },
+  "pooled": {
+    "names": [
+      "intercept",
+      "lag_cpi_general_infl",
+      "iip_general_growth",
+      "cpi_fuel_infl"
+    ],
+    "coef": [
+      3.846614792545128,
+      0.12339188746247641,
+      -0.001311276736205287,
+      0.12676385027495082
+    ],
+    "se": [
+      0.30669848892933255,
+      0.06270711313577652,
+      0.025173885646542125,
+      0.015239517790618272
+    ],
+    "tstat": [
+      12.542007643968013,
+      1.9677494512512836,
+      -0.05208876987114635,
+      8.318101137884362
+    ],
+    "pvalue": [
+      2.3643734903402944e-24,
+      0.05116183956805151,
+      0.9585355317603613,
+      8.953102315493116e-14
+    ],
+    "cov_type": "hc1",
+    "n_obs": 138,
+    "df_resid": 134,
+    "r2": 0.25643610388497484,
+    "adj_r2": 0.23978915098687725,
+    "rss": 146.15881612623653,
+    "rmse": 1.029136461304924
+  },
+  "fixed_effects": {
+    "names": [
+      "lag_cpi_general_infl",
+      "iip_general_growth",
+      "cpi_fuel_infl"
+    ],
+    "coef": [
+      0.104331096212882,
+      -0.007122670356659297,
+      0.13294106162991104
+    ],
+    "se": [
+      0.062384055443584226,
+      0.023390279858519474,
+      0.015342467700356117
+    ],
+    "tstat": [
+      1.672400030280682,
+      -0.3045141143988919,
+      8.664907381674027
+    ],
+    "pvalue": [
+      0.09676151423137065,
+      0.7612051568932573,
+      1.2312501516473832e-14
+    ],
+    "cov_type": "hc1",
+    "n_obs": 138,
+    "df_resid": 135,
+    "r2": 0.30354966857195653,
+    "adj_r2": 0.30354966857195653,
+    "rss": 113.03558385849263,
+    "rmse": 0.9050405702272097
+  },
+  "icp": {
+    "predictors": [
+      "lag_cpi_general_infl",
+      "iip_general_growth",
+      "cpi_fuel_infl"
+    ],
+    "estimate": null,
+    "accepted_sets": [],
+    "predictor_pvalues": {
+      "lag_cpi_general_infl": 4.276789953051055e-06,
+      "iip_general_growth": 5.887299340980455e-05,
+      "cpi_fuel_infl": 6.321131443172877e-05
+    },
+    "set_pvalues": {
+      "<empty>": 3.4646282041018325e-06,
+      "lag_cpi_general_infl": 5.887299340980455e-05,
+      "iip_general_growth": 4.276789953051055e-06,
+      "cpi_fuel_infl": 3.1837860799658664e-08,
+      "lag_cpi_general_infl,iip_general_growth": 6.321131443172877e-05,
+      "lag_cpi_general_infl,cpi_fuel_infl": 4.602070292372892e-07,
+      "iip_general_growth,cpi_fuel_infl": 3.263047506854363e-08,
+      "lag_cpi_general_infl,iip_general_growth,cpi_fuel_infl": 4.5211401953977726e-07
+    },
+    "n_environments": 3,
+    "alpha": 0.05,
+    "status": "rejected"
+  },
+  "anchor_curve": [
+    {
+      "gamma": 0.0,
+      "coef": {
+        "lag_cpi_general_infl": 0.10433,
+        "iip_general_growth": -0.00712,
+        "cpi_fuel_infl": 0.13294
+      },
+      "rmse_in": 1.03006,
+      "worst_env_rmse": 1.37694
+    },
+    {
+      "gamma": 0.5,
+      "coef": {
+        "lag_cpi_general_infl": 0.11478,
+        "iip_general_growth": -0.00423,
+        "cpi_fuel_infl": 0.1298
+      },
+      "rmse_in": 1.02935,
+      "worst_env_rmse": 1.36703
+    },
+    {
+      "gamma": 1.0,
+      "coef": {
+        "lag_cpi_general_infl": 0.12339,
+        "iip_general_growth": -0.00131,
+        "cpi_fuel_infl": 0.12676
+      },
+      "rmse_in": 1.02914,
+      "worst_env_rmse": 1.35842
+    },
+    {
+      "gamma": 2.0,
+      "coef": {
+        "lag_cpi_general_infl": 0.13683,
+        "iip_general_growth": 0.00454,
+        "cpi_fuel_infl": 0.12091
+      },
+      "rmse_in": 1.02983,
+      "worst_env_rmse": 1.34382
+    },
+    {
+      "gamma": 5.0,
+      "coef": {
+        "lag_cpi_general_infl": 0.16135,
+        "iip_general_growth": 0.02204,
+        "cpi_fuel_infl": 0.10438
+      },
+      "rmse_in": 1.03825,
+      "worst_env_rmse": 1.31091
+    },
+    {
+      "gamma": 10.0,
+      "coef": {
+        "lag_cpi_general_infl": 0.18234,
+        "iip_general_growth": 0.05054,
+        "cpi_fuel_infl": 0.07868
+      },
+      "rmse_in": 1.06883,
+      "worst_env_rmse": 1.27128
+    },
+    {
+      "gamma": 25.0,
+      "coef": {
+        "lag_cpi_general_infl": 0.21192,
+        "iip_general_growth": 0.12977,
+        "cpi_fuel_infl": 0.00902
+      },
+      "rmse_in": 1.24633,
+      "worst_env_rmse": 1.36944
+    },
+    {
+      "gamma": 100.0,
+      "coef": {
+        "lag_cpi_general_infl": 0.27492,
+        "iip_general_growth": 0.41826,
+        "cpi_fuel_infl": -0.24178
+      },
+      "rmse_in": 2.44393,
+      "worst_env_rmse": 3.15753
+    }
+  ],
+  "sign_flip_gamma": null,
+  "break_test": {
+    "test": "sup_wald",
+    "stat": 131.7398760061933,
+    "pvalue": 0.00024993751562109475,
+    "break_index": 50,
+    "break_value": "2018.25",
+    "critical_5pct": 15.814060690528336,
+    "n_obs": 138,
+    "n_params": 4
+  },
+  "env_table": [
+    {
+      "env": "pre_it_2013_2015",
+      "n_obs": 23,
+      "r2": 0.832,
+      "rmse": 0.5179,
+      "loeo_r2": -0.4065,
+      "sign_match": 1.0,
+      "coef_lag_cpi_general_infl": 0.67736,
+      "se_lag_cpi_general_infl": 0.06441,
+      "coef_iip_general_growth": 0.0633,
+      "se_iip_general_growth": 0.03318,
+      "coef_cpi_fuel_infl": 0.0339,
+      "se_cpi_fuel_infl": 0.12688
+    },
+    {
+      "env": "it_2016_2019",
+      "n_obs": 48,
+      "r2": 0.1025,
+      "rmse": 0.8177,
+      "loeo_r2": -0.3852,
+      "sign_match": 0.0,
+      "coef_lag_cpi_general_infl": -0.22438,
+      "se_lag_cpi_general_infl": 0.13807,
+      "coef_iip_general_growth": 0.02848,
+      "se_iip_general_growth": 0.05861,
+      "coef_cpi_fuel_infl": 0.04401,
+      "se_cpi_fuel_infl": 0.05717
+    },
+    {
+      "env": "post_2020_2025",
+      "n_obs": 67,
+      "r2": 0.5373,
+      "rmse": 0.7877,
+      "loeo_r2": -0.415,
+      "sign_match": 0.0,
+      "coef_lag_cpi_general_infl": -0.00965,
+      "se_lag_cpi_general_infl": 0.0638,
+      "coef_iip_general_growth": -0.0055,
+      "se_iip_general_growth": 0.02664,
+      "coef_cpi_fuel_infl": 0.16139,
+      "se_cpi_fuel_infl": 0.01547
+    }
+  ],
+  "loeo_r2_mean": -0.4022,
+  "loeo_r2_min": -0.415,
+  "heterogeneity_q": 79.4402,
+  "heterogeneity_p": 0.0,
+  "expected_signs": {
+    "lag_cpi_general_infl": 1
+  },
+  "title": "India Core-Proxy Monthly Inflation Dynamics",
+  "dataset": "india_monthly",
+  "phase": {
+    "target": "cpi_misc_infl",
+    "predictor": "lag_cpi_general_infl",
+    "regime_col": "iip_general_growth",
+    "controls": [
+      "iip_general_growth",
+      "cpi_fuel_infl"
+    ],
+    "pooled_coef": 0.12339,
+    "ref_sign": 1,
+    "cells": [
+      {
+        "bin": "(-18.71, 1.9]",
+        "n_obs": 36,
+        "coef": 0.18012,
+        "se": 0.16058,
+        "pvalue": 0.27035,
+        "r2": 0.1265,
+        "same_sign": true,
+        "status": "weak"
+      },
+      {
+        "bin": "(1.9, 4.0]",
+        "n_obs": 35,
+        "coef": 0.15055,
+        "se": 0.11387,
+        "pvalue": 0.195803,
+        "r2": 0.1869,
+        "same_sign": true,
+        "status": "weak"
+      },
+      {
+        "bin": "(4.0, 5.38]",
+        "n_obs": 32,
+        "coef": 0.16739,
+        "se": 0.11452,
+        "pvalue": 0.154958,
+        "r2": 0.5205,
+        "same_sign": true,
+        "status": "weak"
+      },
+      {
+        "bin": "(5.38, 24.2]",
+        "n_obs": 35,
+        "coef": 0.01669,
+        "se": 0.14868,
+        "pvalue": 0.911329,
+        "r2": 0.4615,
+        "same_sign": true,
+        "status": "weak"
+      }
+    ]
+  },
+  "counterfactual": {
+    "target": "cpi_misc_infl",
+    "predictors": [
+      "lag_cpi_general_infl",
+      "iip_general_growth",
+      "cpi_fuel_infl"
+    ],
+    "env_col": "regime",
+    "baseline_env": "sample_mean",
+    "shocks": {
+      "iip_general_growth": 4.0
+    },
+    "gamma": 5.0,
+    "coverage_target": 0.9,
+    "pooled_ols": {
+      "coef": {
+        "lag_cpi_general_infl": 0.12339,
+        "iip_general_growth": -0.00131,
+        "cpi_fuel_infl": 0.12676
+      },
+      "baseline_pred": 4.9971,
+      "shocked_pred": 4.99186,
+      "delta": -0.00525,
+      "shocked_interval": [
+        3.11964,
+        6.86408
+      ]
+    },
+    "anchor": {
+      "coef": {
+        "lag_cpi_general_infl": 0.16135,
+        "iip_general_growth": 0.02204,
+        "cpi_fuel_infl": 0.10438
+      },
+      "baseline_pred": 4.9971,
+      "shocked_pred": 5.08527,
+      "delta": 0.08817,
+      "shocked_interval": [
+        3.2157,
+        6.95484
+      ]
+    },
+    "icp": null,
+    "sign_disagreement": true,
+    "relative_delta_gap": 17.8094
+  },
+  "rolling": []
+}

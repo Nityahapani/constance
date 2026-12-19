@@ -1,0 +1,421 @@
+{
+  "name": "eu_nuts3_convergence",
+  "target": "gdp_pc_growth",
+  "predictors": [
+    "lag_log_gdp_pc",
+    "lag_gdp_pc_growth"
+  ],
+  "env_col": "eu_region",
+  "n_obs": 13246,
+  "n_envs": 5,
+  "verdict": "spurious",
+  "autonomy_score": 0.1501,
+  "score_components": {
+    "transfer": 0.0,
+    "sign_stability": 0.6,
+    "slope_constancy": 0.0,
+    "time_stability": 0.0012,
+    "icp_support": 0.0
+  },
+  "pooled": {
+    "names": [
+      "intercept",
+      "lag_log_gdp_pc",
+      "lag_gdp_pc_growth"
+    ],
+    "coef": [
+      13.414980955430284,
+      -0.9979082000653606,
+      0.17169299987370726
+    ],
+    "se": [
+      0.8532531952736812,
+      0.08300681604861139,
+      0.012082081140646985
+    ],
+    "tstat": [
+      15.722157303058708,
+      -12.022003102503707,
+      14.210548487055869
+    ],
+    "pvalue": [
+      3.3626502342082046e-55,
+      4.04948706517841e-33,
+      1.701417875658895e-45
+    ],
+    "cov_type": "hc1",
+    "n_obs": 13246,
+    "df_resid": 13243,
+    "r2": 0.04618810563740361,
+    "adj_r2": 0.046044057930031745,
+    "rss": 419827.4340195595,
+    "rmse": 5.629800845365223
+  },
+  "fixed_effects": {
+    "names": [
+      "lag_log_gdp_pc",
+      "lag_gdp_pc_growth"
+    ],
+    "coef": [
+      -0.9409279904089194,
+      0.12402907372567665
+    ],
+    "se": [
+      0.11405545036030727,
+      0.012958942324288668
+    ],
+    "tstat": [
+      -8.249741572511244,
+      9.570925668309489
+    ],
+    "pvalue": [
+      1.7363116394544479e-16,
+      1.2447299001305752e-21
+    ],
+    "cov_type": "hc1",
+    "n_obs": 13246,
+    "df_resid": 13244,
+    "r2": 0.02101523260243665,
+    "adj_r2": 0.02101523260243665,
+    "rss": 403949.39733425,
+    "rmse": 5.522314124906822
+  },
+  "icp": {
+    "predictors": [
+      "lag_log_gdp_pc",
+      "lag_gdp_pc_growth"
+    ],
+    "estimate": null,
+    "accepted_sets": [],
+    "predictor_pvalues": {
+      "lag_log_gdp_pc": 0.0,
+      "lag_gdp_pc_growth": 0.0
+    },
+    "set_pvalues": {
+      "<empty>": 0.0,
+      "lag_log_gdp_pc": 0.0,
+      "lag_gdp_pc_growth": 0.0,
+      "lag_log_gdp_pc,lag_gdp_pc_growth": 0.0
+    },
+    "n_environments": 5,
+    "alpha": 0.05,
+    "status": "rejected"
+  },
+  "anchor_curve": [
+    {
+      "gamma": 0.0,
+      "coef": {
+        "lag_log_gdp_pc": -0.94093,
+        "lag_gdp_pc_growth": 0.12403
+      },
+      "rmse_in": 5.63646,
+      "worst_env_rmse": 10.8566
+    },
+    {
+      "gamma": 0.5,
+      "coef": {
+        "lag_log_gdp_pc": -0.9874,
+        "lag_gdp_pc_growth": 0.14865
+      },
+      "rmse_in": 5.63131,
+      "worst_env_rmse": 10.81717
+    },
+    {
+      "gamma": 1.0,
+      "coef": {
+        "lag_log_gdp_pc": -0.99791,
+        "lag_gdp_pc_growth": 0.17169
+      },
+      "rmse_in": 5.6298,
+      "worst_env_rmse": 10.77253
+    },
+    {
+      "gamma": 2.0,
+      "coef": {
+        "lag_log_gdp_pc": -0.992,
+        "lag_gdp_pc_growth": 0.21398
+      },
+      "rmse_in": 5.63484,
+      "worst_env_rmse": 10.6939
+    },
+    {
+      "gamma": 5.0,
+      "coef": {
+        "lag_log_gdp_pc": -0.9402,
+        "lag_gdp_pc_growth": 0.31747
+      },
+      "rmse_in": 5.68937,
+      "worst_env_rmse": 10.56109
+    },
+    {
+      "gamma": 10.0,
+      "coef": {
+        "lag_log_gdp_pc": -0.86321,
+        "lag_gdp_pc_growth": 0.43862
+      },
+      "rmse_in": 5.82718,
+      "worst_env_rmse": 10.53773
+    },
+    {
+      "gamma": 25.0,
+      "coef": {
+        "lag_log_gdp_pc": -0.73409,
+        "lag_gdp_pc_growth": 0.62867
+      },
+      "rmse_in": 6.19075,
+      "worst_env_rmse": 10.79917
+    },
+    {
+      "gamma": 100.0,
+      "coef": {
+        "lag_log_gdp_pc": -0.58159,
+        "lag_gdp_pc_growth": 0.84749
+      },
+      "rmse_in": 6.7971,
+      "worst_env_rmse": 11.52094
+    }
+  ],
+  "sign_flip_gamma": null,
+  "break_test": {
+    "test": "sup_wald",
+    "stat": 4680.307467787888,
+    "pvalue": 0.00024993751562109475,
+    "break_index": 9054,
+    "break_value": "2021",
+    "critical_5pct": 13.773675247871262,
+    "n_obs": 13246,
+    "n_params": 3
+  },
+  "env_table": [
+    {
+      "env": "South",
+      "n_obs": 3285,
+      "r2": 0.0444,
+      "rmse": 6.2326,
+      "loeo_r2": 0.0396,
+      "sign_match": 1.0,
+      "coef_lag_log_gdp_pc": -1.37249,
+      "se_lag_log_gdp_pc": 0.18022,
+      "coef_lag_gdp_pc_growth": 0.14609,
+      "se_lag_gdp_pc_growth": 0.0233
+    },
+    {
+      "env": "West",
+      "n_obs": 6366,
+      "r2": 0.0,
+      "rmse": 4.0229,
+      "loeo_r2": -0.0514,
+      "sign_match": 0.0,
+      "coef_lag_log_gdp_pc": 0.05538,
+      "se_lag_log_gdp_pc": 0.17749,
+      "coef_lag_gdp_pc_growth": 0.00111,
+      "se_lag_gdp_pc_growth": 0.02006
+    },
+    {
+      "env": "East",
+      "n_obs": 1919,
+      "r2": 0.0017,
+      "rmse": 5.6591,
+      "loeo_r2": -0.2732,
+      "sign_match": 1.0,
+      "coef_lag_log_gdp_pc": -0.23223,
+      "se_lag_log_gdp_pc": 0.27721,
+      "coef_lag_gdp_pc_growth": 0.03711,
+      "se_lag_gdp_pc_growth": 0.02339
+    },
+    {
+      "env": "North",
+      "n_obs": 906,
+      "r2": 0.1001,
+      "rmse": 5.2741,
+      "loeo_r2": 0.0712,
+      "sign_match": 1.0,
+      "coef_lag_log_gdp_pc": -2.49757,
+      "se_lag_log_gdp_pc": 0.36274,
+      "coef_lag_gdp_pc_growth": 0.1032,
+      "se_lag_gdp_pc_growth": 0.04724
+    },
+    {
+      "env": "Other",
+      "n_obs": 770,
+      "r2": 0.0682,
+      "rmse": 10.2308,
+      "loeo_r2": -0.1295,
+      "sign_match": 0.0,
+      "coef_lag_log_gdp_pc": 0.00949,
+      "se_lag_log_gdp_pc": 1.02605,
+      "coef_lag_gdp_pc_growth": 0.28946,
+      "se_lag_gdp_pc_growth": 0.0412
+    }
+  ],
+  "loeo_r2_mean": -0.0687,
+  "loeo_r2_min": -0.2732,
+  "heterogeneity_q": 112.6654,
+  "heterogeneity_p": 0.0,
+  "expected_signs": {
+    "lag_log_gdp_pc": -1
+  },
+  "title": "EU NUTS-3 Regional GDP Convergence",
+  "dataset": "eu_nuts3",
+  "phase": {
+    "target": "gdp_pc_growth",
+    "predictor": "lag_log_gdp_pc",
+    "regime_col": "lag_log_gdp_pc",
+    "controls": [
+      "lag_gdp_pc_growth"
+    ],
+    "pooled_coef": -0.99791,
+    "ref_sign": -1,
+    "cells": [
+      {
+        "bin": "(7.640000000000001, 9.31]",
+        "n_obs": 2678,
+        "coef": 0.32233,
+        "se": 0.38748,
+        "pvalue": 0.405562,
+        "r2": 0.0494,
+        "same_sign": false,
+        "status": "flipped"
+      },
+      {
+        "bin": "(9.31, 10.0]",
+        "n_obs": 2640,
+        "coef": -2.61988,
+        "se": 0.59661,
+        "pvalue": 1.2e-05,
+        "r2": 0.0678,
+        "same_sign": true,
+        "status": "shifted"
+      },
+      {
+        "bin": "(10.0, 10.29]",
+        "n_obs": 2662,
+        "coef": -0.7817,
+        "se": 1.04343,
+        "pvalue": 0.453828,
+        "r2": 0.0027,
+        "same_sign": true,
+        "status": "weak"
+      },
+      {
+        "bin": "(10.29, 10.53]",
+        "n_obs": 2632,
+        "coef": -0.75921,
+        "se": 1.16909,
+        "pvalue": 0.516135,
+        "r2": 0.0077,
+        "same_sign": true,
+        "status": "weak"
+      },
+      {
+        "bin": "(10.53, 12.17]",
+        "n_obs": 2634,
+        "coef": -0.48272,
+        "se": 0.44798,
+        "pvalue": 0.281338,
+        "r2": 0.0016,
+        "same_sign": true,
+        "status": "weak"
+      }
+    ]
+  },
+  "counterfactual": {
+    "target": "gdp_pc_growth",
+    "predictors": [
+      "lag_log_gdp_pc",
+      "lag_gdp_pc_growth"
+    ],
+    "env_col": "eu_region",
+    "baseline_env": "sample_mean",
+    "shocks": {
+      "lag_gdp_pc_growth": -3.0
+    },
+    "gamma": 5.0,
+    "coverage_target": 0.9,
+    "pooled_ols": {
+      "coef": {
+        "lag_log_gdp_pc": -0.99791,
+        "lag_gdp_pc_growth": 0.17169
+      },
+      "baseline_pred": 4.07765,
+      "shocked_pred": 3.56257,
+      "delta": -0.51508,
+      "shocked_interval": [
+        -7.29533,
+        14.42047
+      ]
+    },
+    "anchor": {
+      "coef": {
+        "lag_log_gdp_pc": -0.9402,
+        "lag_gdp_pc_growth": 0.31747
+      },
+      "baseline_pred": 4.07765,
+      "shocked_pred": 3.12523,
+      "delta": -0.95242,
+      "shocked_interval": [
+        -7.79071,
+        14.04117
+      ]
+    },
+    "icp": null,
+    "sign_disagreement": false,
+    "relative_delta_gap": 0.8491
+  },
+  "rolling": [
+    {
+      "start": 2014,
+      "end": 2019,
+      "mid": 2016.5,
+      "n_obs": 7761,
+      "coef": -0.67232,
+      "se": 0.08792,
+      "r2": 0.0509
+    },
+    {
+      "start": 2015,
+      "end": 2020,
+      "mid": 2017.5,
+      "n_obs": 7758,
+      "coef": -1.02181,
+      "se": 0.09722,
+      "r2": 0.0412
+    },
+    {
+      "start": 2016,
+      "end": 2021,
+      "mid": 2018.5,
+      "n_obs": 7744,
+      "coef": -1.03309,
+      "se": 0.11283,
+      "r2": 0.0277
+    },
+    {
+      "start": 2017,
+      "end": 2022,
+      "mid": 2019.5,
+      "n_obs": 7670,
+      "coef": -1.22086,
+      "se": 0.12349,
+      "r2": 0.0276
+    },
+    {
+      "start": 2018,
+      "end": 2023,
+      "mid": 2020.5,
+      "n_obs": 7583,
+      "coef": -1.3755,
+      "se": 0.13242,
+      "r2": 0.0458
+    },
+    {
+      "start": 2019,
+      "end": 2024,
+      "mid": 2021.5,
+      "n_obs": 6778,
+      "coef": -1.962,
+      "se": 0.13194,
+      "r2": 0.0593
+    }
+  ]
+}

@@ -1,0 +1,250 @@
+{
+  "name": "wb_cmd_energy_metals",
+  "target": "metals_yoy",
+  "predictors": [
+    "energy_yoy",
+    "lag_metals_yoy"
+  ],
+  "env_col": "era",
+  "n_obs": 767,
+  "n_envs": 4,
+  "verdict": "conditional",
+  "autonomy_score": 0.7222,
+  "score_components": {
+    "transfer": 1.0,
+    "sign_stability": 0.875,
+    "slope_constancy": 1.0,
+    "time_stability": 0.035,
+    "icp_support": 0.0
+  },
+  "pooled": {
+    "names": [
+      "intercept",
+      "energy_yoy",
+      "lag_metals_yoy"
+    ],
+    "coef": [
+      0.2804185344037119,
+      0.002299691686000994,
+      0.9482459874849091
+    ],
+    "se": [
+      0.2288569417662509,
+      0.009938863451769621,
+      0.024268419414423818
+    ],
+    "tstat": [
+      1.2253005403267374,
+      0.23138376909600586,
+      39.07324870614868
+    ],
+    "pvalue": [
+      0.22083960881334022,
+      0.8170786275807974,
+      2.4017064503879063e-184
+    ],
+    "cov_type": "hc1",
+    "n_obs": 767,
+    "df_resid": 764,
+    "r2": 0.9033913135007511,
+    "adj_r2": 0.9031384111800724,
+    "rss": 39251.47966474464,
+    "rmse": 7.153693593315727
+  },
+  "fixed_effects": {
+    "names": [
+      "energy_yoy",
+      "lag_metals_yoy"
+    ],
+    "coef": [
+      0.0025314932588761125,
+      0.947371704964445
+    ],
+    "se": [
+      0.009807709126121071,
+      0.024536777483417115
+    ],
+    "tstat": [
+      0.2581125955432278,
+      38.61027413256345
+    ],
+    "pvalue": [
+      0.7963894329940805,
+      8.24297491652233e-182
+    ],
+    "cov_type": "hc1",
+    "n_obs": 767,
+    "df_resid": 765,
+    "r2": 0.9012156864453605,
+    "adj_r2": 0.9012156864453605,
+    "rss": 39240.31845452971,
+    "rmse": 7.152676439880678
+  },
+  "icp": {
+    "predictors": [
+      "energy_yoy",
+      "lag_metals_yoy"
+    ],
+    "estimate": null,
+    "accepted_sets": [],
+    "predictor_pvalues": {
+      "energy_yoy": 4.562479074314093e-08,
+      "lag_metals_yoy": 2.0018713794296844e-09
+    },
+    "set_pvalues": {
+      "<empty>": 2.0018713794296844e-09,
+      "energy_yoy": 8.539302661352284e-10,
+      "lag_metals_yoy": 4.562479074314093e-08,
+      "energy_yoy,lag_metals_yoy": 5.5662923386549175e-08
+    },
+    "n_environments": 4,
+    "alpha": 0.05,
+    "status": "rejected"
+  },
+  "anchor_curve": [
+    {
+      "gamma": 0.0,
+      "coef": {
+        "energy_yoy": 0.00253,
+        "lag_metals_yoy": 0.94737
+      },
+      "rmse_in": 7.15372,
+      "worst_env_rmse": 9.28058
+    },
+    {
+      "gamma": 0.5,
+      "coef": {
+        "energy_yoy": 0.00241,
+        "lag_metals_yoy": 0.94781
+      },
+      "rmse_in": 7.1537,
+      "worst_env_rmse": 9.28077
+    },
+    {
+      "gamma": 1.0,
+      "coef": {
+        "energy_yoy": 0.0023,
+        "lag_metals_yoy": 0.94825
+      },
+      "rmse_in": 7.15369,
+      "worst_env_rmse": 9.28096
+    },
+    {
+      "gamma": 2.0,
+      "coef": {
+        "energy_yoy": 0.00208,
+        "lag_metals_yoy": 0.94908
+      },
+      "rmse_in": 7.15371,
+      "worst_env_rmse": 9.28138
+    },
+    {
+      "gamma": 5.0,
+      "coef": {
+        "energy_yoy": 0.00147,
+        "lag_metals_yoy": 0.95138
+      },
+      "rmse_in": 7.15398,
+      "worst_env_rmse": 9.28283
+    },
+    {
+      "gamma": 10.0,
+      "coef": {
+        "energy_yoy": 0.0006,
+        "lag_metals_yoy": 0.95464
+      },
+      "rmse_in": 7.1549,
+      "worst_env_rmse": 9.28559
+    },
+    {
+      "gamma": 25.0,
+      "coef": {
+        "energy_yoy": -0.00126,
+        "lag_metals_yoy": 0.96156
+      },
+      "rmse_in": 7.15892,
+      "worst_env_rmse": 9.29424
+    },
+    {
+      "gamma": 100.0,
+      "coef": {
+        "energy_yoy": -0.00476,
+        "lag_metals_yoy": 0.97444
+      },
+      "rmse_in": 7.17392,
+      "worst_env_rmse": 9.32035
+    }
+  ],
+  "sign_flip_gamma": 25.0,
+  "break_test": {
+    "test": "sup_wald",
+    "stat": 19.12589514316015,
+    "pvalue": 0.0069982504373906525,
+    "break_index": 329,
+    "break_value": "1988.5",
+    "critical_5pct": 13.773675247871262,
+    "n_obs": 767,
+    "n_params": 3
+  },
+  "env_table": [
+    {
+      "env": "1960_1984",
+      "n_obs": 287,
+      "r2": 0.8994,
+      "rmse": 5.7173,
+      "loeo_r2": 0.8946,
+      "sign_match": 0.5,
+      "coef_energy_yoy": -0.00682,
+      "se_energy_yoy": 0.0107,
+      "coef_lag_metals_yoy": 0.96239,
+      "se_lag_metals_yoy": 0.02512
+    },
+    {
+      "env": "1985_2002",
+      "n_obs": 216,
+      "r2": 0.9032,
+      "rmse": 7.1747,
+      "loeo_r2": 0.9026,
+      "sign_match": 1.0,
+      "coef_energy_yoy": 0.01727,
+      "se_energy_yoy": 0.01894,
+      "coef_lag_metals_yoy": 0.94419,
+      "se_lag_metals_yoy": 0.05693
+    },
+    {
+      "env": "2003_2014",
+      "n_obs": 144,
+      "r2": 0.9058,
+      "rmse": 9.1948,
+      "loeo_r2": 0.9037,
+      "sign_match": 1.0,
+      "coef_energy_yoy": 0.0526,
+      "se_energy_yoy": 0.02484,
+      "coef_lag_metals_yoy": 0.92297,
+      "se_lag_metals_yoy": 0.03575
+    },
+    {
+      "env": "2015_present",
+      "n_obs": 120,
+      "r2": 0.896,
+      "rmse": 7.2118,
+      "loeo_r2": 0.8959,
+      "sign_match": 1.0,
+      "coef_energy_yoy": 0.00048,
+      "se_energy_yoy": 0.02526,
+      "coef_lag_metals_yoy": 0.94389,
+      "se_lag_metals_yoy": 0.05108
+    }
+  ],
+  "loeo_r2_mean": 0.8992,
+  "loeo_r2_min": 0.8946,
+  "heterogeneity_q": 6.1709,
+  "heterogeneity_p": 0.404319,
+  "expected_signs": {
+    "energy_yoy": 1,
+    "lag_metals_yoy": 1
+  },
+  "title": "Energy-to-metals co-movement across commodity supercycles",
+  "dataset": "wb_commodities_monthly",
+  "rolling": []
+}

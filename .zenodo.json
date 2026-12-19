@@ -1,0 +1,22 @@
+{
+  "title": "constance: Cross-Environment Invariance Audits and Transfer Benchmarks for Macroeconomics",
+  "description": "Standalone, CPU-only econometric toolkit, 19-dataset keyless macro corpus, declarative YAML law registry, SVAR/TVP/SDID/GMM/DML/ACI suite, LucasBench v2 (42 synthetic worlds), static JSON API, and interactive HTML atlas.",
+  "upload_type": "software",
+  "license": "MIT",
+  "creators": [
+    {
+      "name": "Hapani, Nitya",
+      "affiliation": "Independent"
+    }
+  ],
+  "keywords": [
+    "econometrics",
+    "macroeconomics",
+    "invariance",
+    "causal-inference",
+    "svar",
+    "benchmark",
+    "structural-breaks",
+    "conformal-prediction"
+  ]
+}

@@ -1,0 +1,14 @@
+id: jst_fisher_long_eras
+title: 150-year long-bond Fisher effect (JST)
+dataset: jst_macrohistory
+target: ltrate
+predictors:
+- inflation
+env_col: era
+time_col: year
+expected_signs:
+  inflation: 1
+filters:
+  inflation_min: -20
+  inflation_max: 30
+notes: Long-term sovereign yields vs inflation from gold standard to ZLB.

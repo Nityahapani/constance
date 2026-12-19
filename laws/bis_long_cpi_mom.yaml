@@ -1,0 +1,14 @@
+id: bis_long_cpi_mom
+title: Long-run CPI persistence across AE and EM (1970-2025)
+dataset: bis_long_cpi
+target: cpi_yoy
+predictors:
+- lag_cpi_yoy
+env_col: econ_group
+time_col: time_index
+expected_signs:
+  lag_cpi_yoy: 1
+filters:
+  cpi_yoy_min: -5
+  cpi_yoy_max: 40
+notes: Compares monthly inflation inertia between advanced and emerging economies.

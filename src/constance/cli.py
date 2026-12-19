@@ -8,6 +8,7 @@ from typing import Any
 import pandas as pd
 
 from constance import __version__
+from constance.advanced_suite import run_advanced_econometrics_suite
 from constance.api import audit_formula, format_records
 from constance.atlas import write_atlas
 from constance.autolaw import discover_laws
@@ -20,6 +21,7 @@ from constance.bench import (
 from constance.case_studies import run_case_studies
 from constance.causality import granger_network
 from constance.coint import engle_granger_coint
+from constance.conformal import adaptive_conformal_intervals
 from constance.counterfactual import simulate_shift
 from constance.data import (
     DATA_DIR,
@@ -28,42 +30,56 @@ from constance.data import (
     fetch_bis_eer_panel,
     fetch_bis_long_cpi,
     fetch_bis_policy_rates,
+    fetch_bis_property_prices,
+    fetch_bis_total_credit,
     fetch_eu_hicp,
     fetch_eu_nuts3,
     fetch_india_monthly,
     fetch_india_rebase_gva,
     fetch_india_states,
+    fetch_jst_macrohistory,
     fetch_owid_co2,
     fetch_rtdsm_vintages,
     fetch_us_counties,
     fetch_us_county_income,
+    fetch_wb_commodities,
     fetch_world_panel,
     load_bis_credit_gap,
     load_bis_dsr,
     load_bis_eer_panel,
     load_bis_long_cpi,
     load_bis_policy_rates,
+    load_bis_property_prices,
+    load_bis_total_credit,
     load_eu_hicp,
     load_eu_nuts3,
     load_india_monthly,
     load_india_rebase_gva,
     load_india_states,
+    load_jst_macrohistory,
     load_owid_co2,
     load_rtdsm_vintages,
     load_us_counties,
     load_us_county_income,
+    load_wb_commodities,
     load_world_panel,
 )
 from constance.did import callaway_santanna, event_study, honest_did_bounds, sun_abraham
 from constance.forecast import diebold_mariano_test
 from constance.invariance import audit_law
 from constance.laws import LawSpec, load_law_dir, validate_law_dir
+from constance.lucasbench_v2 import score_submission
+from constance.manifest import build_manifest, export_parquet_snapshots, verify_manifest
+from constance.ols import fit_ols
 from constance.panel import fit_cce, fit_ccemg, fit_panel_fe
 from constance.phase import phase_diagram, rolling_slope
 from constance.report import generate_research_brief
 from constance.revisions import compare_snapshots, revision_audit, revision_summary
 from constance.spatial import collinearity_diagnostics, pesaran_cd_test
+from constance.statespace import tvp_regression
+from constance.static_api import write_static_api
 from constance.structural import hamilton_filter, hp_filter, markov_regime_switch_2state
+from constance.svar import bvar_minnesota, svar_cholesky
 from constance.synth import synthetic_control
 
 
@@ -114,6 +130,14 @@ def _load_dataset(name: str, data_dir: Path) -> pd.DataFrame:
         return load_eu_hicp(data_dir / "eu_hicp.csv")
     if name == "rtdsm_vintages":
         return load_rtdsm_vintages(data_dir / "rtdsm_vintages.csv")
+    if name == "jst_macrohistory":
+        return load_jst_macrohistory(data_dir / "jst_macrohistory.csv")
+    if name == "bis_property_prices":
+        return load_bis_property_prices(data_dir / "bis_property_prices.csv")
+    if name == "bis_total_credit":
+        return load_bis_total_credit(data_dir / "bis_total_credit.csv")
+    if name == "wb_commodities_monthly":
+        return load_wb_commodities(data_dir / "wb_commodities_monthly.csv")
     raise ValueError(f"Unknown dataset: {name!r}")
 
 
@@ -229,6 +253,18 @@ def _cmd_fetch(args: argparse.Namespace) -> int:
     if args.dataset in ("all", "rtdsm"):
         df_rt = fetch_rtdsm_vintages(out_dir / "rtdsm_vintages.csv")
         print(f"rtdsm_vintages: {len(df_rt)} rows -> {out_dir / 'rtdsm_vintages.csv'}")
+    if args.dataset in ("all", "jst"):
+        df_j = fetch_jst_macrohistory(out_dir / "jst_macrohistory.csv")
+        print(f"jst_macrohistory: {len(df_j)} rows -> {out_dir / 'jst_macrohistory.csv'}")
+    if args.dataset in ("all", "spp"):
+        df_sp = fetch_bis_property_prices(out_dir / "bis_property_prices.csv", world_panel_path=out_dir / "world_panel.csv")
+        print(f"bis_property_prices: {len(df_sp)} rows -> {out_dir / 'bis_property_prices.csv'}")
+    if args.dataset in ("all", "tc"):
+        df_tc = fetch_bis_total_credit(out_dir / "bis_total_credit.csv", world_panel_path=out_dir / "world_panel.csv")
+        print(f"bis_total_credit: {len(df_tc)} rows -> {out_dir / 'bis_total_credit.csv'}")
+    if args.dataset in ("all", "commodities"):
+        df_cm = fetch_wb_commodities(out_dir / "wb_commodities_monthly.csv")
+        print(f"wb_commodities_monthly: {len(df_cm)} rows -> {out_dir / 'wb_commodities_monthly.csv'}")
     return 0
 
 
@@ -491,6 +527,79 @@ def _cmd_revisions(args: argparse.Namespace) -> int:
     return _emit(out, args.out)
 
 
+def _cmd_manifest(args: argparse.Namespace) -> int:
+    dd = Path(args.data_dir)
+    mp = Path(args.manifest_path) if args.manifest_path else dd / "manifest.json"
+    if args.verify:
+        errs = verify_manifest(dd, mp)
+        if errs:
+            for e in errs:
+                print(f"ERROR: {e}")
+            return 1
+        print(f"ok: manifest verified against {dd}")
+        return 0
+    if args.parquet_out:
+        res = export_parquet_snapshots(dd, args.parquet_out)
+        return _emit(res, args.out)
+    m = build_manifest(dd, mp)
+    print(f"wrote manifest: {mp} ({m['dataset_count']} datasets, {m['total_rows']} rows)")
+    return 0
+
+
+def _cmd_svar(args: argparse.Namespace) -> int:
+    df = pd.read_csv(args.csv)
+    cols = [c.strip() for c in args.vars.split(",") if c.strip()]
+    arr = df[cols].dropna().to_numpy(dtype=float)
+    if args.method == "bvar":
+        res = bvar_minnesota(arr, p=args.p, names=cols, lam1=args.lam1, horizon=args.horizon)
+    else:
+        res = svar_cholesky(arr, p=args.p, names=cols, horizon=args.horizon, n_boot=args.boot)
+    return _emit(res, args.out)
+
+
+def _cmd_tvp(args: argparse.Namespace) -> int:
+    df = pd.read_csv(args.csv)
+    preds = [p.strip() for p in args.predictors.split(",") if p.strip()]
+    sub = df[[args.target] + preds].dropna()
+    res = tvp_regression(sub[preds].to_numpy(dtype=float), sub[args.target].to_numpy(dtype=float), names=preds)
+    return _emit(res, args.out)
+
+
+def _cmd_aci(args: argparse.Namespace) -> int:
+    df = pd.read_csv(args.csv)
+    preds = [p.strip() for p in args.predictors.split(",") if p.strip()]
+    cols = list(dict.fromkeys([args.time_col, args.target] + preds))
+    sub = df[cols].dropna().sort_values(args.time_col).reset_index(drop=True)
+    cut = max(15, int(len(sub) * args.train_frac))
+    tr, te = sub.iloc[:cut], sub.iloc[cut:]
+    X_tr = tr[preds].to_numpy(dtype=float)
+    y_tr = tr[args.target].to_numpy(dtype=float)
+    X_te = te[preds].to_numpy(dtype=float)
+    y_te = te[args.target].to_numpy(dtype=float)
+    m = fit_ols(X_tr, y_tr, names=preds)
+    b = pd.Series(m.coef[1:]).to_numpy(dtype=float)
+    res_tr = y_tr - (m.coef[0] + X_tr @ b)
+    pred_te = m.coef[0] + X_te @ b
+    out = adaptive_conformal_intervals(res_tr, y_te, pred_te, alpha=args.alpha, gamma=args.gamma, window=args.window)
+    return _emit(out, args.out)
+
+
+def _cmd_advanced(args: argparse.Namespace) -> int:
+    return _emit(run_advanced_econometrics_suite(args.data_dir), args.out)
+
+
+def _cmd_score_submission(args: argparse.Namespace) -> int:
+    res = score_submission(args.path, seed=args.seed, n_per_env=args.n_per_env)
+    return _emit(res, args.out)
+
+
+def _cmd_static_api(args: argparse.Namespace) -> int:
+    results = json.loads(Path(args.results).read_text(encoding="utf-8"))
+    idx = write_static_api(results, args.out_dir, manifest_path=args.manifest)
+    print(f"wrote static API: {args.out_dir} ({idx['law_count']} laws)")
+    return 0
+
+
 def _cmd_atlas(args: argparse.Namespace) -> int:
     data_dir = Path(args.data_dir)
     specs = load_law_dir(args.laws_dir)
@@ -500,25 +609,33 @@ def _cmd_atlas(args: argparse.Namespace) -> int:
     discoveries = run_real_discovery_suite(data_dir) if (args.include_discover or args.include_all) else None
     diagnostics = run_real_diagnostics_suite(data_dir, audits=audits) if (args.include_diagnostics or args.include_all) else None
     cases = run_case_studies(data_dir) if (args.include_cases or args.include_all) else None
+    advanced = run_advanced_econometrics_suite(data_dir) if (args.include_advanced or args.include_all) else None
+    payload: dict[str, Any] = {
+        "audits": audits,
+        "bench": bench,
+        "leaderboard": real_board,
+        "discoveries": discoveries,
+        "diagnostics": diagnostics,
+        "cases": cases,
+        "advanced": advanced,
+    }
+    manifest_p = data_dir / "manifest.json"
+    manifest_obj = json.loads(manifest_p.read_text(encoding="utf-8")) if manifest_p.exists() else None
     dest = write_atlas(
-        args.out, audits, bench=bench, leaderboard=real_board, discoveries=discoveries, diagnostics=diagnostics, cases=cases
+        args.out,
+        audits,
+        bench=bench,
+        leaderboard=real_board,
+        discoveries=discoveries,
+        diagnostics=diagnostics,
+        cases=cases,
+        advanced=advanced,
+        manifest=manifest_obj,
     )
     if args.json_out:
-        Path(args.json_out).write_text(
-            json.dumps(
-                {
-                    "audits": audits,
-                    "bench": bench,
-                    "leaderboard": real_board,
-                    "discoveries": discoveries,
-                    "diagnostics": diagnostics,
-                    "cases": cases,
-                },
-                indent=2,
-                default=lambda o: o.item() if hasattr(o, "item") else str(o),
-            ),
-            encoding="utf-8",
-        )
+        Path(args.json_out).write_text(json.dumps(payload, indent=2, default=_json_default), encoding="utf-8")
+    if args.api_out:
+        write_static_api(payload, args.api_out, manifest_path=manifest_p if manifest_p.exists() else None)
     print(f"wrote atlas: {dest} ({len(audits)} laws)")
     return 0
 
@@ -531,7 +648,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_fetch = sub.add_parser("fetch", help="Download public macro panels (World Bank, MoSPI, NASA POWER, BEA, Eurostat).")
     p_fetch.add_argument(
         "--dataset",
-        choices=["all", "world", "india", "us", "eu", "rebase", "bis", "india_monthly", "credit_gap", "long_cpi", "eer", "co2", "us_income", "dsr", "eu_hicp", "rtdsm"],
+        choices=["all", "world", "india", "us", "eu", "rebase", "bis", "india_monthly", "credit_gap", "long_cpi", "eer", "co2", "us_income", "dsr", "eu_hicp", "rtdsm", "jst", "spp", "tc", "commodities"],
         default="all",
     )
     p_fetch.add_argument("--data-dir", default=str(DATA_DIR))
@@ -703,6 +820,62 @@ def build_parser() -> argparse.ArgumentParser:
     p_fml.add_argument("--out", default=None)
     p_fml.set_defaults(func=_cmd_formula)
 
+    p_man = sub.add_parser("manifest", help="Build/verify SHA-256 dataset manifest or export Parquet snapshots.")
+    p_man.add_argument("--data-dir", default=str(DATA_DIR))
+    p_man.add_argument("--manifest-path", default=None)
+    p_man.add_argument("--verify", action="store_true")
+    p_man.add_argument("--parquet-out", default=None)
+    p_man.add_argument("--out", default=None)
+    p_man.set_defaults(func=_cmd_manifest)
+
+    p_sv = sub.add_parser("svar", help="Run Cholesky SVAR or Minnesota-prior BVAR on a CSV time series.")
+    p_sv.add_argument("--csv", required=True)
+    p_sv.add_argument("--vars", required=True)
+    p_sv.add_argument("--method", choices=["cholesky", "bvar"], default="cholesky")
+    p_sv.add_argument("--p", type=int, default=2)
+    p_sv.add_argument("--horizon", type=int, default=12)
+    p_sv.add_argument("--boot", type=int, default=100)
+    p_sv.add_argument("--lam1", type=float, default=0.2)
+    p_sv.add_argument("--out", default=None)
+    p_sv.set_defaults(func=_cmd_svar)
+
+    p_tv = sub.add_parser("tvp", help="Run Time-Varying Parameter regression (Kalman + RTS smoother).")
+    p_tv.add_argument("--csv", required=True)
+    p_tv.add_argument("--target", required=True)
+    p_tv.add_argument("--predictors", required=True)
+    p_tv.add_argument("--out", default=None)
+    p_tv.set_defaults(func=_cmd_tvp)
+
+    p_ac = sub.add_parser("aci", help="Run Adaptive Conformal Inference (Gibbs-Candes 2021) on a chronological split.")
+    p_ac.add_argument("--csv", required=True)
+    p_ac.add_argument("--target", required=True)
+    p_ac.add_argument("--predictors", required=True)
+    p_ac.add_argument("--time-col", required=True)
+    p_ac.add_argument("--train-frac", type=float, default=0.55)
+    p_ac.add_argument("--alpha", type=float, default=0.10)
+    p_ac.add_argument("--gamma", type=float, default=0.05)
+    p_ac.add_argument("--window", type=int, default=60)
+    p_ac.add_argument("--out", default=None)
+    p_ac.set_defaults(func=_cmd_aci)
+
+    p_adv = sub.add_parser("advanced", help="Run flagship v2.0 econometrics suite (SVAR, Proxy-SVAR, TVP, DFM, SDID, GMM, DML, ACI, PCMCI, SINDy).")
+    p_adv.add_argument("--data-dir", default=str(DATA_DIR))
+    p_adv.add_argument("--out", default=None)
+    p_adv.set_defaults(func=_cmd_advanced)
+
+    p_sc = sub.add_parser("score-submission", help="Score an external Estimator submission across all 42 LucasBench v2 worlds.")
+    p_sc.add_argument("--path", required=True)
+    p_sc.add_argument("--seed", type=int, default=42)
+    p_sc.add_argument("--n-per-env", type=int, default=80)
+    p_sc.add_argument("--out", default=None)
+    p_sc.set_defaults(func=_cmd_score_submission)
+
+    p_api = sub.add_parser("static-api", help="Generate static REST-like JSON API directory from results.json.")
+    p_api.add_argument("--results", default="docs/results.json")
+    p_api.add_argument("--out-dir", default="docs/api/v1")
+    p_api.add_argument("--manifest", default="data/manifest.json")
+    p_api.set_defaults(func=_cmd_static_api)
+
     p_val = sub.add_parser("validate-laws", help="Validate YAML specs against bundled dataset schemas.")
     p_val.add_argument("--laws-dir", default="laws")
     p_val.add_argument("--data-dir", default=str(DATA_DIR))
@@ -713,11 +886,13 @@ def build_parser() -> argparse.ArgumentParser:
     p_atlas.add_argument("--data-dir", default=str(DATA_DIR))
     p_atlas.add_argument("--out", default="docs/index.html")
     p_atlas.add_argument("--json-out", default=None)
+    p_atlas.add_argument("--api-out", default=None)
     p_atlas.add_argument("--include-bench", action="store_true")
     p_atlas.add_argument("--include-leaderboard", action="store_true")
     p_atlas.add_argument("--include-discover", action="store_true")
     p_atlas.add_argument("--include-diagnostics", action="store_true")
     p_atlas.add_argument("--include-cases", action="store_true")
+    p_atlas.add_argument("--include-advanced", action="store_true")
     p_atlas.add_argument("--include-all", action="store_true")
     p_atlas.add_argument("--seed", type=int, default=42)
     p_atlas.add_argument("--n-per-env", type=int, default=120)

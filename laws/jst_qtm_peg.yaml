@@ -1,0 +1,16 @@
+id: jst_qtm_peg
+title: '150-year Quantity Theory: peg vs float (JST)'
+dataset: jst_macrohistory
+target: inflation
+predictors:
+- excess_money_growth
+env_col: peg_regime
+time_col: year
+expected_signs:
+  excess_money_growth: 1
+filters:
+  inflation_min: -20
+  inflation_max: 30
+  excess_money_growth_min: -30
+  excess_money_growth_max: 40
+notes: Quantity theory under fixed pegs vs floating currencies.

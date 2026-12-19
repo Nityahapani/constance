@@ -1,0 +1,16 @@
+id: jst_cons_gdp_eras
+title: 150-year consumption growth vs GDP growth (JST)
+dataset: jst_macrohistory
+target: cons_growth
+predictors:
+- gdp_growth
+env_col: era
+time_col: year
+expected_signs:
+  gdp_growth: 1
+filters:
+  gdp_growth_min: -20
+  gdp_growth_max: 20
+  cons_growth_min: -20
+  cons_growth_max: 20
+notes: Tests stability of consumption sensitivity to income across 150 years.

@@ -1,0 +1,2506 @@
+{
+  "count": 150,
+  "laws": [
+    {
+      "id": "balassa_samuelson",
+      "dataset": "world_panel",
+      "target": "log_price_level",
+      "predictors": [
+        "log_gdp_pc"
+      ],
+      "env_col": "period",
+      "verdict": "fragile",
+      "autonomy_score": 0.2501,
+      "n_obs": 9048,
+      "n_envs": 4,
+      "loeo_r2_mean": -1.1894,
+      "heterogeneity_p": 0.0,
+      "href": "laws/balassa_samuelson.json"
+    },
+    {
+      "id": "bis_credit_gap_real_rate",
+      "dataset": "bis_credit_gap",
+      "target": "credit_gap",
+      "predictors": [
+        "wb_real_rate",
+        "wb_gdp_growth"
+      ],
+      "env_col": "econ_group",
+      "verdict": "spurious",
+      "autonomy_score": 0.2244,
+      "n_obs": 672,
+      "n_envs": 2,
+      "loeo_r2_mean": -0.0334,
+      "heterogeneity_p": 0.144521,
+      "href": "laws/bis_credit_gap_real_rate.json"
+    },
+    {
+      "id": "bis_dsr_growth_drag",
+      "dataset": "bis_dsr",
+      "target": "fwd_gdp_growth",
+      "predictors": [
+        "dsr_private"
+      ],
+      "env_col": "econ_group",
+      "verdict": "fragile",
+      "autonomy_score": 0.4501,
+      "n_obs": 621,
+      "n_envs": 2,
+      "loeo_r2_mean": -0.331,
+      "heterogeneity_p": 0.260905,
+      "href": "laws/bis_dsr_growth_drag.json"
+    },
+    {
+      "id": "bis_dsr_household_drag",
+      "dataset": "bis_dsr",
+      "target": "fwd_gdp_growth",
+      "predictors": [
+        "dsr_household",
+        "wb_inflation"
+      ],
+      "env_col": "econ_group",
+      "verdict": "unidentified",
+      "autonomy_score": 0.426,
+      "n_obs": 234,
+      "n_envs": 1,
+      "loeo_r2_mean": -0.8754,
+      "heterogeneity_p": 1.0,
+      "href": "laws/bis_dsr_household_drag.json"
+    },
+    {
+      "id": "bis_dsr_household_vs_nfc",
+      "dataset": "bis_dsr",
+      "target": "wb_gdp_growth",
+      "predictors": [
+        "dsr_household",
+        "dsr_nfc"
+      ],
+      "env_col": "era",
+      "verdict": "spurious",
+      "autonomy_score": 0.3252,
+      "n_obs": 243,
+      "n_envs": 3,
+      "loeo_r2_mean": -0.3029,
+      "heterogeneity_p": 0.447405,
+      "href": "laws/bis_dsr_household_vs_nfc.json"
+    },
+    {
+      "id": "bis_dsr_inflation",
+      "dataset": "bis_dsr",
+      "target": "fwd_inflation",
+      "predictors": [
+        "dsr_private",
+        "d_dsr_private_yoy"
+      ],
+      "env_col": "era",
+      "verdict": "fragile",
+      "autonomy_score": 0.2786,
+      "n_obs": 592,
+      "n_envs": 3,
+      "loeo_r2_mean": 0.0019,
+      "heterogeneity_p": 0.025239,
+      "href": "laws/bis_dsr_inflation.json"
+    },
+    {
+      "id": "bis_dsr_investment_drag",
+      "dataset": "bis_dsr",
+      "target": "wb_investment_gdp",
+      "predictors": [
+        "dsr_private"
+      ],
+      "env_col": "econ_group",
+      "verdict": "spurious",
+      "autonomy_score": 0.2288,
+      "n_obs": 643,
+      "n_envs": 2,
+      "loeo_r2_mean": -0.3321,
+      "heterogeneity_p": 0.003809,
+      "href": "laws/bis_dsr_investment_drag.json"
+    },
+    {
+      "id": "bis_dsr_nfc_drag",
+      "dataset": "bis_dsr",
+      "target": "fwd_gdp_growth",
+      "predictors": [
+        "dsr_nfc",
+        "wb_real_rate"
+      ],
+      "env_col": "econ_group",
+      "verdict": "unidentified",
+      "autonomy_score": 0.1756,
+      "n_obs": 144,
+      "n_envs": 1,
+      "loeo_r2_mean": -1.4994,
+      "heterogeneity_p": 1.0,
+      "href": "laws/bis_dsr_nfc_drag.json"
+    },
+    {
+      "id": "bis_dsr_persistence",
+      "dataset": "bis_dsr",
+      "target": "dsr_private",
+      "predictors": [
+        "lag_dsr_private",
+        "d_dsr_private_yoy"
+      ],
+      "env_col": "era",
+      "verdict": "conditional",
+      "autonomy_score": 0.8001,
+      "n_obs": 3380,
+      "n_envs": 3,
+      "loeo_r2_mean": 1.0,
+      "heterogeneity_p": 1.0,
+      "href": "laws/bis_dsr_persistence.json"
+    },
+    {
+      "id": "bis_eer_cpi_era",
+      "dataset": "bis_eer_panel",
+      "target": "cpi_yoy",
+      "predictors": [
+        "fx_dep_yoy",
+        "lag_cpi_yoy"
+      ],
+      "env_col": "era",
+      "verdict": "conditional",
+      "autonomy_score": 0.5501,
+      "n_obs": 5576,
+      "n_envs": 3,
+      "loeo_r2_mean": 0.9502,
+      "heterogeneity_p": 5e-06,
+      "href": "laws/bis_eer_cpi_era.json"
+    },
+    {
+      "id": "bis_hpp_gdp_growth",
+      "dataset": "bis_property_prices",
+      "target": "wb_gdp_growth",
+      "predictors": [
+        "real_hpp_yoy"
+      ],
+      "env_col": "econ_group",
+      "verdict": "fragile",
+      "autonomy_score": 0.4501,
+      "n_obs": 1256,
+      "n_envs": 2,
+      "loeo_r2_mean": -0.1708,
+      "heterogeneity_p": 0.945023,
+      "href": "laws/bis_hpp_gdp_growth.json"
+    },
+    {
+      "id": "bis_hpp_inflation",
+      "dataset": "bis_property_prices",
+      "target": "wb_inflation",
+      "predictors": [
+        "real_hpp_yoy"
+      ],
+      "env_col": "econ_group",
+      "verdict": "spurious",
+      "autonomy_score": 0.2005,
+      "n_obs": 1244,
+      "n_envs": 2,
+      "loeo_r2_mean": 0.0007,
+      "heterogeneity_p": 0.412734,
+      "href": "laws/bis_hpp_inflation.json"
+    },
+    {
+      "id": "bis_hpp_investment",
+      "dataset": "bis_property_prices",
+      "target": "wb_investment_gdp",
+      "predictors": [
+        "real_hpp_yoy"
+      ],
+      "env_col": "econ_group",
+      "verdict": "fragile",
+      "autonomy_score": 0.4501,
+      "n_obs": 1253,
+      "n_envs": 2,
+      "loeo_r2_mean": -0.0282,
+      "heterogeneity_p": 0.797214,
+      "href": "laws/bis_hpp_investment.json"
+    },
+    {
+      "id": "bis_hpp_macro_eras",
+      "dataset": "bis_property_prices",
+      "target": "real_hpp_yoy",
+      "predictors": [
+        "wb_gdp_growth",
+        "wb_inflation"
+      ],
+      "env_col": "era",
+      "verdict": "conditional",
+      "autonomy_score": 0.263,
+      "n_obs": 1244,
+      "n_envs": 4,
+      "loeo_r2_mean": 0.0214,
+      "heterogeneity_p": 0.0,
+      "href": "laws/bis_hpp_macro_eras.json"
+    },
+    {
+      "id": "bis_hpp_persistence_era",
+      "dataset": "bis_property_prices",
+      "target": "real_hpp_yoy",
+      "predictors": [
+        "lag_real_hpp_yoy"
+      ],
+      "env_col": "era",
+      "verdict": "conditional",
+      "autonomy_score": 0.6187,
+      "n_obs": 2085,
+      "n_envs": 4,
+      "loeo_r2_mean": 0.1548,
+      "heterogeneity_p": 0.175781,
+      "href": "laws/bis_hpp_persistence_era.json"
+    },
+    {
+      "id": "bis_hpp_persistence_group",
+      "dataset": "bis_property_prices",
+      "target": "real_hpp_yoy",
+      "predictors": [
+        "lag_real_hpp_yoy"
+      ],
+      "env_col": "econ_group",
+      "verdict": "conditional",
+      "autonomy_score": 0.4626,
+      "n_obs": 2085,
+      "n_envs": 2,
+      "loeo_r2_mean": 0.1729,
+      "heterogeneity_p": 0.00885,
+      "href": "laws/bis_hpp_persistence_group.json"
+    },
+    {
+      "id": "bis_hpp_real_rate",
+      "dataset": "bis_property_prices",
+      "target": "real_hpp_yoy",
+      "predictors": [
+        "wb_real_rate",
+        "wb_gdp_growth"
+      ],
+      "env_col": "econ_group",
+      "verdict": "spurious",
+      "autonomy_score": 0.2017,
+      "n_obs": 825,
+      "n_envs": 2,
+      "loeo_r2_mean": -0.0179,
+      "heterogeneity_p": 0.001552,
+      "href": "laws/bis_hpp_real_rate.json"
+    },
+    {
+      "id": "bis_long_cpi_mom",
+      "dataset": "bis_long_cpi",
+      "target": "cpi_yoy",
+      "predictors": [
+        "lag_cpi_yoy"
+      ],
+      "env_col": "econ_group",
+      "verdict": "conditional",
+      "autonomy_score": 0.6552,
+      "n_obs": 9014,
+      "n_envs": 2,
+      "loeo_r2_mean": 0.9701,
+      "heterogeneity_p": 0.105075,
+      "href": "laws/bis_long_cpi_mom.json"
+    },
+    {
+      "id": "bis_policy_real_rate_growth",
+      "dataset": "bis_policy_rates",
+      "target": "gdp_growth",
+      "predictors": [
+        "real_policy_rate",
+        "inflation"
+      ],
+      "env_col": "econ_group",
+      "verdict": "spurious",
+      "autonomy_score": 0.0487,
+      "n_obs": 954,
+      "n_envs": 2,
+      "loeo_r2_mean": -0.1592,
+      "heterogeneity_p": 0.048543,
+      "href": "laws/bis_policy_real_rate_growth.json"
+    },
+    {
+      "id": "bis_policy_smoothing",
+      "dataset": "bis_policy_rates",
+      "target": "policy_rate",
+      "predictors": [
+        "lag_policy_rate",
+        "inflation"
+      ],
+      "env_col": "econ_group",
+      "verdict": "conditional",
+      "autonomy_score": 0.5667,
+      "n_obs": 919,
+      "n_envs": 2,
+      "loeo_r2_mean": 0.8196,
+      "heterogeneity_p": 0.016528,
+      "href": "laws/bis_policy_smoothing.json"
+    },
+    {
+      "id": "bis_policy_taylor_periods",
+      "dataset": "bis_policy_rates",
+      "target": "policy_rate",
+      "predictors": [
+        "inflation",
+        "gdp_growth"
+      ],
+      "env_col": "period",
+      "verdict": "conditional",
+      "autonomy_score": 0.3515,
+      "n_obs": 955,
+      "n_envs": 3,
+      "loeo_r2_mean": 0.1689,
+      "heterogeneity_p": 3.8e-05,
+      "href": "laws/bis_policy_taylor_periods.json"
+    },
+    {
+      "id": "bis_tc_ca_balance",
+      "dataset": "bis_total_credit",
+      "target": "wb_ca_gdp",
+      "predictors": [
+        "d_total_credit_yoy",
+        "wb_investment_gdp"
+      ],
+      "env_col": "econ_group",
+      "verdict": "fragile",
+      "autonomy_score": 0.4145,
+      "n_obs": 1251,
+      "n_envs": 2,
+      "loeo_r2_mean": -0.0454,
+      "heterogeneity_p": 0.014373,
+      "href": "laws/bis_tc_ca_balance.json"
+    },
+    {
+      "id": "bis_tc_growth_drag",
+      "dataset": "bis_total_credit",
+      "target": "wb_gdp_growth",
+      "predictors": [
+        "total_credit_gdp",
+        "d_total_credit_yoy"
+      ],
+      "env_col": "econ_group",
+      "verdict": "fragile",
+      "autonomy_score": 0.2698,
+      "n_obs": 1401,
+      "n_envs": 2,
+      "loeo_r2_mean": -0.3898,
+      "heterogeneity_p": 0.019644,
+      "href": "laws/bis_tc_growth_drag.json"
+    },
+    {
+      "id": "bis_tc_growth_era",
+      "dataset": "bis_total_credit",
+      "target": "wb_gdp_growth",
+      "predictors": [
+        "d_total_credit_yoy",
+        "wb_inflation"
+      ],
+      "env_col": "era",
+      "verdict": "fragile",
+      "autonomy_score": 0.1878,
+      "n_obs": 1317,
+      "n_envs": 4,
+      "loeo_r2_mean": -0.1063,
+      "heterogeneity_p": 0.000134,
+      "href": "laws/bis_tc_growth_era.json"
+    },
+    {
+      "id": "bis_tc_inflation",
+      "dataset": "bis_total_credit",
+      "target": "wb_inflation",
+      "predictors": [
+        "d_total_credit_yoy"
+      ],
+      "env_col": "econ_group",
+      "verdict": "fragile",
+      "autonomy_score": 0.4501,
+      "n_obs": 1317,
+      "n_envs": 2,
+      "loeo_r2_mean": -0.1984,
+      "heterogeneity_p": 0.988702,
+      "href": "laws/bis_tc_inflation.json"
+    },
+    {
+      "id": "bis_tc_investment",
+      "dataset": "bis_total_credit",
+      "target": "wb_investment_gdp",
+      "predictors": [
+        "d_total_credit_yoy",
+        "wb_gdp_growth"
+      ],
+      "env_col": "econ_group",
+      "verdict": "conditional",
+      "autonomy_score": 0.2891,
+      "n_obs": 1376,
+      "n_envs": 2,
+      "loeo_r2_mean": 0.065,
+      "heterogeneity_p": 3e-06,
+      "href": "laws/bis_tc_investment.json"
+    },
+    {
+      "id": "bis_tc_lag_drag",
+      "dataset": "bis_total_credit",
+      "target": "wb_gdp_growth",
+      "predictors": [
+        "lag_d_credit_yoy"
+      ],
+      "env_col": "era",
+      "verdict": "spurious",
+      "autonomy_score": 0.1719,
+      "n_obs": 1371,
+      "n_envs": 4,
+      "loeo_r2_mean": -0.0986,
+      "heterogeneity_p": 0.046729,
+      "href": "laws/bis_tc_lag_drag.json"
+    },
+    {
+      "id": "bis_tc_persistence",
+      "dataset": "bis_total_credit",
+      "target": "total_credit_gdp",
+      "predictors": [
+        "lag_total_credit_gdp"
+      ],
+      "env_col": "econ_group",
+      "verdict": "conditional",
+      "autonomy_score": 0.7501,
+      "n_obs": 2225,
+      "n_envs": 2,
+      "loeo_r2_mean": 0.9816,
+      "heterogeneity_p": 0.928513,
+      "href": "laws/bis_tc_persistence.json"
+    },
+    {
+      "id": "bis_tc_real_rate",
+      "dataset": "bis_total_credit",
+      "target": "d_total_credit_yoy",
+      "predictors": [
+        "wb_real_rate",
+        "wb_gdp_growth"
+      ],
+      "env_col": "econ_group",
+      "verdict": "spurious",
+      "autonomy_score": 0.0066,
+      "n_obs": 851,
+      "n_envs": 2,
+      "loeo_r2_mean": -0.0125,
+      "heterogeneity_p": 0.006435,
+      "href": "laws/bis_tc_real_rate.json"
+    },
+    {
+      "id": "carbon_growth_elasticity",
+      "dataset": "owid_co2_panel",
+      "target": "d_log_co2_pc",
+      "predictors": [
+        "d_log_gdp_pc"
+      ],
+      "env_col": "income_group",
+      "verdict": "conditional",
+      "autonomy_score": 0.3508,
+      "n_obs": 9351,
+      "n_envs": 4,
+      "loeo_r2_mean": 0.0675,
+      "heterogeneity_p": 0.060164,
+      "href": "laws/carbon_growth_elasticity.json"
+    },
+    {
+      "id": "child_mortality_income",
+      "dataset": "world_panel",
+      "target": "infant_mortality",
+      "predictors": [
+        "log_gdp_pc"
+      ],
+      "env_col": "income_group",
+      "verdict": "fragile",
+      "autonomy_score": 0.2501,
+      "n_obs": 9741,
+      "n_envs": 4,
+      "loeo_r2_mean": -0.7949,
+      "heterogeneity_p": 0.0,
+      "href": "laws/child_mortality_income.json"
+    },
+    {
+      "id": "co2_intensity_income",
+      "dataset": "owid_co2_panel",
+      "target": "co2_per_gdp",
+      "predictors": [
+        "log_gdp_pc"
+      ],
+      "env_col": "period",
+      "verdict": "spurious",
+      "autonomy_score": 0.0001,
+      "n_obs": 9800,
+      "n_envs": 4,
+      "loeo_r2_mean": -0.3975,
+      "heterogeneity_p": 0.0,
+      "href": "laws/co2_intensity_income.json"
+    },
+    {
+      "id": "credit_boom_slowdown",
+      "dataset": "bis_credit_gap",
+      "target": "fwd_gdp_growth",
+      "predictors": [
+        "credit_gap"
+      ],
+      "env_col": "era",
+      "verdict": "spurious",
+      "autonomy_score": 0.1737,
+      "n_obs": 926,
+      "n_envs": 3,
+      "loeo_r2_mean": -0.1158,
+      "heterogeneity_p": 0.006933,
+      "href": "laws/credit_boom_slowdown.json"
+    },
+    {
+      "id": "credit_gap_ae_em",
+      "dataset": "bis_credit_gap",
+      "target": "fwd_gdp_growth",
+      "predictors": [
+        "credit_gap"
+      ],
+      "env_col": "econ_group",
+      "verdict": "fragile",
+      "autonomy_score": 0.4501,
+      "n_obs": 926,
+      "n_envs": 2,
+      "loeo_r2_mean": -0.1784,
+      "heterogeneity_p": 0.856392,
+      "href": "laws/credit_gap_ae_em.json"
+    },
+    {
+      "id": "credit_gap_inflation",
+      "dataset": "bis_credit_gap",
+      "target": "fwd_inflation",
+      "predictors": [
+        "credit_gap",
+        "wb_inflation"
+      ],
+      "env_col": "econ_group",
+      "verdict": "conditional",
+      "autonomy_score": 0.7149,
+      "n_obs": 892,
+      "n_envs": 2,
+      "loeo_r2_mean": 0.4388,
+      "heterogeneity_p": 0.312678,
+      "href": "laws/credit_gap_inflation.json"
+    },
+    {
+      "id": "credit_inflation_nexus",
+      "dataset": "world_panel",
+      "target": "inflation",
+      "predictors": [
+        "private_credit_gdp",
+        "excess_money_growth"
+      ],
+      "env_col": "region",
+      "verdict": "fragile",
+      "autonomy_score": 0.2501,
+      "n_obs": 5762,
+      "n_envs": 7,
+      "loeo_r2_mean": -0.0609,
+      "heterogeneity_p": 0.0,
+      "href": "laws/credit_inflation_nexus.json"
+    },
+    {
+      "id": "current_account_savings",
+      "dataset": "world_panel",
+      "target": "current_account_gdp",
+      "predictors": [
+        "gross_savings_gdp",
+        "investment_gdp"
+      ],
+      "env_col": "income_group",
+      "verdict": "conditional",
+      "autonomy_score": 0.4365,
+      "n_obs": 6276,
+      "n_envs": 4,
+      "loeo_r2_mean": 0.3105,
+      "heterogeneity_p": 0.0,
+      "href": "laws/current_account_savings.json"
+    },
+    {
+      "id": "debt_growth",
+      "dataset": "world_panel",
+      "target": "gdp_growth",
+      "predictors": [
+        "lag_govt_debt_gdp",
+        "inflation"
+      ],
+      "env_col": "income_group",
+      "verdict": "spurious",
+      "autonomy_score": 0.1262,
+      "n_obs": 1554,
+      "n_envs": 4,
+      "loeo_r2_mean": -0.0568,
+      "heterogeneity_p": 0.001061,
+      "href": "laws/debt_growth.json"
+    },
+    {
+      "id": "demographic_growth",
+      "dataset": "world_panel",
+      "target": "gdp_growth",
+      "predictors": [
+        "pop_growth",
+        "fixed_cap_gdp"
+      ],
+      "env_col": "income_group",
+      "verdict": "conditional",
+      "autonomy_score": 0.4352,
+      "n_obs": 7639,
+      "n_envs": 4,
+      "loeo_r2_mean": 0.0391,
+      "heterogeneity_p": 0.161588,
+      "href": "laws/demographic_growth.json"
+    },
+    {
+      "id": "energy_growth_elasticity",
+      "dataset": "owid_co2_panel",
+      "target": "d_log_co2_pc",
+      "predictors": [
+        "d_log_gdp_pc"
+      ],
+      "env_col": "income_group",
+      "verdict": "conditional",
+      "autonomy_score": 0.3508,
+      "n_obs": 9351,
+      "n_envs": 4,
+      "loeo_r2_mean": 0.0675,
+      "heterogeneity_p": 0.060164,
+      "href": "laws/energy_growth_elasticity.json"
+    },
+    {
+      "id": "engel_structural_transform",
+      "dataset": "world_panel",
+      "target": "agri_share_gdp",
+      "predictors": [
+        "log_gdp_pc"
+      ],
+      "env_col": "period",
+      "verdict": "conditional",
+      "autonomy_score": 0.5501,
+      "n_obs": 8671,
+      "n_envs": 4,
+      "loeo_r2_mean": 0.5625,
+      "heterogeneity_p": 0.0,
+      "href": "laws/engel_structural_transform.json"
+    },
+    {
+      "id": "environmental_kuznets",
+      "dataset": "owid_co2_panel",
+      "target": "log_co2_pc",
+      "predictors": [
+        "log_gdp_pc",
+        "log_gdp_pc_sq"
+      ],
+      "env_col": "period",
+      "verdict": "conditional",
+      "autonomy_score": 0.5501,
+      "n_obs": 9886,
+      "n_envs": 4,
+      "loeo_r2_mean": 0.8074,
+      "heterogeneity_p": 0.0,
+      "href": "laws/environmental_kuznets.json"
+    },
+    {
+      "id": "erpt_eras",
+      "dataset": "bis_eer_panel",
+      "target": "cpi_yoy",
+      "predictors": [
+        "fx_dep_yoy",
+        "lag_cpi_yoy"
+      ],
+      "env_col": "era",
+      "verdict": "conditional",
+      "autonomy_score": 0.5501,
+      "n_obs": 5562,
+      "n_envs": 3,
+      "loeo_r2_mean": 0.975,
+      "heterogeneity_p": 0.0,
+      "href": "laws/erpt_eras.json"
+    },
+    {
+      "id": "erpt_global",
+      "dataset": "bis_eer_panel",
+      "target": "cpi_yoy",
+      "predictors": [
+        "fx_dep_yoy",
+        "lag_cpi_yoy"
+      ],
+      "env_col": "econ_group",
+      "verdict": "conditional",
+      "autonomy_score": 0.5501,
+      "n_obs": 5562,
+      "n_envs": 2,
+      "loeo_r2_mean": 0.9572,
+      "heterogeneity_p": 0.0,
+      "href": "laws/erpt_global.json"
+    },
+    {
+      "id": "eu_hicp_core_second_round",
+      "dataset": "eu_hicp",
+      "target": "hicp_core",
+      "predictors": [
+        "lag_hicp_core",
+        "lag_hicp_energy"
+      ],
+      "env_col": "era",
+      "verdict": "conditional",
+      "autonomy_score": 0.6489,
+      "n_obs": 862,
+      "n_envs": 3,
+      "loeo_r2_mean": 0.7363,
+      "heterogeneity_p": 0.098796,
+      "href": "laws/eu_hicp_core_second_round.json"
+    },
+    {
+      "id": "eu_hicp_energy_passthrough",
+      "dataset": "eu_hicp",
+      "target": "hicp_all",
+      "predictors": [
+        "hicp_energy",
+        "hicp_core"
+      ],
+      "env_col": "eu_group",
+      "verdict": "conditional",
+      "autonomy_score": 0.5501,
+      "n_obs": 899,
+      "n_envs": 4,
+      "loeo_r2_mean": 0.9277,
+      "heterogeneity_p": 0.0,
+      "href": "laws/eu_hicp_energy_passthrough.json"
+    },
+    {
+      "id": "eu_hicp_energy_to_food",
+      "dataset": "eu_hicp",
+      "target": "hicp_food",
+      "predictors": [
+        "hicp_energy",
+        "lag_hicp_food"
+      ],
+      "env_col": "eu_group",
+      "verdict": "conditional",
+      "autonomy_score": 0.4182,
+      "n_obs": 915,
+      "n_envs": 4,
+      "loeo_r2_mean": 0.2802,
+      "heterogeneity_p": 6e-06,
+      "href": "laws/eu_hicp_energy_to_food.json"
+    },
+    {
+      "id": "eu_hicp_food_passthrough",
+      "dataset": "eu_hicp",
+      "target": "hicp_all",
+      "predictors": [
+        "hicp_food",
+        "hicp_core"
+      ],
+      "env_col": "eu_group",
+      "verdict": "conditional",
+      "autonomy_score": 0.5562,
+      "n_obs": 899,
+      "n_envs": 4,
+      "loeo_r2_mean": 0.8657,
+      "heterogeneity_p": 0.006062,
+      "href": "laws/eu_hicp_food_passthrough.json"
+    },
+    {
+      "id": "eu_hicp_food_to_core",
+      "dataset": "eu_hicp",
+      "target": "hicp_core",
+      "predictors": [
+        "lag_hicp_food",
+        "lag_hicp_core"
+      ],
+      "env_col": "eu_group",
+      "verdict": "conditional",
+      "autonomy_score": 0.7501,
+      "n_obs": 853,
+      "n_envs": 4,
+      "loeo_r2_mean": 0.5271,
+      "heterogeneity_p": 0.729894,
+      "href": "laws/eu_hicp_food_to_core.json"
+    },
+    {
+      "id": "eu_hicp_persistence",
+      "dataset": "eu_hicp",
+      "target": "hicp_all",
+      "predictors": [
+        "lag_hicp_all"
+      ],
+      "env_col": "era",
+      "verdict": "conditional",
+      "autonomy_score": 0.7501,
+      "n_obs": 961,
+      "n_envs": 3,
+      "loeo_r2_mean": 0.5434,
+      "heterogeneity_p": 0.790928,
+      "href": "laws/eu_hicp_persistence.json"
+    },
+    {
+      "id": "eu_nuts3_convergence",
+      "dataset": "eu_nuts3",
+      "target": "gdp_pc_growth",
+      "predictors": [
+        "lag_log_gdp_pc",
+        "lag_gdp_pc_growth"
+      ],
+      "env_col": "eu_region",
+      "verdict": "spurious",
+      "autonomy_score": 0.1501,
+      "n_obs": 13246,
+      "n_envs": 5,
+      "loeo_r2_mean": -0.0687,
+      "heterogeneity_p": 0.0,
+      "href": "laws/eu_nuts3_convergence.json"
+    },
+    {
+      "id": "fdi_growth",
+      "dataset": "world_panel",
+      "target": "gdp_growth",
+      "predictors": [
+        "fdi_gdp",
+        "investment_gdp"
+      ],
+      "env_col": "region",
+      "verdict": "conditional",
+      "autonomy_score": 0.2268,
+      "n_obs": 7619,
+      "n_envs": 7,
+      "loeo_r2_mean": 0.0207,
+      "heterogeneity_p": 0.0,
+      "href": "laws/fdi_growth.json"
+    },
+    {
+      "id": "feldstein_horioka",
+      "dataset": "world_panel",
+      "target": "investment_gdp",
+      "predictors": [
+        "gross_savings_gdp"
+      ],
+      "env_col": "period",
+      "verdict": "conditional",
+      "autonomy_score": 0.2976,
+      "n_obs": 7928,
+      "n_envs": 4,
+      "loeo_r2_mean": 0.0791,
+      "heterogeneity_p": 0.0,
+      "href": "laws/feldstein_horioka.json"
+    },
+    {
+      "id": "female_lfpr_income",
+      "dataset": "world_panel",
+      "target": "female_lfpr",
+      "predictors": [
+        "log_gdp_pc"
+      ],
+      "env_col": "income_group",
+      "verdict": "fragile",
+      "autonomy_score": 0.1876,
+      "n_obs": 6630,
+      "n_envs": 4,
+      "loeo_r2_mean": -0.8152,
+      "heterogeneity_p": 0.0,
+      "href": "laws/female_lfpr_income.json"
+    },
+    {
+      "id": "finance_growth",
+      "dataset": "world_panel",
+      "target": "gdp_growth",
+      "predictors": [
+        "private_credit_gdp",
+        "inflation"
+      ],
+      "env_col": "period",
+      "verdict": "spurious",
+      "autonomy_score": 0.0939,
+      "n_obs": 6190,
+      "n_envs": 4,
+      "loeo_r2_mean": -0.0096,
+      "heterogeneity_p": 0.0,
+      "href": "laws/finance_growth.json"
+    },
+    {
+      "id": "fisher_effect",
+      "dataset": "world_panel",
+      "target": "lending_rate",
+      "predictors": [
+        "inflation"
+      ],
+      "env_col": "region",
+      "verdict": "fragile",
+      "autonomy_score": 0.2501,
+      "n_obs": 4410,
+      "n_envs": 7,
+      "loeo_r2_mean": -0.1926,
+      "heterogeneity_p": 0.0,
+      "href": "laws/fisher_effect.json"
+    },
+    {
+      "id": "fx_reserves_inflation",
+      "dataset": "world_panel",
+      "target": "inflation",
+      "predictors": [
+        "fx_reserves_months",
+        "money_growth"
+      ],
+      "env_col": "income_group",
+      "verdict": "conditional",
+      "autonomy_score": 0.3334,
+      "n_obs": 5384,
+      "n_envs": 4,
+      "loeo_r2_mean": 0.1388,
+      "heterogeneity_p": 0.0,
+      "href": "laws/fx_reserves_inflation.json"
+    },
+    {
+      "id": "harrod_domar_growth",
+      "dataset": "world_panel",
+      "target": "gdp_growth",
+      "predictors": [
+        "investment_gdp"
+      ],
+      "env_col": "income_group",
+      "verdict": "conditional",
+      "autonomy_score": 0.4637,
+      "n_obs": 8065,
+      "n_envs": 4,
+      "loeo_r2_mean": 0.0226,
+      "heterogeneity_p": 0.237892,
+      "href": "laws/harrod_domar_growth.json"
+    },
+    {
+      "id": "human_capital_growth",
+      "dataset": "world_panel",
+      "target": "gdp_pc_growth",
+      "predictors": [
+        "secondary_enroll",
+        "investment_gdp"
+      ],
+      "env_col": "period",
+      "verdict": "conditional",
+      "autonomy_score": 0.2148,
+      "n_obs": 5476,
+      "n_envs": 4,
+      "loeo_r2_mean": 0.0294,
+      "heterogeneity_p": 0.009554,
+      "href": "laws/human_capital_growth.json"
+    },
+    {
+      "id": "india_cpi_core_food",
+      "dataset": "india_monthly",
+      "target": "cpi_misc_infl",
+      "predictors": [
+        "cpi_food_infl",
+        "cpi_fuel_infl"
+      ],
+      "env_col": "regime",
+      "verdict": "spurious",
+      "autonomy_score": 0.1251,
+      "n_obs": 142,
+      "n_envs": 3,
+      "loeo_r2_mean": -0.4593,
+      "heterogeneity_p": 0.0,
+      "href": "laws/india_cpi_core_food.json"
+    },
+    {
+      "id": "india_cpi_fuel_misc",
+      "dataset": "india_monthly",
+      "target": "cpi_misc_infl",
+      "predictors": [
+        "cpi_fuel_infl",
+        "cpi_food_infl"
+      ],
+      "env_col": "regime",
+      "verdict": "spurious",
+      "autonomy_score": 0.1251,
+      "n_obs": 142,
+      "n_envs": 3,
+      "loeo_r2_mean": -0.4593,
+      "heterogeneity_p": 0.0,
+      "href": "laws/india_cpi_fuel_misc.json"
+    },
+    {
+      "id": "india_food_passthrough",
+      "dataset": "india_monthly",
+      "target": "cpi_general_infl",
+      "predictors": [
+        "cpi_food_infl",
+        "cpi_misc_infl"
+      ],
+      "env_col": "regime",
+      "verdict": "conditional",
+      "autonomy_score": 0.5501,
+      "n_obs": 142,
+      "n_envs": 3,
+      "loeo_r2_mean": 0.7502,
+      "heterogeneity_p": 2e-06,
+      "href": "laws/india_food_passthrough.json"
+    },
+    {
+      "id": "india_fuel_food_cpi",
+      "dataset": "india_monthly",
+      "target": "cpi_fuel_infl",
+      "predictors": [
+        "cpi_food_infl",
+        "iip_general_growth"
+      ],
+      "env_col": "regime",
+      "verdict": "spurious",
+      "autonomy_score": 0.1668,
+      "n_obs": 141,
+      "n_envs": 3,
+      "loeo_r2_mean": -0.6794,
+      "heterogeneity_p": 0.0,
+      "href": "laws/india_fuel_food_cpi.json"
+    },
+    {
+      "id": "india_housing_headline_cpi",
+      "dataset": "india_monthly",
+      "target": "cpi_general_infl",
+      "predictors": [
+        "cpi_housing_infl",
+        "cpi_misc_infl"
+      ],
+      "env_col": "regime",
+      "verdict": "fragile",
+      "autonomy_score": 0.2501,
+      "n_obs": 142,
+      "n_envs": 3,
+      "loeo_r2_mean": -1.4346,
+      "heterogeneity_p": 1e-06,
+      "href": "laws/india_housing_headline_cpi.json"
+    },
+    {
+      "id": "india_iip_decomp",
+      "dataset": "india_monthly",
+      "target": "iip_general_growth",
+      "predictors": [
+        "iip_manufacturing_growth",
+        "iip_electricity_growth"
+      ],
+      "env_col": "regime",
+      "verdict": "conditional",
+      "autonomy_score": 0.704,
+      "n_obs": 155,
+      "n_envs": 3,
+      "loeo_r2_mean": 0.9547,
+      "heterogeneity_p": 0.003832,
+      "href": "laws/india_iip_decomp.json"
+    },
+    {
+      "id": "india_iip_mfg_electricity",
+      "dataset": "india_monthly",
+      "target": "iip_manufacturing_growth",
+      "predictors": [
+        "iip_electricity_growth",
+        "iip_mining_growth"
+      ],
+      "env_col": "regime",
+      "verdict": "fragile",
+      "autonomy_score": 0.2505,
+      "n_obs": 155,
+      "n_envs": 3,
+      "loeo_r2_mean": -0.7054,
+      "heterogeneity_p": 0.000395,
+      "href": "laws/india_iip_mfg_electricity.json"
+    },
+    {
+      "id": "india_monsoon_gsdp",
+      "dataset": "india_states",
+      "target": "gsdp_growth",
+      "predictors": [
+        "lag_gsdp_growth",
+        "monsoon_rain_anom_pct",
+        "temp_anom_c"
+      ],
+      "env_col": "zone",
+      "verdict": "spurious",
+      "autonomy_score": 0.1381,
+      "n_obs": 360,
+      "n_envs": 4,
+      "loeo_r2_mean": -0.0074,
+      "heterogeneity_p": 0.000302,
+      "href": "laws/india_monsoon_gsdp.json"
+    },
+    {
+      "id": "india_monsoon_inflation",
+      "dataset": "india_states",
+      "target": "deflator_inflation",
+      "predictors": [
+        "monsoon_rain_anom_pct",
+        "temp_anom_c"
+      ],
+      "env_col": "zone",
+      "verdict": "spurious",
+      "autonomy_score": 0.3423,
+      "n_obs": 390,
+      "n_envs": 4,
+      "loeo_r2_mean": -0.0307,
+      "heterogeneity_p": 0.004655,
+      "href": "laws/india_monsoon_inflation.json"
+    },
+    {
+      "id": "india_phillips_monthly",
+      "dataset": "india_monthly",
+      "target": "cpi_misc_infl",
+      "predictors": [
+        "lag_cpi_general_infl",
+        "iip_general_growth",
+        "cpi_fuel_infl"
+      ],
+      "env_col": "regime",
+      "verdict": "spurious",
+      "autonomy_score": 0.0835,
+      "n_obs": 138,
+      "n_envs": 3,
+      "loeo_r2_mean": -0.4022,
+      "heterogeneity_p": 0.0,
+      "href": "laws/india_phillips_monthly.json"
+    },
+    {
+      "id": "india_rebase_gva",
+      "dataset": "india_rebase_gva",
+      "target": "gva_growth",
+      "predictors": [
+        "lag_gva_growth"
+      ],
+      "env_col": "base_regime",
+      "verdict": "spurious",
+      "autonomy_score": 0.3251,
+      "n_obs": 99,
+      "n_envs": 2,
+      "loeo_r2_mean": -0.0186,
+      "heterogeneity_p": 0.550251,
+      "href": "laws/india_rebase_gva.json"
+    },
+    {
+      "id": "india_state_convergence",
+      "dataset": "india_states",
+      "target": "gsdp_growth",
+      "predictors": [
+        "lag_log_gsdp",
+        "lag_gsdp_growth"
+      ],
+      "env_col": "zone",
+      "verdict": "spurious",
+      "autonomy_score": 0.3376,
+      "n_obs": 360,
+      "n_envs": 4,
+      "loeo_r2_mean": -0.0227,
+      "heterogeneity_p": 0.83663,
+      "href": "laws/india_state_convergence.json"
+    },
+    {
+      "id": "india_state_inflation_persist",
+      "dataset": "india_states",
+      "target": "deflator_inflation",
+      "predictors": [
+        "lag_deflator_inflation",
+        "gsdp_growth"
+      ],
+      "env_col": "zone",
+      "verdict": "fragile",
+      "autonomy_score": 0.3917,
+      "n_obs": 360,
+      "n_envs": 4,
+      "loeo_r2_mean": -0.0171,
+      "heterogeneity_p": 0.415833,
+      "href": "laws/india_state_inflation_persist.json"
+    },
+    {
+      "id": "india_taylor_rule",
+      "dataset": "india_monthly",
+      "target": "repo_rate",
+      "predictors": [
+        "lag_repo_rate",
+        "cpi_general_infl",
+        "iip_general_growth"
+      ],
+      "env_col": "regime",
+      "verdict": "conditional",
+      "autonomy_score": 0.8586,
+      "n_obs": 142,
+      "n_envs": 3,
+      "loeo_r2_mean": 0.9342,
+      "heterogeneity_p": 0.258708,
+      "href": "laws/india_taylor_rule.json"
+    },
+    {
+      "id": "inflation_growth_tobin",
+      "dataset": "world_panel",
+      "target": "gdp_growth",
+      "predictors": [
+        "inflation",
+        "investment_gdp"
+      ],
+      "env_col": "period",
+      "verdict": "fragile",
+      "autonomy_score": 0.208,
+      "n_obs": 6801,
+      "n_envs": 4,
+      "loeo_r2_mean": 0.0009,
+      "heterogeneity_p": 0.019787,
+      "href": "laws/inflation_growth_tobin.json"
+    },
+    {
+      "id": "jst_bond_return_inflation",
+      "dataset": "jst_macrohistory",
+      "target": "bond_tr",
+      "predictors": [
+        "inflation",
+        "term_spread"
+      ],
+      "env_col": "era",
+      "verdict": "spurious",
+      "autonomy_score": 0.1529,
+      "n_obs": 2173,
+      "n_envs": 5,
+      "loeo_r2_mean": -0.1174,
+      "heterogeneity_p": 0.002814,
+      "href": "laws/jst_bond_return_inflation.json"
+    },
+    {
+      "id": "jst_cons_gdp_eras",
+      "dataset": "jst_macrohistory",
+      "target": "cons_growth",
+      "predictors": [
+        "gdp_growth"
+      ],
+      "env_col": "era",
+      "verdict": "conditional",
+      "autonomy_score": 0.479,
+      "n_obs": 2497,
+      "n_envs": 5,
+      "loeo_r2_mean": 0.3813,
+      "heterogeneity_p": 0.000147,
+      "href": "laws/jst_cons_gdp_eras.json"
+    },
+    {
+      "id": "jst_convergence_eras",
+      "dataset": "jst_macrohistory",
+      "target": "gdp_growth",
+      "predictors": [
+        "lag_log_rgdp"
+      ],
+      "env_col": "era",
+      "verdict": "fragile",
+      "autonomy_score": 0.2606,
+      "n_obs": 2627,
+      "n_envs": 5,
+      "loeo_r2_mean": -0.3044,
+      "heterogeneity_p": 0.010497,
+      "href": "laws/jst_convergence_eras.json"
+    },
+    {
+      "id": "jst_credit_boom_slowdown",
+      "dataset": "jst_macrohistory",
+      "target": "fwd_gdp_growth",
+      "predictors": [
+        "credit_growth",
+        "lag_gdp_growth"
+      ],
+      "env_col": "era",
+      "verdict": "spurious",
+      "autonomy_score": 0.1001,
+      "n_obs": 2383,
+      "n_envs": 5,
+      "loeo_r2_mean": -0.1872,
+      "heterogeneity_p": 8e-06,
+      "href": "laws/jst_credit_boom_slowdown.json"
+    },
+    {
+      "id": "jst_credit_crisis_lpm",
+      "dataset": "jst_macrohistory",
+      "target": "fwd_crisis",
+      "predictors": [
+        "d_credit_gdp",
+        "real_hp_growth"
+      ],
+      "env_col": "era",
+      "verdict": "fragile",
+      "autonomy_score": 0.3615,
+      "n_obs": 1874,
+      "n_envs": 5,
+      "loeo_r2_mean": 0.0006,
+      "heterogeneity_p": 0.612517,
+      "href": "laws/jst_credit_crisis_lpm.json"
+    },
+    {
+      "id": "jst_credit_to_gdp_mortgage",
+      "dataset": "jst_macrohistory",
+      "target": "real_hp_growth",
+      "predictors": [
+        "mortgage_growth",
+        "lag_real_hp_growth"
+      ],
+      "env_col": "era",
+      "verdict": "conditional",
+      "autonomy_score": 0.2529,
+      "n_obs": 1862,
+      "n_envs": 5,
+      "loeo_r2_mean": 0.0879,
+      "heterogeneity_p": 0.0,
+      "href": "laws/jst_credit_to_gdp_mortgage.json"
+    },
+    {
+      "id": "jst_debt_growth_eras",
+      "dataset": "jst_macrohistory",
+      "target": "fwd_gdp_growth",
+      "predictors": [
+        "lag_debtgdp",
+        "lag_gdp_growth"
+      ],
+      "env_col": "era",
+      "verdict": "spurious",
+      "autonomy_score": 0.1518,
+      "n_obs": 2430,
+      "n_envs": 5,
+      "loeo_r2_mean": -0.1959,
+      "heterogeneity_p": 0.001679,
+      "href": "laws/jst_debt_growth_eras.json"
+    },
+    {
+      "id": "jst_equity_return_growth",
+      "dataset": "jst_macrohistory",
+      "target": "eq_tr",
+      "predictors": [
+        "gdp_growth",
+        "inflation"
+      ],
+      "env_col": "era",
+      "verdict": "spurious",
+      "autonomy_score": 0.1251,
+      "n_obs": 2194,
+      "n_envs": 5,
+      "loeo_r2_mean": -0.0288,
+      "heterogeneity_p": 1e-06,
+      "href": "laws/jst_equity_return_growth.json"
+    },
+    {
+      "id": "jst_fiscal_balance_growth",
+      "dataset": "jst_macrohistory",
+      "target": "gdp_growth",
+      "predictors": [
+        "fiscal_balance_gdp"
+      ],
+      "env_col": "era",
+      "verdict": "spurious",
+      "autonomy_score": 0.1866,
+      "n_obs": 2478,
+      "n_envs": 5,
+      "loeo_r2_mean": -0.224,
+      "heterogeneity_p": 0.036518,
+      "href": "laws/jst_fiscal_balance_growth.json"
+    },
+    {
+      "id": "jst_fiscal_debt_feedback",
+      "dataset": "jst_macrohistory",
+      "target": "fiscal_balance_gdp",
+      "predictors": [
+        "lag_debtgdp",
+        "gdp_growth"
+      ],
+      "env_col": "era",
+      "verdict": "spurious",
+      "autonomy_score": 0.1001,
+      "n_obs": 2370,
+      "n_envs": 5,
+      "loeo_r2_mean": -0.5919,
+      "heterogeneity_p": 0.0,
+      "href": "laws/jst_fiscal_debt_feedback.json"
+    },
+    {
+      "id": "jst_fisher_long_eras",
+      "dataset": "jst_macrohistory",
+      "target": "ltrate",
+      "predictors": [
+        "inflation"
+      ],
+      "env_col": "era",
+      "verdict": "fragile",
+      "autonomy_score": 0.2001,
+      "n_obs": 2565,
+      "n_envs": 5,
+      "loeo_r2_mean": -2.1591,
+      "heterogeneity_p": 0.0,
+      "href": "laws/jst_fisher_long_eras.json"
+    },
+    {
+      "id": "jst_fisher_short_eras",
+      "dataset": "jst_macrohistory",
+      "target": "stir",
+      "predictors": [
+        "inflation"
+      ],
+      "env_col": "era",
+      "verdict": "fragile",
+      "autonomy_score": 0.2001,
+      "n_obs": 2465,
+      "n_envs": 5,
+      "loeo_r2_mean": -2.8166,
+      "heterogeneity_p": 0.0,
+      "href": "laws/jst_fisher_short_eras.json"
+    },
+    {
+      "id": "jst_fx_inflation_eras",
+      "dataset": "jst_macrohistory",
+      "target": "inflation",
+      "predictors": [
+        "fx_dep",
+        "excess_money_growth"
+      ],
+      "env_col": "era",
+      "verdict": "fragile",
+      "autonomy_score": 0.2501,
+      "n_obs": 2419,
+      "n_envs": 5,
+      "loeo_r2_mean": -0.8651,
+      "heterogeneity_p": 0.0,
+      "href": "laws/jst_fx_inflation_eras.json"
+    },
+    {
+      "id": "jst_housing_gdp_eras",
+      "dataset": "jst_macrohistory",
+      "target": "gdp_growth",
+      "predictors": [
+        "real_hp_growth"
+      ],
+      "env_col": "era",
+      "verdict": "fragile",
+      "autonomy_score": 0.2001,
+      "n_obs": 1993,
+      "n_envs": 5,
+      "loeo_r2_mean": -0.1282,
+      "heterogeneity_p": 1e-06,
+      "href": "laws/jst_housing_gdp_eras.json"
+    },
+    {
+      "id": "jst_housing_return_credit",
+      "dataset": "jst_macrohistory",
+      "target": "housing_tr",
+      "predictors": [
+        "credit_growth",
+        "inflation"
+      ],
+      "env_col": "era",
+      "verdict": "conditional",
+      "autonomy_score": 0.2447,
+      "n_obs": 1787,
+      "n_envs": 5,
+      "loeo_r2_mean": 0.0327,
+      "heterogeneity_p": 1e-06,
+      "href": "laws/jst_housing_return_credit.json"
+    },
+    {
+      "id": "jst_inflation_persist_eras",
+      "dataset": "jst_macrohistory",
+      "target": "inflation",
+      "predictors": [
+        "lag_inflation"
+      ],
+      "env_col": "era",
+      "verdict": "fragile",
+      "autonomy_score": 0.2501,
+      "n_obs": 2573,
+      "n_envs": 5,
+      "loeo_r2_mean": -1.1018,
+      "heterogeneity_p": 0.0,
+      "href": "laws/jst_inflation_persist_eras.json"
+    },
+    {
+      "id": "jst_inflation_persist_peg",
+      "dataset": "jst_macrohistory",
+      "target": "inflation",
+      "predictors": [
+        "lag_inflation"
+      ],
+      "env_col": "peg_regime",
+      "verdict": "fragile",
+      "autonomy_score": 0.4501,
+      "n_obs": 2573,
+      "n_envs": 2,
+      "loeo_r2_mean": -0.0347,
+      "heterogeneity_p": 0.295055,
+      "href": "laws/jst_inflation_persist_peg.json"
+    },
+    {
+      "id": "jst_investment_growth",
+      "dataset": "jst_macrohistory",
+      "target": "gdp_growth",
+      "predictors": [
+        "iy_pct",
+        "lag_gdp_growth"
+      ],
+      "env_col": "era",
+      "verdict": "fragile",
+      "autonomy_score": 0.2501,
+      "n_obs": 2385,
+      "n_envs": 5,
+      "loeo_r2_mean": -0.1486,
+      "heterogeneity_p": 0.0,
+      "href": "laws/jst_investment_growth.json"
+    },
+    {
+      "id": "jst_money_growth_gdp",
+      "dataset": "jst_macrohistory",
+      "target": "gdp_growth",
+      "predictors": [
+        "money_growth",
+        "lag_inflation"
+      ],
+      "env_col": "era",
+      "verdict": "fragile",
+      "autonomy_score": 0.2001,
+      "n_obs": 2422,
+      "n_envs": 5,
+      "loeo_r2_mean": -0.1502,
+      "heterogeneity_p": 0.0,
+      "href": "laws/jst_money_growth_gdp.json"
+    },
+    {
+      "id": "jst_mortgage_boom_slowdown",
+      "dataset": "jst_macrohistory",
+      "target": "fwd_gdp_growth",
+      "predictors": [
+        "mortgage_growth",
+        "lag_gdp_growth"
+      ],
+      "env_col": "era",
+      "verdict": "spurious",
+      "autonomy_score": 0.1512,
+      "n_obs": 2231,
+      "n_envs": 5,
+      "loeo_r2_mean": -0.1851,
+      "heterogeneity_p": 0.00112,
+      "href": "laws/jst_mortgage_boom_slowdown.json"
+    },
+    {
+      "id": "jst_okun_eras",
+      "dataset": "jst_macrohistory",
+      "target": "d_unemp",
+      "predictors": [
+        "gdp_growth"
+      ],
+      "env_col": "era",
+      "verdict": "conditional",
+      "autonomy_score": 0.2957,
+      "n_obs": 1916,
+      "n_envs": 5,
+      "loeo_r2_mean": 0.0759,
+      "heterogeneity_p": 0.0,
+      "href": "laws/jst_okun_eras.json"
+    },
+    {
+      "id": "jst_okun_peg",
+      "dataset": "jst_macrohistory",
+      "target": "d_unemp",
+      "predictors": [
+        "gdp_growth"
+      ],
+      "env_col": "peg_regime",
+      "verdict": "conditional",
+      "autonomy_score": 0.3641,
+      "n_obs": 1916,
+      "n_envs": 2,
+      "loeo_r2_mean": 0.1734,
+      "heterogeneity_p": 0.009947,
+      "href": "laws/jst_okun_peg.json"
+    },
+    {
+      "id": "jst_phillips_eras",
+      "dataset": "jst_macrohistory",
+      "target": "inflation",
+      "predictors": [
+        "d_unemp",
+        "lag_inflation"
+      ],
+      "env_col": "era",
+      "verdict": "fragile",
+      "autonomy_score": 0.2501,
+      "n_obs": 1905,
+      "n_envs": 5,
+      "loeo_r2_mean": -2.5211,
+      "heterogeneity_p": 0.0,
+      "href": "laws/jst_phillips_eras.json"
+    },
+    {
+      "id": "jst_phillips_peg",
+      "dataset": "jst_macrohistory",
+      "target": "inflation",
+      "predictors": [
+        "d_unemp",
+        "lag_inflation"
+      ],
+      "env_col": "peg_regime",
+      "verdict": "fragile",
+      "autonomy_score": 0.2501,
+      "n_obs": 1905,
+      "n_envs": 2,
+      "loeo_r2_mean": -1.9938,
+      "heterogeneity_p": 0.0,
+      "href": "laws/jst_phillips_peg.json"
+    },
+    {
+      "id": "jst_qtm_eras",
+      "dataset": "jst_macrohistory",
+      "target": "inflation",
+      "predictors": [
+        "excess_money_growth"
+      ],
+      "env_col": "era",
+      "verdict": "fragile",
+      "autonomy_score": 0.2001,
+      "n_obs": 2429,
+      "n_envs": 5,
+      "loeo_r2_mean": -0.8695,
+      "heterogeneity_p": 0.0,
+      "href": "laws/jst_qtm_eras.json"
+    },
+    {
+      "id": "jst_qtm_peg",
+      "dataset": "jst_macrohistory",
+      "target": "inflation",
+      "predictors": [
+        "excess_money_growth"
+      ],
+      "env_col": "peg_regime",
+      "verdict": "conditional",
+      "autonomy_score": 0.5823,
+      "n_obs": 2429,
+      "n_envs": 2,
+      "loeo_r2_mean": 0.2204,
+      "heterogeneity_p": 0.323274,
+      "href": "laws/jst_qtm_peg.json"
+    },
+    {
+      "id": "jst_r_minus_g_debt",
+      "dataset": "jst_macrohistory",
+      "target": "d_debtgdp",
+      "predictors": [
+        "r_minus_g",
+        "fiscal_balance_gdp"
+      ],
+      "env_col": "era",
+      "verdict": "conditional",
+      "autonomy_score": 0.3423,
+      "n_obs": 2339,
+      "n_envs": 5,
+      "loeo_r2_mean": 0.1536,
+      "heterogeneity_p": 0.0,
+      "href": "laws/jst_r_minus_g_debt.json"
+    },
+    {
+      "id": "jst_real_rate_investment",
+      "dataset": "jst_macrohistory",
+      "target": "iy_pct",
+      "predictors": [
+        "real_ltrate",
+        "gdp_growth"
+      ],
+      "env_col": "era",
+      "verdict": "spurious",
+      "autonomy_score": 0.1501,
+      "n_obs": 2348,
+      "n_envs": 5,
+      "loeo_r2_mean": -1.7374,
+      "heterogeneity_p": 0.0,
+      "href": "laws/jst_real_rate_investment.json"
+    },
+    {
+      "id": "jst_risk_premium_cycle",
+      "dataset": "jst_macrohistory",
+      "target": "risk_premium",
+      "predictors": [
+        "gdp_growth",
+        "term_spread"
+      ],
+      "env_col": "era",
+      "verdict": "fragile",
+      "autonomy_score": 0.2501,
+      "n_obs": 1795,
+      "n_envs": 5,
+      "loeo_r2_mean": -0.0548,
+      "heterogeneity_p": 0.0,
+      "href": "laws/jst_risk_premium_cycle.json"
+    },
+    {
+      "id": "jst_safe_return_growth",
+      "dataset": "jst_macrohistory",
+      "target": "safe_tr",
+      "predictors": [
+        "gdp_growth",
+        "inflation"
+      ],
+      "env_col": "era",
+      "verdict": "spurious",
+      "autonomy_score": 0.1001,
+      "n_obs": 2187,
+      "n_envs": 5,
+      "loeo_r2_mean": -0.3382,
+      "heterogeneity_p": 0.0,
+      "href": "laws/jst_safe_return_growth.json"
+    },
+    {
+      "id": "jst_taylor_eras",
+      "dataset": "jst_macrohistory",
+      "target": "stir",
+      "predictors": [
+        "inflation",
+        "gdp_growth",
+        "lag_stir"
+      ],
+      "env_col": "era",
+      "verdict": "conditional",
+      "autonomy_score": 0.5501,
+      "n_obs": 2441,
+      "n_envs": 5,
+      "loeo_r2_mean": 0.6806,
+      "heterogeneity_p": 0.0,
+      "href": "laws/jst_taylor_eras.json"
+    },
+    {
+      "id": "jst_term_spread_eras",
+      "dataset": "jst_macrohistory",
+      "target": "fwd_gdp_growth",
+      "predictors": [
+        "term_spread",
+        "lag_gdp_growth"
+      ],
+      "env_col": "era",
+      "verdict": "fragile",
+      "autonomy_score": 0.4501,
+      "n_obs": 2425,
+      "n_envs": 5,
+      "loeo_r2_mean": -0.1965,
+      "heterogeneity_p": 0.608869,
+      "href": "laws/jst_term_spread_eras.json"
+    },
+    {
+      "id": "jst_term_spread_peg",
+      "dataset": "jst_macrohistory",
+      "target": "fwd_gdp_growth",
+      "predictors": [
+        "term_spread"
+      ],
+      "env_col": "peg_regime",
+      "verdict": "fragile",
+      "autonomy_score": 0.4546,
+      "n_obs": 2451,
+      "n_envs": 2,
+      "loeo_r2_mean": 0.0074,
+      "heterogeneity_p": 0.939303,
+      "href": "laws/jst_term_spread_peg.json"
+    },
+    {
+      "id": "jst_trade_growth_eras",
+      "dataset": "jst_macrohistory",
+      "target": "gdp_growth",
+      "predictors": [
+        "trade_openness",
+        "lag_gdp_growth"
+      ],
+      "env_col": "era",
+      "verdict": "spurious",
+      "autonomy_score": 0.1501,
+      "n_obs": 2537,
+      "n_envs": 5,
+      "loeo_r2_mean": -0.1477,
+      "heterogeneity_p": 0.0,
+      "href": "laws/jst_trade_growth_eras.json"
+    },
+    {
+      "id": "jst_twin_deficits",
+      "dataset": "jst_macrohistory",
+      "target": "ca_gdp",
+      "predictors": [
+        "fiscal_balance_gdp"
+      ],
+      "env_col": "era",
+      "verdict": "fragile",
+      "autonomy_score": 0.2501,
+      "n_obs": 2400,
+      "n_envs": 5,
+      "loeo_r2_mean": -0.017,
+      "heterogeneity_p": 0.0,
+      "href": "laws/jst_twin_deficits.json"
+    },
+    {
+      "id": "jst_wage_phillips_1958",
+      "dataset": "jst_macrohistory",
+      "target": "wage_growth",
+      "predictors": [
+        "d_unemp",
+        "lag_inflation"
+      ],
+      "env_col": "era",
+      "verdict": "fragile",
+      "autonomy_score": 0.2501,
+      "n_obs": 1893,
+      "n_envs": 5,
+      "loeo_r2_mean": -3.1803,
+      "heterogeneity_p": 0.0,
+      "href": "laws/jst_wage_phillips_1958.json"
+    },
+    {
+      "id": "jst_wage_price_spiral",
+      "dataset": "jst_macrohistory",
+      "target": "inflation",
+      "predictors": [
+        "wage_growth"
+      ],
+      "env_col": "era",
+      "verdict": "conditional",
+      "autonomy_score": 0.3889,
+      "n_obs": 2542,
+      "n_envs": 5,
+      "loeo_r2_mean": 0.2314,
+      "heterogeneity_p": 0.0,
+      "href": "laws/jst_wage_price_spiral.json"
+    },
+    {
+      "id": "kuznets_inequality",
+      "dataset": "world_panel",
+      "target": "gini",
+      "predictors": [
+        "log_gdp_pc",
+        "secondary_enroll"
+      ],
+      "env_col": "period",
+      "verdict": "conditional",
+      "autonomy_score": 0.2537,
+      "n_obs": 1932,
+      "n_envs": 4,
+      "loeo_r2_mean": 0.0581,
+      "heterogeneity_p": 1e-06,
+      "href": "laws/kuznets_inequality.json"
+    },
+    {
+      "id": "lending_inflation_fisher",
+      "dataset": "world_panel",
+      "target": "lending_rate",
+      "predictors": [
+        "inflation",
+        "real_rate"
+      ],
+      "env_col": "period",
+      "verdict": "conditional",
+      "autonomy_score": 0.5501,
+      "n_obs": 4327,
+      "n_envs": 4,
+      "loeo_r2_mean": 0.5311,
+      "heterogeneity_p": 0.0,
+      "href": "laws/lending_inflation_fisher.json"
+    },
+    {
+      "id": "long_inflation_persistence",
+      "dataset": "bis_long_cpi",
+      "target": "cpi_yoy",
+      "predictors": [
+        "lag_cpi_yoy"
+      ],
+      "env_col": "era",
+      "verdict": "conditional",
+      "autonomy_score": 0.6923,
+      "n_obs": 9056,
+      "n_envs": 5,
+      "loeo_r2_mean": 0.9757,
+      "heterogeneity_p": 0.142137,
+      "href": "laws/long_inflation_persistence.json"
+    },
+    {
+      "id": "okun_law",
+      "dataset": "world_panel",
+      "target": "d_unemployment",
+      "predictors": [
+        "gdp_growth"
+      ],
+      "env_col": "income_group",
+      "verdict": "fragile",
+      "autonomy_score": 0.2501,
+      "n_obs": 6209,
+      "n_envs": 4,
+      "loeo_r2_mean": -0.1127,
+      "heterogeneity_p": 0.0,
+      "href": "laws/okun_law.json"
+    },
+    {
+      "id": "owid_kaya_decomposition",
+      "dataset": "owid_co2_panel",
+      "target": "log_co2_pc",
+      "predictors": [
+        "log_gdp_pc",
+        "energy_per_gdp"
+      ],
+      "env_col": "income_group",
+      "verdict": "conditional",
+      "autonomy_score": 0.5165,
+      "n_obs": 7705,
+      "n_envs": 4,
+      "loeo_r2_mean": 0.4439,
+      "heterogeneity_p": 0.0,
+      "href": "laws/owid_kaya_decomposition.json"
+    },
+    {
+      "id": "phillips_curve",
+      "dataset": "world_panel",
+      "target": "inflation",
+      "predictors": [
+        "lag_inflation",
+        "unemployment"
+      ],
+      "env_col": "period",
+      "verdict": "conditional",
+      "autonomy_score": 0.6762,
+      "n_obs": 5503,
+      "n_envs": 3,
+      "loeo_r2_mean": 0.4716,
+      "heterogeneity_p": 0.143174,
+      "href": "laws/phillips_curve.json"
+    },
+    {
+      "id": "preston_curve",
+      "dataset": "world_panel",
+      "target": "life_expectancy",
+      "predictors": [
+        "log_gdp_pc"
+      ],
+      "env_col": "period",
+      "verdict": "conditional",
+      "autonomy_score": 0.5072,
+      "n_obs": 10475,
+      "n_envs": 4,
+      "loeo_r2_mean": 0.4285,
+      "heterogeneity_p": 0.0,
+      "href": "laws/preston_curve.json"
+    },
+    {
+      "id": "quantity_theory",
+      "dataset": "world_panel",
+      "target": "inflation",
+      "predictors": [
+        "excess_money_growth"
+      ],
+      "env_col": "income_group",
+      "verdict": "conditional",
+      "autonomy_score": 0.4073,
+      "n_obs": 6682,
+      "n_envs": 4,
+      "loeo_r2_mean": 0.262,
+      "heterogeneity_p": 2e-06,
+      "href": "laws/quantity_theory.json"
+    },
+    {
+      "id": "real_rate_growth",
+      "dataset": "world_panel",
+      "target": "gdp_growth",
+      "predictors": [
+        "real_rate",
+        "inflation"
+      ],
+      "env_col": "income_group",
+      "verdict": "fragile",
+      "autonomy_score": 0.189,
+      "n_obs": 4255,
+      "n_envs": 4,
+      "loeo_r2_mean": -0.0385,
+      "heterogeneity_p": 0.001359,
+      "href": "laws/real_rate_growth.json"
+    },
+    {
+      "id": "rtdsm_cons_gdp_final",
+      "dataset": "rtdsm_vintages",
+      "target": "cons_qoq_final",
+      "predictors": [
+        "gdp_qoq_final"
+      ],
+      "env_col": "period",
+      "verdict": "conditional",
+      "autonomy_score": 0.4164,
+      "n_obs": 243,
+      "n_envs": 4,
+      "loeo_r2_mean": 0.2771,
+      "heterogeneity_p": 0.0,
+      "href": "laws/rtdsm_cons_gdp_final.json"
+    },
+    {
+      "id": "rtdsm_cons_gdp_first",
+      "dataset": "rtdsm_vintages",
+      "target": "cons_qoq_first",
+      "predictors": [
+        "gdp_qoq_first"
+      ],
+      "env_col": "period",
+      "verdict": "conditional",
+      "autonomy_score": 0.4079,
+      "n_obs": 243,
+      "n_envs": 4,
+      "loeo_r2_mean": 0.263,
+      "heterogeneity_p": 0.0,
+      "href": "laws/rtdsm_cons_gdp_first.json"
+    },
+    {
+      "id": "rtdsm_defl_persistence_final",
+      "dataset": "rtdsm_vintages",
+      "target": "defl_qoq_final",
+      "predictors": [
+        "lag_defl_qoq_final"
+      ],
+      "env_col": "period",
+      "verdict": "conditional",
+      "autonomy_score": 0.3825,
+      "n_obs": 243,
+      "n_envs": 4,
+      "loeo_r2_mean": 0.164,
+      "heterogeneity_p": 0.033839,
+      "href": "laws/rtdsm_defl_persistence_final.json"
+    },
+    {
+      "id": "rtdsm_defl_persistence_first",
+      "dataset": "rtdsm_vintages",
+      "target": "defl_qoq_first",
+      "predictors": [
+        "lag_defl_qoq_first"
+      ],
+      "env_col": "period",
+      "verdict": "fragile",
+      "autonomy_score": 0.1877,
+      "n_obs": 243,
+      "n_envs": 4,
+      "loeo_r2_mean": -0.1855,
+      "heterogeneity_p": 3.8e-05,
+      "href": "laws/rtdsm_defl_persistence_first.json"
+    },
+    {
+      "id": "rtdsm_gdp_persistence_final",
+      "dataset": "rtdsm_vintages",
+      "target": "gdp_qoq_final",
+      "predictors": [
+        "lag_gdp_qoq_final"
+      ],
+      "env_col": "period",
+      "verdict": "spurious",
+      "autonomy_score": 0.3876,
+      "n_obs": 243,
+      "n_envs": 4,
+      "loeo_r2_mean": -0.1986,
+      "heterogeneity_p": 0.38042,
+      "href": "laws/rtdsm_gdp_persistence_final.json"
+    },
+    {
+      "id": "rtdsm_gdp_persistence_first",
+      "dataset": "rtdsm_vintages",
+      "target": "gdp_qoq_first",
+      "predictors": [
+        "lag_gdp_qoq_first"
+      ],
+      "env_col": "period",
+      "verdict": "fragile",
+      "autonomy_score": 0.26,
+      "n_obs": 243,
+      "n_envs": 4,
+      "loeo_r2_mean": -0.2574,
+      "heterogeneity_p": 0.072365,
+      "href": "laws/rtdsm_gdp_persistence_first.json"
+    },
+    {
+      "id": "rtdsm_output_inflation_final",
+      "dataset": "rtdsm_vintages",
+      "target": "defl_qoq_final",
+      "predictors": [
+        "gdp_qoq_final",
+        "lag_defl_qoq_final"
+      ],
+      "env_col": "period",
+      "verdict": "conditional",
+      "autonomy_score": 0.3085,
+      "n_obs": 243,
+      "n_envs": 4,
+      "loeo_r2_mean": 0.2006,
+      "heterogeneity_p": 0.000452,
+      "href": "laws/rtdsm_output_inflation_final.json"
+    },
+    {
+      "id": "rtdsm_output_inflation_first",
+      "dataset": "rtdsm_vintages",
+      "target": "defl_qoq_first",
+      "predictors": [
+        "gdp_qoq_first",
+        "lag_defl_qoq_first"
+      ],
+      "env_col": "period",
+      "verdict": "fragile",
+      "autonomy_score": 0.1876,
+      "n_obs": 243,
+      "n_envs": 4,
+      "loeo_r2_mean": -0.2123,
+      "heterogeneity_p": 3e-06,
+      "href": "laws/rtdsm_output_inflation_first.json"
+    },
+    {
+      "id": "solow_convergence",
+      "dataset": "world_panel",
+      "target": "gdp_pc_growth",
+      "predictors": [
+        "log_gdp_pc",
+        "investment_gdp"
+      ],
+      "env_col": "period",
+      "verdict": "fragile",
+      "autonomy_score": 0.1742,
+      "n_obs": 7973,
+      "n_envs": 4,
+      "loeo_r2_mean": 0.0297,
+      "heterogeneity_p": 0.0,
+      "href": "laws/solow_convergence.json"
+    },
+    {
+      "id": "taylor_rule_eras",
+      "dataset": "bis_policy_rates",
+      "target": "policy_rate",
+      "predictors": [
+        "lag_policy_rate",
+        "inflation",
+        "gdp_growth"
+      ],
+      "env_col": "period",
+      "verdict": "conditional",
+      "autonomy_score": 0.7501,
+      "n_obs": 919,
+      "n_envs": 3,
+      "loeo_r2_mean": 0.8409,
+      "heterogeneity_p": 0.378544,
+      "href": "laws/taylor_rule_eras.json"
+    },
+    {
+      "id": "taylor_rule_global",
+      "dataset": "bis_policy_rates",
+      "target": "policy_rate",
+      "predictors": [
+        "lag_policy_rate",
+        "inflation",
+        "gdp_growth"
+      ],
+      "env_col": "econ_group",
+      "verdict": "conditional",
+      "autonomy_score": 0.5501,
+      "n_obs": 919,
+      "n_envs": 2,
+      "loeo_r2_mean": 0.8178,
+      "heterogeneity_p": 6e-06,
+      "href": "laws/taylor_rule_global.json"
+    },
+    {
+      "id": "trade_growth",
+      "dataset": "world_panel",
+      "target": "gdp_growth",
+      "predictors": [
+        "trade_gdp",
+        "investment_gdp"
+      ],
+      "env_col": "income_group",
+      "verdict": "conditional",
+      "autonomy_score": 0.2748,
+      "n_obs": 7835,
+      "n_envs": 4,
+      "loeo_r2_mean": 0.0226,
+      "heterogeneity_p": 0.011104,
+      "href": "laws/trade_growth.json"
+    },
+    {
+      "id": "us_county_convergence",
+      "dataset": "us_counties",
+      "target": "real_gdp_growth",
+      "predictors": [
+        "lag_log_real_gdp",
+        "lag_gdp_growth"
+      ],
+      "env_col": "bea_region",
+      "verdict": "spurious",
+      "autonomy_score": 0.0001,
+      "n_obs": 35946,
+      "n_envs": 8,
+      "loeo_r2_mean": -0.0038,
+      "heterogeneity_p": 0.0,
+      "href": "laws/us_county_convergence.json"
+    },
+    {
+      "id": "us_county_income_conv_57yr",
+      "dataset": "us_county_income",
+      "target": "income_growth_ann",
+      "predictors": [
+        "lag_log_pc_income"
+      ],
+      "env_col": "period",
+      "verdict": "fragile",
+      "autonomy_score": 0.1876,
+      "n_obs": 34140,
+      "n_envs": 4,
+      "loeo_r2_mean": -1.2894,
+      "heterogeneity_p": 0.0,
+      "href": "laws/us_county_income_conv_57yr.json"
+    },
+    {
+      "id": "us_county_pop_growth",
+      "dataset": "us_county_income",
+      "target": "income_growth_ann",
+      "predictors": [
+        "log_population",
+        "lag_log_pc_income"
+      ],
+      "env_col": "region_name",
+      "verdict": "conditional",
+      "autonomy_score": 0.5101,
+      "n_obs": 34140,
+      "n_envs": 8,
+      "loeo_r2_mean": 0.4334,
+      "heterogeneity_p": 0.0,
+      "href": "laws/us_county_pop_growth.json"
+    },
+    {
+      "id": "us_county_pop_income",
+      "dataset": "us_county_income",
+      "target": "log_pc_income",
+      "predictors": [
+        "log_population"
+      ],
+      "env_col": "region_name",
+      "verdict": "fragile",
+      "autonomy_score": 0.251,
+      "n_obs": 37319,
+      "n_envs": 8,
+      "loeo_r2_mean": 0.0015,
+      "heterogeneity_p": 0.0,
+      "href": "laws/us_county_pop_income.json"
+    },
+    {
+      "id": "wagner_law",
+      "dataset": "world_panel",
+      "target": "d_govt_cons_gdp",
+      "predictors": [
+        "gdp_pc_growth"
+      ],
+      "env_col": "income_group",
+      "verdict": "spurious",
+      "autonomy_score": 0.0108,
+      "n_obs": 7814,
+      "n_envs": 4,
+      "loeo_r2_mean": 0.0178,
+      "heterogeneity_p": 1e-06,
+      "href": "laws/wagner_law.json"
+    },
+    {
+      "id": "wb_cmd_decomp",
+      "dataset": "wb_commodities_monthly",
+      "target": "total_yoy",
+      "predictors": [
+        "energy_yoy",
+        "food_yoy",
+        "metals_yoy"
+      ],
+      "env_col": "era",
+      "verdict": "conditional",
+      "autonomy_score": 0.5501,
+      "n_obs": 768,
+      "n_envs": 4,
+      "loeo_r2_mean": 0.7788,
+      "heterogeneity_p": 0.0,
+      "href": "laws/wb_cmd_decomp.json"
+    },
+    {
+      "id": "wb_cmd_energy_fertilizer",
+      "dataset": "wb_commodities_monthly",
+      "target": "fertilizer_yoy",
+      "predictors": [
+        "energy_yoy",
+        "lag_fertilizer_yoy"
+      ],
+      "env_col": "era",
+      "verdict": "conditional",
+      "autonomy_score": 0.5534,
+      "n_obs": 767,
+      "n_envs": 4,
+      "loeo_r2_mean": 0.8695,
+      "heterogeneity_p": 0.003297,
+      "href": "laws/wb_cmd_energy_fertilizer.json"
+    },
+    {
+      "id": "wb_cmd_energy_food",
+      "dataset": "wb_commodities_monthly",
+      "target": "food_yoy",
+      "predictors": [
+        "energy_yoy",
+        "lag_food_yoy"
+      ],
+      "env_col": "era",
+      "verdict": "spurious",
+      "autonomy_score": 0.7189,
+      "n_obs": 767,
+      "n_envs": 4,
+      "loeo_r2_mean": 0.9103,
+      "heterogeneity_p": 0.981404,
+      "href": "laws/wb_cmd_energy_food.json"
+    },
+    {
+      "id": "wb_cmd_energy_metals",
+      "dataset": "wb_commodities_monthly",
+      "target": "metals_yoy",
+      "predictors": [
+        "energy_yoy",
+        "lag_metals_yoy"
+      ],
+      "env_col": "era",
+      "verdict": "conditional",
+      "autonomy_score": 0.7222,
+      "n_obs": 767,
+      "n_envs": 4,
+      "loeo_r2_mean": 0.8992,
+      "heterogeneity_p": 0.404319,
+      "href": "laws/wb_cmd_energy_metals.json"
+    },
+    {
+      "id": "wb_cmd_fertilizer_grains",
+      "dataset": "wb_commodities_monthly",
+      "target": "grains_yoy",
+      "predictors": [
+        "fertilizer_yoy",
+        "lag_grains_yoy"
+      ],
+      "env_col": "era",
+      "verdict": "spurious",
+      "autonomy_score": 0.4736,
+      "n_obs": 767,
+      "n_envs": 4,
+      "loeo_r2_mean": 0.9022,
+      "heterogeneity_p": 0.017272,
+      "href": "laws/wb_cmd_fertilizer_grains.json"
+    },
+    {
+      "id": "wb_cmd_grains_energy",
+      "dataset": "wb_commodities_monthly",
+      "target": "grains_yoy",
+      "predictors": [
+        "energy_yoy",
+        "lag_grains_yoy"
+      ],
+      "env_col": "era",
+      "verdict": "spurious",
+      "autonomy_score": 0.6841,
+      "n_obs": 767,
+      "n_envs": 4,
+      "loeo_r2_mean": 0.9031,
+      "heterogeneity_p": 0.196496,
+      "href": "laws/wb_cmd_grains_energy.json"
+    },
+    {
+      "id": "wb_cmd_metals_precious",
+      "dataset": "wb_commodities_monthly",
+      "target": "precious_yoy",
+      "predictors": [
+        "metals_yoy",
+        "energy_yoy"
+      ],
+      "env_col": "era",
+      "verdict": "fragile",
+      "autonomy_score": 0.2189,
+      "n_obs": 768,
+      "n_envs": 4,
+      "loeo_r2_mean": -0.6996,
+      "heterogeneity_p": 0.0,
+      "href": "laws/wb_cmd_metals_precious.json"
+    },
+    {
+      "id": "wb_cmd_non_energy_energy",
+      "dataset": "wb_commodities_monthly",
+      "target": "non_energy_yoy",
+      "predictors": [
+        "energy_yoy",
+        "lag_non_energy_yoy"
+      ],
+      "env_col": "era",
+      "verdict": "conditional",
+      "autonomy_score": 0.5527,
+      "n_obs": 767,
+      "n_envs": 4,
+      "loeo_r2_mean": 0.9278,
+      "heterogeneity_p": 0.065038,
+      "href": "laws/wb_cmd_non_energy_energy.json"
+    },
+    {
+      "id": "wb_cmd_precious_persist",
+      "dataset": "wb_commodities_monthly",
+      "target": "precious_yoy",
+      "predictors": [
+        "lag_precious_yoy"
+      ],
+      "env_col": "era",
+      "verdict": "conditional",
+      "autonomy_score": 0.7501,
+      "n_obs": 767,
+      "n_envs": 4,
+      "loeo_r2_mean": 0.8615,
+      "heterogeneity_p": 0.938309,
+      "href": "laws/wb_cmd_precious_persist.json"
+    },
+    {
+      "id": "wb_cmd_total_persist",
+      "dataset": "wb_commodities_monthly",
+      "target": "total_yoy",
+      "predictors": [
+        "lag_total_yoy"
+      ],
+      "env_col": "era",
+      "verdict": "conditional",
+      "autonomy_score": 0.7501,
+      "n_obs": 767,
+      "n_envs": 4,
+      "loeo_r2_mean": 0.8939,
+      "heterogeneity_p": 0.940683,
+      "href": "laws/wb_cmd_total_persist.json"
+    },
+    {
+      "id": "world_credit_investment",
+      "dataset": "world_panel",
+      "target": "investment_gdp",
+      "predictors": [
+        "private_credit_gdp",
+        "gdp_growth"
+      ],
+      "env_col": "income_group",
+      "verdict": "fragile",
+      "autonomy_score": 0.1876,
+      "n_obs": 5905,
+      "n_envs": 4,
+      "loeo_r2_mean": -0.1926,
+      "heterogeneity_p": 0.0,
+      "href": "laws/world_credit_investment.json"
+    },
+    {
+      "id": "world_life_expectancy_health",
+      "dataset": "world_panel",
+      "target": "life_expectancy",
+      "predictors": [
+        "infant_mortality",
+        "log_gdp_pc"
+      ],
+      "env_col": "income_group",
+      "verdict": "conditional",
+      "autonomy_score": 0.5189,
+      "n_obs": 9741,
+      "n_envs": 4,
+      "loeo_r2_mean": 0.756,
+      "heterogeneity_p": 0.0,
+      "href": "laws/world_life_expectancy_health.json"
+    },
+    {
+      "id": "world_savings_investment_corr",
+      "dataset": "world_panel",
+      "target": "investment_gdp",
+      "predictors": [
+        "gross_savings_gdp"
+      ],
+      "env_col": "region",
+      "verdict": "fragile",
+      "autonomy_score": 0.1787,
+      "n_obs": 8104,
+      "n_envs": 7,
+      "loeo_r2_mean": -0.2427,
+      "heterogeneity_p": 0.0,
+      "href": "laws/world_savings_investment_corr.json"
+    }
+  ]
+}

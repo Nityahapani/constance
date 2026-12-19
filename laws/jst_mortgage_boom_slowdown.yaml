@@ -1,0 +1,17 @@
+id: jst_mortgage_boom_slowdown
+title: Mortgage boom and forward GDP growth (JST)
+dataset: jst_macrohistory
+target: fwd_gdp_growth
+predictors:
+- mortgage_growth
+- lag_gdp_growth
+env_col: era
+time_col: year
+expected_signs:
+  mortgage_growth: -1
+filters:
+  fwd_gdp_growth_min: -20
+  fwd_gdp_growth_max: 20
+  mortgage_growth_min: -30
+  mortgage_growth_max: 60
+notes: Jorda-Schularick-Taylor (2015) mortgage-led boom slowdown hypothesis.

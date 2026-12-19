@@ -1,0 +1,18 @@
+id: bis_tc_growth_era
+title: Credit expansion and GDP growth across eras (BIS)
+dataset: bis_total_credit
+target: wb_gdp_growth
+predictors:
+- d_total_credit_yoy
+- wb_inflation
+env_col: era
+time_col: time_index
+filters:
+  quarter: 4
+  wb_gdp_growth_min: -15
+  wb_gdp_growth_max: 15
+  d_total_credit_yoy_min: -40
+  d_total_credit_yoy_max: 50
+  wb_inflation_min: -5
+  wb_inflation_max: 30
+notes: Stability of credit-growth nexus before and after 2008.

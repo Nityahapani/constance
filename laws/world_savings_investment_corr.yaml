@@ -1,0 +1,11 @@
+id: world_savings_investment_corr
+title: Feldstein-Horioka saving-investment by region (WB)
+dataset: world_panel
+target: investment_gdp
+predictors:
+- gross_savings_gdp
+env_col: region
+time_col: year
+expected_signs:
+  gross_savings_gdp: 1
+notes: Regional breakdown of global capital immobility puzzle.

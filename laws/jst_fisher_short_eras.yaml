@@ -1,0 +1,14 @@
+id: jst_fisher_short_eras
+title: 150-year short-rate Fisher effect (JST)
+dataset: jst_macrohistory
+target: stir
+predictors:
+- inflation
+env_col: era
+time_col: year
+expected_signs:
+  inflation: 1
+filters:
+  inflation_min: -20
+  inflation_max: 30
+notes: Nominal short-rate adjustment to inflation across 5 monetary regimes.

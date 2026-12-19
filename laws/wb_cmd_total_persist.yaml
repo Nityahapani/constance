@@ -1,0 +1,11 @@
+id: wb_cmd_total_persist
+title: Global commodity index YoY persistence (1960-2024)
+dataset: wb_commodities_monthly
+target: total_yoy
+predictors:
+- lag_total_yoy
+env_col: era
+time_col: time_index
+expected_signs:
+  lag_total_yoy: 1
+notes: AR(1) persistence of aggregate commodity inflation across supercycles.

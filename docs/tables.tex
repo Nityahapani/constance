@@ -2,7 +2,7 @@
 
 \begin{table}[ht]
 \centering
-\caption{Cross-environment invariance audit of 83 macroeconomic relationships.}
+\caption{Cross-environment invariance audit of 150 macroeconomic relationships.}
 \label{tab:audits}
 \begin{tabular}{lllrrcrl}
 \toprule
@@ -17,9 +17,26 @@ bis\_dsr\_inflation & bis\_dsr & fragile & 0.28 & 592 & +0.002 & 2020.75 & rejec
 bis\_dsr\_investment\_drag & bis\_dsr & spurious & 0.23 & 643 & -0.332 & 2005.75 & rejected \\
 bis\_dsr\_nfc\_drag & bis\_dsr & unidentified & 0.18 & 144 & -1.499 & 2007.75 & n/a \\
 bis\_dsr\_persistence & bis\_dsr & conditional & 0.80 & 3380 & +1.000 & 2020 & identified \\
+bis\_eer\_cpi\_era & bis\_eer\_panel & conditional & 0.55 & 5576 & +0.950 & 2000.17 & rejected \\
+bis\_hpp\_gdp\_growth & bis\_property\_prices & fragile & 0.45 & 1256 & -0.171 & 2019.75 & rejected \\
+bis\_hpp\_inflation & bis\_property\_prices & spurious & 0.20 & 1244 & +0.001 & 1991.75 & rejected \\
+bis\_hpp\_investment & bis\_property\_prices & fragile & 0.45 & 1253 & -0.028 & 1991.75 & rejected \\
+bis\_hpp\_macro\_eras & bis\_property\_prices & conditional & 0.26 & 1244 & +0.021 & 2017.75 & rejected \\
+bis\_hpp\_persistence\_era & bis\_property\_prices & conditional & 0.62 & 2085 & +0.155 & 2007.75 & rejected \\
+bis\_hpp\_persistence\_group & bis\_property\_prices & conditional & 0.46 & 2085 & +0.173 & 2007.75 & rejected \\
+bis\_hpp\_real\_rate & bis\_property\_prices & spurious & 0.20 & 825 & -0.018 & 2017.75 & ambiguous \\
+bis\_long\_cpi\_mom & bis\_long\_cpi & conditional & 0.66 & 9014 & +0.970 & 1995.42 & rejected \\
 bis\_policy\_real\_rate\_growth & bis\_policy\_rates & spurious & 0.05 & 954 & -0.159 & 2008 & rejected \\
 bis\_policy\_smoothing & bis\_policy\_rates & conditional & 0.57 & 919 & +0.820 & 2008 & rejected \\
 bis\_policy\_taylor\_periods & bis\_policy\_rates & conditional & 0.35 & 955 & +0.169 & 2008 & rejected \\
+bis\_tc\_ca\_balance & bis\_total\_credit & fragile & 0.41 & 1251 & -0.045 & 2001.75 & identified \\
+bis\_tc\_growth\_drag & bis\_total\_credit & fragile & 0.27 & 1401 & -0.390 & 2008.75 & rejected \\
+bis\_tc\_growth\_era & bis\_total\_credit & fragile & 0.19 & 1317 & -0.106 & 2008.75 & rejected \\
+bis\_tc\_inflation & bis\_total\_credit & fragile & 0.45 & 1317 & -0.198 & 1999.75 & rejected \\
+bis\_tc\_investment & bis\_total\_credit & conditional & 0.29 & 1376 & +0.065 & 1984.75 & rejected \\
+bis\_tc\_lag\_drag & bis\_total\_credit & spurious & 0.17 & 1371 & -0.099 & 2008.75 & rejected \\
+bis\_tc\_persistence & bis\_total\_credit & conditional & 0.75 & 2225 & +0.982 & 2016.75 & rejected \\
+bis\_tc\_real\_rate & bis\_total\_credit & spurious & 0.01 & 851 & -0.013 & 2018.75 & rejected \\
 carbon\_growth\_elasticity & owid\_co2\_panel & conditional & 0.35 & 9351 & +0.068 & 1974 & rejected \\
 child\_mortality\_income & world\_panel & fragile & 0.25 & 9741 & -0.795 & 1994 & rejected \\
 co2\_intensity\_income & owid\_co2\_panel & spurious & 0.00 & 9800 & -0.398 & 2002 & rejected \\
@@ -65,6 +82,43 @@ india\_state\_convergence & india\_states & spurious & 0.34 & 360 & -0.023 & 202
 india\_state\_inflation\_persist & india\_states & fragile & 0.39 & 360 & -0.017 & 2019 & rejected \\
 india\_taylor\_rule & india\_monthly & conditional & 0.86 & 142 & +0.934 & 2022.33 & identified \\
 inflation\_growth\_tobin & world\_panel & fragile & 0.21 & 6801 & +0.001 & 2009 & rejected \\
+jst\_bond\_return\_inflation & jst\_macrohistory & spurious & 0.15 & 2173 & -0.117 & 1982 & rejected \\
+jst\_cons\_gdp\_eras & jst\_macrohistory & conditional & 0.48 & 2497 & +0.381 & 1947 & rejected \\
+jst\_convergence\_eras & jst\_macrohistory & fragile & 0.26 & 2627 & -0.304 & 1947 & rejected \\
+jst\_credit\_boom\_slowdown & jst\_macrohistory & spurious & 0.10 & 2383 & -0.187 & 1930 & rejected \\
+jst\_credit\_crisis\_lpm & jst\_macrohistory & fragile & 0.36 & 1874 & +0.001 & 1931 & rejected \\
+jst\_credit\_to\_gdp\_mortgage & jst\_macrohistory & conditional & 0.25 & 1862 & +0.088 & 1936 & rejected \\
+jst\_debt\_growth\_eras & jst\_macrohistory & spurious & 0.15 & 2430 & -0.196 & 1932 & rejected \\
+jst\_equity\_return\_growth & jst\_macrohistory & spurious & 0.13 & 2194 & -0.029 & 1949 & rejected \\
+jst\_fiscal\_balance\_growth & jst\_macrohistory & spurious & 0.19 & 2478 & -0.224 & 1933 & rejected \\
+jst\_fiscal\_debt\_feedback & jst\_macrohistory & spurious & 0.10 & 2370 & -0.592 & 1997 & rejected \\
+jst\_fisher\_long\_eras & jst\_macrohistory & fragile & 0.20 & 2565 & -2.159 & 1956 & rejected \\
+jst\_fisher\_short\_eras & jst\_macrohistory & fragile & 0.20 & 2465 & -2.817 & 1978 & rejected \\
+jst\_fx\_inflation\_eras & jst\_macrohistory & fragile & 0.25 & 2419 & -0.865 & 1934 & rejected \\
+jst\_housing\_gdp\_eras & jst\_macrohistory & fragile & 0.20 & 1993 & -0.128 & 2001 & rejected \\
+jst\_housing\_return\_credit & jst\_macrohistory & conditional & 0.24 & 1787 & +0.033 & 1950 & rejected \\
+jst\_inflation\_persist\_eras & jst\_macrohistory & fragile & 0.25 & 2573 & -1.102 & 1931 & rejected \\
+jst\_inflation\_persist\_peg & jst\_macrohistory & fragile & 0.45 & 2573 & -0.035 & 1931 & rejected \\
+jst\_investment\_growth & jst\_macrohistory & fragile & 0.25 & 2385 & -0.149 & 1931 & rejected \\
+jst\_money\_growth\_gdp & jst\_macrohistory & fragile & 0.20 & 2422 & -0.150 & 1920 & rejected \\
+jst\_mortgage\_boom\_slowdown & jst\_macrohistory & spurious & 0.15 & 2231 & -0.185 & 1939 & rejected \\
+jst\_okun\_eras & jst\_macrohistory & conditional & 0.30 & 1916 & +0.076 & 1988 & rejected \\
+jst\_okun\_peg & jst\_macrohistory & conditional & 0.36 & 1916 & +0.173 & 1988 & rejected \\
+jst\_phillips\_eras & jst\_macrohistory & fragile & 0.25 & 1905 & -2.521 & 1926 & rejected \\
+jst\_phillips\_peg & jst\_macrohistory & fragile & 0.25 & 1905 & -1.994 & 1926 & rejected \\
+jst\_qtm\_eras & jst\_macrohistory & fragile & 0.20 & 2429 & -0.870 & 1915 & rejected \\
+jst\_qtm\_peg & jst\_macrohistory & conditional & 0.58 & 2429 & +0.220 & 1915 & rejected \\
+jst\_r\_minus\_g\_debt & jst\_macrohistory & conditional & 0.34 & 2339 & +0.154 & 2001 & rejected \\
+jst\_real\_rate\_investment & jst\_macrohistory & spurious & 0.15 & 2348 & -1.737 & 1949 & rejected \\
+jst\_risk\_premium\_cycle & jst\_macrohistory & fragile & 0.25 & 1795 & -0.055 & 1947 & rejected \\
+jst\_safe\_return\_growth & jst\_macrohistory & spurious & 0.10 & 2187 & -0.338 & 1982 & rejected \\
+jst\_taylor\_eras & jst\_macrohistory & conditional & 0.55 & 2441 & +0.681 & 1973 & rejected \\
+jst\_term\_spread\_eras & jst\_macrohistory & fragile & 0.45 & 2425 & -0.197 & 1921 & rejected \\
+jst\_term\_spread\_peg & jst\_macrohistory & fragile & 0.45 & 2451 & +0.007 & 1999 & rejected \\
+jst\_trade\_growth\_eras & jst\_macrohistory & spurious & 0.15 & 2537 & -0.148 & 1931 & rejected \\
+jst\_twin\_deficits & jst\_macrohistory & fragile & 0.25 & 2400 & -0.017 & 1992 & rejected \\
+jst\_wage\_phillips\_1958 & jst\_macrohistory & fragile & 0.25 & 1893 & -3.180 & 1929 & rejected \\
+jst\_wage\_price\_spiral & jst\_macrohistory & conditional & 0.39 & 2542 & +0.231 & 1974 & rejected \\
 kuznets\_inequality & world\_panel & conditional & 0.25 & 1932 & +0.058 & 2000 & rejected \\
 lending\_inflation\_fisher & world\_panel & conditional & 0.55 & 4327 & +0.531 & 2012 & rejected \\
 long\_inflation\_persistence & bis\_long\_cpi & conditional & 0.69 & 9056 & +0.976 & 1995.92 & rejected \\
@@ -91,26 +145,39 @@ us\_county\_income\_conv\_57yr & us\_county\_income & fragile & 0.19 & 34140 & -
 us\_county\_pop\_growth & us\_county\_income & conditional & 0.51 & 34140 & +0.433 & 2000 & rejected \\
 us\_county\_pop\_income & us\_county\_income & fragile & 0.25 & 37319 & +0.002 & 1990 & rejected \\
 wagner\_law & world\_panel & spurious & 0.01 & 7814 & +0.018 & 2019 & rejected \\
+wb\_cmd\_decomp & wb\_commodities\_monthly & conditional & 0.55 & 768 & +0.779 & 1976 & rejected \\
+wb\_cmd\_energy\_fertilizer & wb\_commodities\_monthly & conditional & 0.55 & 767 & +0.870 & 1975.25 & rejected \\
+wb\_cmd\_energy\_food & wb\_commodities\_monthly & spurious & 0.72 & 767 & +0.910 & 1973.58 & rejected \\
+wb\_cmd\_energy\_metals & wb\_commodities\_monthly & conditional & 0.72 & 767 & +0.899 & 1988.50 & rejected \\
+wb\_cmd\_fertilizer\_grains & wb\_commodities\_monthly & spurious & 0.47 & 767 & +0.902 & 1973.67 & rejected \\
+wb\_cmd\_grains\_energy & wb\_commodities\_monthly & spurious & 0.68 & 767 & +0.903 & 1973.67 & rejected \\
+wb\_cmd\_metals\_precious & wb\_commodities\_monthly & fragile & 0.22 & 768 & -0.700 & 1983.67 & rejected \\
+wb\_cmd\_non\_energy\_energy & wb\_commodities\_monthly & conditional & 0.55 & 767 & +0.928 & 1973.58 & rejected \\
+wb\_cmd\_precious\_persist & wb\_commodities\_monthly & conditional & 0.75 & 767 & +0.862 & 1980.08 & rejected \\
+wb\_cmd\_total\_persist & wb\_commodities\_monthly & conditional & 0.75 & 767 & +0.894 & 1974.08 & rejected \\
+world\_credit\_investment & world\_panel & fragile & 0.19 & 5905 & -0.193 & 2007 & rejected \\
+world\_life\_expectancy\_health & world\_panel & conditional & 0.52 & 9741 & +0.756 & 2002 & rejected \\
+world\_savings\_investment\_corr & world\_panel & fragile & 0.18 & 8104 & -0.243 & 1996 & rejected \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \begin{table}[ht]
 \centering
-\caption{Real-data zero-shot out-of-distribution transfer leaderboard (14 tasks).}
+\caption{Real-data zero-shot out-of-distribution transfer leaderboard (18 tasks).}
 \label{tab:leaderboard}
 \begin{tabular}{lrrrr}
 \toprule
 Model & Mean OOD RMSE & Mean OOD $R^2$ & Mean 90\% Cov. & Tasks \\
 \midrule
-fixed\_effects & 3.2157 & +0.4566 & 0.830 & 14 \\
-anchor\_cv & 3.2157 & +0.4566 & 0.830 & 14 \\
-pooled\_ols & 3.2158 & +0.4565 & 0.831 & 14 \\
-ridge & 3.2162 & +0.4564 & 0.831 & 14 \\
-group\_dro & 3.2249 & +0.4457 & 0.825 & 14 \\
-irm\_linear & 3.2328 & +0.4516 & 0.825 & 14 \\
-autolaw & 3.2700 & +0.4454 & 0.833 & 14 \\
-hist\_gbm & 3.8915 & +0.2073 & 0.776 & 14 \\
+pooled\_ols & 3.3363 & +0.1834 & 0.836 & 18 \\
+ridge & 3.3366 & +0.1832 & 0.836 & 18 \\
+fixed\_effects & 3.3374 & +0.1796 & 0.835 & 18 \\
+anchor\_cv & 3.3374 & +0.1796 & 0.835 & 18 \\
+irm\_linear & 3.3560 & +0.1581 & 0.832 & 18 \\
+group\_dro & 3.3577 & +0.1253 & 0.832 & 18 \\
+autolaw & 3.3893 & +0.1364 & 0.838 & 18 \\
+hist\_gbm & 3.7973 & +0.1443 & 0.789 & 18 \\
 \bottomrule
 \end{tabular}
 \end{table}

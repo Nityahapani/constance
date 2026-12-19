@@ -1,0 +1,14 @@
+id: jst_fiscal_balance_growth
+title: Fiscal balance and contemporaneous GDP growth (JST)
+dataset: jst_macrohistory
+target: gdp_growth
+predictors:
+- fiscal_balance_gdp
+env_col: era
+time_col: year
+filters:
+  gdp_growth_min: -20
+  gdp_growth_max: 20
+  fiscal_balance_gdp_min: -30
+  fiscal_balance_gdp_max: 20
+notes: Procyclicality of fiscal balances vs Keynesian drag across 150 years.

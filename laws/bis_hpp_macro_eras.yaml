@@ -1,0 +1,18 @@
+id: bis_hpp_macro_eras
+title: House price sensitivity to growth & inflation across eras
+dataset: bis_property_prices
+target: real_hpp_yoy
+predictors:
+- wb_gdp_growth
+- wb_inflation
+env_col: era
+time_col: time_index
+filters:
+  quarter: 4
+  real_hpp_yoy_min: -40
+  real_hpp_yoy_max: 50
+  wb_gdp_growth_min: -15
+  wb_gdp_growth_max: 15
+  wb_inflation_min: -5
+  wb_inflation_max: 30
+notes: Cross-era shift in housing macro elasticity.

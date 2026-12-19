@@ -1,0 +1,17 @@
+id: bis_hpp_gdp_growth
+title: House price appreciation and GDP growth (AE vs EM, BIS)
+dataset: bis_property_prices
+target: wb_gdp_growth
+predictors:
+- real_hpp_yoy
+env_col: econ_group
+time_col: time_index
+expected_signs:
+  real_hpp_yoy: 1
+filters:
+  quarter: 4
+  wb_gdp_growth_min: -15
+  wb_gdp_growth_max: 15
+  real_hpp_yoy_min: -40
+  real_hpp_yoy_max: 50
+notes: Wealth/construction channel linking real property prices to output growth.

@@ -1,0 +1,371 @@
+{
+  "name": "bis_policy_smoothing",
+  "target": "policy_rate",
+  "predictors": [
+    "lag_policy_rate",
+    "inflation"
+  ],
+  "env_col": "econ_group",
+  "n_obs": 919,
+  "n_envs": 2,
+  "verdict": "conditional",
+  "autonomy_score": 0.5667,
+  "score_components": {
+    "transfer": 1.0,
+    "sign_stability": 1.0,
+    "slope_constancy": 0.0826,
+    "time_stability": 0.0012,
+    "icp_support": 0.0
+  },
+  "pooled": {
+    "names": [
+      "intercept",
+      "lag_policy_rate",
+      "inflation"
+    ],
+    "coef": [
+      0.1264699969336622,
+      0.6747633346831019,
+      0.3338290892456439
+    ],
+    "se": [
+      0.1038741685339101,
+      0.0242555770492122,
+      0.027997135135661985
+    ],
+    "tstat": [
+      1.2175307751548992,
+      27.818894323316773,
+      11.923687464022759
+    ],
+    "pvalue": [
+      0.22371588727662217,
+      6.008479695433156e-124,
+      1.4277957543826075e-30
+    ],
+    "cov_type": "hc1",
+    "n_obs": 919,
+    "df_resid": 916,
+    "r2": 0.8754443282715577,
+    "adj_r2": 0.8751723726564301,
+    "rss": 1793.7338296662251,
+    "rmse": 1.3970798979312984
+  },
+  "fixed_effects": {
+    "names": [
+      "lag_policy_rate",
+      "inflation"
+    ],
+    "coef": [
+      0.6669890239755805,
+      0.3273145384055642
+    ],
+    "se": [
+      0.02497452493959728,
+      0.02819642808505076
+    ],
+    "tstat": [
+      26.706775227506522,
+      11.608368883401244
+    ],
+    "pvalue": [
+      1.0643830382202168e-116,
+      3.650174052123741e-29
+    ],
+    "cov_type": "hc1",
+    "n_obs": 919,
+    "df_resid": 917,
+    "r2": 0.8528176338006648,
+    "adj_r2": 0.8528176338006648,
+    "rss": 1781.9953457521074,
+    "rmse": 1.3925010361747199
+  },
+  "icp": {
+    "predictors": [
+      "lag_policy_rate",
+      "inflation"
+    ],
+    "estimate": null,
+    "accepted_sets": [],
+    "predictor_pvalues": {
+      "lag_policy_rate": 1.1899728605260319e-14,
+      "inflation": 2.525178519391746e-18
+    },
+    "set_pvalues": {
+      "<empty>": 2.7910196511711016e-44,
+      "lag_policy_rate": 2.525178519391746e-18,
+      "inflation": 1.1899728605260319e-14,
+      "lag_policy_rate,inflation": 3.5277479120222087e-13
+    },
+    "n_environments": 2,
+    "alpha": 0.05,
+    "status": "rejected"
+  },
+  "anchor_curve": [
+    {
+      "gamma": 0.0,
+      "coef": {
+        "lag_policy_rate": 0.66699,
+        "inflation": 0.32731
+      },
+      "rmse_in": 1.39796,
+      "worst_env_rmse": 1.55492
+    },
+    {
+      "gamma": 0.5,
+      "coef": {
+        "lag_policy_rate": 0.67122,
+        "inflation": 0.33086
+      },
+      "rmse_in": 1.39726,
+      "worst_env_rmse": 1.55594
+    },
+    {
+      "gamma": 1.0,
+      "coef": {
+        "lag_policy_rate": 0.67476,
+        "inflation": 0.33383
+      },
+      "rmse_in": 1.39708,
+      "worst_env_rmse": 1.55725
+    },
+    {
+      "gamma": 2.0,
+      "coef": {
+        "lag_policy_rate": 0.68038,
+        "inflation": 0.33854
+      },
+      "rmse_in": 1.39754,
+      "worst_env_rmse": 1.56016
+    },
+    {
+      "gamma": 5.0,
+      "coef": {
+        "lag_policy_rate": 0.69063,
+        "inflation": 0.34712
+      },
+      "rmse_in": 1.40073,
+      "worst_env_rmse": 1.5681
+    },
+    {
+      "gamma": 10.0,
+      "coef": {
+        "lag_policy_rate": 0.69872,
+        "inflation": 0.3539
+      },
+      "rmse_in": 1.40539,
+      "worst_env_rmse": 1.57674
+    },
+    {
+      "gamma": 25.0,
+      "coef": {
+        "lag_policy_rate": 0.70693,
+        "inflation": 0.36078
+      },
+      "rmse_in": 1.41203,
+      "worst_env_rmse": 1.5876
+    },
+    {
+      "gamma": 100.0,
+      "coef": {
+        "lag_policy_rate": 0.71286,
+        "inflation": 0.36575
+      },
+      "rmse_in": 1.418,
+      "worst_env_rmse": 1.59674
+    }
+  ],
+  "sign_flip_gamma": null,
+  "break_test": {
+    "test": "sup_wald",
+    "stat": 67.93070480699872,
+    "pvalue": 0.00024993751562109475,
+    "break_index": 242,
+    "break_value": "2008",
+    "critical_5pct": 13.773675247871262,
+    "n_obs": 919,
+    "n_params": 3
+  },
+  "env_table": [
+    {
+      "env": "AE",
+      "n_obs": 343,
+      "r2": 0.8269,
+      "rmse": 1.0401,
+      "loeo_r2": 0.7961,
+      "sign_match": 1.0,
+      "coef_lag_policy_rate": 0.77171,
+      "se_lag_policy_rate": 0.03542,
+      "coef_inflation": 0.30985,
+      "se_inflation": 0.04041
+    },
+    {
+      "env": "EM",
+      "n_obs": 576,
+      "r2": 0.8612,
+      "rmse": 1.5494,
+      "loeo_r2": 0.8431,
+      "sign_match": 1.0,
+      "coef_lag_policy_rate": 0.64543,
+      "se_lag_policy_rate": 0.02752,
+      "coef_inflation": 0.33724,
+      "se_inflation": 0.0328
+    }
+  ],
+  "loeo_r2_mean": 0.8196,
+  "loeo_r2_min": 0.7961,
+  "heterogeneity_q": 8.2054,
+  "heterogeneity_p": 0.016528,
+  "expected_signs": {
+    "lag_policy_rate": 1,
+    "inflation": 1
+  },
+  "title": "Policy-rate inertia and inflation smoothing (AE vs EM)",
+  "dataset": "bis_policy_rates",
+  "rolling": [
+    {
+      "start": 2001,
+      "end": 2010,
+      "mid": 2005.5,
+      "n_obs": 356,
+      "coef": 0.64647,
+      "se": 0.03344,
+      "r2": 0.8671
+    },
+    {
+      "start": 2002,
+      "end": 2011,
+      "mid": 2006.5,
+      "n_obs": 364,
+      "coef": 0.64312,
+      "se": 0.0335,
+      "r2": 0.8648
+    },
+    {
+      "start": 2003,
+      "end": 2012,
+      "mid": 2007.5,
+      "n_obs": 371,
+      "coef": 0.64108,
+      "se": 0.03498,
+      "r2": 0.8752
+    },
+    {
+      "start": 2004,
+      "end": 2013,
+      "mid": 2008.5,
+      "n_obs": 376,
+      "coef": 0.65976,
+      "se": 0.04252,
+      "r2": 0.8556
+    },
+    {
+      "start": 2005,
+      "end": 2014,
+      "mid": 2009.5,
+      "n_obs": 377,
+      "coef": 0.68759,
+      "se": 0.04239,
+      "r2": 0.8426
+    },
+    {
+      "start": 2006,
+      "end": 2015,
+      "mid": 2010.5,
+      "n_obs": 378,
+      "coef": 0.71479,
+      "se": 0.03299,
+      "r2": 0.8694
+    },
+    {
+      "start": 2007,
+      "end": 2016,
+      "mid": 2011.5,
+      "n_obs": 378,
+      "coef": 0.72209,
+      "se": 0.03546,
+      "r2": 0.8773
+    },
+    {
+      "start": 2008,
+      "end": 2017,
+      "mid": 2012.5,
+      "n_obs": 378,
+      "coef": 0.69361,
+      "se": 0.03355,
+      "r2": 0.8846
+    },
+    {
+      "start": 2009,
+      "end": 2018,
+      "mid": 2013.5,
+      "n_obs": 378,
+      "coef": 0.66126,
+      "se": 0.03386,
+      "r2": 0.8801
+    },
+    {
+      "start": 2010,
+      "end": 2019,
+      "mid": 2014.5,
+      "n_obs": 378,
+      "coef": 0.73402,
+      "se": 0.03155,
+      "r2": 0.9191
+    },
+    {
+      "start": 2011,
+      "end": 2020,
+      "mid": 2015.5,
+      "n_obs": 378,
+      "coef": 0.7205,
+      "se": 0.04968,
+      "r2": 0.9022
+    },
+    {
+      "start": 2012,
+      "end": 2021,
+      "mid": 2016.5,
+      "n_obs": 378,
+      "coef": 0.745,
+      "se": 0.05008,
+      "r2": 0.9044
+    },
+    {
+      "start": 2013,
+      "end": 2022,
+      "mid": 2017.5,
+      "n_obs": 377,
+      "coef": 0.74364,
+      "se": 0.05184,
+      "r2": 0.876
+    },
+    {
+      "start": 2014,
+      "end": 2023,
+      "mid": 2018.5,
+      "n_obs": 376,
+      "coef": 0.75645,
+      "se": 0.0543,
+      "r2": 0.8661
+    },
+    {
+      "start": 2015,
+      "end": 2024,
+      "mid": 2019.5,
+      "n_obs": 376,
+      "coef": 0.75225,
+      "se": 0.04904,
+      "r2": 0.8612
+    },
+    {
+      "start": 2016,
+      "end": 2025,
+      "mid": 2020.5,
+      "n_obs": 375,
+      "coef": 0.7591,
+      "se": 0.04565,
+      "r2": 0.8601
+    }
+  ]
+}

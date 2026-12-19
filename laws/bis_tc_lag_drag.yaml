@@ -1,0 +1,17 @@
+id: bis_tc_lag_drag
+title: Lagged credit buildup and GDP growth across eras (BIS)
+dataset: bis_total_credit
+target: wb_gdp_growth
+predictors:
+- lag_d_credit_yoy
+env_col: era
+time_col: time_index
+expected_signs:
+  lag_d_credit_yoy: -1
+filters:
+  quarter: 4
+  wb_gdp_growth_min: -15
+  wb_gdp_growth_max: 15
+  lag_d_credit_yoy_min: -40
+  lag_d_credit_yoy_max: 50
+notes: 1-year lagged private credit boom drag.

@@ -1,0 +1,332 @@
+{
+  "name": "india_monsoon_inflation",
+  "target": "deflator_inflation",
+  "predictors": [
+    "monsoon_rain_anom_pct",
+    "temp_anom_c"
+  ],
+  "env_col": "zone",
+  "n_obs": 390,
+  "n_envs": 4,
+  "verdict": "spurious",
+  "autonomy_score": 0.3423,
+  "score_components": {
+    "transfer": 0.0,
+    "sign_stability": 0.75,
+    "slope_constancy": 0.0233,
+    "time_stability": 0.0012,
+    "icp_support": 1.0
+  },
+  "pooled": {
+    "names": [
+      "intercept",
+      "monsoon_rain_anom_pct",
+      "temp_anom_c"
+    ],
+    "coef": [
+      4.5903107871980495,
+      0.000534468938017266,
+      -1.304385222030137
+    ],
+    "se": [
+      0.14095646708426907,
+      0.005301668886434841,
+      0.3215884286554228
+    ],
+    "tstat": [
+      32.56545004390462,
+      0.10081145191560141,
+      -4.05607013748547
+    ],
+    "pvalue": [
+      6.55893640967909e-113,
+      0.9197523420130966,
+      6.037372786564652e-05
+    ],
+    "cov_type": "hc1",
+    "n_obs": 390,
+    "df_resid": 387,
+    "r2": 0.03762867996897867,
+    "adj_r2": 0.03265518477501983,
+    "rss": 2892.789082923771,
+    "rmse": 2.7234918587968546
+  },
+  "fixed_effects": {
+    "names": [
+      "monsoon_rain_anom_pct",
+      "temp_anom_c"
+    ],
+    "coef": [
+      0.00024110801779181468,
+      -1.30579900155651
+    ],
+    "se": [
+      0.005283915947431031,
+      0.3148870961985615
+    ],
+    "tstat": [
+      0.045630555101664354,
+      -4.14688000023062
+    ],
+    "pvalue": [
+      0.9636281905727303,
+      4.142763355273802e-05
+    ],
+    "cov_type": "hc1",
+    "n_obs": 390,
+    "df_resid": 388,
+    "r2": 0.03766585649458665,
+    "adj_r2": 0.03766585649458665,
+    "rss": 2876.6764849961464,
+    "rmse": 2.715896454445966
+  },
+  "icp": {
+    "predictors": [
+      "monsoon_rain_anom_pct",
+      "temp_anom_c"
+    ],
+    "estimate": [
+      "temp_anom_c"
+    ],
+    "accepted_sets": [
+      [
+        "temp_anom_c"
+      ],
+      [
+        "monsoon_rain_anom_pct",
+        "temp_anom_c"
+      ]
+    ],
+    "predictor_pvalues": {
+      "monsoon_rain_anom_pct": 0.2475253216150211,
+      "temp_anom_c": 0.04103073490027634
+    },
+    "set_pvalues": {
+      "<empty>": 0.04103073490027634,
+      "monsoon_rain_anom_pct": 0.03168198784771993,
+      "temp_anom_c": 0.2475253216150211,
+      "monsoon_rain_anom_pct,temp_anom_c": 0.24129773054153003
+    },
+    "n_environments": 4,
+    "alpha": 0.05,
+    "status": "identified"
+  },
+  "anchor_curve": [
+    {
+      "gamma": 0.0,
+      "coef": {
+        "monsoon_rain_anom_pct": 0.00024,
+        "temp_anom_c": -1.3058
+      },
+      "rmse_in": 2.7235,
+      "worst_env_rmse": 2.98565
+    },
+    {
+      "gamma": 0.5,
+      "coef": {
+        "monsoon_rain_anom_pct": 0.00039,
+        "temp_anom_c": -1.30509
+      },
+      "rmse_in": 2.72349,
+      "worst_env_rmse": 2.98567
+    },
+    {
+      "gamma": 1.0,
+      "coef": {
+        "monsoon_rain_anom_pct": 0.00053,
+        "temp_anom_c": -1.30439
+      },
+      "rmse_in": 2.72349,
+      "worst_env_rmse": 2.98569
+    },
+    {
+      "gamma": 2.0,
+      "coef": {
+        "monsoon_rain_anom_pct": 0.00083,
+        "temp_anom_c": -1.30297
+      },
+      "rmse_in": 2.7235,
+      "worst_env_rmse": 2.98574
+    },
+    {
+      "gamma": 5.0,
+      "coef": {
+        "monsoon_rain_anom_pct": 0.0017,
+        "temp_anom_c": -1.29875
+      },
+      "rmse_in": 2.72362,
+      "worst_env_rmse": 2.98596
+    },
+    {
+      "gamma": 10.0,
+      "coef": {
+        "monsoon_rain_anom_pct": 0.00314,
+        "temp_anom_c": -1.29177
+      },
+      "rmse_in": 2.72412,
+      "worst_env_rmse": 2.98659
+    },
+    {
+      "gamma": 25.0,
+      "coef": {
+        "monsoon_rain_anom_pct": 0.00734,
+        "temp_anom_c": -1.27117
+      },
+      "rmse_in": 2.72775,
+      "worst_env_rmse": 2.99027
+    },
+    {
+      "gamma": 100.0,
+      "coef": {
+        "monsoon_rain_anom_pct": 0.026,
+        "temp_anom_c": -1.17519
+      },
+      "rmse_in": 2.78256,
+      "worst_env_rmse": 3.03917
+    }
+  ],
+  "sign_flip_gamma": null,
+  "break_test": {
+    "test": "sup_wald",
+    "stat": 47.36391822536301,
+    "pvalue": 0.00024993751562109475,
+    "break_index": 60,
+    "break_value": "2014",
+    "critical_5pct": 13.773675247871262,
+    "n_obs": 390,
+    "n_params": 3
+  },
+  "env_table": [
+    {
+      "env": "East_NE",
+      "n_obs": 143,
+      "r2": 0.0722,
+      "rmse": 2.9642,
+      "loeo_r2": 0.0439,
+      "sign_match": 1.0,
+      "coef_monsoon_rain_anom_pct": -0.00188,
+      "se_monsoon_rain_anom_pct": 0.00837,
+      "coef_temp_anom_c": -2.26011,
+      "se_temp_anom_c": 0.62032
+    },
+    {
+      "env": "South",
+      "n_obs": 78,
+      "r2": 0.1202,
+      "rmse": 2.7633,
+      "loeo_r2": 0.0538,
+      "sign_match": 1.0,
+      "coef_monsoon_rain_anom_pct": -0.00904,
+      "se_monsoon_rain_anom_pct": 0.01355,
+      "coef_temp_anom_c": -3.23067,
+      "se_temp_anom_c": 0.84748
+    },
+    {
+      "env": "North",
+      "n_obs": 104,
+      "r2": 0.0214,
+      "rmse": 2.2697,
+      "loeo_r2": -0.2337,
+      "sign_match": 0.0,
+      "coef_monsoon_rain_anom_pct": 0.01361,
+      "se_monsoon_rain_anom_pct": 0.00938,
+      "coef_temp_anom_c": -0.10886,
+      "se_temp_anom_c": 0.41978
+    },
+    {
+      "env": "West_Central",
+      "n_obs": 65,
+      "r2": 0.032,
+      "rmse": 2.4729,
+      "loeo_r2": 0.0134,
+      "sign_match": 1.0,
+      "coef_monsoon_rain_anom_pct": -0.01306,
+      "se_monsoon_rain_anom_pct": 0.01506,
+      "coef_temp_anom_c": -1.19913,
+      "se_temp_anom_c": 0.88185
+    }
+  ],
+  "loeo_r2_mean": -0.0307,
+  "loeo_r2_min": -0.2337,
+  "heterogeneity_q": 18.7246,
+  "heterogeneity_p": 0.004655,
+  "expected_signs": {
+    "monsoon_rain_anom_pct": -1
+  },
+  "title": "India state monsoon/temperature anomalies and GSDP deflator inflation",
+  "dataset": "india_states",
+  "rolling": [
+    {
+      "start": 2012,
+      "end": 2017,
+      "mid": 2014.5,
+      "n_obs": 180,
+      "coef": -0.00588,
+      "se": 0.00847,
+      "r2": 0.1141
+    },
+    {
+      "start": 2013,
+      "end": 2018,
+      "mid": 2015.5,
+      "n_obs": 180,
+      "coef": 0.00904,
+      "se": 0.00896,
+      "r2": 0.0536
+    },
+    {
+      "start": 2014,
+      "end": 2019,
+      "mid": 2016.5,
+      "n_obs": 180,
+      "coef": 0.00969,
+      "se": 0.00828,
+      "r2": 0.0082
+    },
+    {
+      "start": 2015,
+      "end": 2020,
+      "mid": 2017.5,
+      "n_obs": 180,
+      "coef": 0.01384,
+      "se": 0.00807,
+      "r2": 0.0121
+    },
+    {
+      "start": 2016,
+      "end": 2021,
+      "mid": 2018.5,
+      "n_obs": 180,
+      "coef": 0.01187,
+      "se": 0.00927,
+      "r2": 0.0171
+    },
+    {
+      "start": 2017,
+      "end": 2022,
+      "mid": 2019.5,
+      "n_obs": 180,
+      "coef": 0.00578,
+      "se": 0.00792,
+      "r2": 0.0024
+    },
+    {
+      "start": 2018,
+      "end": 2023,
+      "mid": 2020.5,
+      "n_obs": 180,
+      "coef": 0.01316,
+      "se": 0.00825,
+      "r2": 0.0128
+    },
+    {
+      "start": 2019,
+      "end": 2024,
+      "mid": 2021.5,
+      "n_obs": 180,
+      "coef": 0.00461,
+      "se": 0.00703,
+      "r2": 0.0117
+    }
+  ]
+}

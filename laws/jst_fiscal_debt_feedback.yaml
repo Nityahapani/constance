@@ -1,0 +1,18 @@
+id: jst_fiscal_debt_feedback
+title: Fiscal reaction function (primary balance vs lagged debt, JST)
+dataset: jst_macrohistory
+target: fiscal_balance_gdp
+predictors:
+- lag_debtgdp
+- gdp_growth
+env_col: era
+time_col: year
+expected_signs:
+  lag_debtgdp: 1
+filters:
+  fiscal_balance_gdp_min: -30
+  fiscal_balance_gdp_max: 20
+  lag_debtgdp_max: 250
+  gdp_growth_min: -20
+  gdp_growth_max: 20
+notes: Bohn (1998) fiscal sustainability reaction function across 150 years.

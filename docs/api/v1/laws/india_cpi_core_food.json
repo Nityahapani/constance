@@ -1,0 +1,281 @@
+{
+  "name": "india_cpi_core_food",
+  "target": "cpi_misc_infl",
+  "predictors": [
+    "cpi_food_infl",
+    "cpi_fuel_infl"
+  ],
+  "env_col": "regime",
+  "n_obs": 142,
+  "n_envs": 3,
+  "verdict": "spurious",
+  "autonomy_score": 0.1251,
+  "score_components": {
+    "transfer": 0.0,
+    "sign_stability": 0.5,
+    "slope_constancy": 0.0,
+    "time_stability": 0.0012,
+    "icp_support": 0.0
+  },
+  "pooled": {
+    "names": [
+      "intercept",
+      "cpi_food_infl",
+      "cpi_fuel_infl"
+    ],
+    "coef": [
+      4.337709076619335,
+      0.013101967985983294,
+      0.14469037931897547
+    ],
+    "se": [
+      0.1706481776765896,
+      0.024728805820456213,
+      0.014852401153690306
+    ],
+    "tstat": [
+      25.41901786282248,
+      0.5298261501631049,
+      9.74188468394721
+    ],
+    "pvalue": [
+      4.0975810222429633e-54,
+      0.5970777412534886,
+      2.053512777555073e-17
+    ],
+    "cov_type": "hc1",
+    "n_obs": 142,
+    "df_resid": 139,
+    "r2": 0.2376461061471019,
+    "adj_r2": 0.22667698537224001,
+    "rss": 156.96707975972706,
+    "rmse": 1.051380982393596
+  },
+  "fixed_effects": {
+    "names": [
+      "cpi_food_infl",
+      "cpi_fuel_infl"
+    ],
+    "coef": [
+      -0.01121945220495495,
+      0.14105649147009594
+    ],
+    "se": [
+      0.021348637578314088,
+      0.014317774142854544
+    ],
+    "tstat": [
+      -0.5255348105375891,
+      9.851844990898384
+    ],
+    "pvalue": [
+      0.6000428419106475,
+      1.0156289477578191e-17
+    ],
+    "cov_type": "hc1",
+    "n_obs": 142,
+    "df_resid": 140,
+    "r2": 0.28771603853443395,
+    "adj_r2": 0.28771603853443395,
+    "rss": 121.16277279739654,
+    "rmse": 0.9237201758984955
+  },
+  "icp": {
+    "predictors": [
+      "cpi_food_infl",
+      "cpi_fuel_infl"
+    ],
+    "estimate": null,
+    "accepted_sets": [],
+    "predictor_pvalues": {
+      "cpi_food_infl": 1.8148816566476873e-06,
+      "cpi_fuel_infl": 1.8148816566476873e-06
+    },
+    "set_pvalues": {
+      "<empty>": 1.8148816566476873e-06,
+      "cpi_food_infl": 8.29094259013689e-07,
+      "cpi_fuel_infl": 2.1735807808785163e-08,
+      "cpi_food_infl,cpi_fuel_infl": 5.019273824518248e-08
+    },
+    "n_environments": 3,
+    "alpha": 0.05,
+    "status": "rejected"
+  },
+  "anchor_curve": [
+    {
+      "gamma": 0.0,
+      "coef": {
+        "cpi_food_infl": -0.01122,
+        "cpi_fuel_infl": 0.14106
+      },
+      "rmse_in": 1.05526,
+      "worst_env_rmse": 1.4624
+    },
+    {
+      "gamma": 0.5,
+      "coef": {
+        "cpi_food_infl": 0.00183,
+        "cpi_fuel_infl": 0.14315
+      },
+      "rmse_in": 1.05222,
+      "worst_env_rmse": 1.45001
+    },
+    {
+      "gamma": 1.0,
+      "coef": {
+        "cpi_food_infl": 0.0131,
+        "cpi_fuel_infl": 0.14469
+      },
+      "rmse_in": 1.05138,
+      "worst_env_rmse": 1.43988
+    },
+    {
+      "gamma": 2.0,
+      "coef": {
+        "cpi_food_infl": 0.0316,
+        "cpi_fuel_infl": 0.1465
+      },
+      "rmse_in": 1.05364,
+      "worst_env_rmse": 1.42435
+    },
+    {
+      "gamma": 5.0,
+      "coef": {
+        "cpi_food_infl": 0.06787,
+        "cpi_fuel_infl": 0.14595
+      },
+      "rmse_in": 1.07137,
+      "worst_env_rmse": 1.39747
+    },
+    {
+      "gamma": 10.0,
+      "coef": {
+        "cpi_food_infl": 0.10003,
+        "cpi_fuel_infl": 0.13632
+      },
+      "rmse_in": 1.1038,
+      "worst_env_rmse": 1.3762
+    },
+    {
+      "gamma": 25.0,
+      "coef": {
+        "cpi_food_infl": 0.14107,
+        "cpi_fuel_infl": 0.09149
+      },
+      "rmse_in": 1.19332,
+      "worst_env_rmse": 1.34619
+    },
+    {
+      "gamma": 100.0,
+      "coef": {
+        "cpi_food_infl": 0.21089,
+        "cpi_fuel_infl": -0.14539
+      },
+      "rmse_in": 1.84266,
+      "worst_env_rmse": 2.15978
+    }
+  ],
+  "sign_flip_gamma": 100.0,
+  "break_test": {
+    "test": "sup_wald",
+    "stat": 109.94905930066678,
+    "pvalue": 0.00024993751562109475,
+    "break_index": 51,
+    "break_value": "2018.25",
+    "critical_5pct": 13.773675247871262,
+    "n_obs": 142,
+    "n_params": 3
+  },
+  "env_table": [
+    {
+      "env": "pre_it_2013_2015",
+      "n_obs": 24,
+      "r2": 0.5721,
+      "rmse": 0.8539,
+      "loeo_r2": -0.3575,
+      "sign_match": 1.0,
+      "coef_cpi_food_infl": 0.42273,
+      "se_cpi_food_infl": 0.07211,
+      "coef_cpi_fuel_infl": 0.01965,
+      "se_cpi_fuel_infl": 0.1665
+    },
+    {
+      "env": "it_2016_2019",
+      "n_obs": 48,
+      "r2": 0.2617,
+      "rmse": 0.7417,
+      "loeo_r2": -0.5285,
+      "sign_match": 0.0,
+      "coef_cpi_food_infl": -0.13189,
+      "se_cpi_food_infl": 0.04148,
+      "coef_cpi_fuel_infl": -0.00683,
+      "se_cpi_fuel_infl": 0.0374
+    },
+    {
+      "env": "post_2020_2025",
+      "n_obs": 70,
+      "r2": 0.5416,
+      "rmse": 0.7823,
+      "loeo_r2": -0.4919,
+      "sign_match": 0.5,
+      "coef_cpi_food_infl": -0.02047,
+      "se_cpi_food_infl": 0.02324,
+      "coef_cpi_fuel_infl": 0.15674,
+      "se_cpi_fuel_infl": 0.01322
+    }
+  ],
+  "loeo_r2_mean": -0.4593,
+  "loeo_r2_min": -0.5285,
+  "heterogeneity_q": 62.3435,
+  "heterogeneity_p": 0.0,
+  "expected_signs": {
+    "cpi_food_infl": 1,
+    "cpi_fuel_infl": 1
+  },
+  "title": "India food and fuel spillover to miscellaneous (core-proxy) CPI",
+  "dataset": "india_monthly",
+  "counterfactual": {
+    "target": "cpi_misc_infl",
+    "predictors": [
+      "cpi_food_infl",
+      "cpi_fuel_infl"
+    ],
+    "env_col": "regime",
+    "baseline_env": "sample_mean",
+    "shocks": {
+      "cpi_food_infl": 4.0
+    },
+    "gamma": 5.0,
+    "coverage_target": 0.9,
+    "pooled_ols": {
+      "coef": {
+        "cpi_food_infl": 0.0131,
+        "cpi_fuel_infl": 0.14469
+      },
+      "baseline_pred": 5.03859,
+      "shocked_pred": 5.091,
+      "delta": 0.05241,
+      "shocked_interval": [
+        3.05143,
+        7.13057
+      ]
+    },
+    "anchor": {
+      "coef": {
+        "cpi_food_infl": 0.06787,
+        "cpi_fuel_infl": 0.14595
+      },
+      "baseline_pred": 5.03859,
+      "shocked_pred": 5.31006,
+      "delta": 0.27147,
+      "shocked_interval": [
+        3.32528,
+        7.29484
+      ]
+    },
+    "icp": null,
+    "sign_disagreement": false,
+    "relative_delta_gap": 4.1799
+  },
+  "rolling": []
+}

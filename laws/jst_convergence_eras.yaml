@@ -1,0 +1,14 @@
+id: jst_convergence_eras
+title: 150-year conditional beta-convergence (JST)
+dataset: jst_macrohistory
+target: gdp_growth
+predictors:
+- lag_log_rgdp
+env_col: era
+time_col: year
+expected_signs:
+  lag_log_rgdp: -1
+filters:
+  gdp_growth_min: -20
+  gdp_growth_max: 20
+notes: Long-run convergence among 18 advanced economies since 1870.

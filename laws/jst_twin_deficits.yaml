@@ -1,0 +1,16 @@
+id: jst_twin_deficits
+title: 150-year Twin Deficits (current account vs fiscal balance)
+dataset: jst_macrohistory
+target: ca_gdp
+predictors:
+- fiscal_balance_gdp
+env_col: era
+time_col: year
+expected_signs:
+  fiscal_balance_gdp: 1
+filters:
+  ca_gdp_min: -25
+  ca_gdp_max: 25
+  fiscal_balance_gdp_min: -30
+  fiscal_balance_gdp_max: 20
+notes: Ricardian equivalence vs Twin Deficits hypothesis across 150 years.

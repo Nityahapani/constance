@@ -1,0 +1,218 @@
+{
+  "name": "rtdsm_cons_gdp_final",
+  "target": "cons_qoq_final",
+  "predictors": [
+    "gdp_qoq_final"
+  ],
+  "env_col": "period",
+  "n_obs": 243,
+  "n_envs": 4,
+  "verdict": "conditional",
+  "autonomy_score": 0.4164,
+  "score_components": {
+    "transfer": 0.5542,
+    "sign_stability": 1.0,
+    "slope_constancy": 0.0,
+    "time_stability": 0.0012,
+    "icp_support": 0.0
+  },
+  "pooled": {
+    "names": [
+      "intercept",
+      "gdp_qoq_final"
+    ],
+    "coef": [
+      0.75205421623827,
+      0.820888279547179
+    ],
+    "se": [
+      0.33141174173783244,
+      0.10796993710684666
+    ],
+    "tstat": [
+      2.26924433121984,
+      7.602933756781121
+    ],
+    "pvalue": [
+      0.024138059111005517,
+      6.440525001710371e-13
+    ],
+    "cov_type": "hc1",
+    "n_obs": 243,
+    "df_resid": 241,
+    "r2": 0.681741862268676,
+    "adj_r2": 0.6804212890830688,
+    "rss": 1367.9584226676943,
+    "rmse": 2.372647999492694
+  },
+  "fixed_effects": {
+    "names": [
+      "gdp_qoq_final"
+    ],
+    "coef": [
+      0.8154666630728367
+    ],
+    "se": [
+      0.11090419460722342
+    ],
+    "tstat": [
+      7.35289288165232
+    ],
+    "pvalue": [
+      2.985404521295716e-12
+    ],
+    "cov_type": "hc1",
+    "n_obs": 243,
+    "df_resid": 242,
+    "r2": 0.6770051939602798,
+    "adj_r2": 0.6770051939602798,
+    "rss": 1357.9160138033496,
+    "rmse": 2.3639229564532567
+  },
+  "icp": {
+    "predictors": [
+      "gdp_qoq_final"
+    ],
+    "estimate": null,
+    "accepted_sets": [],
+    "predictor_pvalues": {
+      "gdp_qoq_final": 1.9781148222034607e-36
+    },
+    "set_pvalues": {
+      "<empty>": 1.9781148222034607e-36,
+      "gdp_qoq_final": 3.770282895946253e-05
+    },
+    "n_environments": 4,
+    "alpha": 0.05,
+    "status": "rejected"
+  },
+  "anchor_curve": [
+    {
+      "gamma": 0.0,
+      "coef": {
+        "gdp_qoq_final": 0.81547
+      },
+      "rmse_in": 2.37276,
+      "worst_env_rmse": 3.5054
+    },
+    {
+      "gamma": 0.5,
+      "coef": {
+        "gdp_qoq_final": 0.8182
+      },
+      "rmse_in": 2.37268,
+      "worst_env_rmse": 3.48595
+    },
+    {
+      "gamma": 1.0,
+      "coef": {
+        "gdp_qoq_final": 0.82089
+      },
+      "rmse_in": 2.37265,
+      "worst_env_rmse": 3.46686
+    },
+    {
+      "gamma": 2.0,
+      "coef": {
+        "gdp_qoq_final": 0.82614
+      },
+      "rmse_in": 2.37275,
+      "worst_env_rmse": 3.42975
+    },
+    {
+      "gamma": 5.0,
+      "coef": {
+        "gdp_qoq_final": 0.84097
+      },
+      "rmse_in": 2.37417,
+      "worst_env_rmse": 3.32632
+    },
+    {
+      "gamma": 10.0,
+      "coef": {
+        "gdp_qoq_final": 0.86296
+      },
+      "rmse_in": 2.37931,
+      "worst_env_rmse": 3.17679
+    },
+    {
+      "gamma": 25.0,
+      "coef": {
+        "gdp_qoq_final": 0.91385
+      },
+      "rmse_in": 2.40502,
+      "worst_env_rmse": 3.10185
+    },
+    {
+      "gamma": 100.0,
+      "coef": {
+        "gdp_qoq_final": 1.02743
+      },
+      "rmse_in": 2.52841,
+      "worst_env_rmse": 3.42373
+    }
+  ],
+  "sign_flip_gamma": null,
+  "break_test": {
+    "test": "sup_wald",
+    "stat": 100.89443574836307,
+    "pvalue": 0.00024993751562109475,
+    "break_index": 205,
+    "break_value": "2017.25",
+    "critical_5pct": 10.92738430110867,
+    "n_obs": 243,
+    "n_params": 2
+  },
+  "env_table": [
+    {
+      "env": "1966-1984",
+      "n_obs": 76,
+      "r2": 0.4349,
+      "rmse": 2.4931,
+      "loeo_r2": 0.0046,
+      "sign_match": 1.0,
+      "coef_gdp_qoq_final": 0.49567,
+      "se_gdp_qoq_final": 0.08011
+    },
+    {
+      "env": "1985-2007",
+      "n_obs": 92,
+      "r2": 0.2512,
+      "rmse": 1.7301,
+      "loeo_r2": 0.1192,
+      "sign_match": 1.0,
+      "coef_gdp_qoq_final": 0.49708,
+      "se_gdp_qoq_final": 0.10796
+    },
+    {
+      "env": "2008-2019",
+      "n_obs": 48,
+      "r2": 0.5559,
+      "rmse": 1.1808,
+      "loeo_r2": 0.3048,
+      "sign_match": 1.0,
+      "coef_gdp_qoq_final": 0.53329,
+      "se_gdp_qoq_final": 0.06794
+    },
+    {
+      "env": "2020-2026",
+      "n_obs": 27,
+      "r2": 0.9591,
+      "rmse": 2.078,
+      "loeo_r2": 0.6798,
+      "sign_match": 1.0,
+      "coef_gdp_qoq_final": 1.13225,
+      "se_gdp_qoq_final": 0.03019
+    }
+  ],
+  "loeo_r2_mean": 0.2771,
+  "loeo_r2_min": 0.0046,
+  "heterogeneity_q": 123.8245,
+  "heterogeneity_p": 0.0,
+  "expected_signs": {
+    "gdp_qoq_final": 1
+  },
+  "title": "US consumption-GDP elasticity (2026Q4 final vintage)",
+  "dataset": "rtdsm_vintages",
+  "rolling": []
+}

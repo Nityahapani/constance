@@ -1,0 +1,379 @@
+{
+  "name": "bis_policy_real_rate_growth",
+  "target": "gdp_growth",
+  "predictors": [
+    "real_policy_rate",
+    "inflation"
+  ],
+  "env_col": "econ_group",
+  "n_obs": 954,
+  "n_envs": 2,
+  "verdict": "spurious",
+  "autonomy_score": 0.0487,
+  "score_components": {
+    "transfer": 0.0,
+    "sign_stability": 0.0,
+    "slope_constancy": 0.2427,
+    "time_stability": 0.0012,
+    "icp_support": 0.0
+  },
+  "pooled": {
+    "names": [
+      "intercept",
+      "real_policy_rate",
+      "inflation"
+    ],
+    "coef": [
+      2.634200774393186,
+      0.10504042073389623,
+      0.12604217011888255
+    ],
+    "se": [
+      0.1641044752485231,
+      0.03467166023479562,
+      0.033592805396206606
+    ],
+    "tstat": [
+      16.051974026935582,
+      3.0295757406067407,
+      3.7520584730061155
+    ],
+    "pvalue": [
+      1.717528793182376e-51,
+      0.002515172067207061,
+      0.00018600574966084153
+    ],
+    "cov_type": "hc1",
+    "n_obs": 954,
+    "df_resid": 951,
+    "r2": 0.0225233639078255,
+    "adj_r2": 0.02046768223360429,
+    "rss": 9885.456142065239,
+    "rmse": 3.2190236650982413
+  },
+  "fixed_effects": {
+    "names": [
+      "real_policy_rate",
+      "inflation"
+    ],
+    "coef": [
+      0.06306158723154702,
+      0.06440352450555085
+    ],
+    "se": [
+      0.03722482092536048,
+      0.03729747674664502
+    ],
+    "tstat": [
+      1.6940736224894637,
+      1.7267528563133718
+    ],
+    "pvalue": [
+      0.09057838257643544,
+      0.08453645289448526
+    ],
+    "cov_type": "hc1",
+    "n_obs": 954,
+    "df_resid": 952,
+    "r2": 0.005871454249517183,
+    "adj_r2": 0.005871454249517183,
+    "rss": 9624.496479268963,
+    "rmse": 3.176251050056707
+  },
+  "icp": {
+    "predictors": [
+      "real_policy_rate",
+      "inflation"
+    ],
+    "estimate": null,
+    "accepted_sets": [],
+    "predictor_pvalues": {
+      "real_policy_rate": 6.015214315495389e-11,
+      "inflation": 2.1454964218887726e-11
+    },
+    "set_pvalues": {
+      "<empty>": 1.3182022365649105e-11,
+      "real_policy_rate": 2.1454964218887726e-11,
+      "inflation": 6.015214315495389e-11,
+      "real_policy_rate,inflation": 7.422719271274163e-12
+    },
+    "n_environments": 2,
+    "alpha": 0.05,
+    "status": "rejected"
+  },
+  "anchor_curve": [
+    {
+      "gamma": 0.0,
+      "coef": {
+        "real_policy_rate": 0.06306,
+        "inflation": 0.0644
+      },
+      "rmse_in": 3.22695,
+      "worst_env_rmse": 3.54374
+    },
+    {
+      "gamma": 0.5,
+      "coef": {
+        "real_policy_rate": 0.08584,
+        "inflation": 0.09785
+      },
+      "rmse_in": 3.22068,
+      "worst_env_rmse": 3.54524
+    },
+    {
+      "gamma": 1.0,
+      "coef": {
+        "real_policy_rate": 0.10504,
+        "inflation": 0.12604
+      },
+      "rmse_in": 3.21902,
+      "worst_env_rmse": 3.55059
+    },
+    {
+      "gamma": 2.0,
+      "coef": {
+        "real_policy_rate": 0.13561,
+        "inflation": 0.17092
+      },
+      "rmse_in": 3.22323,
+      "worst_env_rmse": 3.56676
+    },
+    {
+      "gamma": 5.0,
+      "coef": {
+        "real_policy_rate": 0.19188,
+        "inflation": 0.25355
+      },
+      "rmse_in": 3.2528,
+      "worst_env_rmse": 3.6207
+    },
+    {
+      "gamma": 10.0,
+      "coef": {
+        "real_policy_rate": 0.23681,
+        "inflation": 0.31952
+      },
+      "rmse_in": 3.29627,
+      "worst_env_rmse": 3.68545
+    },
+    {
+      "gamma": 25.0,
+      "coef": {
+        "real_policy_rate": 0.28279,
+        "inflation": 0.38704
+      },
+      "rmse_in": 3.35825,
+      "worst_env_rmse": 3.77054
+    },
+    {
+      "gamma": 100.0,
+      "coef": {
+        "real_policy_rate": 0.3163,
+        "inflation": 0.43624
+      },
+      "rmse_in": 3.41404,
+      "worst_env_rmse": 3.84385
+    }
+  ],
+  "sign_flip_gamma": null,
+  "break_test": {
+    "test": "sup_wald",
+    "stat": 64.18294311617218,
+    "pvalue": 0.00024993751562109475,
+    "break_index": 277,
+    "break_value": "2008",
+    "critical_5pct": 13.773675247871262,
+    "n_obs": 954,
+    "n_params": 3
+  },
+  "env_table": [
+    {
+      "env": "AE",
+      "n_obs": 357,
+      "r2": 0.0378,
+      "rmse": 2.4847,
+      "loeo_r2": -0.2349,
+      "sign_match": 0.0,
+      "coef_real_policy_rate": 0.20333,
+      "se_real_policy_rate": 0.06589,
+      "coef_inflation": 0.16586,
+      "se_inflation": 0.12249
+    },
+    {
+      "env": "EM",
+      "n_obs": 597,
+      "r2": 0.0027,
+      "rmse": 3.5137,
+      "loeo_r2": -0.0835,
+      "sign_match": 0.0,
+      "coef_real_policy_rate": 0.02179,
+      "se_real_policy_rate": 0.04422,
+      "coef_inflation": 0.04947,
+      "se_inflation": 0.03968
+    }
+  ],
+  "loeo_r2_mean": -0.1592,
+  "loeo_r2_min": -0.2349,
+  "heterogeneity_q": 6.0506,
+  "heterogeneity_p": 0.048543,
+  "expected_signs": {
+    "real_policy_rate": -1
+  },
+  "title": "Real policy rate and GDP growth (AE vs EM)",
+  "dataset": "bis_policy_rates",
+  "rolling": [
+    {
+      "start": 2000,
+      "end": 2009,
+      "mid": 2004.5,
+      "n_obs": 353,
+      "coef": 0.15734,
+      "se": 0.05676,
+      "r2": 0.0346
+    },
+    {
+      "start": 2001,
+      "end": 2010,
+      "mid": 2005.5,
+      "n_obs": 361,
+      "coef": 0.09752,
+      "se": 0.0582,
+      "r2": 0.0199
+    },
+    {
+      "start": 2002,
+      "end": 2011,
+      "mid": 2006.5,
+      "n_obs": 368,
+      "coef": 0.12876,
+      "se": 0.05676,
+      "r2": 0.0259
+    },
+    {
+      "start": 2003,
+      "end": 2012,
+      "mid": 2007.5,
+      "n_obs": 374,
+      "coef": 0.17237,
+      "se": 0.06033,
+      "r2": 0.0325
+    },
+    {
+      "start": 2004,
+      "end": 2013,
+      "mid": 2008.5,
+      "n_obs": 377,
+      "coef": 0.21469,
+      "se": 0.06267,
+      "r2": 0.0485
+    },
+    {
+      "start": 2005,
+      "end": 2014,
+      "mid": 2009.5,
+      "n_obs": 378,
+      "coef": 0.15157,
+      "se": 0.07022,
+      "r2": 0.0301
+    },
+    {
+      "start": 2006,
+      "end": 2015,
+      "mid": 2010.5,
+      "n_obs": 378,
+      "coef": 0.13796,
+      "se": 0.08067,
+      "r2": 0.0175
+    },
+    {
+      "start": 2007,
+      "end": 2016,
+      "mid": 2011.5,
+      "n_obs": 378,
+      "coef": 0.06733,
+      "se": 0.0871,
+      "r2": 0.0058
+    },
+    {
+      "start": 2008,
+      "end": 2017,
+      "mid": 2012.5,
+      "n_obs": 378,
+      "coef": -0.10253,
+      "se": 0.08736,
+      "r2": 0.006
+    },
+    {
+      "start": 2009,
+      "end": 2018,
+      "mid": 2013.5,
+      "n_obs": 378,
+      "coef": -0.10988,
+      "se": 0.0927,
+      "r2": 0.0054
+    },
+    {
+      "start": 2010,
+      "end": 2019,
+      "mid": 2014.5,
+      "n_obs": 378,
+      "coef": -0.03011,
+      "se": 0.0825,
+      "r2": 0.0027
+    },
+    {
+      "start": 2011,
+      "end": 2020,
+      "mid": 2015.5,
+      "n_obs": 378,
+      "coef": 0.15888,
+      "se": 0.10138,
+      "r2": 0.0186
+    },
+    {
+      "start": 2012,
+      "end": 2021,
+      "mid": 2016.5,
+      "n_obs": 378,
+      "coef": -0.05294,
+      "se": 0.09645,
+      "r2": 0.018
+    },
+    {
+      "start": 2013,
+      "end": 2022,
+      "mid": 2017.5,
+      "n_obs": 377,
+      "coef": -0.05328,
+      "se": 0.07663,
+      "r2": 0.0218
+    },
+    {
+      "start": 2014,
+      "end": 2023,
+      "mid": 2018.5,
+      "n_obs": 376,
+      "coef": -0.04922,
+      "se": 0.06821,
+      "r2": 0.01
+    },
+    {
+      "start": 2015,
+      "end": 2024,
+      "mid": 2019.5,
+      "n_obs": 376,
+      "coef": -0.04622,
+      "se": 0.06054,
+      "r2": 0.0101
+    },
+    {
+      "start": 2016,
+      "end": 2025,
+      "mid": 2020.5,
+      "n_obs": 375,
+      "coef": -0.04722,
+      "se": 0.05328,
+      "r2": 0.0148
+    }
+  ]
+}

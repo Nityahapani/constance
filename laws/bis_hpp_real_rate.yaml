@@ -1,0 +1,18 @@
+id: bis_hpp_real_rate
+title: Real interest rates and house price growth (BIS)
+dataset: bis_property_prices
+target: real_hpp_yoy
+predictors:
+- wb_real_rate
+- wb_gdp_growth
+env_col: econ_group
+time_col: time_index
+expected_signs:
+  wb_real_rate: -1
+filters:
+  quarter: 4
+  real_hpp_yoy_min: -40
+  real_hpp_yoy_max: 50
+  wb_real_rate_min: -20
+  wb_real_rate_max: 25
+notes: Discount-rate channel on real residential property prices.

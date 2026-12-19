@@ -1,0 +1,18 @@
+id: bis_tc_real_rate
+title: Real interest rates driving credit expansion (BIS)
+dataset: bis_total_credit
+target: d_total_credit_yoy
+predictors:
+- wb_real_rate
+- wb_gdp_growth
+env_col: econ_group
+time_col: time_index
+expected_signs:
+  wb_real_rate: -1
+filters:
+  quarter: 4
+  d_total_credit_yoy_min: -40
+  d_total_credit_yoy_max: 50
+  wb_real_rate_min: -20
+  wb_real_rate_max: 25
+notes: Monetary risk-taking channel in BIS total credit.

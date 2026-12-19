@@ -1,0 +1,278 @@
+{
+  "name": "india_fuel_food_cpi",
+  "target": "cpi_fuel_infl",
+  "predictors": [
+    "cpi_food_infl",
+    "iip_general_growth"
+  ],
+  "env_col": "regime",
+  "n_obs": 141,
+  "n_envs": 3,
+  "verdict": "spurious",
+  "autonomy_score": 0.1668,
+  "score_components": {
+    "transfer": 0.0,
+    "sign_stability": 0.6667,
+    "slope_constancy": 0.0,
+    "time_stability": 0.0012,
+    "icp_support": 0.0
+  },
+  "pooled": {
+    "names": [
+      "intercept",
+      "cpi_food_infl",
+      "iip_general_growth"
+    ],
+    "coef": [
+      4.554420227310427,
+      -0.17794319165656472,
+      0.17721633299516107
+    ],
+    "se": [
+      0.5258395501497518,
+      0.07866724601438657,
+      0.06870236080423614
+    ],
+    "tstat": [
+      8.661235591756823,
+      -2.2619730659444044,
+      2.5794795247303064
+    ],
+    "pvalue": [
+      1.1050465576372384e-14,
+      0.025261968284958528,
+      0.010940993066169916
+    ],
+    "cov_type": "hc1",
+    "n_obs": 141,
+    "df_resid": 138,
+    "r2": 0.08106140289725672,
+    "adj_r2": 0.06774345221460831,
+    "rss": 2185.6085177072123,
+    "rmse": 3.9371016787897624
+  },
+  "fixed_effects": {
+    "names": [
+      "cpi_food_infl",
+      "iip_general_growth"
+    ],
+    "coef": [
+      -0.2269010087376121,
+      0.17492503618628222
+    ],
+    "se": [
+      0.08806081750870146,
+      0.06760690942051789
+    ],
+    "tstat": [
+      -2.5766398173079823,
+      2.587384006836357
+    ],
+    "pvalue": [
+      0.011019314548776611,
+      0.010697102244725544
+    ],
+    "cov_type": "hc1",
+    "n_obs": 141,
+    "df_resid": 139,
+    "r2": 0.09296160415477417,
+    "adj_r2": 0.09296160415477417,
+    "rss": 2146.378518266859,
+    "rmse": 3.901607704875476
+  },
+  "icp": {
+    "predictors": [
+      "cpi_food_infl",
+      "iip_general_growth"
+    ],
+    "estimate": null,
+    "accepted_sets": [],
+    "predictor_pvalues": {
+      "cpi_food_infl": 5.836442863209564e-11,
+      "iip_general_growth": 1.3433323890982762e-09
+    },
+    "set_pvalues": {
+      "<empty>": 5.836442863209564e-11,
+      "cpi_food_infl": 1.3433323890982762e-09,
+      "iip_general_growth": 3.755810106989499e-11,
+      "cpi_food_infl,iip_general_growth": 1.7360519380136506e-11
+    },
+    "n_environments": 3,
+    "alpha": 0.05,
+    "status": "rejected"
+  },
+  "anchor_curve": [
+    {
+      "gamma": 0.0,
+      "coef": {
+        "cpi_food_infl": -0.2269,
+        "iip_general_growth": 0.17493
+      },
+      "rmse_in": 3.94145,
+      "worst_env_rmse": 5.18447
+    },
+    {
+      "gamma": 0.5,
+      "coef": {
+        "cpi_food_infl": -0.20073,
+        "iip_general_growth": 0.17621
+      },
+      "rmse_in": 3.93804,
+      "worst_env_rmse": 5.18389
+    },
+    {
+      "gamma": 1.0,
+      "coef": {
+        "cpi_food_infl": -0.17794,
+        "iip_general_growth": 0.17722
+      },
+      "rmse_in": 3.9371,
+      "worst_env_rmse": 5.18509
+    },
+    {
+      "gamma": 2.0,
+      "coef": {
+        "cpi_food_infl": -0.1402,
+        "iip_general_growth": 0.1786
+      },
+      "rmse_in": 3.93969,
+      "worst_env_rmse": 5.1905
+    },
+    {
+      "gamma": 5.0,
+      "coef": {
+        "cpi_food_infl": -0.06549,
+        "iip_general_growth": 0.17963
+      },
+      "rmse_in": 3.95998,
+      "worst_env_rmse": 5.21357
+    },
+    {
+      "gamma": 10.0,
+      "coef": {
+        "cpi_food_infl": -0.00022,
+        "iip_general_growth": 0.17663
+      },
+      "rmse_in": 3.99411,
+      "worst_env_rmse": 5.24643
+    },
+    {
+      "gamma": 25.0,
+      "coef": {
+        "cpi_food_infl": 0.07355,
+        "iip_general_growth": 0.15844
+      },
+      "rmse_in": 4.05256,
+      "worst_env_rmse": 5.29645
+    },
+    {
+      "gamma": 100.0,
+      "coef": {
+        "cpi_food_infl": 0.13983,
+        "iip_general_growth": 0.05795
+      },
+      "rmse_in": 4.17119,
+      "worst_env_rmse": 5.39364
+    }
+  ],
+  "sign_flip_gamma": 25.0,
+  "break_test": {
+    "test": "sup_wald",
+    "stat": 101.71565269658313,
+    "pvalue": 0.00024993751562109475,
+    "break_index": 113,
+    "break_value": "2023.6666666666667",
+    "critical_5pct": 13.773675247871262,
+    "n_obs": 141,
+    "n_params": 3
+  },
+  "env_table": [
+    {
+      "env": "pre_it_2013_2015",
+      "n_obs": 24,
+      "r2": 0.079,
+      "rmse": 0.8905,
+      "loeo_r2": -2.0889,
+      "sign_match": 0.0,
+      "coef_cpi_food_infl": 0.09791,
+      "se_cpi_food_infl": 0.08565,
+      "coef_iip_general_growth": -0.07373,
+      "se_iip_general_growth": 0.07637
+    },
+    {
+      "env": "it_2016_2019",
+      "n_obs": 48,
+      "r2": 0.5551,
+      "rmse": 1.8946,
+      "loeo_r2": 0.1592,
+      "sign_match": 1.0,
+      "coef_cpi_food_infl": -0.35311,
+      "se_cpi_food_infl": 0.09087,
+      "coef_iip_general_growth": 0.59058,
+      "se_iip_general_growth": 0.0842
+    },
+    {
+      "env": "post_2020_2025",
+      "n_obs": 69,
+      "r2": 0.058,
+      "rmse": 5.1707,
+      "loeo_r2": -0.1086,
+      "sign_match": 1.0,
+      "coef_cpi_food_infl": -0.21662,
+      "se_cpi_food_infl": 0.13736,
+      "coef_iip_general_growth": 0.12666,
+      "se_iip_general_growth": 0.07628
+    }
+  ],
+  "loeo_r2_mean": -0.6794,
+  "loeo_r2_min": -2.0889,
+  "heterogeneity_q": 48.7538,
+  "heterogeneity_p": 0.0,
+  "expected_signs": {},
+  "title": "India monthly fuel CPI vs food CPI and industrial growth",
+  "dataset": "india_monthly",
+  "counterfactual": {
+    "target": "cpi_fuel_infl",
+    "predictors": [
+      "cpi_food_infl",
+      "iip_general_growth"
+    ],
+    "env_col": "regime",
+    "baseline_env": "sample_mean",
+    "shocks": {
+      "iip_general_growth": 4.0
+    },
+    "gamma": 5.0,
+    "coverage_target": 0.9,
+    "pooled_ols": {
+      "coef": {
+        "cpi_food_infl": -0.17794,
+        "iip_general_growth": 0.17722
+      },
+      "baseline_pred": 4.38596,
+      "shocked_pred": 5.09482,
+      "delta": 0.70887,
+      "shocked_interval": [
+        -1.55035,
+        11.73999
+      ]
+    },
+    "anchor": {
+      "coef": {
+        "cpi_food_infl": -0.06549,
+        "iip_general_growth": 0.17963
+      },
+      "baseline_pred": 4.38596,
+      "shocked_pred": 5.10449,
+      "delta": 0.71853,
+      "shocked_interval": [
+        -1.41293,
+        11.62191
+      ]
+    },
+    "icp": null,
+    "sign_disagreement": false,
+    "relative_delta_gap": 0.0136
+  },
+  "rolling": []
+}

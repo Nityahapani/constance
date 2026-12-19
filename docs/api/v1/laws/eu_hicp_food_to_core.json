@@ -1,0 +1,422 @@
+{
+  "name": "eu_hicp_food_to_core",
+  "target": "hicp_core",
+  "predictors": [
+    "lag_hicp_food",
+    "lag_hicp_core"
+  ],
+  "env_col": "eu_group",
+  "n_obs": 853,
+  "n_envs": 4,
+  "verdict": "conditional",
+  "autonomy_score": 0.7501,
+  "score_components": {
+    "transfer": 1.0,
+    "sign_stability": 1.0,
+    "slope_constancy": 1.0,
+    "time_stability": 0.0012,
+    "icp_support": 0.0
+  },
+  "pooled": {
+    "names": [
+      "intercept",
+      "lag_hicp_food",
+      "lag_hicp_core"
+    ],
+    "coef": [
+      0.7472858176971536,
+      0.0898152075033407,
+      0.5405050887800938
+    ],
+    "se": [
+      0.10219159969079539,
+      0.04335321743016549,
+      0.07419724243596663
+    ],
+    "tstat": [
+      7.312595359679679,
+      2.07170800294159,
+      7.284705887102989
+    ],
+    "pvalue": [
+      6.054954000678234e-13,
+      0.038593809632829976,
+      7.35876473711549e-13
+    ],
+    "cov_type": "hc1",
+    "n_obs": 853,
+    "df_resid": 850,
+    "r2": 0.6014503952374486,
+    "adj_r2": 0.6005126314615367,
+    "rss": 2478.8349422848187,
+    "rmse": 1.704705212639011
+  },
+  "fixed_effects": {
+    "names": [
+      "lag_hicp_food",
+      "lag_hicp_core"
+    ],
+    "coef": [
+      0.08618026637345909,
+      0.534142230623774
+    ],
+    "se": [
+      0.043314756874412975,
+      0.07403119231330281
+    ],
+    "tstat": [
+      1.9896283066607205,
+      7.215096960255129
+    ],
+    "pvalue": [
+      0.04695157053787486,
+      1.192896920580602e-12
+    ],
+    "cov_type": "hc1",
+    "n_obs": 853,
+    "df_resid": 851,
+    "r2": 0.5836313153855984,
+    "adj_r2": 0.5836313153855984,
+    "rss": 2458.521060214823,
+    "rmse": 1.6977058723043776
+  },
+  "icp": {
+    "predictors": [
+      "lag_hicp_food",
+      "lag_hicp_core"
+    ],
+    "estimate": null,
+    "accepted_sets": [],
+    "predictor_pvalues": {
+      "lag_hicp_food": 1.1032697628928872e-33,
+      "lag_hicp_core": 3.7698426630214143e-31
+    },
+    "set_pvalues": {
+      "<empty>": 3.3648348743261058e-43,
+      "lag_hicp_food": 3.7698426630214143e-31,
+      "lag_hicp_core": 1.1032697628928872e-33,
+      "lag_hicp_food,lag_hicp_core": 3.409534727804389e-32
+    },
+    "n_environments": 4,
+    "alpha": 0.05,
+    "status": "rejected"
+  },
+  "anchor_curve": [
+    {
+      "gamma": 0.0,
+      "coef": {
+        "lag_hicp_food": 0.08618,
+        "lag_hicp_core": 0.53414
+      },
+      "rmse_in": 1.70506,
+      "worst_env_rmse": 2.12444
+    },
+    {
+      "gamma": 0.5,
+      "coef": {
+        "lag_hicp_food": 0.08806,
+        "lag_hicp_core": 0.53739
+      },
+      "rmse_in": 1.70479,
+      "worst_env_rmse": 2.12503
+    },
+    {
+      "gamma": 1.0,
+      "coef": {
+        "lag_hicp_food": 0.08982,
+        "lag_hicp_core": 0.54051
+      },
+      "rmse_in": 1.70471,
+      "worst_env_rmse": 2.12577
+    },
+    {
+      "gamma": 2.0,
+      "coef": {
+        "lag_hicp_food": 0.09302,
+        "lag_hicp_core": 0.54636
+      },
+      "rmse_in": 1.70499,
+      "worst_env_rmse": 2.12756
+    },
+    {
+      "gamma": 5.0,
+      "coef": {
+        "lag_hicp_food": 0.10064,
+        "lag_hicp_core": 0.56151
+      },
+      "rmse_in": 1.70825,
+      "worst_env_rmse": 2.13455
+    },
+    {
+      "gamma": 10.0,
+      "coef": {
+        "lag_hicp_food": 0.10883,
+        "lag_hicp_core": 0.58107
+      },
+      "rmse_in": 1.71696,
+      "worst_env_rmse": 2.14779
+    },
+    {
+      "gamma": 25.0,
+      "coef": {
+        "lag_hicp_food": 0.1184,
+        "lag_hicp_core": 0.61815
+      },
+      "rmse_in": 1.7425,
+      "worst_env_rmse": 2.18125
+    },
+    {
+      "gamma": 100.0,
+      "coef": {
+        "lag_hicp_food": 0.11458,
+        "lag_hicp_core": 0.68422
+      },
+      "rmse_in": 1.79436,
+      "worst_env_rmse": 2.24722
+    }
+  ],
+  "sign_flip_gamma": null,
+  "break_test": {
+    "test": "sup_wald",
+    "stat": 115.61755614488574,
+    "pvalue": 0.00024993751562109475,
+    "break_index": 713,
+    "break_value": "2022",
+    "critical_5pct": 13.773675247871262,
+    "n_obs": 853,
+    "n_params": 3
+  },
+  "env_table": [
+    {
+      "env": "Other",
+      "n_obs": 178,
+      "r2": 0.7255,
+      "rmse": 1.8678,
+      "loeo_r2": 0.7236,
+      "sign_match": 1.0,
+      "coef_lag_hicp_food": 0.08535,
+      "se_lag_hicp_food": 0.06221,
+      "coef_lag_hicp_core": 0.55819,
+      "se_lag_hicp_core": 0.11278
+    },
+    {
+      "env": "EuroCore",
+      "n_obs": 276,
+      "r2": 0.489,
+      "rmse": 0.9693,
+      "loeo_r2": 0.4302,
+      "sign_match": 1.0,
+      "coef_lag_hicp_food": 0.01135,
+      "se_lag_hicp_food": 0.04367,
+      "coef_lag_hicp_core": 0.65827,
+      "se_lag_hicp_core": 0.0823
+    },
+    {
+      "env": "CEE",
+      "n_obs": 279,
+      "r2": 0.5094,
+      "rmse": 2.1138,
+      "loeo_r2": 0.4952,
+      "sign_match": 1.0,
+      "coef_lag_hicp_food": 0.10158,
+      "se_lag_hicp_food": 0.06293,
+      "coef_lag_hicp_core": 0.48889,
+      "se_lag_hicp_core": 0.10218
+    },
+    {
+      "env": "Nordic",
+      "n_obs": 120,
+      "r2": 0.4644,
+      "rmse": 1.6285,
+      "loeo_r2": 0.4593,
+      "sign_match": 1.0,
+      "coef_lag_hicp_food": 0.02817,
+      "se_lag_hicp_food": 0.11128,
+      "coef_lag_hicp_core": 0.63711,
+      "se_lag_hicp_core": 0.21985
+    }
+  ],
+  "loeo_r2_mean": 0.5271,
+  "loeo_r2_min": 0.4302,
+  "heterogeneity_q": 3.6054,
+  "heterogeneity_p": 0.729894,
+  "expected_signs": {
+    "lag_hicp_food": 1,
+    "lag_hicp_core": 1
+  },
+  "title": "EU HICP lagged food spillover into core inflation",
+  "dataset": "eu_hicp",
+  "rolling": [
+    {
+      "start": 1998,
+      "end": 2007,
+      "mid": 2002.5,
+      "n_obs": 226,
+      "coef": 0.12023,
+      "se": 0.08342,
+      "r2": 0.7757
+    },
+    {
+      "start": 1999,
+      "end": 2008,
+      "mid": 2003.5,
+      "n_obs": 251,
+      "coef": 0.14642,
+      "se": 0.07792,
+      "r2": 0.7304
+    },
+    {
+      "start": 2000,
+      "end": 2009,
+      "mid": 2004.5,
+      "n_obs": 275,
+      "coef": 0.02287,
+      "se": 0.05545,
+      "r2": 0.6974
+    },
+    {
+      "start": 2001,
+      "end": 2010,
+      "mid": 2005.5,
+      "n_obs": 297,
+      "coef": 0.05695,
+      "se": 0.05841,
+      "r2": 0.6726
+    },
+    {
+      "start": 2002,
+      "end": 2011,
+      "mid": 2006.5,
+      "n_obs": 318,
+      "coef": 0.06874,
+      "se": 0.05545,
+      "r2": 0.6752
+    },
+    {
+      "start": 2003,
+      "end": 2012,
+      "mid": 2007.5,
+      "n_obs": 327,
+      "coef": 0.07461,
+      "se": 0.05179,
+      "r2": 0.6701
+    },
+    {
+      "start": 2004,
+      "end": 2013,
+      "mid": 2008.5,
+      "n_obs": 330,
+      "coef": 0.04356,
+      "se": 0.05464,
+      "r2": 0.568
+    },
+    {
+      "start": 2005,
+      "end": 2014,
+      "mid": 2009.5,
+      "n_obs": 333,
+      "coef": 0.0553,
+      "se": 0.05737,
+      "r2": 0.5521
+    },
+    {
+      "start": 2006,
+      "end": 2015,
+      "mid": 2010.5,
+      "n_obs": 336,
+      "coef": 0.03929,
+      "se": 0.0593,
+      "r2": 0.5575
+    },
+    {
+      "start": 2007,
+      "end": 2016,
+      "mid": 2011.5,
+      "n_obs": 339,
+      "coef": 0.05896,
+      "se": 0.06042,
+      "r2": 0.5627
+    },
+    {
+      "start": 2008,
+      "end": 2017,
+      "mid": 2012.5,
+      "n_obs": 341,
+      "coef": 0.02897,
+      "se": 0.05958,
+      "r2": 0.5702
+    },
+    {
+      "start": 2009,
+      "end": 2018,
+      "mid": 2013.5,
+      "n_obs": 344,
+      "coef": 0.03171,
+      "se": 0.05293,
+      "r2": 0.5771
+    },
+    {
+      "start": 2010,
+      "end": 2019,
+      "mid": 2014.5,
+      "n_obs": 347,
+      "coef": 0.09215,
+      "se": 0.03452,
+      "r2": 0.6438
+    },
+    {
+      "start": 2011,
+      "end": 2020,
+      "mid": 2015.5,
+      "n_obs": 349,
+      "coef": 0.10744,
+      "se": 0.02968,
+      "r2": 0.7328
+    },
+    {
+      "start": 2012,
+      "end": 2021,
+      "mid": 2016.5,
+      "n_obs": 351,
+      "coef": 0.0939,
+      "se": 0.03049,
+      "r2": 0.7493
+    },
+    {
+      "start": 2013,
+      "end": 2022,
+      "mid": 2017.5,
+      "n_obs": 352,
+      "coef": -0.04542,
+      "se": 0.06015,
+      "r2": 0.5564
+    },
+    {
+      "start": 2014,
+      "end": 2023,
+      "mid": 2018.5,
+      "n_obs": 353,
+      "coef": 0.04822,
+      "se": 0.05233,
+      "r2": 0.6737
+    },
+    {
+      "start": 2015,
+      "end": 2024,
+      "mid": 2019.5,
+      "n_obs": 354,
+      "coef": 0.02491,
+      "se": 0.06085,
+      "r2": 0.5564
+    },
+    {
+      "start": 2016,
+      "end": 2025,
+      "mid": 2020.5,
+      "n_obs": 355,
+      "coef": 0.02714,
+      "se": 0.05011,
+      "r2": 0.5423
+    }
+  ]
+}

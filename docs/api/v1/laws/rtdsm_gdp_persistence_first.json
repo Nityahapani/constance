@@ -1,0 +1,218 @@
+{
+  "name": "rtdsm_gdp_persistence_first",
+  "target": "gdp_qoq_first",
+  "predictors": [
+    "lag_gdp_qoq_first"
+  ],
+  "env_col": "period",
+  "n_obs": 243,
+  "n_envs": 4,
+  "verdict": "fragile",
+  "autonomy_score": 0.26,
+  "score_components": {
+    "transfer": 0.0,
+    "sign_stability": 0.75,
+    "slope_constancy": 0.3618,
+    "time_stability": 0.0012,
+    "icp_support": 0.0
+  },
+  "pooled": {
+    "names": [
+      "intercept",
+      "lag_gdp_qoq_first"
+    ],
+    "coef": [
+      2.3682419151218066,
+      0.03519121600098168
+    ],
+    "se": [
+      0.8837157693115516,
+      0.27980302445818117
+    ],
+    "tstat": [
+      2.679868343830458,
+      0.12577139246127517
+    ],
+    "pvalue": [
+      0.0078730020264119,
+      0.9000177443531773
+    ],
+    "cov_type": "hc1",
+    "n_obs": 243,
+    "df_resid": 241,
+    "r2": 0.0012414614652035416,
+    "adj_r2": -0.002902764835770677,
+    "rss": 4199.413399858038,
+    "rmse": 4.157106761310106
+  },
+  "fixed_effects": {
+    "names": [
+      "lag_gdp_qoq_first"
+    ],
+    "coef": [
+      0.02788017225208054
+    ],
+    "se": [
+      0.2787081922782645
+    ],
+    "tstat": [
+      0.10003355848343615
+    ],
+    "pvalue": [
+      0.9204005031366582
+    ],
+    "cov_type": "hc1",
+    "n_obs": 243,
+    "df_resid": 242,
+    "r2": 0.000778284305402499,
+    "adj_r2": 0.000778284305402499,
+    "rss": 4172.013449577241,
+    "rmse": 4.143522611002609
+  },
+  "icp": {
+    "predictors": [
+      "lag_gdp_qoq_first"
+    ],
+    "estimate": null,
+    "accepted_sets": [],
+    "predictor_pvalues": {
+      "lag_gdp_qoq_first": 1.124769852945101e-24
+    },
+    "set_pvalues": {
+      "<empty>": 1.124769852945101e-24,
+      "lag_gdp_qoq_first": 4.4743973917644105e-26
+    },
+    "n_environments": 4,
+    "alpha": 0.05,
+    "status": "rejected"
+  },
+  "anchor_curve": [
+    {
+      "gamma": 0.0,
+      "coef": {
+        "lag_gdp_qoq_first": 0.02788
+      },
+      "rmse_in": 4.15722,
+      "worst_env_rmse": 9.41391
+    },
+    {
+      "gamma": 0.5,
+      "coef": {
+        "lag_gdp_qoq_first": 0.03155
+      },
+      "rmse_in": 4.15713,
+      "worst_env_rmse": 9.42597
+    },
+    {
+      "gamma": 1.0,
+      "coef": {
+        "lag_gdp_qoq_first": 0.03519
+      },
+      "rmse_in": 4.15711,
+      "worst_env_rmse": 9.43803
+    },
+    {
+      "gamma": 2.0,
+      "coef": {
+        "lag_gdp_qoq_first": 0.04238
+      },
+      "rmse_in": 4.15721,
+      "worst_env_rmse": 9.46217
+    },
+    {
+      "gamma": 5.0,
+      "coef": {
+        "lag_gdp_qoq_first": 0.06328
+      },
+      "rmse_in": 4.15875,
+      "worst_env_rmse": 9.53464
+    },
+    {
+      "gamma": 10.0,
+      "coef": {
+        "lag_gdp_qoq_first": 0.09598
+      },
+      "rmse_in": 4.16481,
+      "worst_env_rmse": 9.65487
+    },
+    {
+      "gamma": 25.0,
+      "coef": {
+        "lag_gdp_qoq_first": 0.1807
+      },
+      "rmse_in": 4.20105,
+      "worst_env_rmse": 10.00288
+    },
+    {
+      "gamma": 100.0,
+      "coef": {
+        "lag_gdp_qoq_first": 0.43212
+      },
+      "rmse_in": 4.47375,
+      "worst_env_rmse": 11.30088
+    }
+  ],
+  "sign_flip_gamma": null,
+  "break_test": {
+    "test": "sup_wald",
+    "stat": 47.40066244873177,
+    "pvalue": 0.00024993751562109475,
+    "break_index": 178,
+    "break_value": "2010.5",
+    "critical_5pct": 10.92738430110867,
+    "n_obs": 243,
+    "n_params": 2
+  },
+  "env_table": [
+    {
+      "env": "1966-1984",
+      "n_obs": 76,
+      "r2": 0.2663,
+      "rmse": 3.6509,
+      "loeo_r2": -0.2539,
+      "sign_match": 1.0,
+      "coef_lag_gdp_qoq_first": 0.51453,
+      "se_lag_gdp_qoq_first": 0.10884
+    },
+    {
+      "env": "1985-2007",
+      "n_obs": 92,
+      "r2": 0.0712,
+      "rmse": 1.6645,
+      "loeo_r2": -0.0539,
+      "sign_match": 1.0,
+      "coef_lag_gdp_qoq_first": 0.26841,
+      "se_lag_gdp_qoq_first": 0.11601
+    },
+    {
+      "env": "2008-2019",
+      "n_obs": 48,
+      "r2": 0.3061,
+      "rmse": 1.5829,
+      "loeo_r2": -0.1623,
+      "sign_match": 1.0,
+      "coef_lag_gdp_qoq_first": 0.55118,
+      "se_lag_gdp_qoq_first": 0.20008
+    },
+    {
+      "env": "2020-2026",
+      "n_obs": 27,
+      "r2": 0.107,
+      "rmse": 8.8102,
+      "loeo_r2": -0.5594,
+      "sign_match": 0.0,
+      "coef_lag_gdp_qoq_first": -0.32715,
+      "se_lag_gdp_qoq_first": 0.3618
+    }
+  ],
+  "loeo_r2_mean": -0.2574,
+  "loeo_r2_min": -0.5594,
+  "heterogeneity_q": 6.9854,
+  "heterogeneity_p": 0.072365,
+  "expected_signs": {
+    "lag_gdp_qoq_first": 1
+  },
+  "title": "US RTDSM real GDP persistence (first release)",
+  "dataset": "rtdsm_vintages",
+  "rolling": []
+}

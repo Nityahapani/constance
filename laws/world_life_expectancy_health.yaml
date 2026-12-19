@@ -1,0 +1,13 @@
+id: world_life_expectancy_health
+title: Child mortality and life expectancy Preston link (WB)
+dataset: world_panel
+target: life_expectancy
+predictors:
+- infant_mortality
+- log_gdp_pc
+env_col: income_group
+time_col: year
+expected_signs:
+  infant_mortality: -1
+  log_gdp_pc: 1
+notes: Stability of mortality-longevity-income relation across development stages.

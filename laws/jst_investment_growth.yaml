@@ -1,0 +1,15 @@
+id: jst_investment_growth
+title: 150-year investment share and GDP growth (JST)
+dataset: jst_macrohistory
+target: gdp_growth
+predictors:
+- iy_pct
+- lag_gdp_growth
+env_col: era
+time_col: year
+expected_signs:
+  iy_pct: 1
+filters:
+  gdp_growth_min: -20
+  gdp_growth_max: 20
+notes: Capital accumulation elasticity across 5 macroeconomic regimes.

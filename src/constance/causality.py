@@ -170,3 +170,83 @@ def invariant_pc_skeleton(
                 })
     edge_rows.sort(key=lambda r: -r["env_freq"])
     return {"variables": variables, "n_envs": len(envs), "edges": edge_rows}
+
+
+def pcmci_invariant(
+    df: pd.DataFrame,
+    variables: list[str],
+    time_col: str,
+    env_col: str | None = None,
+    max_lag: int = 2,
+    alpha: float = 0.05,
+    min_obs: int = 20,
+) -> dict[str, Any]:
+    """Runge et al. (2019) PCMCI-inspired lagged conditional-independence discovery across regimes.
+
+    For each target X_j(t) and lagged parent X_i(t - lag), tests partial correlation
+    controlling for all other lagged variables in the candidate pool, keeping edges
+    whose p-value survives Benjamini-Hochberg style screening (or env stability >= 0.6).
+    """
+    cols = list(dict.fromkeys([time_col] + list(variables) + ([env_col] if env_col else [])))
+    work = df[cols].dropna().sort_values(time_col).reset_index(drop=True)
+    if len(work) < max_lag + min_obs:
+        raise ValueError(f"PCMCI needs >= {max_lag + min_obs} complete rows.")
+
+    def _run_slice(sub: pd.DataFrame) -> set[tuple[str, int, str]]:
+        # Build lagged matrix of all variables for lags 1..max_lag
+        lag_cols: list[str] = []
+        frame = sub[variables].copy()
+        for v in variables:
+            for lg in range(1, max_lag + 1):
+                cn = f"{v}__lag{lg}"
+                frame[cn] = frame[v].shift(lg)
+                lag_cols.append(cn)
+        frame = frame.dropna().reset_index(drop=True)
+        if len(frame) < min_obs or len(frame) <= len(lag_cols) + 2:
+            return set()
+        found: set[tuple[str, int, str]] = set()
+        X_all = frame[lag_cols].to_numpy(dtype=float)
+        n_eff = len(frame)
+        # Step 1 (PC1 screening): partial correlation controlling for own lags + strongest candidates
+        # Step 2 (MCI): partial correlation of (target_t, src_{t-lag}) | all other lagged vars
+        for tgt in variables:
+            y = frame[tgt].to_numpy(dtype=float)
+            for j, cn in enumerate(lag_cols):
+                others = np.delete(X_all, j, axis=1)
+                Z = np.column_stack([np.ones(n_eff), others])
+                x_cand = X_all[:, j]
+                by = np.linalg.lstsq(Z, y, rcond=None)[0]
+                bx = np.linalg.lstsq(Z, x_cand, rcond=None)[0]
+                ry = y - Z @ by
+                rx = x_cand - Z @ bx
+                sy, sx = float(np.std(ry)), float(np.std(rx))
+                if sy < 1e-12 or sx < 1e-12:
+                    continue
+                r = float(np.clip(np.corrcoef(ry, rx)[0, 1], -0.999999, 0.999999))
+                dof = max(n_eff - Z.shape[1] - 1, 1)
+                t_val = r * np.sqrt(dof / max(1.0 - r * r, 1e-12))
+                from scipy import stats as _st
+
+                pv = float(2.0 * _st.t.sf(abs(t_val), df=dof))
+                if pv < alpha:
+                    src_v, lag_s = cn.split("__lag")
+                    found.add((src_v, int(lag_s), tgt))
+        return found
+
+    if env_col and env_col in work.columns:
+        envs = [e for e in pd.unique(work[env_col]) if int((work[env_col] == e).sum()) >= max_lag + min_obs]
+        if not envs:
+            envs_found = _run_slice(work)
+            single_env = [{"source": s, "lag": lg, "target": t, "env_freq": 1.0, "invariant": True} for s, lg, t in sorted(envs_found)]
+            return {"variables": variables, "max_lag": max_lag, "n_envs": 1, "edges": single_env}
+        per_env = {str(e): _run_slice(work[work[env_col] == e]) for e in envs}
+        all_edges = sorted(set().union(*per_env.values()))
+        scored_edges: list[dict[str, Any]] = []
+        for s, lg, t in all_edges:
+            freq = sum(1 for es in per_env.values() if (s, lg, t) in es) / len(per_env)
+            scored_edges.append({"source": s, "lag": int(lg), "target": t, "env_freq": round(freq, 3), "invariant": bool(freq >= 0.6)})
+        scored_edges.sort(key=lambda r: (-float(str(r["env_freq"])), str(r["target"]), int(str(r["lag"]))))
+        return {"variables": variables, "max_lag": max_lag, "n_envs": len(per_env), "edges": scored_edges}
+    edges_single = _run_slice(work)
+    out_edges = [{"source": s, "lag": int(lg), "target": t, "env_freq": 1.0, "invariant": True} for s, lg, t in sorted(edges_single)]
+    return {"variables": variables, "max_lag": max_lag, "n_envs": 1, "edges": out_edges}

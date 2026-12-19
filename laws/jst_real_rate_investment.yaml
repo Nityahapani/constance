@@ -1,0 +1,17 @@
+id: jst_real_rate_investment
+title: Real long-term rate and investment share (JST)
+dataset: jst_macrohistory
+target: iy_pct
+predictors:
+- real_ltrate
+- gdp_growth
+env_col: era
+time_col: year
+expected_signs:
+  real_ltrate: -1
+filters:
+  real_ltrate_min: -25
+  real_ltrate_max: 25
+  gdp_growth_min: -20
+  gdp_growth_max: 20
+notes: User-cost channel of real bond yields on capital formation (1870-2020).

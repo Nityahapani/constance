@@ -1,0 +1,18 @@
+id: bis_tc_growth_drag
+title: Total credit level & buildup vs GDP growth (AE vs EM)
+dataset: bis_total_credit
+target: wb_gdp_growth
+predictors:
+- total_credit_gdp
+- d_total_credit_yoy
+env_col: econ_group
+time_col: time_index
+expected_signs:
+  d_total_credit_yoy: -1
+filters:
+  quarter: 4
+  wb_gdp_growth_min: -15
+  wb_gdp_growth_max: 15
+  d_total_credit_yoy_min: -40
+  d_total_credit_yoy_max: 50
+notes: Tests whether credit buildup slows growth uniformly across AE and EM.

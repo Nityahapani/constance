@@ -1,0 +1,14 @@
+id: jst_okun_peg
+title: '150-year Okun''s law: peg vs float (JST)'
+dataset: jst_macrohistory
+target: d_unemp
+predictors:
+- gdp_growth
+env_col: peg_regime
+time_col: year
+expected_signs:
+  gdp_growth: -1
+filters:
+  gdp_growth_min: -20
+  gdp_growth_max: 20
+notes: Tests whether exchange-rate pegs steepen unemployment responses to GDP shocks.

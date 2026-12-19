@@ -262,6 +262,52 @@ def generate_research_brief(
         "- **`fit_cce` vs `fit_ccemg`:** `CCEP` assumes homogeneous slopes across entities; `CCEMG` relaxes homogeneity at the cost of requiring longer per-entity histories.",
         "- **`honest_did_bounds`:** implements a relative-magnitude `Delta^RM(M)` bound using the maximum consecutive pre-trend jump rather than full covariance-matrix FLCI optimization.",
         "- **`unidentified` verdicts:** reflect genuine ambiguity (multiple non-overlapping invariant sets or fewer than two environments meeting `min_env_obs`), not software errors.",
+    ]
+
+    adv = data.get("advanced") or {}
+    if adv:
+        lines += ["", "## 14. Flagship Econometrics (SVAR, Proxy-SVAR, TVP, DFM, SDID, GMM, FLCI, DML, ACI, PCMCI, SINDy)", ""]
+        if adv.get("svar_india_cholesky"):
+            sc = adv["svar_india_cholesky"]
+            lines.append(f"- **India Cholesky SVAR(`p={sc['p']}`, `n={sc['n_obs']}`)**: stable=`{sc['stable']}` (`max_eig={sc['max_eig']}`), AIC=`{sc['aic']}`, BIC=`{sc['bic']}`.")
+        if adv.get("svar_india_sign"):
+            ss = adv["svar_india_sign"]
+            lines.append(f"- **India Sign-Restricted SVAR (RWZ Haar QR)**: accepted **`{ss['n_accepted']}/{ss['n_draws']}`** (`{ss['acceptance_rate'] * 100:.1f}%`).")
+        if adv.get("proxy_svar_us_jst"):
+            ps = adv["proxy_svar_us_jst"]
+            lines.append(f"- **US 150-year Proxy-SVAR (`JSTtrilemmaIV`)**: `n={ps['n_obs']}`, first-stage `F={ps['first_stage_f']}` (`p={ps['first_stage_p']}`, weak_iv=`{ps['weak_iv_warning']}`).")
+        if adv.get("bvar_india"):
+            bv = adv["bvar_india"]
+            lines.append(f"- **India Minnesota BVAR (`lam1={bv['lam1']}`)**: stable=`{bv['stable']}` (`max_eig={bv['max_eig']}`), RMSE={bv['in_sample_rmse']}.")
+        if adv.get("tvp_us_deflator"):
+            tv = adv["tvp_us_deflator"]
+            lines.append(f"- **US Deflator TVP-Regression (Kalman + RTS)**: `q_rel={tv['best_q_rel']}`, `LR={tv['lr_vs_const']}` (preferred=`{tv['time_varying_preferred']}`), RMSE OLS `{tv['rmse_ols']}` -> TVP `{tv['rmse_tvp']}`, `lag_defl`: `{tv['beta_start']['lag_defl']} -> {tv['beta_end']['lag_defl']}`.")
+        if adv.get("dfm_us_gdp_nowcast"):
+            dfm = adv["dfm_us_gdp_nowcast"]
+            lines.append(f"- **US GDP Dynamic Factor Nowcast (DFM, real-time first-release indicators -> final vintage)**: `var_exp={dfm['factor_var_explained']}`, `AR(1)={dfm['factor_ar1']}`, OOS RMSE `{dfm['oos_rmse_dfm']}` vs mean baseline `{dfm['oos_rmse_mean_baseline']}` (`R2={dfm['oos_r2_dfm']}`).")
+        if adv.get("aci_rtdsm_deflator"):
+            ac = adv["aci_rtdsm_deflator"]
+            lines.append(f"- **Adaptive Conformal Inference (ACI, Gibbs-Candes 2021)** on RTDSM deflator shift (`target={ac['target_coverage'] * 100:.0f}%`): static **`{ac['static_coverage'] * 100:.1f}%`** -> ACI **`{ac['aci_coverage'] * 100:.1f}%`** (`{ac['coverage_gain_pp']:+.2f} pp`, width `{ac['static_mean_width']} -> {ac['aci_mean_width']}`).")
+        if adv.get("synthetic_did_it") and "att" in adv["synthetic_did_it"]:
+            sd = adv["synthetic_did_it"]
+            lines.append(f"- **Synthetic DiD (Inflation Targeting, balanced `1985-2012`)**: `n_treated={sd['n_treated']}`, `n_control={sd['n_control']}`, `ATT={sd['att']}` (`placebo SE={sd['se_placebo']}`, `p={sd['pvalue']}`).")
+        if adv.get("honest_did_flci_it") and "bounds" in adv["honest_did_flci_it"]:
+            hf = adv["honest_did_flci_it"]
+            lines.append(f"- **HonestDiD FLCI (`Delta^SD(M)`, IT)**: `point={hf['point_est']}`, `se={hf['se']}`, breakdown `M*_SD={hf['breakdown_m_sd']}`.")
+        if adv.get("gmm_jst_inflation") and "coef" in adv["gmm_jst_inflation"]:
+            gm = adv["gmm_jst_inflation"]
+            lines.append(f"- **Arellano-Bond Difference GMM (150-yr JST inflation)**: `n={gm['n_obs']}`, `entities={gm['n_entities']}`, `coefs={dict(zip(gm['names'], gm['coef']))}`, `Hansen J={gm['hansen_j']}` (`p={gm['hansen_p']}`), `AR(1) p={gm['ar1_p']}`, `AR(2) p={gm['ar2_p']}`.")
+        if adv.get("dml_jst_credit_growth"):
+            dm = adv["dml_jst_credit_growth"]
+            lines.append(f"- **DML + Linear CATE (150-yr credit growth -> fwd GDP)**: `ATE={dm['ate']}` (`se={dm['se']}`, `p={dm['pvalue']}`), debt/GDP moderator interaction `{dm.get('cate_interaction_std')}` (`p={dm.get('cate_interaction_p')}`).")
+        if adv.get("pcmci_india"):
+            pc = adv["pcmci_india"]
+            inv_edges = [f"{e['source']}(t-{e['lag']})->{e['target']}" for e in pc["edges"] if e["invariant"]][:6]
+            lines.append(f"- **PCMCI Invariant Lagged Graph (India monthly)**: `{len(pc['edges'])}` edges (`{len(inv_edges)}` invariant >=60%: {', '.join(inv_edges) or 'none'}).")
+        if adv.get("sindy_india"):
+            lines.append("- **SINDy Difference Equations (India monthly)**: " + "; ".join(f"`{eq['lhs']} = {eq['expression']}`" for eq in adv["sindy_india"]["equations"]) + ".")
+
+    lines += [
         "",
         "## Reproducibility",
         "",

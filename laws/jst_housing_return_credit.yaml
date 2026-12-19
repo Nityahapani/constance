@@ -1,0 +1,15 @@
+id: jst_housing_return_credit
+title: Housing total returns and credit expansion (JST)
+dataset: jst_macrohistory
+target: housing_tr
+predictors:
+- credit_growth
+- inflation
+env_col: era
+time_col: year
+filters:
+  credit_growth_min: -30
+  credit_growth_max: 60
+  inflation_min: -20
+  inflation_max: 30
+notes: Credit-driven housing return predictability across 150 years.

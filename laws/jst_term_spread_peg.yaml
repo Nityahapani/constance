@@ -1,0 +1,17 @@
+id: jst_term_spread_peg
+title: 'Yield-curve term spread: peg vs float (JST)'
+dataset: jst_macrohistory
+target: fwd_gdp_growth
+predictors:
+- term_spread
+env_col: peg_regime
+time_col: year
+expected_signs:
+  term_spread: 1
+filters:
+  fwd_gdp_growth_min: -20
+  fwd_gdp_growth_max: 20
+  term_spread_min: -10
+  term_spread_max: 12
+notes: Tests whether term-spread predictive power differs under fixed vs floating
+  rates.

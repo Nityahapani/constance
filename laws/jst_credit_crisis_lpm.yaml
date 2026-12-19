@@ -1,0 +1,17 @@
+id: jst_credit_crisis_lpm
+title: Credit & housing booms predicting banking crises (JST)
+dataset: jst_macrohistory
+target: fwd_crisis
+predictors:
+- d_credit_gdp
+- real_hp_growth
+env_col: era
+time_col: year
+expected_signs:
+  d_credit_gdp: 1
+filters:
+  d_credit_gdp_min: -30
+  d_credit_gdp_max: 40
+  real_hp_growth_min: -40
+  real_hp_growth_max: 50
+notes: Linear probability model for t+1 systemic banking crisis across 150 years.

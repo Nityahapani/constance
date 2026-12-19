@@ -1,0 +1,247 @@
+{
+  "name": "wb_cmd_metals_precious",
+  "target": "precious_yoy",
+  "predictors": [
+    "metals_yoy",
+    "energy_yoy"
+  ],
+  "env_col": "era",
+  "n_obs": 768,
+  "n_envs": 4,
+  "verdict": "fragile",
+  "autonomy_score": 0.2189,
+  "score_components": {
+    "transfer": 0.0,
+    "sign_stability": 0.875,
+    "slope_constancy": 0.0,
+    "time_stability": 0.0012,
+    "icp_support": 0.0
+  },
+  "pooled": {
+    "names": [
+      "intercept",
+      "metals_yoy",
+      "energy_yoy"
+    ],
+    "coef": [
+      4.777884167149543,
+      0.3136703377532106,
+      0.19505986863910207
+    ],
+    "se": [
+      0.7026419236351311,
+      0.04350832795700196,
+      0.024571489538498224
+    ],
+    "tstat": [
+      6.799884843806459,
+      7.209432135916647,
+      7.9384633289522535
+    ],
+    "pvalue": [
+      2.110182947863303e-11,
+      1.3510227871952056e-12,
+      7.289084537643769e-15
+    ],
+    "cov_type": "hc1",
+    "n_obs": 768,
+    "df_resid": 765,
+    "r2": 0.2550842768140532,
+    "adj_r2": 0.2531367847272926,
+    "rss": 419312.6431861973,
+    "rmse": 23.3662150154597
+  },
+  "fixed_effects": {
+    "names": [
+      "metals_yoy",
+      "energy_yoy"
+    ],
+    "coef": [
+      0.31038405406000474,
+      0.18005189290994575
+    ],
+    "se": [
+      0.0428934718820613,
+      0.02271764782080442
+    ],
+    "tstat": [
+      7.2361606659733235,
+      7.925639763860473
+    ],
+    "pvalue": [
+      1.12264238110625e-12,
+      8.00644908535006e-15
+    ],
+    "cov_type": "hc1",
+    "n_obs": 768,
+    "df_resid": 766,
+    "r2": 0.2398526887041107,
+    "adj_r2": 0.2398526887041107,
+    "rss": 402424.6081817086,
+    "rmse": 22.890836053683138
+  },
+  "icp": {
+    "predictors": [
+      "metals_yoy",
+      "energy_yoy"
+    ],
+    "estimate": null,
+    "accepted_sets": [],
+    "predictor_pvalues": {
+      "metals_yoy": 3.0883125625968204e-36,
+      "energy_yoy": 3.386668571767118e-56
+    },
+    "set_pvalues": {
+      "<empty>": 2.281639811189186e-61,
+      "metals_yoy": 3.386668571767118e-56,
+      "energy_yoy": 3.0883125625968204e-36,
+      "metals_yoy,energy_yoy": 9.475627223917054e-38
+    },
+    "n_environments": 4,
+    "alpha": 0.05,
+    "status": "rejected"
+  },
+  "anchor_curve": [
+    {
+      "gamma": 0.0,
+      "coef": {
+        "metals_yoy": 0.31038,
+        "energy_yoy": 0.18005
+      },
+      "rmse_in": 23.37729,
+      "worst_env_rmse": 32.05128
+    },
+    {
+      "gamma": 0.5,
+      "coef": {
+        "metals_yoy": 0.31205,
+        "energy_yoy": 0.18765
+      },
+      "rmse_in": 23.36892,
+      "worst_env_rmse": 31.93361
+    },
+    {
+      "gamma": 1.0,
+      "coef": {
+        "metals_yoy": 0.31367,
+        "energy_yoy": 0.19506
+      },
+      "rmse_in": 23.36622,
+      "worst_env_rmse": 31.82473
+    },
+    {
+      "gamma": 2.0,
+      "coef": {
+        "metals_yoy": 0.31679,
+        "energy_yoy": 0.20936
+      },
+      "rmse_in": 23.37627,
+      "worst_env_rmse": 31.63153
+    },
+    {
+      "gamma": 5.0,
+      "coef": {
+        "metals_yoy": 0.32531,
+        "energy_yoy": 0.24852
+      },
+      "rmse_in": 23.5062,
+      "worst_env_rmse": 31.21929
+    },
+    {
+      "gamma": 10.0,
+      "coef": {
+        "metals_yoy": 0.33715,
+        "energy_yoy": 0.30346
+      },
+      "rmse_in": 23.93632,
+      "worst_env_rmse": 30.93805
+    },
+    {
+      "gamma": 25.0,
+      "coef": {
+        "metals_yoy": 0.36148,
+        "energy_yoy": 0.41808
+      },
+      "rmse_in": 25.69042,
+      "worst_env_rmse": 31.48929
+    },
+    {
+      "gamma": 100.0,
+      "coef": {
+        "metals_yoy": 0.40388,
+        "energy_yoy": 0.62448
+      },
+      "rmse_in": 31.10944,
+      "worst_env_rmse": 39.56922
+    }
+  ],
+  "sign_flip_gamma": null,
+  "break_test": {
+    "test": "sup_wald",
+    "stat": 135.6617863640849,
+    "pvalue": 0.00024993751562109475,
+    "break_index": 272,
+    "break_value": "1983.6666666666667",
+    "critical_5pct": 13.773675247871262,
+    "n_obs": 768,
+    "n_params": 3
+  },
+  "env_table": [
+    {
+      "env": "1960_1984",
+      "n_obs": 288,
+      "r2": 0.3856,
+      "rmse": 30.0705,
+      "loeo_r2": 0.0552,
+      "sign_match": 1.0,
+      "coef_metals_yoy": 0.74468,
+      "se_metals_yoy": 0.15789,
+      "coef_energy_yoy": 0.24338,
+      "se_energy_yoy": 0.03956
+    },
+    {
+      "env": "1985_2002",
+      "n_obs": 216,
+      "r2": 0.0605,
+      "rmse": 10.7779,
+      "loeo_r2": -1.3309,
+      "sign_match": 1.0,
+      "coef_metals_yoy": 0.11826,
+      "se_metals_yoy": 0.03231,
+      "coef_energy_yoy": 0.00128,
+      "se_energy_yoy": 0.02112
+    },
+    {
+      "env": "2003_2014",
+      "n_obs": 144,
+      "r2": 0.4828,
+      "rmse": 14.4233,
+      "loeo_r2": 0.4556,
+      "sign_match": 1.0,
+      "coef_metals_yoy": 0.336,
+      "se_metals_yoy": 0.0469,
+      "coef_energy_yoy": 0.18334,
+      "se_energy_yoy": 0.04443
+    },
+    {
+      "env": "2015_present",
+      "n_obs": 120,
+      "r2": 0.2985,
+      "rmse": 11.0645,
+      "loeo_r2": -1.9782,
+      "sign_match": 0.5,
+      "coef_metals_yoy": 0.43773,
+      "se_metals_yoy": 0.05623,
+      "coef_energy_yoy": -0.19766,
+      "se_energy_yoy": 0.02765
+    }
+  ],
+  "loeo_r2_mean": -0.6996,
+  "loeo_r2_min": -1.9782,
+  "heterogeneity_q": 146.9067,
+  "heterogeneity_p": 0.0,
+  "expected_signs": {},
+  "title": "Industrial vs precious metals co-movement (Pink Sheet)",
+  "dataset": "wb_commodities_monthly",
+  "rolling": []
+}

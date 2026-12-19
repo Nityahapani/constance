@@ -1,0 +1,235 @@
+{
+  "name": "india_rebase_gva",
+  "target": "gva_growth",
+  "predictors": [
+    "lag_gva_growth"
+  ],
+  "env_col": "base_regime",
+  "n_obs": 99,
+  "n_envs": 2,
+  "verdict": "spurious",
+  "autonomy_score": 0.3251,
+  "score_components": {
+    "transfer": 0.0,
+    "sign_stability": 0.5,
+    "slope_constancy": 1.0,
+    "time_stability": 0.0012,
+    "icp_support": 0.0
+  },
+  "pooled": {
+    "names": [
+      "intercept",
+      "lag_gva_growth"
+    ],
+    "coef": [
+      5.766639127780522,
+      -0.08836352949129231
+    ],
+    "se": [
+      0.9154376398253006,
+      0.09913189846159319
+    ],
+    "tstat": [
+      6.299324909647598,
+      -0.8913733204204408
+    ],
+    "pvalue": [
+      8.75712158438868e-09,
+      0.3749346805250094
+    ],
+    "cov_type": "hc1",
+    "n_obs": 99,
+    "df_resid": 97,
+    "r2": 0.007859096268211685,
+    "adj_r2": -0.0023691604712914316,
+    "rss": 4464.343996689225,
+    "rmse": 6.715235201014307
+  },
+  "fixed_effects": {
+    "names": [
+      "lag_gva_growth"
+    ],
+    "coef": [
+      -0.12578941438313104
+    ],
+    "se": [
+      0.10348389089117972
+    ],
+    "tstat": [
+      -1.2155458525946525
+    ],
+    "pvalue": [
+      0.22707813397274887
+    ],
+    "cov_type": "hc1",
+    "n_obs": 99,
+    "df_resid": 98,
+    "r2": 0.015636119675370486,
+    "adj_r2": 0.015636119675370486,
+    "rss": 4320.7126136671895,
+    "rmse": 6.606327402892929
+  },
+  "icp": {
+    "predictors": [
+      "lag_gva_growth"
+    ],
+    "estimate": null,
+    "accepted_sets": [],
+    "predictor_pvalues": {
+      "lag_gva_growth": 5.444551697334391e-06
+    },
+    "set_pvalues": {
+      "<empty>": 5.444551697334391e-06,
+      "lag_gva_growth": 8.585607587001724e-06
+    },
+    "n_environments": 2,
+    "alpha": 0.05,
+    "status": "rejected"
+  },
+  "anchor_curve": [
+    {
+      "gamma": 0.0,
+      "coef": {
+        "lag_gva_growth": -0.12579
+      },
+      "rmse_in": 6.72,
+      "worst_env_rmse": 7.46408
+    },
+    {
+      "gamma": 0.5,
+      "coef": {
+        "lag_gva_growth": -0.10667
+      },
+      "rmse_in": 6.71638,
+      "worst_env_rmse": 7.4653
+    },
+    {
+      "gamma": 1.0,
+      "coef": {
+        "lag_gva_growth": -0.08836
+      },
+      "rmse_in": 6.71524,
+      "worst_env_rmse": 7.46899
+    },
+    {
+      "gamma": 2.0,
+      "coef": {
+        "lag_gva_growth": -0.05398
+      },
+      "rmse_in": 6.71926,
+      "worst_env_rmse": 7.48255
+    },
+    {
+      "gamma": 5.0,
+      "coef": {
+        "lag_gva_growth": 0.03426
+      },
+      "rmse_in": 6.76626,
+      "worst_env_rmse": 7.55658
+    },
+    {
+      "gamma": 10.0,
+      "coef": {
+        "lag_gva_growth": 0.14528
+      },
+      "rmse_in": 6.89867,
+      "worst_env_rmse": 7.72758
+    },
+    {
+      "gamma": 25.0,
+      "coef": {
+        "lag_gva_growth": 0.33851
+      },
+      "rmse_in": 7.30963,
+      "worst_env_rmse": 8.2151
+    },
+    {
+      "gamma": 100.0,
+      "coef": {
+        "lag_gva_growth": 0.59565
+      },
+      "rmse_in": 8.15469,
+      "worst_env_rmse": 9.17499
+    }
+  ],
+  "sign_flip_gamma": 5.0,
+  "break_test": {
+    "test": "sup_wald",
+    "stat": 61.187312346609794,
+    "pvalue": 0.00024993751562109475,
+    "break_index": 30,
+    "break_value": "2021",
+    "critical_5pct": 10.92738430110867,
+    "n_obs": 99,
+    "n_params": 2
+  },
+  "env_table": [
+    {
+      "env": "base_2011_12",
+      "n_obs": 75,
+      "r2": 0.0176,
+      "rmse": 7.4312,
+      "loeo_r2": -0.0034,
+      "sign_match": 1.0,
+      "coef_lag_gva_growth": -0.13503,
+      "se_lag_gva_growth": 0.10956
+    },
+    {
+      "env": "base_2022_23",
+      "n_obs": 24,
+      "r2": 0.0002,
+      "rmse": 2.6883,
+      "loeo_r2": -0.0338,
+      "sign_match": 0.0,
+      "coef_lag_gva_growth": 0.01232,
+      "se_lag_gva_growth": 0.22098
+    }
+  ],
+  "loeo_r2_mean": -0.0186,
+  "loeo_r2_min": -0.0338,
+  "heterogeneity_q": 0.3569,
+  "heterogeneity_p": 0.550251,
+  "expected_signs": {},
+  "title": "India GVA Dynamics Across Base Years (2011-12 vs 2022-23)",
+  "dataset": "india_rebase_gva",
+  "counterfactual": {
+    "target": "gva_growth",
+    "predictors": [
+      "lag_gva_growth"
+    ],
+    "env_col": "base_regime",
+    "baseline_env": "sample_mean",
+    "shocks": {
+      "lag_gva_growth": 2.0
+    },
+    "gamma": 5.0,
+    "coverage_target": 0.9,
+    "pooled_ols": {
+      "coef": {
+        "lag_gva_growth": -0.08836
+      },
+      "baseline_pred": 5.31334,
+      "shocked_pred": 5.13661,
+      "delta": -0.17673,
+      "shocked_interval": [
+        -3.12684,
+        13.40006
+      ]
+    },
+    "anchor": {
+      "coef": {
+        "lag_gva_growth": 0.03426
+      },
+      "baseline_pred": 5.31334,
+      "shocked_pred": 5.38186,
+      "delta": 0.06852,
+      "shocked_interval": [
+        -2.89992,
+        13.66363
+      ]
+    },
+    "icp": null,
+    "sign_disagreement": true,
+    "relative_delta_gap": 1.3877
+  }
+}

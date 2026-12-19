@@ -1,0 +1,382 @@
+{
+  "name": "bis_dsr_inflation",
+  "target": "fwd_inflation",
+  "predictors": [
+    "dsr_private",
+    "d_dsr_private_yoy"
+  ],
+  "env_col": "era",
+  "n_obs": 592,
+  "n_envs": 3,
+  "verdict": "fragile",
+  "autonomy_score": 0.2786,
+  "score_components": {
+    "transfer": 0.0037,
+    "sign_stability": 1.0,
+    "slope_constancy": 0.1262,
+    "time_stability": 0.0225,
+    "icp_support": 0.0
+  },
+  "pooled": {
+    "names": [
+      "intercept",
+      "dsr_private",
+      "d_dsr_private_yoy"
+    ],
+    "coef": [
+      5.981935768354164,
+      -0.16384715850869055,
+      0.3829531996780295
+    ],
+    "se": [
+      0.3453252944465599,
+      0.018692859685157378,
+      0.17869619948546794
+    ],
+    "tstat": [
+      17.322611070067115,
+      -8.765227004768537,
+      2.1430405390864076
+    ],
+    "pvalue": [
+      1.2246934324247935e-54,
+      1.9895367700543418e-17,
+      0.03251889136780356
+    ],
+    "cov_type": "hc1",
+    "n_obs": 592,
+    "df_resid": 589,
+    "r2": 0.12094809190030642,
+    "adj_r2": 0.11796319577772674,
+    "rss": 5645.926651872011,
+    "rmse": 3.0882095562473273
+  },
+  "fixed_effects": {
+    "names": [
+      "dsr_private",
+      "d_dsr_private_yoy"
+    ],
+    "coef": [
+      -0.1657799518972612,
+      0.3649882556373897
+    ],
+    "se": [
+      0.017897090415301582,
+      0.18124810473034095
+    ],
+    "tstat": [
+      -9.262955488872276,
+      2.013749364057712
+    ],
+    "pvalue": [
+      3.665369321723622e-19,
+      0.04448934665841588
+    ],
+    "cov_type": "hc1",
+    "n_obs": 592,
+    "df_resid": 590,
+    "r2": 0.1247685036389089,
+    "adj_r2": 0.1247685036389089,
+    "rss": 5428.976809089723,
+    "rmse": 3.028294723812922
+  },
+  "icp": {
+    "predictors": [
+      "dsr_private",
+      "d_dsr_private_yoy"
+    ],
+    "estimate": null,
+    "accepted_sets": [],
+    "predictor_pvalues": {
+      "dsr_private": 0.00013092305575246056,
+      "d_dsr_private_yoy": 0.00018632380577750745
+    },
+    "set_pvalues": {
+      "<empty>": 0.00013092305575246056,
+      "dsr_private": 0.00018632380577750745,
+      "d_dsr_private_yoy": 0.00010655387216615891,
+      "dsr_private,d_dsr_private_yoy": 0.0001406926932653391
+    },
+    "n_environments": 3,
+    "alpha": 0.05,
+    "status": "rejected"
+  },
+  "anchor_curve": [
+    {
+      "gamma": 0.0,
+      "coef": {
+        "dsr_private": -0.16578,
+        "d_dsr_private_yoy": 0.36499
+      },
+      "rmse_in": 3.08839,
+      "worst_env_rmse": 3.51523
+    },
+    {
+      "gamma": 0.5,
+      "coef": {
+        "dsr_private": -0.16479,
+        "d_dsr_private_yoy": 0.37404
+      },
+      "rmse_in": 3.08825,
+      "worst_env_rmse": 3.51176
+    },
+    {
+      "gamma": 1.0,
+      "coef": {
+        "dsr_private": -0.16385,
+        "d_dsr_private_yoy": 0.38295
+      },
+      "rmse_in": 3.08821,
+      "worst_env_rmse": 3.50845
+    },
+    {
+      "gamma": 2.0,
+      "coef": {
+        "dsr_private": -0.16208,
+        "d_dsr_private_yoy": 0.40038
+      },
+      "rmse_in": 3.08838,
+      "worst_env_rmse": 3.50224
+    },
+    {
+      "gamma": 5.0,
+      "coef": {
+        "dsr_private": -0.15763,
+        "d_dsr_private_yoy": 0.44977
+      },
+      "rmse_in": 3.09061,
+      "worst_env_rmse": 3.48659
+    },
+    {
+      "gamma": 10.0,
+      "coef": {
+        "dsr_private": -0.15258,
+        "d_dsr_private_yoy": 0.52424
+      },
+      "rmse_in": 3.09842,
+      "worst_env_rmse": 3.46796
+    },
+    {
+      "gamma": 25.0,
+      "coef": {
+        "dsr_private": -0.14864,
+        "d_dsr_private_yoy": 0.70948
+      },
+      "rmse_in": 3.13707,
+      "worst_env_rmse": 3.44386
+    },
+    {
+      "gamma": 100.0,
+      "coef": {
+        "dsr_private": -0.20559,
+        "d_dsr_private_yoy": 1.34762
+      },
+      "rmse_in": 3.44342,
+      "worst_env_rmse": 3.70402
+    }
+  ],
+  "sign_flip_gamma": null,
+  "break_test": {
+    "test": "sup_wald",
+    "stat": 20.7295405991538,
+    "pvalue": 0.004498875281179705,
+    "break_index": 477,
+    "break_value": "2020.75",
+    "critical_5pct": 13.773675247871262,
+    "n_obs": 592,
+    "n_params": 3
+  },
+  "env_table": [
+    {
+      "env": "pre_2008",
+      "n_obs": 189,
+      "r2": 0.2005,
+      "rmse": 3.1677,
+      "loeo_r2": 0.1015,
+      "sign_match": 1.0,
+      "coef_dsr_private": -0.27166,
+      "se_dsr_private": 0.04764,
+      "coef_d_dsr_private_yoy": 0.24022,
+      "se_d_dsr_private_yoy": 0.2582
+    },
+    {
+      "env": "2008_2019",
+      "n_obs": 288,
+      "r2": 0.0979,
+      "rmse": 2.7085,
+      "loeo_r2": -0.0741,
+      "sign_match": 1.0,
+      "coef_dsr_private": -0.11653,
+      "se_dsr_private": 0.01703,
+      "coef_d_dsr_private_yoy": 0.35939,
+      "se_d_dsr_private_yoy": 0.30148
+    },
+    {
+      "env": "2020_2026",
+      "n_obs": 115,
+      "r2": 0.1482,
+      "rmse": 3.3208,
+      "loeo_r2": -0.0218,
+      "sign_match": 1.0,
+      "coef_dsr_private": -0.15111,
+      "se_dsr_private": 0.03809,
+      "coef_d_dsr_private_yoy": 0.67118,
+      "se_d_dsr_private_yoy": 0.24646
+    }
+  ],
+  "loeo_r2_mean": 0.0019,
+  "loeo_r2_min": -0.0741,
+  "heterogeneity_q": 11.1209,
+  "heterogeneity_p": 0.025239,
+  "expected_signs": {
+    "dsr_private": -1
+  },
+  "title": "BIS debt-service ratio and forward inflation across eras",
+  "dataset": "bis_dsr",
+  "rolling": [
+    {
+      "start": 2000.75,
+      "end": 2009.75,
+      "mid": 2005.25,
+      "n_obs": 237,
+      "coef": -0.24663,
+      "se": 0.03817,
+      "r2": 0.1834
+    },
+    {
+      "start": 2001.75,
+      "end": 2010.75,
+      "mid": 2006.25,
+      "n_obs": 238,
+      "coef": -0.22011,
+      "se": 0.03421,
+      "r2": 0.19
+    },
+    {
+      "start": 2002.75,
+      "end": 2011.75,
+      "mid": 2007.25,
+      "n_obs": 239,
+      "coef": -0.19746,
+      "se": 0.03054,
+      "r2": 0.1787
+    },
+    {
+      "start": 2003.75,
+      "end": 2012.75,
+      "mid": 2008.25,
+      "n_obs": 240,
+      "coef": -0.2033,
+      "se": 0.02581,
+      "r2": 0.1978
+    },
+    {
+      "start": 2004.75,
+      "end": 2013.75,
+      "mid": 2009.25,
+      "n_obs": 240,
+      "coef": -0.20015,
+      "se": 0.02478,
+      "r2": 0.2019
+    },
+    {
+      "start": 2005.75,
+      "end": 2014.75,
+      "mid": 2010.25,
+      "n_obs": 240,
+      "coef": -0.18892,
+      "se": 0.02367,
+      "r2": 0.2028
+    },
+    {
+      "start": 2006.75,
+      "end": 2015.75,
+      "mid": 2011.25,
+      "n_obs": 240,
+      "coef": -0.16971,
+      "se": 0.02205,
+      "r2": 0.1946
+    },
+    {
+      "start": 2007.75,
+      "end": 2016.75,
+      "mid": 2012.25,
+      "n_obs": 240,
+      "coef": -0.15806,
+      "se": 0.02129,
+      "r2": 0.1794
+    },
+    {
+      "start": 2008.75,
+      "end": 2017.75,
+      "mid": 2013.25,
+      "n_obs": 240,
+      "coef": -0.12779,
+      "se": 0.01802,
+      "r2": 0.1469
+    },
+    {
+      "start": 2009.75,
+      "end": 2018.75,
+      "mid": 2014.25,
+      "n_obs": 240,
+      "coef": -0.11052,
+      "se": 0.01763,
+      "r2": 0.1721
+    },
+    {
+      "start": 2010.75,
+      "end": 2019.75,
+      "mid": 2015.25,
+      "n_obs": 240,
+      "coef": -0.10799,
+      "se": 0.01915,
+      "r2": 0.1003
+    },
+    {
+      "start": 2011.75,
+      "end": 2020.75,
+      "mid": 2016.25,
+      "n_obs": 240,
+      "coef": -0.10701,
+      "se": 0.0189,
+      "r2": 0.1095
+    },
+    {
+      "start": 2012.75,
+      "end": 2021.75,
+      "mid": 2017.25,
+      "n_obs": 239,
+      "coef": -0.11743,
+      "se": 0.02625,
+      "r2": 0.0874
+    },
+    {
+      "start": 2013.75,
+      "end": 2022.75,
+      "mid": 2018.25,
+      "n_obs": 238,
+      "coef": -0.12423,
+      "se": 0.02896,
+      "r2": 0.1079
+    },
+    {
+      "start": 2014.75,
+      "end": 2023.75,
+      "mid": 2019.25,
+      "n_obs": 237,
+      "coef": -0.11953,
+      "se": 0.02927,
+      "r2": 0.0996
+    },
+    {
+      "start": 2015.75,
+      "end": 2024.75,
+      "mid": 2020.25,
+      "n_obs": 235,
+      "coef": -0.10884,
+      "se": 0.02653,
+      "r2": 0.0843
+    }
+  ]
+}

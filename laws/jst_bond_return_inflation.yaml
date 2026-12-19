@@ -1,0 +1,17 @@
+id: jst_bond_return_inflation
+title: Government bond returns and inflation (JST)
+dataset: jst_macrohistory
+target: bond_tr
+predictors:
+- inflation
+- term_spread
+env_col: era
+time_col: year
+expected_signs:
+  inflation: -1
+filters:
+  inflation_min: -20
+  inflation_max: 30
+  term_spread_min: -10
+  term_spread_max: 12
+notes: Duration/inflation repricing of sovereign bonds across eras.

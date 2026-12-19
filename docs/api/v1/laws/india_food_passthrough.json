@@ -1,0 +1,333 @@
+{
+  "name": "india_food_passthrough",
+  "target": "cpi_general_infl",
+  "predictors": [
+    "cpi_food_infl",
+    "cpi_misc_infl"
+  ],
+  "env_col": "regime",
+  "n_obs": 142,
+  "n_envs": 3,
+  "verdict": "conditional",
+  "autonomy_score": 0.5501,
+  "score_components": {
+    "transfer": 1.0,
+    "sign_stability": 1.0,
+    "slope_constancy": 0.0,
+    "time_stability": 0.0012,
+    "icp_support": 0.0
+  },
+  "pooled": {
+    "names": [
+      "intercept",
+      "cpi_food_infl",
+      "cpi_misc_infl"
+    ],
+    "coef": [
+      0.6397944541632107,
+      0.3991006111689504,
+      0.46325757639256365
+    ],
+    "se": [
+      0.23556035470661174,
+      0.015087197358125986,
+      0.042731823181989634
+    ],
+    "tstat": [
+      2.7160531956239784,
+      26.452932356849846,
+      10.841044025189518
+    ],
+    "pvalue": [
+      0.007445764816528894,
+      4.122676274206315e-56,
+      3.1638180536498365e-20
+    ],
+    "cov_type": "hc1",
+    "n_obs": 142,
+    "df_resid": 139,
+    "r2": 0.8769997333629908,
+    "adj_r2": 0.8752299453538251,
+    "rss": 49.89687510045277,
+    "rmse": 0.5927785795466851
+  },
+  "fixed_effects": {
+    "names": [
+      "cpi_food_infl",
+      "cpi_misc_infl"
+    ],
+    "coef": [
+      0.40511807676695344,
+      0.5901805136733471
+    ],
+    "se": [
+      0.013027136067900695,
+      0.031060865414056508
+    ],
+    "tstat": [
+      31.098015300936183,
+      19.000774956072622
+    ],
+    "pvalue": [
+      9.846210526487388e-65,
+      1.3696748698123552e-40
+    ],
+    "cov_type": "hc1",
+    "n_obs": 142,
+    "df_resid": 140,
+    "r2": 0.912907599948712,
+    "adj_r2": 0.912907599948712,
+    "rss": 29.685974478447335,
+    "rmse": 0.45722659404164684
+  },
+  "icp": {
+    "predictors": [
+      "cpi_food_infl",
+      "cpi_misc_infl"
+    ],
+    "estimate": null,
+    "accepted_sets": [],
+    "predictor_pvalues": {
+      "cpi_food_infl": 5.327085454361988e-05,
+      "cpi_misc_infl": 0.00023204790768922758
+    },
+    "set_pvalues": {
+      "<empty>": 2.7359705846352905e-06,
+      "cpi_food_infl": 0.00023204790768922758,
+      "cpi_misc_infl": 5.327085454361988e-05,
+      "cpi_food_infl,cpi_misc_infl": 4.993044187355032e-17
+    },
+    "n_environments": 3,
+    "alpha": 0.05,
+    "status": "rejected"
+  },
+  "anchor_curve": [
+    {
+      "gamma": 0.0,
+      "coef": {
+        "cpi_food_infl": 0.40512,
+        "cpi_misc_infl": 0.59018
+      },
+      "rmse_in": 0.61232,
+      "worst_env_rmse": 0.80419
+    },
+    {
+      "gamma": 0.5,
+      "coef": {
+        "cpi_food_infl": 0.40085,
+        "cpi_misc_infl": 0.51989
+      },
+      "rmse_in": 0.59669,
+      "worst_env_rmse": 0.77034
+    },
+    {
+      "gamma": 1.0,
+      "coef": {
+        "cpi_food_infl": 0.3991,
+        "cpi_misc_infl": 0.46326
+      },
+      "rmse_in": 0.59278,
+      "worst_env_rmse": 0.75018
+    },
+    {
+      "gamma": 2.0,
+      "coef": {
+        "cpi_food_infl": 0.3998,
+        "cpi_misc_infl": 0.3759
+      },
+      "rmse_in": 0.60207,
+      "worst_env_rmse": 0.73053
+    },
+    {
+      "gamma": 5.0,
+      "coef": {
+        "cpi_food_infl": 0.41317,
+        "cpi_misc_infl": 0.21435
+      },
+      "rmse_in": 0.66747,
+      "worst_env_rmse": 0.75425
+    },
+    {
+      "gamma": 10.0,
+      "coef": {
+        "cpi_food_infl": 0.43806,
+        "cpi_misc_infl": 0.07152
+      },
+      "rmse_in": 0.77586,
+      "worst_env_rmse": 0.90161
+    },
+    {
+      "gamma": 25.0,
+      "coef": {
+        "cpi_food_infl": 0.48359,
+        "cpi_misc_infl": -0.10826
+      },
+      "rmse_in": 0.97321,
+      "worst_env_rmse": 1.14151
+    },
+    {
+      "gamma": 100.0,
+      "coef": {
+        "cpi_food_infl": 0.538,
+        "cpi_misc_infl": -0.28224
+      },
+      "rmse_in": 1.21491,
+      "worst_env_rmse": 1.41901
+    }
+  ],
+  "sign_flip_gamma": 25.0,
+  "break_test": {
+    "test": "sup_wald",
+    "stat": 218.65638353250108,
+    "pvalue": 0.00024993751562109475,
+    "break_index": 57,
+    "break_value": "2018.75",
+    "critical_5pct": 13.773675247871262,
+    "n_obs": 142,
+    "n_params": 3
+  },
+  "env_table": [
+    {
+      "env": "pre_it_2013_2015",
+      "n_obs": 24,
+      "r2": 0.9811,
+      "rmse": 0.219,
+      "loeo_r2": 0.6533,
+      "sign_match": 1.0,
+      "coef_cpi_food_infl": 0.4263,
+      "se_cpi_food_infl": 0.02327,
+      "coef_cpi_misc_infl": 0.5267,
+      "se_cpi_misc_infl": 0.04846
+    },
+    {
+      "env": "it_2016_2019",
+      "n_obs": 48,
+      "r2": 0.8723,
+      "rmse": 0.4404,
+      "loeo_r2": 0.8339,
+      "sign_match": 1.0,
+      "coef_cpi_food_infl": 0.36623,
+      "se_cpi_food_infl": 0.0245,
+      "coef_cpi_misc_infl": 0.24777,
+      "se_cpi_misc_infl": 0.07677
+    },
+    {
+      "env": "post_2020_2025",
+      "n_obs": 70,
+      "r2": 0.9288,
+      "rmse": 0.4589,
+      "loeo_r2": 0.7635,
+      "sign_match": 1.0,
+      "coef_cpi_food_infl": 0.4101,
+      "se_cpi_food_infl": 0.01694,
+      "coef_cpi_misc_infl": 0.70998,
+      "se_cpi_misc_infl": 0.04469
+    }
+  ],
+  "loeo_r2_mean": 0.7502,
+  "loeo_r2_min": 0.6533,
+  "heterogeneity_q": 31.6393,
+  "heterogeneity_p": 2e-06,
+  "expected_signs": {
+    "cpi_food_infl": 1,
+    "cpi_misc_infl": 1
+  },
+  "title": "India Headline CPI on Food and Core-Proxy Inflation",
+  "dataset": "india_monthly",
+  "phase": {
+    "target": "cpi_general_infl",
+    "predictor": "cpi_food_infl",
+    "regime_col": "cpi_fuel_infl",
+    "controls": [
+      "cpi_misc_infl"
+    ],
+    "pooled_coef": 0.3991,
+    "ref_sign": 1,
+    "cells": [
+      {
+        "bin": "(-5.49, 2.32]",
+        "n_obs": 36,
+        "coef": 0.4069,
+        "se": 0.00653,
+        "pvalue": 0.0,
+        "r2": 0.9925,
+        "same_sign": true,
+        "status": "holds"
+      },
+      {
+        "bin": "(2.32, 4.3]",
+        "n_obs": 35,
+        "coef": 0.41927,
+        "se": 0.02144,
+        "pvalue": 0.0,
+        "r2": 0.9638,
+        "same_sign": true,
+        "status": "holds"
+      },
+      {
+        "bin": "(4.3, 6.36]",
+        "n_obs": 36,
+        "coef": 0.45218,
+        "se": 0.03098,
+        "pvalue": 0.0,
+        "r2": 0.9588,
+        "same_sign": true,
+        "status": "holds"
+      },
+      {
+        "bin": "(6.36, 14.35]",
+        "n_obs": 35,
+        "coef": 0.41034,
+        "se": 0.02158,
+        "pvalue": 0.0,
+        "r2": 0.9621,
+        "same_sign": true,
+        "status": "holds"
+      }
+    ]
+  },
+  "counterfactual": {
+    "target": "cpi_general_infl",
+    "predictors": [
+      "cpi_food_infl",
+      "cpi_misc_infl"
+    ],
+    "env_col": "regime",
+    "baseline_env": "sample_mean",
+    "shocks": {
+      "cpi_food_infl": 4.0
+    },
+    "gamma": 5.0,
+    "coverage_target": 0.9,
+    "pooled_ols": {
+      "coef": {
+        "cpi_food_infl": 0.3991,
+        "cpi_misc_infl": 0.46326
+      },
+      "baseline_pred": 4.88127,
+      "shocked_pred": 6.47767,
+      "delta": 1.5964,
+      "shocked_interval": [
+        5.42689,
+        7.52845
+      ]
+    },
+    "anchor": {
+      "coef": {
+        "cpi_food_infl": 0.41317,
+        "cpi_misc_infl": 0.21435
+      },
+      "baseline_pred": 4.88127,
+      "shocked_pred": 6.53396,
+      "delta": 1.65269,
+      "shocked_interval": [
+        5.14271,
+        7.9252
+      ]
+    },
+    "icp": null,
+    "sign_disagreement": false,
+    "relative_delta_gap": 0.0353
+  },
+  "rolling": []
+}

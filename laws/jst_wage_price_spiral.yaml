@@ -1,0 +1,16 @@
+id: jst_wage_price_spiral
+title: 150-year wage growth to CPI inflation passthrough (JST)
+dataset: jst_macrohistory
+target: inflation
+predictors:
+- wage_growth
+env_col: era
+time_col: year
+expected_signs:
+  wage_growth: 1
+filters:
+  inflation_min: -20
+  inflation_max: 30
+  wage_growth_min: -25
+  wage_growth_max: 40
+notes: Wage-price spiral stability from gold standard to modern central banking.

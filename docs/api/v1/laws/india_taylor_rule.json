@@ -1,0 +1,381 @@
+{
+  "name": "india_taylor_rule",
+  "target": "repo_rate",
+  "predictors": [
+    "lag_repo_rate",
+    "cpi_general_infl",
+    "iip_general_growth"
+  ],
+  "env_col": "regime",
+  "n_obs": 142,
+  "n_envs": 3,
+  "verdict": "conditional",
+  "autonomy_score": 0.8586,
+  "score_components": {
+    "transfer": 1.0,
+    "sign_stability": 0.8333,
+    "slope_constancy": 1.0,
+    "time_stability": 0.0025,
+    "icp_support": 1.0
+  },
+  "pooled": {
+    "names": [
+      "intercept",
+      "lag_repo_rate",
+      "cpi_general_infl",
+      "iip_general_growth"
+    ],
+    "coef": [
+      -0.012170588483602768,
+      0.9763408802111418,
+      0.01997560166944205,
+      0.011070810522210425
+    ],
+    "se": [
+      0.06257947771440067,
+      0.009622518613333754,
+      0.007013265520544813,
+      0.004561640250811294
+    ],
+    "tstat": [
+      -0.19448210384795359,
+      101.46417164194867,
+      2.8482597173777444,
+      2.4269363460306774
+    ],
+    "pvalue": [
+      0.8460844184300017,
+      1.6426615773358608e-131,
+      0.005068863067665255,
+      0.01651682030586662
+    ],
+    "cov_type": "hc1",
+    "n_obs": 142,
+    "df_resid": 138,
+    "r2": 0.9855890466594313,
+    "adj_r2": 0.9852757650650711,
+    "rss": 2.6255488416679937,
+    "rmse": 0.13597713254487578
+  },
+  "fixed_effects": {
+    "names": [
+      "lag_repo_rate",
+      "cpi_general_infl",
+      "iip_general_growth"
+    ],
+    "coef": [
+      0.9849969392826482,
+      0.02252986716735192,
+      0.01081617471560273
+    ],
+    "se": [
+      0.011941108700417381,
+      0.007951189517125768,
+      0.004666718341994988
+    ],
+    "tstat": [
+      82.4878965592382,
+      2.8335215905526696,
+      2.3177260599316334
+    ],
+    "pvalue": [
+      6.0936901744818e-120,
+      0.005289715885286206,
+      0.021924247700308742
+    ],
+    "cov_type": "hc1",
+    "n_obs": 142,
+    "df_resid": 139,
+    "r2": 0.97101180071075,
+    "adj_r2": 0.97101180071075,
+    "rss": 2.6108866054247657,
+    "rmse": 0.13559692249573826
+  },
+  "icp": {
+    "predictors": [
+      "lag_repo_rate",
+      "cpi_general_infl",
+      "iip_general_growth"
+    ],
+    "estimate": [
+      "lag_repo_rate",
+      "cpi_general_infl"
+    ],
+    "accepted_sets": [
+      [
+        "lag_repo_rate",
+        "cpi_general_infl"
+      ],
+      [
+        "lag_repo_rate",
+        "cpi_general_infl",
+        "iip_general_growth"
+      ]
+    ],
+    "predictor_pvalues": {
+      "lag_repo_rate": 7.273319500582726e-24,
+      "cpi_general_infl": 0.03984215932780999,
+      "iip_general_growth": 0.08677275226721574
+    },
+    "set_pvalues": {
+      "<empty>": 7.273319500582726e-24,
+      "lag_repo_rate": 0.03360414893013647,
+      "cpi_general_infl": 3.3033924177176823e-24,
+      "iip_general_growth": 1.256770668089628e-24,
+      "lag_repo_rate,cpi_general_infl": 0.08677275226721574,
+      "lag_repo_rate,iip_general_growth": 0.03984215932780999,
+      "cpi_general_infl,iip_general_growth": 5.477009328147385e-25,
+      "lag_repo_rate,cpi_general_infl,iip_general_growth": 0.16286877208134423
+    },
+    "n_environments": 3,
+    "alpha": 0.05,
+    "status": "identified"
+  },
+  "anchor_curve": [
+    {
+      "gamma": 0.0,
+      "coef": {
+        "lag_repo_rate": 0.985,
+        "cpi_general_infl": 0.02253,
+        "iip_general_growth": 0.01082
+      },
+      "rmse_in": 0.13641,
+      "worst_env_rmse": 0.15275
+    },
+    {
+      "gamma": 0.5,
+      "coef": {
+        "lag_repo_rate": 0.97892,
+        "cpi_general_infl": 0.02088,
+        "iip_general_growth": 0.01099
+      },
+      "rmse_in": 0.13602,
+      "worst_env_rmse": 0.1531
+    },
+    {
+      "gamma": 1.0,
+      "coef": {
+        "lag_repo_rate": 0.97634,
+        "cpi_general_infl": 0.01998,
+        "iip_general_growth": 0.01107
+      },
+      "rmse_in": 0.13598,
+      "worst_env_rmse": 0.1534
+    },
+    {
+      "gamma": 2.0,
+      "coef": {
+        "lag_repo_rate": 0.97409,
+        "cpi_general_infl": 0.0189,
+        "iip_general_growth": 0.01114
+      },
+      "rmse_in": 0.13602,
+      "worst_env_rmse": 0.15379
+    },
+    {
+      "gamma": 5.0,
+      "coef": {
+        "lag_repo_rate": 0.97227,
+        "cpi_general_infl": 0.01734,
+        "iip_general_growth": 0.01121
+      },
+      "rmse_in": 0.13614,
+      "worst_env_rmse": 0.15432
+    },
+    {
+      "gamma": 10.0,
+      "coef": {
+        "lag_repo_rate": 0.9717,
+        "cpi_general_infl": 0.01625,
+        "iip_general_growth": 0.01123
+      },
+      "rmse_in": 0.13624,
+      "worst_env_rmse": 0.15467
+    },
+    {
+      "gamma": 25.0,
+      "coef": {
+        "lag_repo_rate": 0.97147,
+        "cpi_general_infl": 0.01518,
+        "iip_general_growth": 0.01125
+      },
+      "rmse_in": 0.13636,
+      "worst_env_rmse": 0.15501
+    },
+    {
+      "gamma": 100.0,
+      "coef": {
+        "lag_repo_rate": 0.97144,
+        "cpi_general_infl": 0.01442,
+        "iip_general_growth": 0.01126
+      },
+      "rmse_in": 0.13646,
+      "worst_env_rmse": 0.15526
+    }
+  ],
+  "sign_flip_gamma": null,
+  "break_test": {
+    "test": "sup_wald",
+    "stat": 34.97776985890205,
+    "pvalue": 0.0004998750312421895,
+    "break_index": 98,
+    "break_value": "2022.3333333333333",
+    "critical_5pct": 15.814060690528336,
+    "n_obs": 142,
+    "n_params": 4
+  },
+  "env_table": [
+    {
+      "env": "pre_it_2013_2015",
+      "n_obs": 26,
+      "r2": 0.921,
+      "rmse": 0.128,
+      "loeo_r2": 0.9071,
+      "sign_match": 1.0,
+      "coef_lag_repo_rate": 1.00568,
+      "se_lag_repo_rate": 0.05537,
+      "coef_cpi_general_infl": 0.01385,
+      "se_cpi_general_infl": 0.01399,
+      "coef_iip_general_growth": 0.0201,
+      "se_iip_general_growth": 0.0091
+    },
+    {
+      "env": "it_2016_2019",
+      "n_obs": 48,
+      "r2": 0.9276,
+      "rmse": 0.1057,
+      "loeo_r2": 0.9183,
+      "sign_match": 0.5,
+      "coef_lag_repo_rate": 0.94178,
+      "se_lag_repo_rate": 0.04341,
+      "coef_cpi_general_infl": -0.00617,
+      "se_cpi_general_infl": 0.01178,
+      "coef_iip_general_growth": 0.01714,
+      "se_iip_general_growth": 0.00599
+    },
+    {
+      "env": "post_2020_2025",
+      "n_obs": 68,
+      "r2": 0.9799,
+      "rmse": 0.1513,
+      "loeo_r2": 0.9772,
+      "sign_match": 1.0,
+      "coef_lag_repo_rate": 0.99023,
+      "se_lag_repo_rate": 0.01232,
+      "coef_cpi_general_infl": 0.03418,
+      "se_cpi_general_infl": 0.01291,
+      "coef_iip_general_growth": 0.01033,
+      "se_iip_general_growth": 0.00564
+    }
+  ],
+  "loeo_r2_mean": 0.9342,
+  "loeo_r2_min": 0.9071,
+  "heterogeneity_q": 7.7281,
+  "heterogeneity_p": 0.258708,
+  "expected_signs": {
+    "lag_repo_rate": 1,
+    "cpi_general_infl": 1
+  },
+  "title": "RBI Policy Rate Reaction Function (Monthly)",
+  "dataset": "india_monthly",
+  "phase": {
+    "target": "repo_rate",
+    "predictor": "lag_repo_rate",
+    "regime_col": "cpi_general_infl",
+    "controls": [
+      "cpi_general_infl",
+      "iip_general_growth"
+    ],
+    "pooled_coef": 0.97634,
+    "ref_sign": 1,
+    "cells": [
+      {
+        "bin": "(0.24, 3.66]",
+        "n_obs": 36,
+        "coef": 1.04123,
+        "se": 0.03741,
+        "pvalue": 0.0,
+        "r2": 0.931,
+        "same_sign": true,
+        "status": "holds"
+      },
+      {
+        "bin": "(3.66, 5.0]",
+        "n_obs": 35,
+        "coef": 0.97889,
+        "se": 0.01823,
+        "pvalue": 0.0,
+        "r2": 0.989,
+        "same_sign": true,
+        "status": "holds"
+      },
+      {
+        "bin": "(5.0, 5.98]",
+        "n_obs": 35,
+        "coef": 1.00322,
+        "se": 0.02561,
+        "pvalue": 0.0,
+        "r2": 0.9867,
+        "same_sign": true,
+        "status": "holds"
+      },
+      {
+        "bin": "(5.98, 10.89]",
+        "n_obs": 36,
+        "coef": 0.97251,
+        "se": 0.01529,
+        "pvalue": 0.0,
+        "r2": 0.9906,
+        "same_sign": true,
+        "status": "holds"
+      }
+    ]
+  },
+  "counterfactual": {
+    "target": "repo_rate",
+    "predictors": [
+      "lag_repo_rate",
+      "cpi_general_infl",
+      "iip_general_growth"
+    ],
+    "env_col": "regime",
+    "baseline_env": "sample_mean",
+    "shocks": {
+      "cpi_general_infl": 2.0
+    },
+    "gamma": 5.0,
+    "coverage_target": 0.9,
+    "pooled_ols": {
+      "coef": {
+        "lag_repo_rate": 0.97634,
+        "cpi_general_infl": 0.01998,
+        "iip_general_growth": 0.01107
+      },
+      "baseline_pred": 6.05986,
+      "shocked_pred": 6.09981,
+      "delta": 0.03995,
+      "shocked_interval": [
+        5.87697,
+        6.32265
+      ]
+    },
+    "anchor": {
+      "coef": {
+        "lag_repo_rate": 0.97227,
+        "cpi_general_infl": 0.01734,
+        "iip_general_growth": 0.01121
+      },
+      "baseline_pred": 6.05986,
+      "shocked_pred": 6.09455,
+      "delta": 0.03469,
+      "shocked_interval": [
+        5.85961,
+        6.32949
+      ]
+    },
+    "icp": null,
+    "sign_disagreement": false,
+    "relative_delta_gap": 0.1317
+  },
+  "rolling": []
+}

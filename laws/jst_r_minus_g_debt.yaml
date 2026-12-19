@@ -1,0 +1,20 @@
+id: jst_r_minus_g_debt
+title: Blanchard (r - g) and debt-to-GDP dynamics (JST)
+dataset: jst_macrohistory
+target: d_debtgdp
+predictors:
+- r_minus_g
+- fiscal_balance_gdp
+env_col: era
+time_col: year
+expected_signs:
+  r_minus_g: 1
+  fiscal_balance_gdp: -1
+filters:
+  d_debtgdp_min: -40
+  d_debtgdp_max: 60
+  r_minus_g_min: -30
+  r_minus_g_max: 30
+  fiscal_balance_gdp_min: -30
+  fiscal_balance_gdp_max: 20
+notes: Empirical public debt accumulation law across 150 years.

@@ -1,0 +1,10 @@
+id: wb_cmd_metals_precious
+title: Industrial vs precious metals co-movement (Pink Sheet)
+dataset: wb_commodities_monthly
+target: precious_yoy
+predictors:
+- metals_yoy
+- energy_yoy
+env_col: era
+time_col: time_index
+notes: Tests stability of safe-haven vs industrial metal correlation across regimes.

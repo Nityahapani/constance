@@ -16,10 +16,13 @@ from constance.data import (
     load_bis_eer_panel,
     load_bis_long_cpi,
     load_bis_policy_rates,
+    load_bis_property_prices,
+    load_bis_total_credit,
     load_eu_hicp,
     load_india_monthly,
     load_india_rebase_gva,
     load_india_states,
+    load_jst_macrohistory,
     load_owid_co2,
     load_rtdsm_vintages,
     load_us_counties,
@@ -839,6 +842,59 @@ def run_real_transfer_benchmark(data_dir: Path | str | None = None) -> dict[str,
             predictors=["hicp_energy", "hicp_food", "hicp_core"],
             env_col="eu_group",
             holdout_envs=["CEE"],
+            return_raw=True,
+        ))
+
+    if (dd / "jst_macrohistory.csv").exists():
+        jst = load_jst_macrohistory(dd / "jst_macrohistory.csv")
+        jp = jst[jst["inflation"].between(-20, 30)].dropna(subset=["inflation", "d_unemp", "lag_inflation"])
+        tasks.append(_eval_transfer_task(
+            "jst_phillips_gold_to_fiat",
+            "Train 150-year JST Phillips curve on gold/interwar/BW/great_mod -> test post_gfc.",
+            jp,
+            target="inflation",
+            predictors=["d_unemp", "lag_inflation"],
+            env_col="era",
+            holdout_envs=["post_gfc"],
+            return_raw=True,
+        ))
+        jo = jst[jst["gdp_growth"].between(-20, 20)].dropna(subset=["d_unemp", "gdp_growth"])
+        tasks.append(_eval_transfer_task(
+            "jst_okun_pre_to_post_gfc",
+            "Train 150-year JST Okun law pre-2008 -> test post_gfc.",
+            jo,
+            target="d_unemp",
+            predictors=["gdp_growth"],
+            env_col="era",
+            holdout_envs=["post_gfc"],
+            return_raw=True,
+        ))
+
+    if (dd / "bis_property_prices.csv").exists():
+        spp = load_bis_property_prices(dd / "bis_property_prices.csv")
+        sf = spp[(spp["quarter"] == 4) & spp["real_hpp_yoy"].between(-40, 50) & spp["lag_real_hpp_yoy"].between(-40, 50)]
+        tasks.append(_eval_transfer_task(
+            "bis_hpp_ae_to_em",
+            "Train BIS real house price momentum on AE -> test EM.",
+            sf,
+            target="real_hpp_yoy",
+            predictors=["lag_real_hpp_yoy"],
+            env_col="econ_group",
+            holdout_envs=["EM"],
+            return_raw=True,
+        ))
+
+    if (dd / "bis_total_credit.csv").exists():
+        tc = load_bis_total_credit(dd / "bis_total_credit.csv")
+        tf = tc[(tc["quarter"] == 4) & tc["wb_gdp_growth"].between(-15, 15) & tc["d_total_credit_yoy"].between(-40, 50) & tc["wb_inflation"].between(-5, 30)]
+        tasks.append(_eval_transfer_task(
+            "bis_tc_ae_to_em",
+            "Train BIS total credit buildup vs growth on AE -> test EM.",
+            tf,
+            target="wb_gdp_growth",
+            predictors=["d_total_credit_yoy", "wb_inflation"],
+            env_col="econ_group",
+            holdout_envs=["EM"],
             return_raw=True,
         ))
 

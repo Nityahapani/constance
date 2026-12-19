@@ -7,15 +7,27 @@
 
 Cross-environment invariance audits, structural break detection, local projections, quantile tail analysis, Pesaran CCE, HonestDiD sensitivity bounds, real-time macro revision auditing, forecast comparison, invariant equation discovery, and out-of-distribution transfer benchmarks for macroeconomic relationships.
 
-- **Live interactive atlas (13 tabs):** [https://nityahapani.github.io/constance/](https://nityahapani.github.io/constance/)
+- **Live interactive atlas (17 tabs):** [https://nityahapani.github.io/constance/](https://nityahapani.github.io/constance/)
+- **Static JSON API (v1):** [`docs/api/v1/index.json`](docs/api/v1/index.json) (zero backend)
 - **Releases & installable wheels:** [https://github.com/Nityahapani/constance/releases](https://github.com/Nityahapani/constance/releases)
 - **Research brief (auto-generated):** [`docs/RESEARCH_BRIEF.md`](docs/RESEARCH_BRIEF.md)
+- **LucasBench v2 submissions (42 worlds):** [`submissions/README.md`](submissions/README.md)
 
 Everything runs on CPU with Python >= 3.11 and uses public, keyless datasets (no API keys, no account signups, no paid services).
 
-## Key findings (`v1.2.0`, 83 laws across 15 datasets / 152,813 rows)
+## Key findings (`v2.0.0`, 150 laws across 19 datasets / 174,414 rows)
 
-- **58 of 83 macroeconomic relationships reject slope homogeneity at FDR < 5%** (`benjamini_hochberg`), with **41 `conditional`**, **20 `fragile`**, **20 `spurious`**, and **2 `unidentified`** verdicts.
+- **105 of 150 macroeconomic relationships reject slope homogeneity at FDR < 5%** (`benjamini_hochberg`), with **64 `conditional`**, **47 `fragile`**, **37 `spurious`**, and **2 `unidentified`** verdicts.
+- **Flagship Phase 2 econometrics (`advanced_suite.py`, Section 14 of `RESEARCH_BRIEF.md`):**
+  - **India monthly SVAR/BVAR (`n=142`, `p=2`):** Cholesky SVAR is stable (`max_eig=0.964`, `AIC=-1.442`); RWZ Haar-QR sign restrictions accept **`61/600` (`10.2%`)** monetary tightening draws; Minnesota BVAR (`lam1=0.2`) is stable (`max_eig=0.964`).
+  - **US 150-year Proxy-SVAR (`JSTtrilemmaIV`):** `n=41`, first-stage `F=3.05` (`p=0.0887`, appropriately flags `weak_iv_warning=True`).
+  - **US deflator TVP-Regression (Kalman + RTS smoother):** marginal-likelihood ratio **`LR=+15.35`** vs constant OLS (same prior `P0`, `preferred=True`), RMSE drops `1.1629 → 1.0675`, persistence `lag_defl`: `0.862 → 0.673`.
+  - **US GDP Dynamic Factor Nowcast (DFM from contemporaneous first releases):** `var_exp=0.461`, OOS RMSE `1.288` vs `6.030` mean baseline (`R²=0.954`).
+  - **Inflation targeting Synthetic DiD (`1985–2012` balanced, `9` treated vs `72` control):** `ATT=-5.055` (`placebo SE=0.979`, `p=0.0`); HonestDiD FLCI (`Delta^SD(M)`): `point=-1.154`, `se=0.738`, breakdown **`M*_SD=0.0`**.
+  - **150-year JST dynamic panel:** Arellano-Bond Difference GMM (`n=2,540`, `18` economies) yields `lag_inflation=0.260`, `gdp_growth=-0.335` (`Hansen J=15.02`, `p=0.036`, `AR(2) p=0.0006`); DML + linear CATE (`credit_growth → fwd_gdp_growth`) estimates `ATE=+0.026` (`SE=0.014`, `p=0.068`).
+  - **PCMCI & SINDy (`india_monthly`):** `6` invariant lagged causal edges (`>=60%` across regimes) and mean-reverting difference equations for CPI, IIP, and RBI repo rate.
+- **LucasBench v2 (`42` synthetic worlds):** reference `submissions/example_ridge.py` scores `mean_ood_rmse=1.3376`, `median_ood_r2=0.6351`, `clipped_skill=0.4098`.
+- **Expanded real-data zero-shot OOD leaderboard (`18` tasks, equal task weight):** `pooled_ols` (`3.3363`, `90% cov=83.6%`), `ridge` (`3.3366`), `fixed_effects`/`anchor_cv` (`3.3374`), `irm_linear` (`3.3560`), `group_dro` (`3.3577`), `autolaw` (`3.3893`), `hist_gbm` (`3.7973`, `90% cov=78.9%`).
 - **Break dates and two-state Markov regimes align with major monetary events (`regimes.py`, `structural.py`):**
   - `india_taylor_rule` (`india_monthly`, `2013–2025`) ranks #1 at `0.86` (`loeo_r2 = +0.934`, `icp = identified`). Bai-Perron flags `2020.17` and `2022.33`; Markov switching splits headline CPI into `+2.80%` low vs `+5.76%` high regimes.
   - `bis_dsr_persistence` (`bis_dsr`, `n = 3,380`) ranks #2 at `0.80` (`loeo_r2 = +1.000`, `icp = identified`, break `2020`).

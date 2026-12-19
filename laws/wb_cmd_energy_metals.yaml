@@ -1,0 +1,13 @@
+id: wb_cmd_energy_metals
+title: Energy-to-metals co-movement across commodity supercycles
+dataset: wb_commodities_monthly
+target: metals_yoy
+predictors:
+- energy_yoy
+- lag_metals_yoy
+env_col: era
+time_col: time_index
+expected_signs:
+  energy_yoy: 1
+  lag_metals_yoy: 1
+notes: Common global industrial demand + smelting energy cost channel.

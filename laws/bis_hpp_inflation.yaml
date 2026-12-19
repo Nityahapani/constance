@@ -1,0 +1,17 @@
+id: bis_hpp_inflation
+title: House price growth and headline inflation (BIS)
+dataset: bis_property_prices
+target: wb_inflation
+predictors:
+- real_hpp_yoy
+env_col: econ_group
+time_col: time_index
+expected_signs:
+  real_hpp_yoy: 1
+filters:
+  quarter: 4
+  wb_inflation_min: -5
+  wb_inflation_max: 30
+  real_hpp_yoy_min: -40
+  real_hpp_yoy_max: 50
+notes: Shelter/wealth channel between housing booms and CPI inflation.

@@ -1,0 +1,15 @@
+id: jst_equity_return_growth
+title: Equity total returns and real GDP growth (JST)
+dataset: jst_macrohistory
+target: eq_tr
+predictors:
+- gdp_growth
+- inflation
+env_col: era
+time_col: year
+filters:
+  gdp_growth_min: -20
+  gdp_growth_max: 20
+  inflation_min: -20
+  inflation_max: 30
+notes: Tests Ritter (2005) GDP-growth vs equity-return puzzle across 150 years.

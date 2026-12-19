@@ -1,0 +1,17 @@
+id: jst_credit_to_gdp_mortgage
+title: Mortgage credit share and real house price growth (JST)
+dataset: jst_macrohistory
+target: real_hp_growth
+predictors:
+- mortgage_growth
+- lag_real_hp_growth
+env_col: era
+time_col: year
+expected_signs:
+  mortgage_growth: 1
+filters:
+  real_hp_growth_min: -40
+  real_hp_growth_max: 50
+  mortgage_growth_min: -30
+  mortgage_growth_max: 60
+notes: Credit-housing feedback loop across 150 years.

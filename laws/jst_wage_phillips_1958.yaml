@@ -1,0 +1,18 @@
+id: jst_wage_phillips_1958
+title: Original 1958 wage Phillips curve across 150 years (JST)
+dataset: jst_macrohistory
+target: wage_growth
+predictors:
+- d_unemp
+- lag_inflation
+env_col: era
+time_col: year
+expected_signs:
+  d_unemp: -1
+  lag_inflation: 1
+filters:
+  wage_growth_min: -25
+  wage_growth_max: 40
+  inflation_min: -20
+  inflation_max: 30
+notes: Unemployment-wage growth trade-off across regimes.

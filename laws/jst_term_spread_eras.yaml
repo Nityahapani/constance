@@ -1,0 +1,17 @@
+id: jst_term_spread_eras
+title: 150-year yield-curve term spread and forward growth (JST)
+dataset: jst_macrohistory
+target: fwd_gdp_growth
+predictors:
+- term_spread
+- lag_gdp_growth
+env_col: era
+time_col: year
+expected_signs:
+  term_spread: 1
+filters:
+  fwd_gdp_growth_min: -20
+  fwd_gdp_growth_max: 20
+  term_spread_min: -10
+  term_spread_max: 12
+notes: Estrella-Hardouvelis term-spread growth predictor across 5 monetary regimes.

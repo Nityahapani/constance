@@ -1,0 +1,237 @@
+{
+  "name": "india_housing_headline_cpi",
+  "target": "cpi_general_infl",
+  "predictors": [
+    "cpi_housing_infl",
+    "cpi_misc_infl"
+  ],
+  "env_col": "regime",
+  "n_obs": 142,
+  "n_envs": 3,
+  "verdict": "fragile",
+  "autonomy_score": 0.2501,
+  "score_components": {
+    "transfer": 0.0,
+    "sign_stability": 1.0,
+    "slope_constancy": 0.0,
+    "time_stability": 0.0012,
+    "icp_support": 0.0
+  },
+  "pooled": {
+    "names": [
+      "intercept",
+      "cpi_housing_infl",
+      "cpi_misc_infl"
+    ],
+    "coef": [
+      1.9167644915004904,
+      0.20252913083542,
+      0.3931731220029559
+    ],
+    "se": [
+      0.5561911632239713,
+      0.058547579339578236,
+      0.10003078866408588
+    ],
+    "tstat": [
+      3.4462332705718177,
+      3.4592229622465376,
+      3.930521065102
+    ],
+    "pvalue": [
+      0.0007521795428644057,
+      0.0007195749483053155,
+      0.00013312131281023343
+    ],
+    "cov_type": "hc1",
+    "n_obs": 142,
+    "df_resid": 139,
+    "r2": 0.14374135849043868,
+    "adj_r2": 0.13142109026727944,
+    "rss": 347.3539664362861,
+    "rmse": 1.5640187637024314
+  },
+  "fixed_effects": {
+    "names": [
+      "cpi_housing_infl",
+      "cpi_misc_infl"
+    ],
+    "coef": [
+      0.39638154199700515,
+      0.1471480599132522
+    ],
+    "se": [
+      0.05576880600085453,
+      0.1068454677437473
+    ],
+    "tstat": [
+      7.107585233058988,
+      1.3772045087224905
+    ],
+    "pvalue": [
+      5.517241772063646e-11,
+      0.17064699778606252
+    ],
+    "cov_type": "hc1",
+    "n_obs": 142,
+    "df_resid": 140,
+    "r2": 0.20588801558061365,
+    "adj_r2": 0.20588801558061365,
+    "rss": 270.67790172989305,
+    "rmse": 1.3806456484371878
+  },
+  "icp": {
+    "predictors": [
+      "cpi_housing_infl",
+      "cpi_misc_infl"
+    ],
+    "estimate": null,
+    "accepted_sets": [],
+    "predictor_pvalues": {
+      "cpi_housing_infl": 5.327085454361988e-05,
+      "cpi_misc_infl": 2.7359705846352905e-06
+    },
+    "set_pvalues": {
+      "<empty>": 2.7359705846352905e-06,
+      "cpi_housing_infl": 1.1651858569239467e-09,
+      "cpi_misc_infl": 5.327085454361988e-05,
+      "cpi_housing_infl,cpi_misc_infl": 1.6200151902024544e-06
+    },
+    "n_environments": 3,
+    "alpha": 0.05,
+    "status": "rejected"
+  },
+  "anchor_curve": [
+    {
+      "gamma": 0.0,
+      "coef": {
+        "cpi_housing_infl": 0.39638,
+        "cpi_misc_infl": 0.14715
+      },
+      "rmse_in": 1.6382,
+      "worst_env_rmse": 1.76729
+    },
+    {
+      "gamma": 0.5,
+      "coef": {
+        "cpi_housing_infl": 0.25465,
+        "cpi_misc_infl": 0.32041
+      },
+      "rmse_in": 1.56991,
+      "worst_env_rmse": 1.66836
+    },
+    {
+      "gamma": 1.0,
+      "coef": {
+        "cpi_housing_infl": 0.20253,
+        "cpi_misc_infl": 0.39317
+      },
+      "rmse_in": 1.56402,
+      "worst_env_rmse": 1.64664
+    },
+    {
+      "gamma": 2.0,
+      "coef": {
+        "cpi_housing_infl": 0.16217,
+        "cpi_misc_infl": 0.46698
+      },
+      "rmse_in": 1.56856,
+      "worst_env_rmse": 1.63945
+    },
+    {
+      "gamma": 5.0,
+      "coef": {
+        "cpi_housing_infl": 0.14309,
+        "cpi_misc_infl": 0.57333
+      },
+      "rmse_in": 1.5831,
+      "worst_env_rmse": 1.65744
+    },
+    {
+      "gamma": 10.0,
+      "coef": {
+        "cpi_housing_infl": 0.1627,
+        "cpi_misc_infl": 0.69049
+      },
+      "rmse_in": 1.60591,
+      "worst_env_rmse": 1.70296
+    },
+    {
+      "gamma": 25.0,
+      "coef": {
+        "cpi_housing_infl": 0.25696,
+        "cpi_misc_infl": 0.98494
+      },
+      "rmse_in": 1.72395,
+      "worst_env_rmse": 1.86469
+    },
+    {
+      "gamma": 100.0,
+      "coef": {
+        "cpi_housing_infl": 0.69318,
+        "cpi_misc_infl": 2.17285
+      },
+      "rmse_in": 2.86426,
+      "worst_env_rmse": 3.52637
+    }
+  ],
+  "sign_flip_gamma": null,
+  "break_test": {
+    "test": "sup_wald",
+    "stat": 55.277973502209846,
+    "pvalue": 0.00024993751562109475,
+    "break_index": 112,
+    "break_value": "2023.5",
+    "critical_5pct": 13.773675247871262,
+    "n_obs": 142,
+    "n_params": 3
+  },
+  "env_table": [
+    {
+      "env": "pre_it_2013_2015",
+      "n_obs": 24,
+      "r2": 0.8418,
+      "rmse": 0.6333,
+      "loeo_r2": -0.5777,
+      "sign_match": 1.0,
+      "coef_cpi_housing_infl": 0.16421,
+      "se_cpi_housing_infl": 0.0597,
+      "coef_cpi_misc_infl": 0.76626,
+      "se_cpi_misc_infl": 0.18501
+    },
+    {
+      "env": "it_2016_2019",
+      "n_obs": 48,
+      "r2": 0.192,
+      "rmse": 1.108,
+      "loeo_r2": -1.9751,
+      "sign_match": 1.0,
+      "coef_cpi_housing_infl": 0.25731,
+      "se_cpi_housing_infl": 0.09676,
+      "coef_cpi_misc_infl": -0.54935,
+      "se_cpi_misc_infl": 0.18698
+    },
+    {
+      "env": "post_2020_2025",
+      "n_obs": 70,
+      "r2": 0.2092,
+      "rmse": 1.5296,
+      "loeo_r2": -1.7511,
+      "sign_match": 1.0,
+      "coef_cpi_housing_infl": 0.97996,
+      "se_cpi_housing_infl": 0.30517,
+      "coef_cpi_misc_infl": 0.26758,
+      "se_cpi_misc_infl": 0.15216
+    }
+  ],
+  "loeo_r2_mean": -1.4346,
+  "loeo_r2_min": -1.9751,
+  "heterogeneity_q": 32.7812,
+  "heterogeneity_p": 1e-06,
+  "expected_signs": {
+    "cpi_housing_infl": 1
+  },
+  "title": "India housing and misc CPI into headline CPI",
+  "dataset": "india_monthly",
+  "rolling": []
+}

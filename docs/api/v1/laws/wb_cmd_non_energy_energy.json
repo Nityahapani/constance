@@ -1,0 +1,249 @@
+{
+  "name": "wb_cmd_non_energy_energy",
+  "target": "non_energy_yoy",
+  "predictors": [
+    "energy_yoy",
+    "lag_non_energy_yoy"
+  ],
+  "env_col": "era",
+  "n_obs": 767,
+  "n_envs": 4,
+  "verdict": "conditional",
+  "autonomy_score": 0.5527,
+  "score_components": {
+    "transfer": 1.0,
+    "sign_stability": 0.75,
+    "slope_constancy": 0.3252,
+    "time_stability": 0.0012,
+    "icp_support": 0.0
+  },
+  "pooled": {
+    "names": [
+      "intercept",
+      "energy_yoy",
+      "lag_non_energy_yoy"
+    ],
+    "coef": [
+      0.14657280980160278,
+      0.0003287383737895875,
+      0.965487325876056
+    ],
+    "se": [
+      0.1312946768610738,
+      0.0059804066375508174,
+      0.019539835043957687
+    ],
+    "tstat": [
+      1.1163652122522467,
+      0.054969234320196195,
+      49.4112321677257
+    ],
+    "pvalue": [
+      0.2646168161199853,
+      0.9561773452503187,
+      4.075946030267041e-240
+    ],
+    "cov_type": "hc1",
+    "n_obs": 767,
+    "df_resid": 764,
+    "r2": 0.9334627837102315,
+    "adj_r2": 0.9332886025157556,
+    "rss": 12277.218119380017,
+    "rmse": 4.000850320209406
+  },
+  "fixed_effects": {
+    "names": [
+      "energy_yoy",
+      "lag_non_energy_yoy"
+    ],
+    "coef": [
+      0.0003221553555271926,
+      0.965519027766831
+    ],
+    "se": [
+      0.00601780038092582,
+      0.02001540417643447
+    ],
+    "tstat": [
+      0.053533739096481965,
+      48.23879744100315
+    ],
+    "pvalue": [
+      0.9573206256757728,
+      3.209142329925985e-234
+    ],
+    "cov_type": "hc1",
+    "n_obs": 767,
+    "df_resid": 765,
+    "r2": 0.9308924852029655,
+    "adj_r2": 0.9308924852029655,
+    "rss": 12276.643669891171,
+    "rmse": 4.000756719473319
+  },
+  "icp": {
+    "predictors": [
+      "energy_yoy",
+      "lag_non_energy_yoy"
+    ],
+    "estimate": null,
+    "accepted_sets": [],
+    "predictor_pvalues": {
+      "energy_yoy": 4.8533678869599904e-11,
+      "lag_non_energy_yoy": 2.022058403678534e-07
+    },
+    "set_pvalues": {
+      "<empty>": 3.025939586960216e-11,
+      "energy_yoy": 2.022058403678534e-07,
+      "lag_non_energy_yoy": 4.8533678869599904e-11,
+      "energy_yoy,lag_non_energy_yoy": 4.639253450226092e-11
+    },
+    "n_environments": 4,
+    "alpha": 0.05,
+    "status": "rejected"
+  },
+  "anchor_curve": [
+    {
+      "gamma": 0.0,
+      "coef": {
+        "energy_yoy": 0.00032,
+        "lag_non_energy_yoy": 0.96552
+      },
+      "rmse_in": 4.00085,
+      "worst_env_rmse": 4.93367
+    },
+    {
+      "gamma": 0.5,
+      "coef": {
+        "energy_yoy": 0.00033,
+        "lag_non_energy_yoy": 0.9655
+      },
+      "rmse_in": 4.00085,
+      "worst_env_rmse": 4.93366
+    },
+    {
+      "gamma": 1.0,
+      "coef": {
+        "energy_yoy": 0.00033,
+        "lag_non_energy_yoy": 0.96549
+      },
+      "rmse_in": 4.00085,
+      "worst_env_rmse": 4.93364
+    },
+    {
+      "gamma": 2.0,
+      "coef": {
+        "energy_yoy": 0.00034,
+        "lag_non_energy_yoy": 0.96546
+      },
+      "rmse_in": 4.00085,
+      "worst_env_rmse": 4.9336
+    },
+    {
+      "gamma": 5.0,
+      "coef": {
+        "energy_yoy": 0.00035,
+        "lag_non_energy_yoy": 0.96537
+      },
+      "rmse_in": 4.00085,
+      "worst_env_rmse": 4.9335
+    },
+    {
+      "gamma": 10.0,
+      "coef": {
+        "energy_yoy": 0.00038,
+        "lag_non_energy_yoy": 0.96526
+      },
+      "rmse_in": 4.00085,
+      "worst_env_rmse": 4.93334
+    },
+    {
+      "gamma": 25.0,
+      "coef": {
+        "energy_yoy": 0.00046,
+        "lag_non_energy_yoy": 0.965
+      },
+      "rmse_in": 4.00086,
+      "worst_env_rmse": 4.93295
+    },
+    {
+      "gamma": 100.0,
+      "coef": {
+        "energy_yoy": 0.0007,
+        "lag_non_energy_yoy": 0.96439
+      },
+      "rmse_in": 4.00088,
+      "worst_env_rmse": 4.93189
+    }
+  ],
+  "sign_flip_gamma": null,
+  "break_test": {
+    "test": "sup_wald",
+    "stat": 55.32902277012476,
+    "pvalue": 0.00024993751562109475,
+    "break_index": 150,
+    "break_value": "1973.5833333333333",
+    "critical_5pct": 13.773675247871262,
+    "n_obs": 767,
+    "n_params": 3
+  },
+  "env_table": [
+    {
+      "env": "1960_1984",
+      "n_obs": 287,
+      "r2": 0.9393,
+      "rmse": 4.2778,
+      "loeo_r2": 0.9363,
+      "sign_match": 0.0,
+      "coef_energy_yoy": -0.00768,
+      "se_energy_yoy": 0.00915,
+      "coef_lag_non_energy_yoy": 0.98555,
+      "se_lag_non_energy_yoy": 0.03642
+    },
+    {
+      "env": "1985_2002",
+      "n_obs": 216,
+      "r2": 0.932,
+      "rmse": 2.8469,
+      "loeo_r2": 0.9308,
+      "sign_match": 1.0,
+      "coef_energy_yoy": 0.01019,
+      "se_energy_yoy": 0.00562,
+      "coef_lag_non_energy_yoy": 0.96265,
+      "se_lag_non_energy_yoy": 0.03213
+    },
+    {
+      "env": "2003_2014",
+      "n_obs": 144,
+      "r2": 0.9178,
+      "rmse": 4.8299,
+      "loeo_r2": 0.9137,
+      "sign_match": 1.0,
+      "coef_energy_yoy": 0.0499,
+      "se_energy_yoy": 0.01856,
+      "coef_lag_non_energy_yoy": 0.89326,
+      "se_lag_non_energy_yoy": 0.03623
+    },
+    {
+      "env": "2015_present",
+      "n_obs": 120,
+      "r2": 0.9305,
+      "rmse": 3.7712,
+      "loeo_r2": 0.9304,
+      "sign_match": 1.0,
+      "coef_energy_yoy": 0.00248,
+      "se_energy_yoy": 0.01616,
+      "coef_lag_non_energy_yoy": 0.95642,
+      "se_lag_non_energy_yoy": 0.05129
+    }
+  ],
+  "loeo_r2_mean": 0.9278,
+  "loeo_r2_min": 0.9137,
+  "heterogeneity_q": 11.8655,
+  "heterogeneity_p": 0.065038,
+  "expected_signs": {
+    "energy_yoy": 1
+  },
+  "title": "Energy-to-non-energy commodity spillover (Pink Sheet)",
+  "dataset": "wb_commodities_monthly",
+  "rolling": []
+}

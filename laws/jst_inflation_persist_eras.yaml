@@ -1,0 +1,15 @@
+id: jst_inflation_persist_eras
+title: 150-year CPI inflation persistence across eras (JST)
+dataset: jst_macrohistory
+target: inflation
+predictors:
+- lag_inflation
+env_col: era
+time_col: year
+expected_signs:
+  lag_inflation: 1
+filters:
+  inflation_min: -20
+  inflation_max: 30
+notes: Tests intrinsic persistence shift between gold standard (low) and fiat eras
+  (high).

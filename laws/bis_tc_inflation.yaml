@@ -1,0 +1,15 @@
+id: bis_tc_inflation
+title: Credit buildup and inflation (AE vs EM, BIS)
+dataset: bis_total_credit
+target: wb_inflation
+predictors:
+- d_total_credit_yoy
+env_col: econ_group
+time_col: time_index
+filters:
+  quarter: 4
+  wb_inflation_min: -5
+  wb_inflation_max: 30
+  d_total_credit_yoy_min: -40
+  d_total_credit_yoy_max: 50
+notes: Aggregate demand pressure from private credit growth.

@@ -1,0 +1,16 @@
+id: jst_phillips_eras
+title: 150-year Phillips curve across monetary regimes (JST)
+dataset: jst_macrohistory
+target: inflation
+predictors:
+- d_unemp
+- lag_inflation
+env_col: era
+time_col: year
+expected_signs:
+  d_unemp: -1
+filters:
+  inflation_min: -20
+  inflation_max: 30
+notes: Tests Phillips curve slope stability across gold standard, interwar, Bretton
+  Woods, and modern eras.

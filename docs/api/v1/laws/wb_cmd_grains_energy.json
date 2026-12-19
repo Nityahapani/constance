@@ -1,0 +1,249 @@
+{
+  "name": "wb_cmd_grains_energy",
+  "target": "grains_yoy",
+  "predictors": [
+    "energy_yoy",
+    "lag_grains_yoy"
+  ],
+  "env_col": "era",
+  "n_obs": 767,
+  "n_envs": 4,
+  "verdict": "spurious",
+  "autonomy_score": 0.6841,
+  "score_components": {
+    "transfer": 1.0,
+    "sign_stability": 0.75,
+    "slope_constancy": 0.9825,
+    "time_stability": 0.0012,
+    "icp_support": 0.0
+  },
+  "pooled": {
+    "names": [
+      "intercept",
+      "energy_yoy",
+      "lag_grains_yoy"
+    ],
+    "coef": [
+      0.18978094677995364,
+      -0.0012873793777670593,
+      0.9599478463873102
+    ],
+    "se": [
+      0.21207937763566787,
+      0.010076737712861859,
+      0.027575152436622005
+    ],
+    "tstat": [
+      0.894858089908106,
+      -0.12775755551559706,
+      34.812059465260575
+    ],
+    "pvalue": [
+      0.37114478020337677,
+      0.8983744597952535,
+      8.4569823114559e-160
+    ],
+    "cov_type": "hc1",
+    "n_obs": 767,
+    "df_resid": 764,
+    "r2": 0.9186809730664587,
+    "adj_r2": 0.9184680960326013,
+    "rss": 34253.30305234778,
+    "rmse": 6.682724332269387
+  },
+  "fixed_effects": {
+    "names": [
+      "energy_yoy",
+      "lag_grains_yoy"
+    ],
+    "coef": [
+      -0.0014039092258595197,
+      0.9598546434022825
+    ],
+    "se": [
+      0.010134483222014568,
+      0.02764067529963491
+    ],
+    "tstat": [
+      -0.13852795402629772,
+      34.72616471910007
+    ],
+    "pvalue": [
+      0.8898596347321304,
+      2.2752514477795303e-159
+    ],
+    "cov_type": "hc1",
+    "n_obs": 767,
+    "df_resid": 765,
+    "r2": 0.9170888707499868,
+    "adj_r2": 0.9170888707499868,
+    "rss": 34250.78085657735,
+    "rmse": 6.682478291043701
+  },
+  "icp": {
+    "predictors": [
+      "energy_yoy",
+      "lag_grains_yoy"
+    ],
+    "estimate": null,
+    "accepted_sets": [],
+    "predictor_pvalues": {
+      "energy_yoy": 0.0013688006826410536,
+      "lag_grains_yoy": 7.378061266089421e-07
+    },
+    "set_pvalues": {
+      "<empty>": 7.378061266089421e-07,
+      "energy_yoy": 4.0357917003196856e-14,
+      "lag_grains_yoy": 0.0013688006826410536,
+      "energy_yoy,lag_grains_yoy": 0.0012950319748343683
+    },
+    "n_environments": 4,
+    "alpha": 0.05,
+    "status": "rejected"
+  },
+  "anchor_curve": [
+    {
+      "gamma": 0.0,
+      "coef": {
+        "energy_yoy": -0.0014,
+        "lag_grains_yoy": 0.95985
+      },
+      "rmse_in": 6.68273,
+      "worst_env_rmse": 7.99542
+    },
+    {
+      "gamma": 0.5,
+      "coef": {
+        "energy_yoy": -0.00134,
+        "lag_grains_yoy": 0.9599
+      },
+      "rmse_in": 6.68273,
+      "worst_env_rmse": 7.99526
+    },
+    {
+      "gamma": 1.0,
+      "coef": {
+        "energy_yoy": -0.00129,
+        "lag_grains_yoy": 0.95995
+      },
+      "rmse_in": 6.68272,
+      "worst_env_rmse": 7.9951
+    },
+    {
+      "gamma": 2.0,
+      "coef": {
+        "energy_yoy": -0.00118,
+        "lag_grains_yoy": 0.96003
+      },
+      "rmse_in": 6.68273,
+      "worst_env_rmse": 7.9948
+    },
+    {
+      "gamma": 5.0,
+      "coef": {
+        "energy_yoy": -0.00087,
+        "lag_grains_yoy": 0.96025
+      },
+      "rmse_in": 6.68276,
+      "worst_env_rmse": 7.99397
+    },
+    {
+      "gamma": 10.0,
+      "coef": {
+        "energy_yoy": -0.00044,
+        "lag_grains_yoy": 0.96052
+      },
+      "rmse_in": 6.68289,
+      "worst_env_rmse": 7.99282
+    },
+    {
+      "gamma": 25.0,
+      "coef": {
+        "energy_yoy": 0.00049,
+        "lag_grains_yoy": 0.96088
+      },
+      "rmse_in": 6.68338,
+      "worst_env_rmse": 7.99031
+    },
+    {
+      "gamma": 100.0,
+      "coef": {
+        "energy_yoy": 0.00255,
+        "lag_grains_yoy": 0.96029
+      },
+      "rmse_in": 6.68512,
+      "worst_env_rmse": 7.98409
+    }
+  ],
+  "sign_flip_gamma": 25.0,
+  "break_test": {
+    "test": "sup_wald",
+    "stat": 87.39846304886215,
+    "pvalue": 0.00024993751562109475,
+    "break_index": 151,
+    "break_value": "1973.6666666666667",
+    "critical_5pct": 13.773675247871262,
+    "n_obs": 767,
+    "n_params": 3
+  },
+  "env_table": [
+    {
+      "env": "1960_1984",
+      "n_obs": 287,
+      "r2": 0.9345,
+      "rmse": 6.923,
+      "loeo_r2": 0.9312,
+      "sign_match": 0.0,
+      "coef_energy_yoy": -0.01683,
+      "se_energy_yoy": 0.01925,
+      "coef_lag_grains_yoy": 0.98818,
+      "se_lag_grains_yoy": 0.05837
+    },
+    {
+      "env": "1985_2002",
+      "n_obs": 216,
+      "r2": 0.9027,
+      "rmse": 5.7701,
+      "loeo_r2": 0.9024,
+      "sign_match": 1.0,
+      "coef_energy_yoy": 0.00361,
+      "se_energy_yoy": 0.00987,
+      "coef_lag_grains_yoy": 0.95057,
+      "se_lag_grains_yoy": 0.02632
+    },
+    {
+      "env": "2003_2014",
+      "n_obs": 144,
+      "r2": 0.908,
+      "rmse": 7.9114,
+      "loeo_r2": 0.9057,
+      "sign_match": 1.0,
+      "coef_energy_yoy": 0.04556,
+      "se_energy_yoy": 0.02336,
+      "coef_lag_grains_yoy": 0.92304,
+      "se_lag_grains_yoy": 0.03832
+    },
+    {
+      "env": "2015_present",
+      "n_obs": 120,
+      "r2": 0.8786,
+      "rmse": 5.6057,
+      "loeo_r2": 0.873,
+      "sign_match": 1.0,
+      "coef_energy_yoy": 0.02999,
+      "se_energy_yoy": 0.02037,
+      "coef_lag_grains_yoy": 0.8747,
+      "se_lag_grains_yoy": 0.04586
+    }
+  ],
+  "loeo_r2_mean": 0.9031,
+  "loeo_r2_min": 0.873,
+  "heterogeneity_q": 8.6137,
+  "heterogeneity_p": 0.196496,
+  "expected_signs": {
+    "energy_yoy": 1
+  },
+  "title": "Direct energy-to-grains price passthrough (Pink Sheet)",
+  "dataset": "wb_commodities_monthly",
+  "rolling": []
+}

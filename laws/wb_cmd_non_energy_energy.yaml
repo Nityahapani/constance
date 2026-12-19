@@ -1,0 +1,12 @@
+id: wb_cmd_non_energy_energy
+title: Energy-to-non-energy commodity spillover (Pink Sheet)
+dataset: wb_commodities_monthly
+target: non_energy_yoy
+predictors:
+- energy_yoy
+- lag_non_energy_yoy
+env_col: era
+time_col: time_index
+expected_signs:
+  energy_yoy: 1
+notes: Broad energy-shock spillover into non-energy primary goods.

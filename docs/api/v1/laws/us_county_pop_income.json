@@ -1,0 +1,362 @@
+{
+  "name": "us_county_pop_income",
+  "target": "log_pc_income",
+  "predictors": [
+    "log_population"
+  ],
+  "env_col": "region_name",
+  "n_obs": 37319,
+  "n_envs": 8,
+  "verdict": "fragile",
+  "autonomy_score": 0.251,
+  "score_components": {
+    "transfer": 0.0029,
+    "sign_stability": 1.0,
+    "slope_constancy": 0.0,
+    "time_stability": 0.0012,
+    "icp_support": 0.0
+  },
+  "pooled": {
+    "names": [
+      "intercept",
+      "log_population"
+    ],
+    "coef": [
+      8.888106613487128,
+      0.08929401879890513
+    ],
+    "se": [
+      0.034987051157439206,
+      0.003352704675237674
+    ],
+    "tstat": [
+      254.0398896006208,
+      26.63342806731853
+    ],
+    "pvalue": [
+      0.0,
+      7.84392201027086e-155
+    ],
+    "cov_type": "hc1",
+    "n_obs": 37319,
+    "df_resid": 37317,
+    "r2": 0.01982949255450306,
+    "adj_r2": 0.019803226495938686,
+    "rss": 29475.974301644237,
+    "rmse": 0.8887284553870025
+  },
+  "fixed_effects": {
+    "names": [
+      "log_population"
+    ],
+    "coef": [
+      0.10234595844533834
+    ],
+    "se": [
+      0.003666482213990317
+    ],
+    "tstat": [
+      27.913938339810702
+    ],
+    "pvalue": [
+      1.0086249664922433e-169
+    ],
+    "cov_type": "hc1",
+    "n_obs": 37319,
+    "df_resid": 37318,
+    "r2": 0.021255296993702988,
+    "adj_r2": 0.021255296993702988,
+    "rss": 29101.535848314048,
+    "rmse": 0.8830655773251436
+  },
+  "icp": {
+    "predictors": [
+      "log_population"
+    ],
+    "estimate": null,
+    "accepted_sets": [],
+    "predictor_pvalues": {
+      "log_population": 2.537546305464952e-63
+    },
+    "set_pvalues": {
+      "<empty>": 2.537546305464952e-63,
+      "log_population": 1.8442221372336083e-78
+    },
+    "n_environments": 8,
+    "alpha": 0.05,
+    "status": "rejected"
+  },
+  "anchor_curve": [
+    {
+      "gamma": 0.0,
+      "coef": {
+        "log_population": 0.10235
+      },
+      "rmse_in": 0.88892,
+      "worst_env_rmse": 0.91891
+    },
+    {
+      "gamma": 0.5,
+      "coef": {
+        "log_population": 0.09512
+      },
+      "rmse_in": 0.88877,
+      "worst_env_rmse": 0.91766
+    },
+    {
+      "gamma": 1.0,
+      "coef": {
+        "log_population": 0.08929
+      },
+      "rmse_in": 0.88873,
+      "worst_env_rmse": 0.91894
+    },
+    {
+      "gamma": 2.0,
+      "coef": {
+        "log_population": 0.08047
+      },
+      "rmse_in": 0.88882,
+      "worst_env_rmse": 0.9211
+    },
+    {
+      "gamma": 5.0,
+      "coef": {
+        "log_population": 0.06554
+      },
+      "rmse_in": 0.88936,
+      "worst_env_rmse": 0.92535
+    },
+    {
+      "gamma": 10.0,
+      "coef": {
+        "log_population": 0.0547
+      },
+      "rmse_in": 0.89008,
+      "worst_env_rmse": 0.9289
+    },
+    {
+      "gamma": 25.0,
+      "coef": {
+        "log_population": 0.04447
+      },
+      "rmse_in": 0.89099,
+      "worst_env_rmse": 0.93261
+    },
+    {
+      "gamma": 100.0,
+      "coef": {
+        "log_population": 0.03751
+      },
+      "rmse_in": 0.89175,
+      "worst_env_rmse": 0.93533
+    }
+  ],
+  "sign_flip_gamma": null,
+  "break_test": {
+    "test": "sup_wald",
+    "stat": 79535.408748644,
+    "pvalue": 0.00024993751562109475,
+    "break_index": 12426,
+    "break_value": "1990",
+    "critical_5pct": 10.92738430110867,
+    "n_obs": 37319,
+    "n_params": 2
+  },
+  "env_table": [
+    {
+      "env": "Southeast",
+      "n_obs": 12420,
+      "r2": 0.0633,
+      "rmse": 0.8782,
+      "loeo_r2": -0.0063,
+      "sign_match": 1.0,
+      "coef_log_population": 0.20791,
+      "se_log_population": 0.00701
+    },
+    {
+      "env": "FarWest",
+      "n_obs": 2175,
+      "r2": 0.0222,
+      "rmse": 0.8355,
+      "loeo_r2": -0.0071,
+      "sign_match": 1.0,
+      "coef_log_population": 0.06667,
+      "se_log_population": 0.00996
+    },
+    {
+      "env": "Southwest",
+      "n_obs": 4542,
+      "r2": 0.007,
+      "rmse": 0.9018,
+      "loeo_r2": 0.0015,
+      "sign_match": 1.0,
+      "coef_log_population": 0.0507,
+      "se_log_population": 0.00928
+    },
+    {
+      "env": "RockyMtn",
+      "n_obs": 2585,
+      "r2": 0.0283,
+      "rmse": 0.8733,
+      "loeo_r2": 0.0109,
+      "sign_match": 1.0,
+      "coef_log_population": 0.10339,
+      "se_log_population": 0.01163
+    },
+    {
+      "env": "NewEngland",
+      "n_obs": 805,
+      "r2": 0.0365,
+      "rmse": 0.9108,
+      "loeo_r2": 0.0174,
+      "sign_match": 1.0,
+      "coef_log_population": 0.13875,
+      "se_log_population": 0.02578
+    },
+    {
+      "env": "Mideast",
+      "n_obs": 2136,
+      "r2": 0.0435,
+      "rmse": 0.8661,
+      "loeo_r2": 0.0347,
+      "sign_match": 1.0,
+      "coef_log_population": 0.149,
+      "se_log_population": 0.01582
+    },
+    {
+      "env": "GreatLakes",
+      "n_obs": 5240,
+      "r2": 0.0227,
+      "rmse": 0.8417,
+      "loeo_r2": 0.0215,
+      "sign_match": 1.0,
+      "coef_log_population": 0.11288,
+      "se_log_population": 0.01044
+    },
+    {
+      "env": "Plains",
+      "n_obs": 7416,
+      "r2": 0.0,
+      "rmse": 0.9024,
+      "loeo_r2": -0.0609,
+      "sign_match": 1.0,
+      "coef_log_population": 0.00357,
+      "se_log_population": 0.00889
+    }
+  ],
+  "loeo_r2_mean": 0.0015,
+  "loeo_r2_min": -0.0609,
+  "heterogeneity_q": 404.6215,
+  "heterogeneity_p": 0.0,
+  "expected_signs": {
+    "log_population": 1
+  },
+  "title": "Urban agglomeration premium (county income vs population)",
+  "dataset": "us_county_income",
+  "counterfactual": {
+    "target": "log_pc_income",
+    "predictors": [
+      "log_population"
+    ],
+    "env_col": "region_name",
+    "baseline_env": "sample_mean",
+    "shocks": {
+      "log_population": 1.0
+    },
+    "gamma": 5.0,
+    "coverage_target": 0.9,
+    "pooled_ols": {
+      "coef": {
+        "log_population": 0.08929
+      },
+      "baseline_pred": 9.7976,
+      "shocked_pred": 9.8869,
+      "delta": 0.08929,
+      "shocked_interval": [
+        8.44481,
+        11.32898
+      ]
+    },
+    "anchor": {
+      "coef": {
+        "log_population": 0.06554
+      },
+      "baseline_pred": 9.7976,
+      "shocked_pred": 9.86314,
+      "delta": 0.06554,
+      "shocked_interval": [
+        8.42076,
+        11.30552
+      ]
+    },
+    "icp": null,
+    "sign_disagreement": false,
+    "relative_delta_gap": 0.266
+  },
+  "rolling": [
+    {
+      "start": 1970,
+      "end": 1995,
+      "mid": 1982.5,
+      "n_obs": 18643,
+      "coef": 0.08533,
+      "se": 0.00354,
+      "r2": 0.0315
+    },
+    {
+      "start": 1975,
+      "end": 2000,
+      "mid": 1987.5,
+      "n_obs": 18644,
+      "coef": 0.07905,
+      "se": 0.00304,
+      "r2": 0.038
+    },
+    {
+      "start": 1980,
+      "end": 2005,
+      "mid": 1992.5,
+      "n_obs": 18646,
+      "coef": 0.0756,
+      "se": 0.0026,
+      "r2": 0.0495
+    },
+    {
+      "start": 1985,
+      "end": 2010,
+      "mid": 1997.5,
+      "n_obs": 18656,
+      "coef": 0.06718,
+      "se": 0.0023,
+      "r2": 0.0515
+    },
+    {
+      "start": 1990,
+      "end": 2015,
+      "mid": 2002.5,
+      "n_obs": 18664,
+      "coef": 0.05828,
+      "se": 0.0022,
+      "r2": 0.0452
+    },
+    {
+      "start": 1995,
+      "end": 2020,
+      "mid": 2007.5,
+      "n_obs": 18671,
+      "coef": 0.04855,
+      "se": 0.00219,
+      "r2": 0.0335
+    },
+    {
+      "start": 2000,
+      "end": 2025,
+      "mid": 2012.5,
+      "n_obs": 18676,
+      "coef": 0.03806,
+      "se": 0.00225,
+      "r2": 0.0201
+    }
+  ]
+}

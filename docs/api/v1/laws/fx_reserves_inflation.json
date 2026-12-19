@@ -1,0 +1,717 @@
+{
+  "name": "fx_reserves_inflation",
+  "target": "inflation",
+  "predictors": [
+    "fx_reserves_months",
+    "money_growth"
+  ],
+  "env_col": "income_group",
+  "n_obs": 5384,
+  "n_envs": 4,
+  "verdict": "conditional",
+  "autonomy_score": 0.3334,
+  "score_components": {
+    "transfer": 0.2775,
+    "sign_stability": 1.0,
+    "slope_constancy": 0.0,
+    "time_stability": 0.0012,
+    "icp_support": 0.0
+  },
+  "pooled": {
+    "names": [
+      "intercept",
+      "fx_reserves_months",
+      "money_growth"
+    ],
+    "coef": [
+      4.459606134182524,
+      -0.2107572404467633,
+      0.2688264365216663
+    ],
+    "se": [
+      0.20735724491696064,
+      0.02075622405790489,
+      0.012453185093234523
+    ],
+    "tstat": [
+      21.506873974760037,
+      -10.1539297253104,
+      21.586962251746538
+    ],
+    "pvalue": [
+      1.6991644323029155e-98,
+      5.232397336743453e-24,
+      3.45811476537204e-99
+    ],
+    "cov_type": "hc1",
+    "n_obs": 5384,
+    "df_resid": 5381,
+    "r2": 0.2145844147617535,
+    "adj_r2": 0.21429249296831798,
+    "rss": 275566.66279563645,
+    "rmse": 7.154195648575036
+  },
+  "fixed_effects": {
+    "names": [
+      "fx_reserves_months",
+      "money_growth"
+    ],
+    "coef": [
+      -0.19006768246673836,
+      0.25576756624785624
+    ],
+    "se": [
+      0.020463271776616422,
+      0.0128674458588475
+    ],
+    "tstat": [
+      -9.288235260791998,
+      19.877104520474322
+    ],
+    "pvalue": [
+      2.226015776549461e-20,
+      6.701636520675825e-85
+    ],
+    "cov_type": "hc1",
+    "n_obs": 5384,
+    "df_resid": 5382,
+    "r2": 0.19460507643309866,
+    "adj_r2": 0.19460507643309866,
+    "rss": 270151.82587101735,
+    "rmse": 7.083557571311743
+  },
+  "icp": {
+    "predictors": [
+      "fx_reserves_months",
+      "money_growth"
+    ],
+    "estimate": null,
+    "accepted_sets": [],
+    "predictor_pvalues": {
+      "fx_reserves_months": 2.3064501141830675e-32,
+      "money_growth": 1.5306135986166652e-34
+    },
+    "set_pvalues": {
+      "<empty>": 2.1580410421245413e-35,
+      "fx_reserves_months": 1.5306135986166652e-34,
+      "money_growth": 2.3064501141830675e-32,
+      "fx_reserves_months,money_growth": 1.3159891617983394e-29
+    },
+    "n_environments": 4,
+    "alpha": 0.05,
+    "status": "rejected"
+  },
+  "anchor_curve": [
+    {
+      "gamma": 0.0,
+      "coef": {
+        "fx_reserves_months": -0.19007,
+        "money_growth": 0.25577
+      },
+      "rmse_in": 7.15691,
+      "worst_env_rmse": 9.31974
+    },
+    {
+      "gamma": 0.5,
+      "coef": {
+        "fx_reserves_months": -0.20061,
+        "money_growth": 0.26242
+      },
+      "rmse_in": 7.15485,
+      "worst_env_rmse": 9.31581
+    },
+    {
+      "gamma": 1.0,
+      "coef": {
+        "fx_reserves_months": -0.21076,
+        "money_growth": 0.26883
+      },
+      "rmse_in": 7.1542,
+      "worst_env_rmse": 9.31332
+    },
+    {
+      "gamma": 2.0,
+      "coef": {
+        "fx_reserves_months": -0.22993,
+        "money_growth": 0.28094
+      },
+      "rmse_in": 7.15653,
+      "worst_env_rmse": 9.31204
+    },
+    {
+      "gamma": 5.0,
+      "coef": {
+        "fx_reserves_months": -0.27982,
+        "money_growth": 0.31254
+      },
+      "rmse_in": 7.18455,
+      "worst_env_rmse": 9.32983
+    },
+    {
+      "gamma": 10.0,
+      "coef": {
+        "fx_reserves_months": -0.34403,
+        "money_growth": 0.3534
+      },
+      "rmse_in": 7.26706,
+      "worst_env_rmse": 9.39779
+    },
+    {
+      "gamma": 25.0,
+      "coef": {
+        "fx_reserves_months": -0.45937,
+        "money_growth": 0.42767
+      },
+      "rmse_in": 7.54379,
+      "worst_env_rmse": 9.64683
+    },
+    {
+      "gamma": 100.0,
+      "coef": {
+        "fx_reserves_months": -0.61663,
+        "money_growth": 0.53379
+      },
+      "rmse_in": 8.18461,
+      "worst_env_rmse": 10.25739
+    }
+  ],
+  "sign_flip_gamma": null,
+  "break_test": {
+    "test": "sup_wald",
+    "stat": 420.8731621851816,
+    "pvalue": 0.00024993751562109475,
+    "break_index": 1834,
+    "break_value": "1998",
+    "critical_5pct": 13.773675247871262,
+    "n_obs": 5384,
+    "n_params": 3
+  },
+  "env_table": [
+    {
+      "env": "High income",
+      "n_obs": 1570,
+      "r2": 0.3807,
+      "rmse": 5.7319,
+      "loeo_r2": 0.2506,
+      "sign_match": 1.0,
+      "coef_fx_reserves_months": -0.08767,
+      "se_fx_reserves_months": 0.02639,
+      "coef_money_growth": 0.36497,
+      "se_money_growth": 0.02691
+    },
+    {
+      "env": "Low income",
+      "n_obs": 444,
+      "r2": 0.1237,
+      "rmse": 9.0238,
+      "loeo_r2": 0.0566,
+      "sign_match": 1.0,
+      "coef_fx_reserves_months": -0.57012,
+      "se_fx_reserves_months": 0.1513,
+      "coef_money_growth": 0.1906,
+      "se_money_growth": 0.044
+    },
+    {
+      "env": "Lower middle income",
+      "n_obs": 1401,
+      "r2": 0.1499,
+      "rmse": 7.3778,
+      "loeo_r2": 0.0974,
+      "sign_match": 1.0,
+      "coef_fx_reserves_months": -0.39584,
+      "se_fx_reserves_months": 0.05821,
+      "coef_money_growth": 0.20946,
+      "se_money_growth": 0.02067
+    },
+    {
+      "env": "Upper middle income",
+      "n_obs": 1969,
+      "r2": 0.1667,
+      "rmse": 7.1611,
+      "loeo_r2": 0.1504,
+      "sign_match": 1.0,
+      "coef_fx_reserves_months": -0.16736,
+      "se_fx_reserves_months": 0.02813,
+      "coef_money_growth": 0.22872,
+      "se_money_growth": 0.02094
+    }
+  ],
+  "loeo_r2_mean": 0.1388,
+  "loeo_r2_min": 0.0566,
+  "heterogeneity_q": 56.2469,
+  "heterogeneity_p": 0.0,
+  "expected_signs": {
+    "fx_reserves_months": -1,
+    "money_growth": 1
+  },
+  "title": "FX reserves buffer, money growth, and inflation",
+  "dataset": "world_panel",
+  "counterfactual": {
+    "target": "inflation",
+    "predictors": [
+      "fx_reserves_months",
+      "money_growth"
+    ],
+    "env_col": "income_group",
+    "baseline_env": "sample_mean",
+    "shocks": {
+      "fx_reserves_months": 3.0
+    },
+    "gamma": 5.0,
+    "coverage_target": 0.9,
+    "pooled_ols": {
+      "coef": {
+        "fx_reserves_months": -0.21076,
+        "money_growth": 0.26883
+      },
+      "baseline_pred": 7.49393,
+      "shocked_pred": 6.86166,
+      "delta": -0.63227,
+      "shocked_interval": [
+        -2.80639,
+        16.5297
+      ]
+    },
+    "anchor": {
+      "coef": {
+        "fx_reserves_months": -0.27982,
+        "money_growth": 0.31254
+      },
+      "baseline_pred": 7.49393,
+      "shocked_pred": 6.65445,
+      "delta": -0.83947,
+      "shocked_interval": [
+        -3.33973,
+        16.64864
+      ]
+    },
+    "icp": null,
+    "sign_disagreement": false,
+    "relative_delta_gap": 0.3277
+  },
+  "rolling": [
+    {
+      "start": 1970,
+      "end": 1979,
+      "mid": 1974.5,
+      "n_obs": 332,
+      "coef": -0.21751,
+      "se": 0.14492,
+      "r2": 0.1937
+    },
+    {
+      "start": 1971,
+      "end": 1980,
+      "mid": 1975.5,
+      "n_obs": 389,
+      "coef": -0.29194,
+      "se": 0.13075,
+      "r2": 0.1834
+    },
+    {
+      "start": 1972,
+      "end": 1981,
+      "mid": 1976.5,
+      "n_obs": 451,
+      "coef": -0.30579,
+      "se": 0.12122,
+      "r2": 0.1902
+    },
+    {
+      "start": 1973,
+      "end": 1982,
+      "mid": 1977.5,
+      "n_obs": 509,
+      "coef": -0.26684,
+      "se": 0.11427,
+      "r2": 0.1943
+    },
+    {
+      "start": 1974,
+      "end": 1983,
+      "mid": 1978.5,
+      "n_obs": 568,
+      "coef": -0.1624,
+      "se": 0.12376,
+      "r2": 0.1389
+    },
+    {
+      "start": 1975,
+      "end": 1984,
+      "mid": 1979.5,
+      "n_obs": 628,
+      "coef": -0.20545,
+      "se": 0.12638,
+      "r2": 0.1576
+    },
+    {
+      "start": 1976,
+      "end": 1985,
+      "mid": 1980.5,
+      "n_obs": 677,
+      "coef": -0.26761,
+      "se": 0.12387,
+      "r2": 0.1719
+    },
+    {
+      "start": 1977,
+      "end": 1986,
+      "mid": 1981.5,
+      "n_obs": 711,
+      "coef": -0.21591,
+      "se": 0.11574,
+      "r2": 0.1628
+    },
+    {
+      "start": 1978,
+      "end": 1987,
+      "mid": 1982.5,
+      "n_obs": 734,
+      "coef": -0.25766,
+      "se": 0.11824,
+      "r2": 0.1605
+    },
+    {
+      "start": 1979,
+      "end": 1988,
+      "mid": 1983.5,
+      "n_obs": 751,
+      "coef": -0.2432,
+      "se": 0.11627,
+      "r2": 0.1624
+    },
+    {
+      "start": 1980,
+      "end": 1989,
+      "mid": 1984.5,
+      "n_obs": 769,
+      "coef": -0.21852,
+      "se": 0.11858,
+      "r2": 0.1658
+    },
+    {
+      "start": 1981,
+      "end": 1990,
+      "mid": 1985.5,
+      "n_obs": 787,
+      "coef": -0.2079,
+      "se": 0.12388,
+      "r2": 0.1594
+    },
+    {
+      "start": 1982,
+      "end": 1991,
+      "mid": 1986.5,
+      "n_obs": 800,
+      "coef": -0.16761,
+      "se": 0.12474,
+      "r2": 0.1606
+    },
+    {
+      "start": 1983,
+      "end": 1992,
+      "mid": 1987.5,
+      "n_obs": 815,
+      "coef": -0.11845,
+      "se": 0.1254,
+      "r2": 0.1813
+    },
+    {
+      "start": 1984,
+      "end": 1993,
+      "mid": 1988.5,
+      "n_obs": 831,
+      "coef": -0.11797,
+      "se": 0.1257,
+      "r2": 0.2319
+    },
+    {
+      "start": 1985,
+      "end": 1994,
+      "mid": 1989.5,
+      "n_obs": 844,
+      "coef": -0.12409,
+      "se": 0.11576,
+      "r2": 0.2552
+    },
+    {
+      "start": 1986,
+      "end": 1995,
+      "mid": 1990.5,
+      "n_obs": 858,
+      "coef": -0.03897,
+      "se": 0.10603,
+      "r2": 0.2463
+    },
+    {
+      "start": 1987,
+      "end": 1996,
+      "mid": 1991.5,
+      "n_obs": 882,
+      "coef": -0.01135,
+      "se": 0.10506,
+      "r2": 0.2774
+    },
+    {
+      "start": 1988,
+      "end": 1997,
+      "mid": 1992.5,
+      "n_obs": 899,
+      "coef": 0.05129,
+      "se": 0.09723,
+      "r2": 0.3008
+    },
+    {
+      "start": 1989,
+      "end": 1998,
+      "mid": 1993.5,
+      "n_obs": 918,
+      "coef": 0.00065,
+      "se": 0.09216,
+      "r2": 0.2878
+    },
+    {
+      "start": 1990,
+      "end": 1999,
+      "mid": 1994.5,
+      "n_obs": 941,
+      "coef": -0.04693,
+      "se": 0.08714,
+      "r2": 0.2878
+    },
+    {
+      "start": 1991,
+      "end": 2000,
+      "mid": 1995.5,
+      "n_obs": 967,
+      "coef": -0.03407,
+      "se": 0.0784,
+      "r2": 0.2894
+    },
+    {
+      "start": 1992,
+      "end": 2001,
+      "mid": 1996.5,
+      "n_obs": 994,
+      "coef": -0.12725,
+      "se": 0.08297,
+      "r2": 0.2576
+    },
+    {
+      "start": 1993,
+      "end": 2002,
+      "mid": 1997.5,
+      "n_obs": 1027,
+      "coef": -0.1743,
+      "se": 0.07808,
+      "r2": 0.2483
+    },
+    {
+      "start": 1994,
+      "end": 2003,
+      "mid": 1998.5,
+      "n_obs": 1062,
+      "coef": -0.20602,
+      "se": 0.06479,
+      "r2": 0.2407
+    },
+    {
+      "start": 1995,
+      "end": 2004,
+      "mid": 1999.5,
+      "n_obs": 1099,
+      "coef": -0.18755,
+      "se": 0.05743,
+      "r2": 0.2047
+    },
+    {
+      "start": 1996,
+      "end": 2005,
+      "mid": 2000.5,
+      "n_obs": 1142,
+      "coef": -0.19544,
+      "se": 0.04827,
+      "r2": 0.1952
+    },
+    {
+      "start": 1997,
+      "end": 2006,
+      "mid": 2001.5,
+      "n_obs": 1177,
+      "coef": -0.19296,
+      "se": 0.04098,
+      "r2": 0.1812
+    },
+    {
+      "start": 1998,
+      "end": 2007,
+      "mid": 2002.5,
+      "n_obs": 1218,
+      "coef": -0.19525,
+      "se": 0.03622,
+      "r2": 0.1619
+    },
+    {
+      "start": 1999,
+      "end": 2008,
+      "mid": 2003.5,
+      "n_obs": 1262,
+      "coef": -0.18018,
+      "se": 0.03657,
+      "r2": 0.1511
+    },
+    {
+      "start": 2000,
+      "end": 2009,
+      "mid": 2004.5,
+      "n_obs": 1299,
+      "coef": -0.16023,
+      "se": 0.03451,
+      "r2": 0.1368
+    },
+    {
+      "start": 2001,
+      "end": 2010,
+      "mid": 2005.5,
+      "n_obs": 1335,
+      "coef": -0.14043,
+      "se": 0.03011,
+      "r2": 0.1281
+    },
+    {
+      "start": 2002,
+      "end": 2011,
+      "mid": 2006.5,
+      "n_obs": 1365,
+      "coef": -0.11849,
+      "se": 0.0263,
+      "r2": 0.1288
+    },
+    {
+      "start": 2003,
+      "end": 2012,
+      "mid": 2007.5,
+      "n_obs": 1390,
+      "coef": -0.10848,
+      "se": 0.02459,
+      "r2": 0.1265
+    },
+    {
+      "start": 2004,
+      "end": 2013,
+      "mid": 2008.5,
+      "n_obs": 1412,
+      "coef": -0.10144,
+      "se": 0.02289,
+      "r2": 0.1278
+    },
+    {
+      "start": 2005,
+      "end": 2014,
+      "mid": 2009.5,
+      "n_obs": 1433,
+      "coef": -0.10047,
+      "se": 0.0218,
+      "r2": 0.1298
+    },
+    {
+      "start": 2006,
+      "end": 2015,
+      "mid": 2010.5,
+      "n_obs": 1440,
+      "coef": -0.09511,
+      "se": 0.02189,
+      "r2": 0.135
+    },
+    {
+      "start": 2007,
+      "end": 2016,
+      "mid": 2011.5,
+      "n_obs": 1442,
+      "coef": -0.095,
+      "se": 0.02206,
+      "r2": 0.1289
+    },
+    {
+      "start": 2008,
+      "end": 2017,
+      "mid": 2012.5,
+      "n_obs": 1436,
+      "coef": -0.09344,
+      "se": 0.02253,
+      "r2": 0.1389
+    },
+    {
+      "start": 2009,
+      "end": 2018,
+      "mid": 2013.5,
+      "n_obs": 1424,
+      "coef": -0.05801,
+      "se": 0.02137,
+      "r2": 0.1327
+    },
+    {
+      "start": 2010,
+      "end": 2019,
+      "mid": 2014.5,
+      "n_obs": 1411,
+      "coef": -0.05976,
+      "se": 0.02054,
+      "r2": 0.1563
+    },
+    {
+      "start": 2011,
+      "end": 2020,
+      "mid": 2015.5,
+      "n_obs": 1392,
+      "coef": -0.07338,
+      "se": 0.02318,
+      "r2": 0.197
+    },
+    {
+      "start": 2012,
+      "end": 2021,
+      "mid": 2016.5,
+      "n_obs": 1371,
+      "coef": -0.05183,
+      "se": 0.02546,
+      "r2": 0.1972
+    },
+    {
+      "start": 2013,
+      "end": 2022,
+      "mid": 2017.5,
+      "n_obs": 1342,
+      "coef": -0.06959,
+      "se": 0.02686,
+      "r2": 0.1627
+    },
+    {
+      "start": 2014,
+      "end": 2023,
+      "mid": 2018.5,
+      "n_obs": 1306,
+      "coef": -0.09038,
+      "se": 0.0303,
+      "r2": 0.1407
+    },
+    {
+      "start": 2015,
+      "end": 2024,
+      "mid": 2019.5,
+      "n_obs": 1256,
+      "coef": -0.09764,
+      "se": 0.03357,
+      "r2": 0.153
+    },
+    {
+      "start": 2016,
+      "end": 2025,
+      "mid": 2020.5,
+      "n_obs": 1174,
+      "coef": -0.10998,
+      "se": 0.03619,
+      "r2": 0.1626
+    }
+  ]
+}

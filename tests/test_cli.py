@@ -55,12 +55,16 @@ def test_cli_bench_and_atlas(tmp_path: Path):
     assert "tab-revisions" in html_text
     assert "tab-forecast" in html_text
     assert "location.hash.match" in html_text
-    assert len(json.loads(json_out.read_text(encoding="utf-8"))["audits"]) == 83
+    assert len(json.loads(json_out.read_text(encoding="utf-8"))["audits"]) == 150
     if Path("docs/index.html").exists():
         full_html = Path("docs/index.html").read_text(encoding="utf-8")
         assert "CCEMG" in full_html
         assert "Wilcoxon p" in full_html
         assert "Two-state Gaussian Markov regime switching" in full_html
+        assert "tab-svar" in full_html
+        assert "tab-tvp" in full_html
+        assert "tab-pcausal" in full_html
+        assert "tab-api" in full_html
 
 
 def test_cli_new_diagnostics_commands(capsys):

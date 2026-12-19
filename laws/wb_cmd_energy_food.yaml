@@ -1,0 +1,13 @@
+id: wb_cmd_energy_food
+title: Energy-to-food commodity passthrough (Pink Sheet 1960-2024)
+dataset: wb_commodities_monthly
+target: food_yoy
+predictors:
+- energy_yoy
+- lag_food_yoy
+env_col: era
+time_col: time_index
+expected_signs:
+  energy_yoy: 1
+  lag_food_yoy: 1
+notes: Fuel/biofuel/transport cost link between global energy and food prices.

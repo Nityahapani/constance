@@ -1,0 +1,420 @@
+{
+  "name": "india_state_convergence",
+  "target": "gsdp_growth",
+  "predictors": [
+    "lag_log_gsdp",
+    "lag_gsdp_growth"
+  ],
+  "env_col": "zone",
+  "n_obs": 360,
+  "n_envs": 4,
+  "verdict": "spurious",
+  "autonomy_score": 0.3376,
+  "score_components": {
+    "transfer": 0.0,
+    "sign_stability": 0.25,
+    "slope_constancy": 1.0,
+    "time_stability": 0.0012,
+    "icp_support": 0.5
+  },
+  "pooled": {
+    "names": [
+      "intercept",
+      "lag_log_gsdp",
+      "lag_gsdp_growth"
+    ],
+    "coef": [
+      6.658292019507064,
+      -0.07194152762226622,
+      0.07079403397192556
+    ],
+    "se": [
+      2.2062385265018976,
+      0.17440883119345882,
+      0.07391844159329768
+    ],
+    "tstat": [
+      3.017938423033579,
+      -0.4124878719155385,
+      0.9577316897647445
+    ],
+    "pvalue": [
+      0.002727793338392363,
+      0.680229462772937,
+      0.3388462007624072
+    ],
+    "cov_type": "hc1",
+    "n_obs": 360,
+    "df_resid": 357,
+    "r2": 0.0056578722667885994,
+    "adj_r2": 8.732813382938964e-05,
+    "rss": 9598.16262675419,
+    "rmse": 5.163483596574601
+  },
+  "fixed_effects": {
+    "names": [
+      "lag_log_gsdp",
+      "lag_gsdp_growth"
+    ],
+    "coef": [
+      -0.04807319848532408,
+      0.06766500407216504
+    ],
+    "se": [
+      0.23259552298886627,
+      0.07324797954882682
+    ],
+    "tstat": [
+      -0.20668152966824394,
+      0.9237798023774814
+    ],
+    "pvalue": [
+      0.8363760816601314,
+      0.3562231788747761
+    ],
+    "cov_type": "hc1",
+    "n_obs": 360,
+    "df_resid": 358,
+    "r2": 0.0048725609093798194,
+    "adj_r2": 0.0048725609093798194,
+    "rss": 9560.99286679505,
+    "rmse": 5.153475867691158
+  },
+  "icp": {
+    "predictors": [
+      "lag_log_gsdp",
+      "lag_gsdp_growth"
+    ],
+    "estimate": [],
+    "accepted_sets": [
+      [],
+      [
+        "lag_log_gsdp"
+      ],
+      [
+        "lag_gsdp_growth"
+      ],
+      [
+        "lag_log_gsdp",
+        "lag_gsdp_growth"
+      ]
+    ],
+    "predictor_pvalues": {
+      "lag_log_gsdp": 0.2785809202700426,
+      "lag_gsdp_growth": 0.28312863336648286
+    },
+    "set_pvalues": {
+      "<empty>": 0.2785809202700426,
+      "lag_log_gsdp": 0.28312863336648286,
+      "lag_gsdp_growth": 0.2732770035133924,
+      "lag_log_gsdp,lag_gsdp_growth": 0.2785639301079118
+    },
+    "n_environments": 4,
+    "alpha": 0.05,
+    "status": "ambiguous"
+  },
+  "anchor_curve": [
+    {
+      "gamma": 0.0,
+      "coef": {
+        "lag_log_gsdp": -0.04807,
+        "lag_gsdp_growth": 0.06767
+      },
+      "rmse_in": 5.16366,
+      "worst_env_rmse": 5.87861
+    },
+    {
+      "gamma": 0.5,
+      "coef": {
+        "lag_log_gsdp": -0.06218,
+        "lag_gsdp_growth": 0.06928
+      },
+      "rmse_in": 5.16351,
+      "worst_env_rmse": 5.87924
+    },
+    {
+      "gamma": 1.0,
+      "coef": {
+        "lag_log_gsdp": -0.07194,
+        "lag_gsdp_growth": 0.07079
+      },
+      "rmse_in": 5.16348,
+      "worst_env_rmse": 5.87954
+    },
+    {
+      "gamma": 2.0,
+      "coef": {
+        "lag_log_gsdp": -0.08453,
+        "lag_gsdp_growth": 0.07368
+      },
+      "rmse_in": 5.16355,
+      "worst_env_rmse": 5.87961
+    },
+    {
+      "gamma": 5.0,
+      "coef": {
+        "lag_log_gsdp": -0.10109,
+        "lag_gsdp_growth": 0.08185
+      },
+      "rmse_in": 5.16402,
+      "worst_env_rmse": 5.87815
+    },
+    {
+      "gamma": 10.0,
+      "coef": {
+        "lag_log_gsdp": -0.10982,
+        "lag_gsdp_growth": 0.09488
+      },
+      "rmse_in": 5.16539,
+      "worst_env_rmse": 5.87486
+    },
+    {
+      "gamma": 25.0,
+      "coef": {
+        "lag_log_gsdp": -0.11391,
+        "lag_gsdp_growth": 0.13206
+      },
+      "rmse_in": 5.17398,
+      "worst_env_rmse": 5.86988
+    },
+    {
+      "gamma": 100.0,
+      "coef": {
+        "lag_log_gsdp": -0.1017,
+        "lag_gsdp_growth": 0.28971
+      },
+      "rmse_in": 5.29187,
+      "worst_env_rmse": 5.95807
+    }
+  ],
+  "sign_flip_gamma": null,
+  "break_test": {
+    "test": "sup_wald",
+    "stat": 27.480266588924078,
+    "pvalue": 0.00024993751562109475,
+    "break_index": 240,
+    "break_value": "2021",
+    "critical_5pct": 13.773675247871262,
+    "n_obs": 360,
+    "n_params": 3
+  },
+  "env_table": [
+    {
+      "env": "East_NE",
+      "n_obs": 132,
+      "r2": 0.0122,
+      "rmse": 5.5338,
+      "loeo_r2": -0.0587,
+      "sign_match": 1.0,
+      "coef_lag_log_gsdp": -0.39072,
+      "se_lag_log_gsdp": 0.29432,
+      "coef_lag_gsdp_growth": -0.00262,
+      "se_lag_gsdp_growth": 0.08724
+    },
+    {
+      "env": "South",
+      "n_obs": 72,
+      "r2": 0.0324,
+      "rmse": 4.4894,
+      "loeo_r2": -0.0179,
+      "sign_match": 0.0,
+      "coef_lag_log_gsdp": 0.46753,
+      "se_lag_log_gsdp": 0.58821,
+      "coef_lag_gsdp_growth": 0.09154,
+      "se_lag_gsdp_growth": 0.14217
+    },
+    {
+      "env": "North",
+      "n_obs": 96,
+      "r2": 0.0062,
+      "rmse": 4.4502,
+      "loeo_r2": -0.0215,
+      "sign_match": 0.0,
+      "coef_lag_log_gsdp": 0.06756,
+      "se_lag_log_gsdp": 0.44027,
+      "coef_lag_gsdp_growth": 0.07691,
+      "se_lag_gsdp_growth": 0.09784
+    },
+    {
+      "env": "West_Central",
+      "n_obs": 60,
+      "r2": 0.0211,
+      "rmse": 5.8575,
+      "loeo_r2": 0.0075,
+      "sign_match": 0.0,
+      "coef_lag_log_gsdp": 0.13327,
+      "se_lag_log_gsdp": 0.76977,
+      "coef_lag_gsdp_growth": 0.1229,
+      "se_lag_gsdp_growth": 0.21368
+    }
+  ],
+  "loeo_r2_mean": -0.0227,
+  "loeo_r2_min": -0.0587,
+  "heterogeneity_q": 2.774,
+  "heterogeneity_p": 0.83663,
+  "expected_signs": {
+    "lag_log_gsdp": -1
+  },
+  "title": "India State GSDP Persistence and Convergence",
+  "dataset": "india_states",
+  "phase": {
+    "target": "gsdp_growth",
+    "predictor": "lag_log_gsdp",
+    "regime_col": "lag_log_gsdp",
+    "controls": [
+      "lag_gsdp_growth"
+    ],
+    "pooled_coef": -0.07194,
+    "ref_sign": -1,
+    "cells": [
+      {
+        "bin": "(8.32, 10.21]",
+        "n_obs": 90,
+        "coef": -2.52025,
+        "se": 1.31923,
+        "pvalue": 0.059376,
+        "r2": 0.0442,
+        "same_sign": true,
+        "status": "weak"
+      },
+      {
+        "bin": "(10.21, 12.5]",
+        "n_obs": 90,
+        "coef": -0.90587,
+        "se": 0.99393,
+        "pvalue": 0.364603,
+        "r2": 0.017,
+        "same_sign": true,
+        "status": "weak"
+      },
+      {
+        "bin": "(12.5, 13.32]",
+        "n_obs": 90,
+        "coef": -2.94658,
+        "se": 1.85872,
+        "pvalue": 0.116533,
+        "r2": 0.0247,
+        "same_sign": true,
+        "status": "weak"
+      },
+      {
+        "bin": "(13.32, 14.73]",
+        "n_obs": 90,
+        "coef": 0.40353,
+        "se": 1.45487,
+        "pvalue": 0.782158,
+        "r2": 0.0067,
+        "same_sign": false,
+        "status": "flipped"
+      }
+    ]
+  },
+  "counterfactual": {
+    "target": "gsdp_growth",
+    "predictors": [
+      "lag_log_gsdp",
+      "lag_gsdp_growth"
+    ],
+    "env_col": "zone",
+    "baseline_env": "sample_mean",
+    "shocks": {
+      "lag_gsdp_growth": -3.0
+    },
+    "gamma": 5.0,
+    "coverage_target": 0.9,
+    "pooled_ols": {
+      "coef": {
+        "lag_log_gsdp": -0.07194,
+        "lag_gsdp_growth": 0.07079
+      },
+      "baseline_pred": 6.216,
+      "shocked_pred": 6.00362,
+      "delta": -0.21238,
+      "shocked_interval": [
+        -2.13288,
+        14.14012
+      ]
+    },
+    "anchor": {
+      "coef": {
+        "lag_log_gsdp": -0.10109,
+        "lag_gsdp_growth": 0.08185
+      },
+      "baseline_pred": 6.216,
+      "shocked_pred": 5.97045,
+      "delta": -0.24555,
+      "shocked_interval": [
+        -2.2593,
+        14.2002
+      ]
+    },
+    "icp": null,
+    "sign_disagreement": false,
+    "relative_delta_gap": 0.1562
+  },
+  "rolling": [
+    {
+      "start": 2013,
+      "end": 2018,
+      "mid": 2015.5,
+      "n_obs": 180,
+      "coef": -0.19322,
+      "se": 0.21009,
+      "r2": 0.0101
+    },
+    {
+      "start": 2014,
+      "end": 2019,
+      "mid": 2016.5,
+      "n_obs": 180,
+      "coef": -0.2673,
+      "se": 0.21499,
+      "r2": 0.0115
+    },
+    {
+      "start": 2015,
+      "end": 2020,
+      "mid": 2017.5,
+      "n_obs": 180,
+      "coef": -0.07347,
+      "se": 0.2623,
+      "r2": 0.042
+    },
+    {
+      "start": 2016,
+      "end": 2021,
+      "mid": 2018.5,
+      "n_obs": 180,
+      "coef": 0.00662,
+      "se": 0.27148,
+      "r2": 0.0001
+    },
+    {
+      "start": 2017,
+      "end": 2022,
+      "mid": 2019.5,
+      "n_obs": 180,
+      "coef": 0.03868,
+      "se": 0.27143,
+      "r2": 0.0003
+    },
+    {
+      "start": 2018,
+      "end": 2023,
+      "mid": 2020.5,
+      "n_obs": 180,
+      "coef": 0.18207,
+      "se": 0.2657,
+      "r2": 0.0036
+    },
+    {
+      "start": 2019,
+      "end": 2024,
+      "mid": 2021.5,
+      "n_obs": 180,
+      "coef": 0.19395,
+      "se": 0.26727,
+      "r2": 0.0033
+    }
+  ]
+}

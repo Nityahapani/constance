@@ -1,0 +1,313 @@
+{
+  "name": "india_state_inflation_persist",
+  "target": "deflator_inflation",
+  "predictors": [
+    "lag_deflator_inflation",
+    "gsdp_growth"
+  ],
+  "env_col": "zone",
+  "n_obs": 360,
+  "n_envs": 4,
+  "verdict": "fragile",
+  "autonomy_score": 0.3917,
+  "score_components": {
+    "transfer": 0.0,
+    "sign_stability": 0.75,
+    "slope_constancy": 1.0,
+    "time_stability": 0.0425,
+    "icp_support": 0.0
+  },
+  "pooled": {
+    "names": [
+      "intercept",
+      "lag_deflator_inflation",
+      "gsdp_growth"
+    ],
+    "coef": [
+      4.406028771137731,
+      0.06747433762798301,
+      -0.06535297506182955
+    ],
+    "se": [
+      0.4921676773860054,
+      0.08492448287599604,
+      0.033615613030366635
+    ],
+    "tstat": [
+      8.952292020757993,
+      0.7945216190071694,
+      -1.944125635989235
+    ],
+    "pvalue": [
+      1.942361147242693e-17,
+      0.4274196773885112,
+      0.052665565208432144
+    ],
+    "cov_type": "hc1",
+    "n_obs": 360,
+    "df_resid": 357,
+    "r2": 0.01888557269918234,
+    "adj_r2": 0.013389133330550251,
+    "rss": 2620.1369275179964,
+    "rmse": 2.6978061702046783
+  },
+  "fixed_effects": {
+    "names": [
+      "lag_deflator_inflation",
+      "gsdp_growth"
+    ],
+    "coef": [
+      0.062439328379445845,
+      -0.0677380358172399
+    ],
+    "se": [
+      0.08523560308368998,
+      0.03346166875908144
+    ],
+    "tstat": [
+      0.7325498514762518,
+      -2.024347210682848
+    ],
+    "pvalue": [
+      0.4643123600372132,
+      0.04367652952228087
+    ],
+    "cov_type": "hc1",
+    "n_obs": 360,
+    "df_resid": 358,
+    "r2": 0.019463674979315004,
+    "adj_r2": 0.019463674979315004,
+    "rss": 2604.1718533041508,
+    "rmse": 2.689574446566341
+  },
+  "icp": {
+    "predictors": [
+      "lag_deflator_inflation",
+      "gsdp_growth"
+    ],
+    "estimate": null,
+    "accepted_sets": [],
+    "predictor_pvalues": {
+      "lag_deflator_inflation": 0.049391247016503714,
+      "gsdp_growth": 0.022921422432606548
+    },
+    "set_pvalues": {
+      "<empty>": 0.022921422432606548,
+      "lag_deflator_inflation": 0.019048406450224112,
+      "gsdp_growth": 0.049391247016503714,
+      "lag_deflator_inflation,gsdp_growth": 0.04001554534221818
+    },
+    "n_environments": 4,
+    "alpha": 0.05,
+    "status": "rejected"
+  },
+  "anchor_curve": [
+    {
+      "gamma": 0.0,
+      "coef": {
+        "lag_deflator_inflation": 0.06244,
+        "gsdp_growth": -0.06774
+      },
+      "rmse_in": 2.69788,
+      "worst_env_rmse": 3.04782
+    },
+    {
+      "gamma": 0.5,
+      "coef": {
+        "lag_deflator_inflation": 0.06497,
+        "gsdp_growth": -0.06654
+      },
+      "rmse_in": 2.69782,
+      "worst_env_rmse": 3.04879
+    },
+    {
+      "gamma": 1.0,
+      "coef": {
+        "lag_deflator_inflation": 0.06747,
+        "gsdp_growth": -0.06535
+      },
+      "rmse_in": 2.69781,
+      "worst_env_rmse": 3.04979
+    },
+    {
+      "gamma": 2.0,
+      "coef": {
+        "lag_deflator_inflation": 0.07242,
+        "gsdp_growth": -0.06301
+      },
+      "rmse_in": 2.69788,
+      "worst_env_rmse": 3.05187
+    },
+    {
+      "gamma": 5.0,
+      "coef": {
+        "lag_deflator_inflation": 0.08675,
+        "gsdp_growth": -0.05623
+      },
+      "rmse_in": 2.69886,
+      "worst_env_rmse": 3.05872
+    },
+    {
+      "gamma": 10.0,
+      "coef": {
+        "lag_deflator_inflation": 0.10904,
+        "gsdp_growth": -0.0457
+      },
+      "rmse_in": 2.70271,
+      "worst_env_rmse": 3.07173
+    },
+    {
+      "gamma": 25.0,
+      "coef": {
+        "lag_deflator_inflation": 0.16611,
+        "gsdp_growth": -0.01884
+      },
+      "rmse_in": 2.72524,
+      "worst_env_rmse": 3.11789
+    },
+    {
+      "gamma": 100.0,
+      "coef": {
+        "lag_deflator_inflation": 0.33041,
+        "gsdp_growth": 0.05705
+      },
+      "rmse_in": 2.8851,
+      "worst_env_rmse": 3.34469
+    }
+  ],
+  "sign_flip_gamma": null,
+  "break_test": {
+    "test": "sup_wald",
+    "stat": 18.600597538540462,
+    "pvalue": 0.00849787553111722,
+    "break_index": 180,
+    "break_value": "2019",
+    "critical_5pct": 13.773675247871262,
+    "n_obs": 360,
+    "n_params": 3
+  },
+  "env_table": [
+    {
+      "env": "East_NE",
+      "n_obs": 132,
+      "r2": 0.0154,
+      "rmse": 3.0048,
+      "loeo_r2": -0.0814,
+      "sign_match": 0.0,
+      "coef_lag_deflator_inflation": -0.09251,
+      "se_lag_deflator_inflation": 0.14165,
+      "coef_gsdp_growth": -0.03931,
+      "se_gsdp_growth": 0.0512
+    },
+    {
+      "env": "South",
+      "n_obs": 72,
+      "r2": 0.1404,
+      "rmse": 2.6918,
+      "loeo_r2": 0.0296,
+      "sign_match": 1.0,
+      "coef_lag_deflator_inflation": 0.21122,
+      "se_lag_deflator_inflation": 0.16206,
+      "coef_gsdp_growth": -0.19271,
+      "se_gsdp_growth": 0.10129
+    },
+    {
+      "env": "North",
+      "n_obs": 96,
+      "r2": 0.0158,
+      "rmse": 2.1825,
+      "loeo_r2": -0.0711,
+      "sign_match": 1.0,
+      "coef_lag_deflator_inflation": 0.11816,
+      "se_lag_deflator_inflation": 0.10365,
+      "coef_gsdp_growth": -0.00119,
+      "se_gsdp_growth": 0.06498
+    },
+    {
+      "env": "West_Central",
+      "n_obs": 60,
+      "r2": 0.087,
+      "rmse": 2.385,
+      "loeo_r2": 0.0543,
+      "sign_match": 1.0,
+      "coef_lag_deflator_inflation": 0.20501,
+      "se_lag_deflator_inflation": 0.1277,
+      "coef_gsdp_growth": -0.0929,
+      "se_gsdp_growth": 0.05336
+    }
+  ],
+  "loeo_r2_mean": -0.0171,
+  "loeo_r2_min": -0.0814,
+  "heterogeneity_q": 6.066,
+  "heterogeneity_p": 0.415833,
+  "expected_signs": {
+    "lag_deflator_inflation": 1
+  },
+  "title": "India state GSDP deflator inflation persistence",
+  "dataset": "india_states",
+  "rolling": [
+    {
+      "start": 2013,
+      "end": 2018,
+      "mid": 2015.5,
+      "n_obs": 180,
+      "coef": 0.07333,
+      "se": 0.1335,
+      "r2": 0.107
+    },
+    {
+      "start": 2014,
+      "end": 2019,
+      "mid": 2016.5,
+      "n_obs": 180,
+      "coef": -0.06952,
+      "se": 0.10948,
+      "r2": 0.0839
+    },
+    {
+      "start": 2015,
+      "end": 2020,
+      "mid": 2017.5,
+      "n_obs": 180,
+      "coef": -0.04827,
+      "se": 0.12874,
+      "r2": 0.0554
+    },
+    {
+      "start": 2016,
+      "end": 2021,
+      "mid": 2018.5,
+      "n_obs": 180,
+      "coef": 0.00774,
+      "se": 0.13352,
+      "r2": 0.0001
+    },
+    {
+      "start": 2017,
+      "end": 2022,
+      "mid": 2019.5,
+      "n_obs": 180,
+      "coef": 0.10456,
+      "se": 0.10213,
+      "r2": 0.0177
+    },
+    {
+      "start": 2018,
+      "end": 2023,
+      "mid": 2020.5,
+      "n_obs": 180,
+      "coef": 0.04756,
+      "se": 0.11019,
+      "r2": 0.0026
+    },
+    {
+      "start": 2019,
+      "end": 2024,
+      "mid": 2021.5,
+      "n_obs": 180,
+      "coef": 0.01225,
+      "se": 0.08155,
+      "r2": 0.0078
+    }
+  ]
+}

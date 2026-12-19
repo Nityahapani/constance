@@ -1,0 +1,553 @@
+{
+  "name": "okun_law",
+  "target": "d_unemployment",
+  "predictors": [
+    "gdp_growth"
+  ],
+  "env_col": "income_group",
+  "n_obs": 6209,
+  "n_envs": 4,
+  "verdict": "fragile",
+  "autonomy_score": 0.2501,
+  "score_components": {
+    "transfer": 0.0,
+    "sign_stability": 1.0,
+    "slope_constancy": 0.0,
+    "time_stability": 0.0012,
+    "icp_support": 0.0
+  },
+  "pooled": {
+    "names": [
+      "intercept",
+      "gdp_growth"
+    ],
+    "coef": [
+      0.19554525538555675,
+      -0.06722252264865942
+    ],
+    "se": [
+      0.020985246827794686,
+      0.004127141653686121
+    ],
+    "tstat": [
+      9.318225179346454,
+      -16.287912625586817
+    ],
+    "pvalue": [
+      1.609372562827353e-20,
+      1.9335113674103163e-58
+    ],
+    "cov_type": "hc1",
+    "n_obs": 6209,
+    "df_resid": 6207,
+    "r2": 0.09832215508395037,
+    "adj_r2": 0.09817688718562334,
+    "rss": 5953.9562222261475,
+    "rmse": 0.9792464112463329
+  },
+  "fixed_effects": {
+    "names": [
+      "gdp_growth"
+    ],
+    "coef": [
+      -0.06880483251742783
+    ],
+    "se": [
+      0.004160606782393892
+    ],
+    "tstat": [
+      -16.537211064641763
+    ],
+    "pvalue": [
+      3.7741124711134583e-60
+    ],
+    "cov_type": "hc1",
+    "n_obs": 6209,
+    "df_resid": 6208,
+    "r2": 0.10165776087715273,
+    "adj_r2": 0.10165776087715273,
+    "rss": 5928.033947237983,
+    "rmse": 0.9771123693095322
+  },
+  "icp": {
+    "predictors": [
+      "gdp_growth"
+    ],
+    "estimate": null,
+    "accepted_sets": [],
+    "predictor_pvalues": {
+      "gdp_growth": 3.3213671409406613e-139
+    },
+    "set_pvalues": {
+      "<empty>": 3.3213671409406613e-139,
+      "gdp_growth": 5.346115457062952e-80
+    },
+    "n_environments": 4,
+    "alpha": 0.05,
+    "status": "rejected"
+  },
+  "anchor_curve": [
+    {
+      "gamma": 0.0,
+      "coef": {
+        "gdp_growth": -0.0688
+      },
+      "rmse_in": 0.97928,
+      "worst_env_rmse": 1.1581
+    },
+    {
+      "gamma": 0.5,
+      "coef": {
+        "gdp_growth": -0.06801
+      },
+      "rmse_in": 0.97925,
+      "worst_env_rmse": 1.15827
+    },
+    {
+      "gamma": 1.0,
+      "coef": {
+        "gdp_growth": -0.06722
+      },
+      "rmse_in": 0.97925,
+      "worst_env_rmse": 1.15846
+    },
+    {
+      "gamma": 2.0,
+      "coef": {
+        "gdp_growth": -0.06568
+      },
+      "rmse_in": 0.97927,
+      "worst_env_rmse": 1.15886
+    },
+    {
+      "gamma": 5.0,
+      "coef": {
+        "gdp_growth": -0.06131
+      },
+      "rmse_in": 0.97966,
+      "worst_env_rmse": 1.16031
+    },
+    {
+      "gamma": 10.0,
+      "coef": {
+        "gdp_growth": -0.05472
+      },
+      "rmse_in": 0.98109,
+      "worst_env_rmse": 1.1633
+    },
+    {
+      "gamma": 25.0,
+      "coef": {
+        "gdp_growth": -0.03905
+      },
+      "rmse_in": 0.98858,
+      "worst_env_rmse": 1.17429
+    },
+    {
+      "gamma": 100.0,
+      "coef": {
+        "gdp_growth": -0.00174
+      },
+      "rmse_in": 1.02866,
+      "worst_env_rmse": 1.22159
+    }
+  ],
+  "sign_flip_gamma": null,
+  "break_test": {
+    "test": "sup_wald",
+    "stat": 65.79173415385605,
+    "pvalue": 0.00024993751562109475,
+    "break_index": 4007,
+    "break_value": "2014",
+    "critical_5pct": 10.92738430110867,
+    "n_obs": 6209,
+    "n_params": 2
+  },
+  "env_table": [
+    {
+      "env": "Low income",
+      "n_obs": 770,
+      "r2": 0.0084,
+      "rmse": 0.466,
+      "loeo_r2": -0.6418,
+      "sign_match": 1.0,
+      "coef_gdp_growth": -0.00813,
+      "se_gdp_growth": 0.00276
+    },
+    {
+      "env": "Lower middle income",
+      "n_obs": 1584,
+      "r2": 0.062,
+      "rmse": 0.725,
+      "loeo_r2": -0.0265,
+      "sign_match": 1.0,
+      "coef_gdp_growth": -0.038,
+      "se_gdp_growth": 0.00548
+    },
+    {
+      "env": "Upper middle income",
+      "n_obs": 1758,
+      "r2": 0.107,
+      "rmse": 1.1571,
+      "loeo_r2": 0.1025,
+      "sign_match": 1.0,
+      "coef_gdp_growth": -0.07806,
+      "se_gdp_growth": 0.00786
+    },
+    {
+      "env": "High income",
+      "n_obs": 2097,
+      "r2": 0.1951,
+      "rmse": 1.0563,
+      "loeo_r2": 0.115,
+      "sign_match": 1.0,
+      "coef_gdp_growth": -0.12561,
+      "se_gdp_growth": 0.01013
+    }
+  ],
+  "loeo_r2_mean": -0.1127,
+  "loeo_r2_min": -0.6418,
+  "heterogeneity_q": 187.3337,
+  "heterogeneity_p": 0.0,
+  "expected_signs": {
+    "gdp_growth": -1
+  },
+  "title": "Okun's Law (Difference Form)",
+  "dataset": "world_panel",
+  "phase": {
+    "target": "d_unemployment",
+    "predictor": "gdp_growth",
+    "regime_col": "log_gdp_pc",
+    "controls": [],
+    "pooled_coef": -0.0674,
+    "ref_sign": -1,
+    "cells": [
+      {
+        "bin": "(5.180000000000001, 7.09]",
+        "n_obs": 1239,
+        "coef": -0.01239,
+        "se": 0.00318,
+        "pvalue": 0.000102,
+        "r2": 0.0172,
+        "same_sign": true,
+        "status": "shifted"
+      },
+      {
+        "bin": "(7.09, 8.04]",
+        "n_obs": 1238,
+        "coef": -0.05919,
+        "se": 0.00714,
+        "pvalue": 0.0,
+        "r2": 0.1152,
+        "same_sign": true,
+        "status": "holds"
+      },
+      {
+        "bin": "(8.04, 8.76]",
+        "n_obs": 1238,
+        "coef": -0.0726,
+        "se": 0.00859,
+        "pvalue": 0.0,
+        "r2": 0.0738,
+        "same_sign": true,
+        "status": "holds"
+      },
+      {
+        "bin": "(8.76, 10.0]",
+        "n_obs": 1238,
+        "coef": -0.13433,
+        "se": 0.01443,
+        "pvalue": 0.0,
+        "r2": 0.2191,
+        "same_sign": true,
+        "status": "shifted"
+      },
+      {
+        "bin": "(10.0, 11.63]",
+        "n_obs": 1239,
+        "coef": -0.10078,
+        "se": 0.00984,
+        "pvalue": 0.0,
+        "r2": 0.1558,
+        "same_sign": true,
+        "status": "holds"
+      }
+    ]
+  },
+  "counterfactual": {
+    "target": "d_unemployment",
+    "predictors": [
+      "gdp_growth"
+    ],
+    "env_col": "income_group",
+    "baseline_env": "sample_mean",
+    "shocks": {
+      "gdp_growth": -2.0
+    },
+    "gamma": 5.0,
+    "coverage_target": 0.9,
+    "pooled_ols": {
+      "coef": {
+        "gdp_growth": -0.06722
+      },
+      "baseline_pred": -0.0333,
+      "shocked_pred": 0.10114,
+      "delta": 0.13445,
+      "shocked_interval": [
+        -1.55792,
+        1.7602
+      ]
+    },
+    "anchor": {
+      "coef": {
+        "gdp_growth": -0.06131
+      },
+      "baseline_pred": -0.0333,
+      "shocked_pred": 0.08931,
+      "delta": 0.12261,
+      "shocked_interval": [
+        -1.57629,
+        1.7549
+      ]
+    },
+    "icp": null,
+    "sign_disagreement": false,
+    "relative_delta_gap": 0.088
+  },
+  "rolling": [
+    {
+      "start": 1991,
+      "end": 2000,
+      "mid": 1995.5,
+      "n_obs": 1607,
+      "coef": -0.05591,
+      "se": 0.00565,
+      "r2": 0.0815
+    },
+    {
+      "start": 1992,
+      "end": 2001,
+      "mid": 1996.5,
+      "n_obs": 1786,
+      "coef": -0.05603,
+      "se": 0.00545,
+      "r2": 0.079
+    },
+    {
+      "start": 1993,
+      "end": 2002,
+      "mid": 1997.5,
+      "n_obs": 1799,
+      "coef": -0.05995,
+      "se": 0.00624,
+      "r2": 0.0791
+    },
+    {
+      "start": 1994,
+      "end": 2003,
+      "mid": 1998.5,
+      "n_obs": 1809,
+      "coef": -0.06059,
+      "se": 0.00664,
+      "r2": 0.0749
+    },
+    {
+      "start": 1995,
+      "end": 2004,
+      "mid": 1999.5,
+      "n_obs": 1815,
+      "coef": -0.0589,
+      "se": 0.00664,
+      "r2": 0.0648
+    },
+    {
+      "start": 1996,
+      "end": 2005,
+      "mid": 2000.5,
+      "n_obs": 1819,
+      "coef": -0.05378,
+      "se": 0.00609,
+      "r2": 0.057
+    },
+    {
+      "start": 1997,
+      "end": 2006,
+      "mid": 2001.5,
+      "n_obs": 1822,
+      "coef": -0.05543,
+      "se": 0.00618,
+      "r2": 0.0635
+    },
+    {
+      "start": 1998,
+      "end": 2007,
+      "mid": 2002.5,
+      "n_obs": 1828,
+      "coef": -0.05399,
+      "se": 0.00606,
+      "r2": 0.0609
+    },
+    {
+      "start": 1999,
+      "end": 2008,
+      "mid": 2003.5,
+      "n_obs": 1832,
+      "coef": -0.05189,
+      "se": 0.00598,
+      "r2": 0.0522
+    },
+    {
+      "start": 2000,
+      "end": 2009,
+      "mid": 2004.5,
+      "n_obs": 1838,
+      "coef": -0.08055,
+      "se": 0.00902,
+      "r2": 0.1158
+    },
+    {
+      "start": 2001,
+      "end": 2010,
+      "mid": 2005.5,
+      "n_obs": 1844,
+      "coef": -0.08377,
+      "se": 0.009,
+      "r2": 0.1222
+    },
+    {
+      "start": 2002,
+      "end": 2011,
+      "mid": 2006.5,
+      "n_obs": 1849,
+      "coef": -0.08879,
+      "se": 0.0091,
+      "r2": 0.1333
+    },
+    {
+      "start": 2003,
+      "end": 2012,
+      "mid": 2007.5,
+      "n_obs": 1851,
+      "coef": -0.08891,
+      "se": 0.00931,
+      "r2": 0.1316
+    },
+    {
+      "start": 2004,
+      "end": 2013,
+      "mid": 2008.5,
+      "n_obs": 1852,
+      "coef": -0.08915,
+      "se": 0.00938,
+      "r2": 0.1322
+    },
+    {
+      "start": 2005,
+      "end": 2014,
+      "mid": 2009.5,
+      "n_obs": 1858,
+      "coef": -0.08772,
+      "se": 0.00946,
+      "r2": 0.1285
+    },
+    {
+      "start": 2006,
+      "end": 2015,
+      "mid": 2010.5,
+      "n_obs": 1860,
+      "coef": -0.08326,
+      "se": 0.00937,
+      "r2": 0.1188
+    },
+    {
+      "start": 2007,
+      "end": 2016,
+      "mid": 2011.5,
+      "n_obs": 1863,
+      "coef": -0.07924,
+      "se": 0.00936,
+      "r2": 0.1071
+    },
+    {
+      "start": 2008,
+      "end": 2017,
+      "mid": 2012.5,
+      "n_obs": 1864,
+      "coef": -0.07584,
+      "se": 0.0096,
+      "r2": 0.0949
+    },
+    {
+      "start": 2009,
+      "end": 2018,
+      "mid": 2013.5,
+      "n_obs": 1866,
+      "coef": -0.07677,
+      "se": 0.00994,
+      "r2": 0.0995
+    },
+    {
+      "start": 2010,
+      "end": 2019,
+      "mid": 2014.5,
+      "n_obs": 1865,
+      "coef": -0.04054,
+      "se": 0.00649,
+      "r2": 0.0313
+    },
+    {
+      "start": 2011,
+      "end": 2020,
+      "mid": 2015.5,
+      "n_obs": 1857,
+      "coef": -0.07632,
+      "se": 0.00881,
+      "r2": 0.1193
+    },
+    {
+      "start": 2012,
+      "end": 2021,
+      "mid": 2016.5,
+      "n_obs": 1855,
+      "coef": -0.07174,
+      "se": 0.00862,
+      "r2": 0.1128
+    },
+    {
+      "start": 2013,
+      "end": 2022,
+      "mid": 2017.5,
+      "n_obs": 1856,
+      "coef": -0.07289,
+      "se": 0.00852,
+      "r2": 0.1152
+    },
+    {
+      "start": 2014,
+      "end": 2023,
+      "mid": 2018.5,
+      "n_obs": 1849,
+      "coef": -0.07387,
+      "se": 0.00861,
+      "r2": 0.1195
+    },
+    {
+      "start": 2015,
+      "end": 2024,
+      "mid": 2019.5,
+      "n_obs": 1838,
+      "coef": -0.07578,
+      "se": 0.00872,
+      "r2": 0.1278
+    },
+    {
+      "start": 2016,
+      "end": 2025,
+      "mid": 2020.5,
+      "n_obs": 1827,
+      "coef": -0.07715,
+      "se": 0.00895,
+      "r2": 0.1343
+    }
+  ]
+}

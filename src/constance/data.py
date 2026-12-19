@@ -1197,3 +1197,235 @@ def load_rtdsm_vintages(path: Path | str | None = None) -> pd.DataFrame:
     if not src.exists():
         raise FileNotFoundError(f"Philadelphia Fed RTDSM snapshot not found at {src}.")
     return pd.read_csv(src)
+
+
+JST_XLSX_URL = "https://www.macrohistory.net/app/download/9834512569/JSTdatasetR6.xlsx"
+BIS_SPP_URL = "https://stats.bis.org/api/v2/data/dataflow/BIS/WS_SPP/1.0/Q..R.628?format=csv&startPeriod=1970-Q1"
+BIS_TC_URL = "https://stats.bis.org/api/v2/data/dataflow/BIS/WS_TC/2.0/Q..P.A.M.770.A?format=csv&startPeriod=1970-Q1"
+WB_PINK_XLSX_URL = "https://thedocs.worldbank.org/en/doc/5d903e848db1d1b83e0ec8f744e55570-0350012021/related/CMO-Historical-Data-Monthly.xlsx"
+
+_BIS_AE_SET = {
+    "AU", "AT", "BE", "CA", "CH", "DE", "DK", "ES", "FI", "FR", "GB", "GR",
+    "IE", "IS", "IT", "JP", "LU", "NL", "NO", "NZ", "PT", "SE", "US",
+}
+
+
+def fetch_jst_macrohistory(out_path: Path | str | None = None) -> pd.DataFrame:
+    """Jorda-Schularick-Taylor Macrohistory DB R6 (1870-2020, 18 advanced economies)."""
+    raw = _http_get(JST_XLSX_URL, timeout=60).content
+    df = pd.read_excel(io.BytesIO(raw), sheet_name="Sheet1")
+    keep = [
+        "year", "country", "iso", "pop", "rgdpbarro", "rconsbarro", "gdp", "iy", "cpi",
+        "ca", "imports", "exports", "narrowm", "money", "stir", "ltrate", "hpnom",
+        "unemp", "wage", "debtgdp", "revenue", "expenditure", "xrusd", "tloans",
+        "tmort", "thh", "tbus", "crisisJST", "peg", "peg_strict", "JSTtrilemmaIV",
+        "eq_tr", "housing_tr", "bond_tr", "bill_rate", "risky_tr", "safe_tr",
+    ]
+    out = df[[c for c in keep if c in df.columns]].copy()
+    out = out.sort_values(["iso", "year"]).reset_index(drop=True)
+    g = out.groupby("iso", sort=False)
+
+    def _pct(col: str) -> pd.Series:
+        prev = g[col].shift(1)
+        return np.where((prev > 0) & (out[col] > 0), (out[col] / prev - 1.0) * 100.0, np.nan)
+
+    out["gdp_growth"] = pd.Series(_pct("rgdpbarro"), index=out.index)
+    out["cons_growth"] = pd.Series(_pct("rconsbarro"), index=out.index)
+    out["inflation"] = pd.Series(_pct("cpi"), index=out.index)
+    out["money_growth"] = pd.Series(_pct("money"), index=out.index)
+    out["credit_growth"] = pd.Series(_pct("tloans"), index=out.index)
+    out["mortgage_growth"] = pd.Series(_pct("tmort"), index=out.index)
+    out["wage_growth"] = pd.Series(_pct("wage"), index=out.index)
+    out["hpnom_growth"] = pd.Series(_pct("hpnom"), index=out.index)
+    out["real_hp_growth"] = out["hpnom_growth"] - out["inflation"]
+    out["fx_dep"] = pd.Series(_pct("xrusd"), index=out.index)
+    out["term_spread"] = out["ltrate"] - out["stir"]
+    out["real_stir"] = out["stir"] - out["inflation"]
+    out["real_ltrate"] = out["ltrate"] - out["inflation"]
+    out["fiscal_balance_gdp"] = (out["revenue"] - out["expenditure"]) / out["gdp"].replace(0, np.nan) * 100.0
+    out["ca_gdp"] = out["ca"] / out["gdp"].replace(0, np.nan) * 100.0
+    out["credit_gdp"] = out["tloans"] / out["gdp"].replace(0, np.nan) * 100.0
+    out["mortgage_gdp"] = out["tmort"] / out["gdp"].replace(0, np.nan) * 100.0
+    out["trade_openness"] = (out["imports"] + out["exports"]) / out["gdp"].replace(0, np.nan) * 100.0
+    out["iy_pct"] = out["iy"] * 100.0
+    out["d_unemp"] = g["unemp"].diff()
+    out["d_inflation"] = g["inflation"].diff()
+    out["d_debtgdp"] = g["debtgdp"].diff()
+    out["d_credit_gdp"] = g["credit_gdp"].diff()
+    out["excess_money_growth"] = out["money_growth"] - out["gdp_growth"]
+    out["r_minus_g"] = out["real_ltrate"] - out["gdp_growth"]
+    out["risk_premium"] = (out["risky_tr"] - out["safe_tr"]) * 100.0
+    out["lag_inflation"] = g["inflation"].shift(1)
+    out["lag_gdp_growth"] = g["gdp_growth"].shift(1)
+    out["lag_stir"] = g["stir"].shift(1)
+    out["lag_debtgdp"] = g["debtgdp"].shift(1)
+    out["lag_credit_growth"] = g["credit_growth"].shift(1)
+    out["lag_real_hp_growth"] = g["real_hp_growth"].shift(1)
+    out["fwd_gdp_growth"] = g["gdp_growth"].shift(-1)
+    out["fwd_inflation"] = g["inflation"].shift(-1)
+    out["fwd_crisis"] = g["crisisJST"].shift(-1)
+    out["era"] = np.select(
+        [out["year"] <= 1913, out["year"] <= 1945, out["year"] <= 1971, out["year"] <= 2007],
+        ["gold_standard", "interwar", "bretton_woods", "post_bw_great_mod"],
+        default="post_gfc",
+    )
+    out["peg_regime"] = np.where(out["peg"] == 1, "peg", "float")
+    out["log_rgdp"] = np.where(out["rgdpbarro"] > 0, np.log(out["rgdpbarro"]), np.nan)
+    out["lag_log_rgdp"] = g["log_rgdp"].shift(1)
+    if out_path is not None:
+        dest = Path(out_path)
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        out.to_csv(dest, index=False)
+    return out
+
+
+def fetch_bis_property_prices(out_path: Path | str | None = None, world_panel_path: Path | str | None = None) -> pd.DataFrame:
+    """BIS WS_SPP real residential property price indices (1970-2026, 61 economies)."""
+    raw = _http_get(BIS_SPP_URL, timeout=60).content
+    df = pd.read_csv(io.BytesIO(raw))
+    out = pd.DataFrame({
+        "bis_area": df["REF_AREA"].astype(str),
+        "time_period": df["TIME_PERIOD"].astype(str),
+        "real_hpp_idx": pd.to_numeric(df["OBS_VALUE"], errors="coerce"),
+    }).dropna(subset=["real_hpp_idx"])
+    out["year"] = out["time_period"].str.slice(0, 4).astype(int)
+    out["quarter"] = out["time_period"].str.extract(r"Q(\d)").astype(int)
+    out["time_index"] = out["year"] + (out["quarter"] - 1) / 4.0
+    out["econ_group"] = np.where(out["bis_area"].isin(_BIS_AE_SET), "AE", "EM")
+    out["era"] = np.select(
+        [out["year"] < 1995, out["year"] < 2008, out["year"] < 2020],
+        ["pre_1995", "1995_2007", "2008_2019"],
+        default="2020_2026",
+    )
+    out = out.sort_values(["bis_area", "year", "quarter"]).reset_index(drop=True)
+    g = out.groupby("bis_area", sort=False)
+    prev4 = g["real_hpp_idx"].shift(4)
+    out["real_hpp_yoy"] = np.where(prev4 > 0, (out["real_hpp_idx"] / prev4 - 1.0) * 100.0, np.nan)
+    out["lag_real_hpp_yoy"] = g["real_hpp_yoy"].shift(4)
+    out["fwd_real_hpp_yoy"] = g["real_hpp_yoy"].shift(-4)
+
+    out["iso3"] = out["bis_area"].map(BIS_TO_ISO3).fillna("")
+    wp_src = Path(world_panel_path) if world_panel_path else DATA_DIR / "world_panel.csv"
+    if wp_src.exists():
+        wp = pd.read_csv(wp_src)[["iso3", "year", "gdp_growth", "inflation", "real_rate", "investment_gdp"]].rename(
+            columns={"gdp_growth": "wb_gdp_growth", "inflation": "wb_inflation", "real_rate": "wb_real_rate", "investment_gdp": "wb_investment_gdp"}
+        )
+        out = out.merge(wp, on=["iso3", "year"], how="left")
+    if out_path is not None:
+        dest = Path(out_path)
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        out.to_csv(dest, index=False)
+    return out
+
+
+def fetch_bis_total_credit(out_path: Path | str | None = None, world_panel_path: Path | str | None = None) -> pd.DataFrame:
+    """BIS WS_TC 2.0 total credit to private non-financial sector (% of GDP, 48 economies)."""
+    raw = _http_get(BIS_TC_URL, timeout=60).content
+    df = pd.read_csv(io.BytesIO(raw))
+    out = pd.DataFrame({
+        "bis_area": df["BORROWERS_CTY"].astype(str),
+        "time_period": df["TIME_PERIOD"].astype(str),
+        "total_credit_gdp": pd.to_numeric(df["OBS_VALUE"], errors="coerce"),
+    }).dropna(subset=["total_credit_gdp"])
+    out["year"] = out["time_period"].str.slice(0, 4).astype(int)
+    out["quarter"] = out["time_period"].str.extract(r"Q(\d)").astype(int)
+    out["time_index"] = out["year"] + (out["quarter"] - 1) / 4.0
+    out["econ_group"] = np.where(out["bis_area"].isin(_BIS_AE_SET), "AE", "EM")
+    out["era"] = np.select(
+        [out["year"] < 1995, out["year"] < 2008, out["year"] < 2020],
+        ["pre_1995", "1995_2007", "2008_2019"],
+        default="2020_2026",
+    )
+    out = out.sort_values(["bis_area", "year", "quarter"]).reset_index(drop=True)
+    g = out.groupby("bis_area", sort=False)
+    out["lag_total_credit_gdp"] = g["total_credit_gdp"].shift(4)
+    out["d_total_credit_yoy"] = out["total_credit_gdp"] - out["lag_total_credit_gdp"]
+    out["lag_d_credit_yoy"] = g["d_total_credit_yoy"].shift(4)
+
+    out["iso3"] = out["bis_area"].map(BIS_TO_ISO3).fillna("")
+    wp_src = Path(world_panel_path) if world_panel_path else DATA_DIR / "world_panel.csv"
+    if wp_src.exists():
+        wp = pd.read_csv(wp_src)[["iso3", "year", "gdp_growth", "inflation", "real_rate", "current_account_gdp", "investment_gdp"]].rename(
+            columns={
+                "gdp_growth": "wb_gdp_growth",
+                "inflation": "wb_inflation",
+                "real_rate": "wb_real_rate",
+                "current_account_gdp": "wb_ca_gdp",
+                "investment_gdp": "wb_investment_gdp",
+            }
+        )
+        out = out.merge(wp, on=["iso3", "year"], how="left")
+    if out_path is not None:
+        dest = Path(out_path)
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        out.to_csv(dest, index=False)
+    return out
+
+
+def fetch_wb_commodities(out_path: Path | str | None = None) -> pd.DataFrame:
+    """World Bank Pink Sheet monthly commodity price indices (1960-present)."""
+    raw = _http_get(WB_PINK_XLSX_URL, timeout=60).content
+    df = pd.read_excel(io.BytesIO(raw), sheet_name="Monthly Indices", header=None)
+    body = df.iloc[9:].copy()
+    body = body[body[0].astype(str).str.match(r"^\d{4}M\d{2}$", na=False)].copy()
+    out = pd.DataFrame({
+        "period_str": body[0].astype(str),
+        "total_idx": pd.to_numeric(body[1], errors="coerce"),
+        "energy_idx": pd.to_numeric(body[2], errors="coerce"),
+        "non_energy_idx": pd.to_numeric(body[3], errors="coerce"),
+        "agri_idx": pd.to_numeric(body[4], errors="coerce"),
+        "beverages_idx": pd.to_numeric(body[5], errors="coerce"),
+        "food_idx": pd.to_numeric(body[6], errors="coerce"),
+        "grains_idx": pd.to_numeric(body[8], errors="coerce"),
+        "raw_mat_idx": pd.to_numeric(body[10], errors="coerce"),
+        "fertilizer_idx": pd.to_numeric(body[13], errors="coerce"),
+        "metals_idx": pd.to_numeric(body[14], errors="coerce"),
+        "base_metals_idx": pd.to_numeric(body[15], errors="coerce"),
+        "precious_idx": pd.to_numeric(body[16], errors="coerce"),
+    }).reset_index(drop=True)
+    out["year"] = out["period_str"].str.slice(0, 4).astype(int)
+    out["month"] = out["period_str"].str.slice(5, 7).astype(int)
+    out["time_index"] = out["year"] + (out["month"] - 1) / 12.0
+    for c in ["total", "energy", "non_energy", "food", "grains", "fertilizer", "metals", "precious"]:
+        col = f"{c}_idx"
+        prev12 = out[col].shift(12)
+        out[f"{c}_yoy"] = np.where(prev12 > 0, (out[col] / prev12 - 1.0) * 100.0, np.nan)
+        out[f"lag_{c}_yoy"] = out[f"{c}_yoy"].shift(1)
+    out["era"] = np.select(
+        [out["year"] < 1985, out["year"] < 2003, out["year"] < 2015],
+        ["1960_1984", "1985_2002", "2003_2014"],
+        default="2015_present",
+    )
+    if out_path is not None:
+        dest = Path(out_path)
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        out.to_csv(dest, index=False)
+    return out
+
+
+def load_jst_macrohistory(path: Path | str | None = None) -> pd.DataFrame:
+    src = Path(path) if path else DATA_DIR / "jst_macrohistory.csv"
+    if not src.exists():
+        raise FileNotFoundError(f"JST Macrohistory snapshot not found at {src}.")
+    return pd.read_csv(src)
+
+
+def load_bis_property_prices(path: Path | str | None = None) -> pd.DataFrame:
+    src = Path(path) if path else DATA_DIR / "bis_property_prices.csv"
+    if not src.exists():
+        raise FileNotFoundError(f"BIS property prices snapshot not found at {src}.")
+    return pd.read_csv(src)
+
+
+def load_bis_total_credit(path: Path | str | None = None) -> pd.DataFrame:
+    src = Path(path) if path else DATA_DIR / "bis_total_credit.csv"
+    if not src.exists():
+        raise FileNotFoundError(f"BIS total credit snapshot not found at {src}.")
+    return pd.read_csv(src)
+
+
+def load_wb_commodities(path: Path | str | None = None) -> pd.DataFrame:
+    src = Path(path) if path else DATA_DIR / "wb_commodities_monthly.csv"
+    if not src.exists():
+        raise FileNotFoundError(f"WB commodities snapshot not found at {src}.")
+    return pd.read_csv(src)

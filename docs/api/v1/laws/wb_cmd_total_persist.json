@@ -1,0 +1,218 @@
+{
+  "name": "wb_cmd_total_persist",
+  "target": "total_yoy",
+  "predictors": [
+    "lag_total_yoy"
+  ],
+  "env_col": "era",
+  "n_obs": 767,
+  "n_envs": 4,
+  "verdict": "conditional",
+  "autonomy_score": 0.7501,
+  "score_components": {
+    "transfer": 1.0,
+    "sign_stability": 1.0,
+    "slope_constancy": 1.0,
+    "time_stability": 0.0012,
+    "icp_support": 0.0
+  },
+  "pooled": {
+    "names": [
+      "intercept",
+      "lag_total_yoy"
+    ],
+    "coef": [
+      0.3288356675793361,
+      0.9521624618508944
+    ],
+    "se": [
+      0.22926917281637962,
+      0.016516845912249847
+    ],
+    "tstat": [
+      1.4342777249111405,
+      57.64795935673867
+    ],
+    "pvalue": [
+      0.15190165782120318,
+      1.23236040972655e-280
+    ],
+    "cov_type": "hc1",
+    "n_obs": 767,
+    "df_resid": 765,
+    "r2": 0.9067565778168971,
+    "adj_r2": 0.906634690990514,
+    "rss": 42476.63960753671,
+    "rmse": 7.44178971544396
+  },
+  "fixed_effects": {
+    "names": [
+      "lag_total_yoy"
+    ],
+    "coef": [
+      0.9521270191838844
+    ],
+    "se": [
+      0.01687361475915176
+    ],
+    "tstat": [
+      56.4269738745504
+    ],
+    "pvalue": [
+      4.668192505934316e-275
+    ],
+    "cov_type": "hc1",
+    "n_obs": 767,
+    "df_resid": 766,
+    "r2": 0.9034913108606493,
+    "adj_r2": 0.9034913108606493,
+    "rss": 42465.27300224519,
+    "rmse": 7.440793949927255
+  },
+  "icp": {
+    "predictors": [
+      "lag_total_yoy"
+    ],
+    "estimate": null,
+    "accepted_sets": [],
+    "predictor_pvalues": {
+      "lag_total_yoy": 7.379251873245443e-13
+    },
+    "set_pvalues": {
+      "<empty>": 7.379251873245443e-13,
+      "lag_total_yoy": 1.7098429101503691e-07
+    },
+    "n_environments": 4,
+    "alpha": 0.05,
+    "status": "rejected"
+  },
+  "anchor_curve": [
+    {
+      "gamma": 0.0,
+      "coef": {
+        "lag_total_yoy": 0.95213
+      },
+      "rmse_in": 7.44179,
+      "worst_env_rmse": 9.8802
+    },
+    {
+      "gamma": 0.5,
+      "coef": {
+        "lag_total_yoy": 0.95215
+      },
+      "rmse_in": 7.44179,
+      "worst_env_rmse": 9.88021
+    },
+    {
+      "gamma": 1.0,
+      "coef": {
+        "lag_total_yoy": 0.95216
+      },
+      "rmse_in": 7.44179,
+      "worst_env_rmse": 9.88022
+    },
+    {
+      "gamma": 2.0,
+      "coef": {
+        "lag_total_yoy": 0.9522
+      },
+      "rmse_in": 7.44179,
+      "worst_env_rmse": 9.88023
+    },
+    {
+      "gamma": 5.0,
+      "coef": {
+        "lag_total_yoy": 0.95228
+      },
+      "rmse_in": 7.44179,
+      "worst_env_rmse": 9.88026
+    },
+    {
+      "gamma": 10.0,
+      "coef": {
+        "lag_total_yoy": 0.95239
+      },
+      "rmse_in": 7.44179,
+      "worst_env_rmse": 9.8803
+    },
+    {
+      "gamma": 25.0,
+      "coef": {
+        "lag_total_yoy": 0.95259
+      },
+      "rmse_in": 7.4418,
+      "worst_env_rmse": 9.88038
+    },
+    {
+      "gamma": 100.0,
+      "coef": {
+        "lag_total_yoy": 0.95288
+      },
+      "rmse_in": 7.44181,
+      "worst_env_rmse": 9.88049
+    }
+  ],
+  "sign_flip_gamma": null,
+  "break_test": {
+    "test": "sup_wald",
+    "stat": 27.114864400248784,
+    "pvalue": 0.00024993751562109475,
+    "break_index": 156,
+    "break_value": "1974.0833333333333",
+    "critical_5pct": 10.92738430110867,
+    "n_obs": 767,
+    "n_params": 2
+  },
+  "env_table": [
+    {
+      "env": "1960_1984",
+      "n_obs": 287,
+      "r2": 0.93,
+      "rmse": 6.3252,
+      "loeo_r2": 0.9295,
+      "sign_match": 1.0,
+      "coef_lag_total_yoy": 0.96487,
+      "se_lag_total_yoy": 0.03195
+    },
+    {
+      "env": "1985_2002",
+      "n_obs": 216,
+      "r2": 0.8695,
+      "rmse": 6.0245,
+      "loeo_r2": 0.8693,
+      "sign_match": 1.0,
+      "coef_lag_total_yoy": 0.94107,
+      "se_lag_total_yoy": 0.03333
+    },
+    {
+      "env": "2003_2014",
+      "n_obs": 144,
+      "r2": 0.8671,
+      "rmse": 8.8912,
+      "loeo_r2": 0.8668,
+      "sign_match": 1.0,
+      "coef_lag_total_yoy": 0.9394,
+      "se_lag_total_yoy": 0.03122
+    },
+    {
+      "env": "2015_present",
+      "n_obs": 120,
+      "r2": 0.9101,
+      "rmse": 9.8789,
+      "loeo_r2": 0.91,
+      "sign_match": 1.0,
+      "coef_lag_total_yoy": 0.94936,
+      "se_lag_total_yoy": 0.0318
+    }
+  ],
+  "loeo_r2_mean": 0.8939,
+  "loeo_r2_min": 0.8668,
+  "heterogeneity_q": 0.3979,
+  "heterogeneity_p": 0.940683,
+  "expected_signs": {
+    "lag_total_yoy": 1
+  },
+  "title": "Global commodity index YoY persistence (1960-2024)",
+  "dataset": "wb_commodities_monthly",
+  "rolling": []
+}

@@ -1,0 +1,284 @@
+{
+  "name": "wb_cmd_decomp",
+  "target": "total_yoy",
+  "predictors": [
+    "energy_yoy",
+    "food_yoy",
+    "metals_yoy"
+  ],
+  "env_col": "era",
+  "n_obs": 768,
+  "n_envs": 4,
+  "verdict": "conditional",
+  "autonomy_score": 0.5501,
+  "score_components": {
+    "transfer": 1.0,
+    "sign_stability": 1.0,
+    "slope_constancy": 0.0,
+    "time_stability": 0.0012,
+    "icp_support": 0.0
+  },
+  "pooled": {
+    "names": [
+      "intercept",
+      "energy_yoy",
+      "food_yoy",
+      "metals_yoy"
+    ],
+    "coef": [
+      -0.4524999465129398,
+      0.3745912727629529,
+      0.32573727781112555,
+      0.20759329008600272
+    ],
+    "se": [
+      0.2344333249008788,
+      0.027008016835423886,
+      0.022306817360737738,
+      0.017690032242521584
+    ],
+    "tstat": [
+      -1.9301861060250807,
+      13.869632674089443,
+      14.602588641105575,
+      11.73504305927776
+    ],
+    "pvalue": [
+      0.05395362589138058,
+      3.5432190164397895e-39,
+      8.927951927972735e-43,
+      2.3501464555965312e-29
+    ],
+    "cov_type": "hc1",
+    "n_obs": 768,
+    "df_resid": 764,
+    "r2": 0.9047927507043767,
+    "adj_r2": 0.9044189002490274,
+    "rss": 43381.587486273915,
+    "rmse": 7.515746272953815
+  },
+  "fixed_effects": {
+    "names": [
+      "energy_yoy",
+      "food_yoy",
+      "metals_yoy"
+    ],
+    "coef": [
+      0.37629997124283515,
+      0.3239407044530979,
+      0.2004133758650869
+    ],
+    "se": [
+      0.026510851007065354,
+      0.02250921888878414,
+      0.017286733224185828
+    ],
+    "tstat": [
+      14.194186793269978,
+      14.391468049320476,
+      11.593478841027581
+    ],
+    "pvalue": [
+      9.192290573743867e-41,
+      9.823464385235698e-42,
+      9.582343155264273e-29
+    ],
+    "cov_type": "hc1",
+    "n_obs": 768,
+    "df_resid": 765,
+    "r2": 0.9035115302481272,
+    "adj_r2": 0.9035115302481272,
+    "rss": 42472.88894601226,
+    "rmse": 7.436614876079044
+  },
+  "icp": {
+    "predictors": [
+      "energy_yoy",
+      "food_yoy",
+      "metals_yoy"
+    ],
+    "estimate": null,
+    "accepted_sets": [],
+    "predictor_pvalues": {
+      "energy_yoy": 7.938635936406414e-05,
+      "food_yoy": 7.938635936406414e-05,
+      "metals_yoy": 1.3363750713929955e-06
+    },
+    "set_pvalues": {
+      "<empty>": 7.912192209541803e-13,
+      "energy_yoy": 4.155480991109879e-27,
+      "food_yoy": 1.3363750713929955e-06,
+      "metals_yoy": 7.938635936406414e-05,
+      "energy_yoy,food_yoy": 1.002324963358297e-20,
+      "energy_yoy,metals_yoy": 5.997579149047269e-30,
+      "food_yoy,metals_yoy": 5.058338248481558e-06,
+      "energy_yoy,food_yoy,metals_yoy": 1.3147719674244647e-16
+    },
+    "n_environments": 4,
+    "alpha": 0.05,
+    "status": "rejected"
+  },
+  "anchor_curve": [
+    {
+      "gamma": 0.0,
+      "coef": {
+        "energy_yoy": 0.3763,
+        "food_yoy": 0.32394,
+        "metals_yoy": 0.20041
+      },
+      "rmse_in": 7.51749,
+      "worst_env_rmse": 9.27671
+    },
+    {
+      "gamma": 0.5,
+      "coef": {
+        "energy_yoy": 0.37544,
+        "food_yoy": 0.32486,
+        "metals_yoy": 0.20404
+      },
+      "rmse_in": 7.51617,
+      "worst_env_rmse": 9.27085
+    },
+    {
+      "gamma": 1.0,
+      "coef": {
+        "energy_yoy": 0.37459,
+        "food_yoy": 0.32574,
+        "metals_yoy": 0.20759
+      },
+      "rmse_in": 7.51575,
+      "worst_env_rmse": 9.26584
+    },
+    {
+      "gamma": 2.0,
+      "coef": {
+        "energy_yoy": 0.37294,
+        "food_yoy": 0.32741,
+        "metals_yoy": 0.21448
+      },
+      "rmse_in": 7.51734,
+      "worst_env_rmse": 9.25813
+    },
+    {
+      "gamma": 5.0,
+      "coef": {
+        "energy_yoy": 0.36831,
+        "food_yoy": 0.33176,
+        "metals_yoy": 0.23353
+      },
+      "rmse_in": 7.53811,
+      "worst_env_rmse": 9.25006
+    },
+    {
+      "gamma": 10.0,
+      "coef": {
+        "energy_yoy": 0.36156,
+        "food_yoy": 0.33739,
+        "metals_yoy": 0.26077
+      },
+      "rmse_in": 7.6084,
+      "worst_env_rmse": 9.27031
+    },
+    {
+      "gamma": 25.0,
+      "coef": {
+        "energy_yoy": 0.3466,
+        "food_yoy": 0.3475,
+        "metals_yoy": 0.31959
+      },
+      "rmse_in": 7.91114,
+      "worst_env_rmse": 9.42672
+    },
+    {
+      "gamma": 100.0,
+      "coef": {
+        "energy_yoy": 0.31735,
+        "food_yoy": 0.35983,
+        "metals_yoy": 0.43312
+      },
+      "rmse_in": 8.9707,
+      "worst_env_rmse": 10.06287
+    }
+  ],
+  "sign_flip_gamma": null,
+  "break_test": {
+    "test": "sup_wald",
+    "stat": 3078.258844014232,
+    "pvalue": 0.00024993751562109475,
+    "break_index": 180,
+    "break_value": "1976.0",
+    "critical_5pct": 15.814060690528336,
+    "n_obs": 768,
+    "n_params": 4
+  },
+  "env_table": [
+    {
+      "env": "1960_1984",
+      "n_obs": 288,
+      "r2": 0.9284,
+      "rmse": 6.3882,
+      "loeo_r2": 0.4542,
+      "sign_match": 1.0,
+      "coef_energy_yoy": 0.26512,
+      "se_energy_yoy": 0.01738,
+      "coef_food_yoy": 0.34664,
+      "se_food_yoy": 0.02522,
+      "coef_metals_yoy": 0.2701,
+      "se_metals_yoy": 0.02702
+    },
+    {
+      "env": "1985_2002",
+      "n_obs": 216,
+      "r2": 0.9757,
+      "rmse": 2.6008,
+      "loeo_r2": 0.8608,
+      "sign_match": 1.0,
+      "coef_energy_yoy": 0.50151,
+      "se_energy_yoy": 0.01115,
+      "coef_food_yoy": 0.26424,
+      "se_food_yoy": 0.01999,
+      "coef_metals_yoy": 0.13155,
+      "se_metals_yoy": 0.00936
+    },
+    {
+      "env": "2003_2014",
+      "n_obs": 144,
+      "r2": 0.9972,
+      "rmse": 1.2972,
+      "loeo_r2": 0.9079,
+      "sign_match": 1.0,
+      "coef_energy_yoy": 0.67186,
+      "se_energy_yoy": 0.00647,
+      "coef_food_yoy": 0.19402,
+      "se_food_yoy": 0.00861,
+      "coef_metals_yoy": 0.09395,
+      "se_metals_yoy": 0.00541
+    },
+    {
+      "env": "2015_present",
+      "n_obs": 120,
+      "r2": 0.9949,
+      "rmse": 2.3636,
+      "loeo_r2": 0.8924,
+      "sign_match": 1.0,
+      "coef_energy_yoy": 0.63449,
+      "se_energy_yoy": 0.00838,
+      "coef_food_yoy": 0.1897,
+      "se_food_yoy": 0.02365,
+      "coef_metals_yoy": 0.06393,
+      "se_metals_yoy": 0.01662
+    }
+  ],
+  "loeo_r2_mean": 0.7788,
+  "loeo_r2_min": 0.4542,
+  "heterogeneity_q": 683.6306,
+  "heterogeneity_p": 0.0,
+  "expected_signs": {
+    "energy_yoy": 1,
+    "food_yoy": 1,
+    "metals_yoy": 1
+  },
+  "title": "Aggregate commodity index decomposition (Pink Sheet)",
+  "dataset": "wb_commodities_monthly",
+  "rolling": []
+}

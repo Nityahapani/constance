@@ -1,5 +1,33 @@
 # Changelog
 
+## 2.0.0 (2026-12-19)
+
+Phases 1–3 expansion across data scale, flagship macroeconometrics, open benchmarking, registry expansion, and static JSON API (**zero paid backends, CPU-only, keyless**).
+
+- **Phase 1 — Scale & Data (`15 -> 19` datasets, `174,414` rows, `29.53 MB`):**
+  - Added `manifest.py` (`build_manifest`, `verify_manifest`, optional Parquet snapshot export) generating SHA-256 checksums, row/column counts, and provenance metadata in `data/manifest.json`.
+  - Added 4 official keyless datasets in `data.py`:
+    - `jst_macrohistory.csv` (`2,718` rows, `1870–2020`, `18` economies, Jordà-Schularick-Taylor Macrohistory R6 `.xlsx`, including `JSTtrilemmaIV`).
+    - `bis_property_prices.csv` (`8,953` rows, `61` areas, BIS SDMX v2 `WS_SPP`).
+    - `bis_total_credit.csv` (`9,147` rows, `48` areas, BIS SDMX v2 `WS_TC` 2.0).
+    - `wb_commodities_monthly.csv` (`780` rows, `1960M01–2024M12`, World Bank Pink Sheet).
+  - Added `.zenodo.json` citation deposit metadata.
+- **Phase 2 — Flagship Econometrics (`37` source modules):**
+  - `svar.py`: Cholesky SVAR with residual bootstrap bands & FEVD (`svar_cholesky`), Uhlig/RWZ Haar-QR sign-restricted SVAR (`svar_sign_restricted`), external-instrument Proxy-SVAR (`svar_proxy`, first-stage F + weak-IV warning), and Minnesota-prior Bayesian VAR (`bvar_minnesota`).
+  - `statespace.py`: Time-varying parameter regression (`tvp_regression`, Kalman filter + RTS smoother with marginal-likelihood drift selection using identical `P0`/`b0` prior for constant `q=0` vs TVP) and missing-data-tolerant EM-PCA Dynamic Factor Model nowcasting (`dynamic_factor_nowcast`).
+  - `panel_causal.py`: Synthetic DiD (`synthetic_did`, Arkhangelsky et al. 2021), Rambachan-Roth smoothness `Delta^SD(M)` FLCI bounds (`honest_did_flci`), Arellano-Bond Difference GMM (`system_gmm_ab`, Hansen J + AR(1)/AR(2)), and Double/Debiased ML with linear CATE moderator (`dml_cate`).
+  - `conformal.py`: Gibbs–Candès (2021) Adaptive Conformal Inference (`adaptive_conformal_intervals`).
+  - `causality.py`: PCMCI-style multi-environment lagged causal discovery (`pcmci_invariant`).
+  - `autolaw.py`: SINDy-style invariant difference-equation discovery (`discover_sindy_dynamics`).
+  - `advanced_suite.py`: End-to-end live empirical suite (`run_advanced_econometrics_suite`) wired into `docs/results.json`, `docs/RESEARCH_BRIEF.md` (Section 14), and `docs/index.html`.
+- **Phase 3 — Open Benchmark, Registry, Static API & Atlas v2:**
+  - Expanded validated YAML law registry **`83 -> 150` laws** (`64 conditional`, `47 fragile`, `37 spurious`, `2 unidentified`; `105/150` reject slope homogeneity at BH FDR < 5%).
+  - Expanded real-data zero-shot OOD leaderboard **`14 -> 18` tasks** (`jst_phillips_gold_to_fiat`, `jst_okun_pre_to_post_gfc`, `bis_hpp_ae_to_em`, `bis_tc_ae_to_em`).
+  - Added `lucasbench_v2.py` (**42** synthetic worlds: 12 baseline + 6×5 new stress families) and `score_submission`, plus `submissions/{README.md,example_ridge.py}` and `.github/workflows/pr_validate.yml`.
+  - Added `static_api.py` generating zero-backend REST-like JSON endpoints under `docs/api/v1/` (`index.json`, `laws.json`, `laws/{name}.json`, `leaderboard.json`, `lucasbench.json`, `diagnostics.json`, `cases.json`, `advanced.json`, `manifest.json`).
+  - Added 7 CLI subcommands (`manifest`, `svar`, `tvp`, `aci`, `advanced`, `score-submission`, `static-api`; **28 subcommands total**) and `--include-advanced` / `--api-out` flags on `atlas`.
+  - Expanded `docs/index.html` from **`13 -> 17` interactive tabs** (`SVAR & BVAR`, `TVP & DFM`, `Panel Causal`, `API & Registry`) with pure-SVG Cholesky IRF fan and RTS TVP persistence charts while preserving full offline/sandbox self-contained rendering.
+
 ## 1.2.0 (2026-12-19)
 
 - **Critical statistical bug fixes:**

@@ -1,0 +1,17 @@
+id: jst_money_growth_gdp
+title: Nominal money growth and real GDP growth (JST)
+dataset: jst_macrohistory
+target: gdp_growth
+predictors:
+- money_growth
+- lag_inflation
+env_col: era
+time_col: year
+filters:
+  gdp_growth_min: -20
+  gdp_growth_max: 20
+  money_growth_min: -30
+  money_growth_max: 60
+  inflation_min: -20
+  inflation_max: 30
+notes: Long-run monetary neutrality across gold standard vs fiat eras.

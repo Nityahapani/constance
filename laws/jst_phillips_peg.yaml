@@ -1,0 +1,15 @@
+id: jst_phillips_peg
+title: '150-year Phillips curve: peg vs float (JST)'
+dataset: jst_macrohistory
+target: inflation
+predictors:
+- d_unemp
+- lag_inflation
+env_col: peg_regime
+time_col: year
+expected_signs:
+  d_unemp: -1
+filters:
+  inflation_min: -20
+  inflation_max: 30
+notes: Fixed vs floating exchange rate regimes in JST Macrohistory.

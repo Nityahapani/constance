@@ -1,0 +1,664 @@
+{
+  "name": "human_capital_growth",
+  "target": "gdp_pc_growth",
+  "predictors": [
+    "secondary_enroll",
+    "investment_gdp"
+  ],
+  "env_col": "period",
+  "n_obs": 5476,
+  "n_envs": 4,
+  "verdict": "conditional",
+  "autonomy_score": 0.2148,
+  "score_components": {
+    "transfer": 0.0589,
+    "sign_stability": 0.75,
+    "slope_constancy": 0.0478,
+    "time_stability": 0.0012,
+    "icp_support": 0.0
+  },
+  "pooled": {
+    "names": [
+      "intercept",
+      "secondary_enroll",
+      "investment_gdp"
+    ],
+    "coef": [
+      -0.7731304664311607,
+      0.00046034930110209875,
+      0.1098910045045907
+    ],
+    "se": [
+      0.25464027995622923,
+      0.0018539710292843966,
+      0.009120480204262175
+    ],
+    "tstat": [
+      -3.036167202471094,
+      0.24830447392685864,
+      12.048817830144133
+    ],
+    "pvalue": [
+      0.0024073411837108013,
+      0.8039081535739924,
+      5.133708066535862e-33
+    ],
+    "cov_type": "hc1",
+    "n_obs": 5476,
+    "df_resid": 5473,
+    "r2": 0.03940112611360569,
+    "adj_r2": 0.03905009418454075,
+    "rss": 109753.85186777917,
+    "rmse": 4.476907958618064
+  },
+  "fixed_effects": {
+    "names": [
+      "secondary_enroll",
+      "investment_gdp"
+    ],
+    "coef": [
+      0.0012811725832896107,
+      0.11165190752537753
+    ],
+    "se": [
+      0.001904372105429143,
+      0.009131495968210834
+    ],
+    "tstat": [
+      0.6727532815866905,
+      12.227121154525776
+    ],
+    "pvalue": [
+      0.5011326616666175,
+      6.150999200948397e-34
+    ],
+    "cov_type": "hc1",
+    "n_obs": 5476,
+    "df_resid": 5474,
+    "r2": 0.04079766241682392,
+    "adj_r2": 0.04079766241682392,
+    "rss": 109429.02348555707,
+    "rmse": 4.4702781031492265
+  },
+  "icp": {
+    "predictors": [
+      "secondary_enroll",
+      "investment_gdp"
+    ],
+    "estimate": null,
+    "accepted_sets": [],
+    "predictor_pvalues": {
+      "secondary_enroll": 2.3542023074773467e-44,
+      "investment_gdp": 1.4658339575667123e-43
+    },
+    "set_pvalues": {
+      "<empty>": 2.3542023074773467e-44,
+      "secondary_enroll": 1.4658339575667123e-43,
+      "investment_gdp": 1.6328944661490746e-44,
+      "secondary_enroll,investment_gdp": 1.970399369069052e-44
+    },
+    "n_environments": 4,
+    "alpha": 0.05,
+    "status": "rejected"
+  },
+  "anchor_curve": [
+    {
+      "gamma": 0.0,
+      "coef": {
+        "secondary_enroll": 0.00128,
+        "investment_gdp": 0.11165
+      },
+      "rmse_in": 4.47702,
+      "worst_env_rmse": 5.18773
+    },
+    {
+      "gamma": 0.5,
+      "coef": {
+        "secondary_enroll": 0.00082,
+        "investment_gdp": 0.11079
+      },
+      "rmse_in": 4.47693,
+      "worst_env_rmse": 5.18825
+    },
+    {
+      "gamma": 1.0,
+      "coef": {
+        "secondary_enroll": 0.00046,
+        "investment_gdp": 0.10989
+      },
+      "rmse_in": 4.47691,
+      "worst_env_rmse": 5.18878
+    },
+    {
+      "gamma": 2.0,
+      "coef": {
+        "secondary_enroll": -5e-05,
+        "investment_gdp": 0.10805
+      },
+      "rmse_in": 4.47697,
+      "worst_env_rmse": 5.18983
+    },
+    {
+      "gamma": 5.0,
+      "coef": {
+        "secondary_enroll": -0.00082,
+        "investment_gdp": 0.10241
+      },
+      "rmse_in": 4.4776,
+      "worst_env_rmse": 5.19295
+    },
+    {
+      "gamma": 10.0,
+      "coef": {
+        "secondary_enroll": -0.00132,
+        "investment_gdp": 0.09312
+      },
+      "rmse_in": 4.47961,
+      "worst_env_rmse": 5.19851
+    },
+    {
+      "gamma": 25.0,
+      "coef": {
+        "secondary_enroll": -0.00169,
+        "investment_gdp": 0.06742
+      },
+      "rmse_in": 4.49166,
+      "worst_env_rmse": 5.21953
+    },
+    {
+      "gamma": 100.0,
+      "coef": {
+        "secondary_enroll": -0.00166,
+        "investment_gdp": -0.02285
+      },
+      "rmse_in": 4.6106,
+      "worst_env_rmse": 5.36814
+    }
+  ],
+  "sign_flip_gamma": 2.0,
+  "break_test": {
+    "test": "sup_wald",
+    "stat": 40.25606397118777,
+    "pvalue": 0.00024993751562109475,
+    "break_index": 1753,
+    "break_value": "1994",
+    "critical_5pct": 13.773675247871262,
+    "n_obs": 5476,
+    "n_params": 3
+  },
+  "env_table": [
+    {
+      "env": "1990-2007",
+      "n_obs": 1841,
+      "r2": 0.041,
+      "rmse": 4.4319,
+      "loeo_r2": 0.0246,
+      "sign_match": 1.0,
+      "coef_secondary_enroll": 0.00687,
+      "se_secondary_enroll": 0.00314,
+      "coef_investment_gdp": 0.10808,
+      "se_investment_gdp": 0.01739
+    },
+    {
+      "env": "2008-2019",
+      "n_obs": 1563,
+      "r2": 0.0479,
+      "rmse": 3.4949,
+      "loeo_r2": 0.0213,
+      "sign_match": 0.0,
+      "coef_secondary_enroll": -0.00885,
+      "se_secondary_enroll": 0.00315,
+      "coef_investment_gdp": 0.08681,
+      "se_investment_gdp": 0.01299
+    },
+    {
+      "env": "2020-2025",
+      "n_obs": 662,
+      "r2": 0.0299,
+      "rmse": 4.916,
+      "loeo_r2": 0.0273,
+      "sign_match": 1.0,
+      "coef_secondary_enroll": 0.0019,
+      "se_secondary_enroll": 0.00649,
+      "coef_investment_gdp": 0.12578,
+      "se_investment_gdp": 0.02752
+    },
+    {
+      "env": "1970-1989",
+      "n_obs": 1410,
+      "r2": 0.0485,
+      "rmse": 5.1845,
+      "loeo_r2": 0.0446,
+      "sign_match": 1.0,
+      "coef_secondary_enroll": 0.00075,
+      "se_secondary_enroll": 0.00439,
+      "coef_investment_gdp": 0.13121,
+      "se_investment_gdp": 0.02036
+    }
+  ],
+  "loeo_r2_mean": 0.0294,
+  "loeo_r2_min": 0.0213,
+  "heterogeneity_q": 16.9273,
+  "heterogeneity_p": 0.009554,
+  "expected_signs": {
+    "secondary_enroll": 1
+  },
+  "title": "Secondary schooling and per-capita growth",
+  "dataset": "world_panel",
+  "rolling": [
+    {
+      "start": 1971,
+      "end": 1980,
+      "mid": 1975.5,
+      "n_obs": 677,
+      "coef": 0.00389,
+      "se": 0.00759,
+      "r2": 0.0481
+    },
+    {
+      "start": 1972,
+      "end": 1981,
+      "mid": 1976.5,
+      "n_obs": 685,
+      "coef": -0.00222,
+      "se": 0.00735,
+      "r2": 0.0445
+    },
+    {
+      "start": 1973,
+      "end": 1982,
+      "mid": 1977.5,
+      "n_obs": 693,
+      "coef": -0.0024,
+      "se": 0.00707,
+      "r2": 0.0356
+    },
+    {
+      "start": 1974,
+      "end": 1983,
+      "mid": 1978.5,
+      "n_obs": 712,
+      "coef": -0.00445,
+      "se": 0.00663,
+      "r2": 0.0426
+    },
+    {
+      "start": 1975,
+      "end": 1984,
+      "mid": 1979.5,
+      "n_obs": 733,
+      "coef": 0.00253,
+      "se": 0.00642,
+      "r2": 0.0453
+    },
+    {
+      "start": 1976,
+      "end": 1985,
+      "mid": 1980.5,
+      "n_obs": 750,
+      "coef": 0.00246,
+      "se": 0.00613,
+      "r2": 0.0344
+    },
+    {
+      "start": 1977,
+      "end": 1986,
+      "mid": 1981.5,
+      "n_obs": 771,
+      "coef": 0.00684,
+      "se": 0.00581,
+      "r2": 0.0274
+    },
+    {
+      "start": 1978,
+      "end": 1987,
+      "mid": 1982.5,
+      "n_obs": 786,
+      "coef": 0.00891,
+      "se": 0.00546,
+      "r2": 0.0382
+    },
+    {
+      "start": 1979,
+      "end": 1988,
+      "mid": 1983.5,
+      "n_obs": 798,
+      "coef": 0.01145,
+      "se": 0.00534,
+      "r2": 0.0354
+    },
+    {
+      "start": 1980,
+      "end": 1989,
+      "mid": 1984.5,
+      "n_obs": 807,
+      "coef": 0.01092,
+      "se": 0.0052,
+      "r2": 0.0406
+    },
+    {
+      "start": 1981,
+      "end": 1990,
+      "mid": 1985.5,
+      "n_obs": 814,
+      "coef": 0.0092,
+      "se": 0.00492,
+      "r2": 0.0474
+    },
+    {
+      "start": 1982,
+      "end": 1991,
+      "mid": 1986.5,
+      "n_obs": 822,
+      "coef": 0.00571,
+      "se": 0.00509,
+      "r2": 0.0369
+    },
+    {
+      "start": 1983,
+      "end": 1992,
+      "mid": 1987.5,
+      "n_obs": 832,
+      "coef": 0.00136,
+      "se": 0.00533,
+      "r2": 0.0301
+    },
+    {
+      "start": 1984,
+      "end": 1993,
+      "mid": 1988.5,
+      "n_obs": 838,
+      "coef": -0.00843,
+      "se": 0.00528,
+      "r2": 0.023
+    },
+    {
+      "start": 1985,
+      "end": 1994,
+      "mid": 1989.5,
+      "n_obs": 848,
+      "coef": -0.01019,
+      "se": 0.00519,
+      "r2": 0.0204
+    },
+    {
+      "start": 1986,
+      "end": 1995,
+      "mid": 1990.5,
+      "n_obs": 860,
+      "coef": -0.00557,
+      "se": 0.00498,
+      "r2": 0.0175
+    },
+    {
+      "start": 1987,
+      "end": 1996,
+      "mid": 1991.5,
+      "n_obs": 855,
+      "coef": -0.00431,
+      "se": 0.0049,
+      "r2": 0.0211
+    },
+    {
+      "start": 1988,
+      "end": 1997,
+      "mid": 1992.5,
+      "n_obs": 842,
+      "coef": -0.00445,
+      "se": 0.00499,
+      "r2": 0.024
+    },
+    {
+      "start": 1989,
+      "end": 1998,
+      "mid": 1993.5,
+      "n_obs": 838,
+      "coef": -0.0026,
+      "se": 0.0049,
+      "r2": 0.0172
+    },
+    {
+      "start": 1990,
+      "end": 1999,
+      "mid": 1994.5,
+      "n_obs": 874,
+      "coef": -0.00347,
+      "se": 0.00484,
+      "r2": 0.0184
+    },
+    {
+      "start": 1991,
+      "end": 2000,
+      "mid": 1995.5,
+      "n_obs": 904,
+      "coef": -0.00024,
+      "se": 0.00473,
+      "r2": 0.0167
+    },
+    {
+      "start": 1992,
+      "end": 2001,
+      "mid": 1996.5,
+      "n_obs": 932,
+      "coef": 0.00242,
+      "se": 0.0045,
+      "r2": 0.0219
+    },
+    {
+      "start": 1993,
+      "end": 2002,
+      "mid": 1997.5,
+      "n_obs": 965,
+      "coef": 0.00269,
+      "se": 0.00406,
+      "r2": 0.0359
+    },
+    {
+      "start": 1994,
+      "end": 2003,
+      "mid": 1998.5,
+      "n_obs": 994,
+      "coef": 0.01061,
+      "se": 0.00389,
+      "r2": 0.0558
+    },
+    {
+      "start": 1995,
+      "end": 2004,
+      "mid": 1999.5,
+      "n_obs": 1021,
+      "coef": 0.01425,
+      "se": 0.00373,
+      "r2": 0.0595
+    },
+    {
+      "start": 1996,
+      "end": 2005,
+      "mid": 2000.5,
+      "n_obs": 1056,
+      "coef": 0.0127,
+      "se": 0.00368,
+      "r2": 0.0596
+    },
+    {
+      "start": 1997,
+      "end": 2006,
+      "mid": 2001.5,
+      "n_obs": 1098,
+      "coef": 0.01353,
+      "se": 0.0037,
+      "r2": 0.0694
+    },
+    {
+      "start": 1998,
+      "end": 2007,
+      "mid": 2002.5,
+      "n_obs": 1157,
+      "coef": 0.0124,
+      "se": 0.00362,
+      "r2": 0.0812
+    },
+    {
+      "start": 1999,
+      "end": 2008,
+      "mid": 2003.5,
+      "n_obs": 1211,
+      "coef": 0.0087,
+      "se": 0.00358,
+      "r2": 0.077
+    },
+    {
+      "start": 2000,
+      "end": 2009,
+      "mid": 2004.5,
+      "n_obs": 1225,
+      "coef": -0.00168,
+      "se": 0.00401,
+      "r2": 0.0509
+    },
+    {
+      "start": 2001,
+      "end": 2010,
+      "mid": 2005.5,
+      "n_obs": 1244,
+      "coef": -0.00814,
+      "se": 0.00383,
+      "r2": 0.055
+    },
+    {
+      "start": 2002,
+      "end": 2011,
+      "mid": 2006.5,
+      "n_obs": 1265,
+      "coef": -0.00677,
+      "se": 0.00393,
+      "r2": 0.0542
+    },
+    {
+      "start": 2003,
+      "end": 2012,
+      "mid": 2007.5,
+      "n_obs": 1275,
+      "coef": -0.01106,
+      "se": 0.00391,
+      "r2": 0.0484
+    },
+    {
+      "start": 2004,
+      "end": 2013,
+      "mid": 2008.5,
+      "n_obs": 1289,
+      "coef": -0.01504,
+      "se": 0.00381,
+      "r2": 0.0451
+    },
+    {
+      "start": 2005,
+      "end": 2014,
+      "mid": 2009.5,
+      "n_obs": 1297,
+      "coef": -0.01717,
+      "se": 0.00374,
+      "r2": 0.0583
+    },
+    {
+      "start": 2006,
+      "end": 2015,
+      "mid": 2010.5,
+      "n_obs": 1306,
+      "coef": -0.01525,
+      "se": 0.00372,
+      "r2": 0.063
+    },
+    {
+      "start": 2007,
+      "end": 2016,
+      "mid": 2011.5,
+      "n_obs": 1311,
+      "coef": -0.01369,
+      "se": 0.00366,
+      "r2": 0.0619
+    },
+    {
+      "start": 2008,
+      "end": 2017,
+      "mid": 2012.5,
+      "n_obs": 1310,
+      "coef": -0.01102,
+      "se": 0.00361,
+      "r2": 0.0477
+    },
+    {
+      "start": 2009,
+      "end": 2018,
+      "mid": 2013.5,
+      "n_obs": 1305,
+      "coef": -0.00775,
+      "se": 0.00356,
+      "r2": 0.0403
+    },
+    {
+      "start": 2010,
+      "end": 2019,
+      "mid": 2014.5,
+      "n_obs": 1305,
+      "coef": -0.00396,
+      "se": 0.00328,
+      "r2": 0.0485
+    },
+    {
+      "start": 2011,
+      "end": 2020,
+      "mid": 2015.5,
+      "n_obs": 1296,
+      "coef": -0.00704,
+      "se": 0.00363,
+      "r2": 0.0478
+    },
+    {
+      "start": 2012,
+      "end": 2021,
+      "mid": 2016.5,
+      "n_obs": 1294,
+      "coef": -0.00273,
+      "se": 0.0037,
+      "r2": 0.0308
+    },
+    {
+      "start": 2013,
+      "end": 2022,
+      "mid": 2017.5,
+      "n_obs": 1287,
+      "coef": 0.00274,
+      "se": 0.00371,
+      "r2": 0.0296
+    },
+    {
+      "start": 2014,
+      "end": 2023,
+      "mid": 2018.5,
+      "n_obs": 1280,
+      "coef": 0.0041,
+      "se": 0.00365,
+      "r2": 0.0352
+    },
+    {
+      "start": 2015,
+      "end": 2024,
+      "mid": 2019.5,
+      "n_obs": 1258,
+      "coef": 0.00458,
+      "se": 0.00377,
+      "r2": 0.0346
+    },
+    {
+      "start": 2016,
+      "end": 2025,
+      "mid": 2020.5,
+      "n_obs": 1175,
+      "coef": 0.00297,
+      "se": 0.00394,
+      "r2": 0.0346
+    }
+  ]
+}

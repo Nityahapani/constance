@@ -1,0 +1,14 @@
+id: jst_inflation_persist_peg
+title: '150-year CPI persistence: peg vs float (JST)'
+dataset: jst_macrohistory
+target: inflation
+predictors:
+- lag_inflation
+env_col: peg_regime
+time_col: year
+expected_signs:
+  lag_inflation: 1
+filters:
+  inflation_min: -20
+  inflation_max: 30
+notes: 'Nominal anchor discipline: lower persistence under pegs vs floats.'

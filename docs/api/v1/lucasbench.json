@@ -1,0 +1,1314 @@
+{
+  "seed": 42,
+  "n_per_env": 120,
+  "worlds": [
+    {
+      "world": "nk_phillips_taylor",
+      "description": "Phillips curve under shifting Taylor-rule policy weights; policy_rate is endogenous.",
+      "true_verdict": "conditional",
+      "audit_verdict": "conditional",
+      "autonomy_score": 0.6501,
+      "icp_status": "identified",
+      "icp_estimate": [
+        "lag_inflation",
+        "output_gap",
+        "supply_cost"
+      ],
+      "nonlinear_icp_estimate": null,
+      "true_parents": [
+        "lag_inflation",
+        "output_gap",
+        "supply_cost"
+      ],
+      "models": [
+        {
+          "model": "pooled_ols",
+          "holdout_rmse": 0.28003,
+          "holdout_r2": 0.97535,
+          "selected": [
+            "lag_inflation",
+            "output_gap",
+            "supply_cost",
+            "policy_rate"
+          ],
+          "parent_f1": 0.8571
+        },
+        {
+          "model": "fixed_effects",
+          "holdout_rmse": 0.27433,
+          "holdout_r2": 0.97634,
+          "selected": [
+            "lag_inflation",
+            "output_gap",
+            "supply_cost",
+            "policy_rate"
+          ],
+          "parent_f1": 0.8571
+        },
+        {
+          "model": "ridge",
+          "holdout_rmse": 0.27889,
+          "holdout_r2": 0.97555,
+          "selected": [
+            "lag_inflation",
+            "output_gap",
+            "supply_cost",
+            "policy_rate"
+          ],
+          "parent_f1": 0.8571
+        },
+        {
+          "model": "anchor_cv",
+          "holdout_rmse": 0.24198,
+          "holdout_r2": 0.98159,
+          "selected": [
+            "lag_inflation",
+            "output_gap",
+            "supply_cost",
+            "policy_rate"
+          ],
+          "parent_f1": 0.8571
+        },
+        {
+          "model": "irm_linear",
+          "holdout_rmse": 0.25808,
+          "holdout_r2": 0.97906,
+          "selected": [
+            "lag_inflation",
+            "output_gap",
+            "supply_cost",
+            "policy_rate"
+          ],
+          "parent_f1": 0.8571
+        },
+        {
+          "model": "group_dro",
+          "holdout_rmse": 0.31143,
+          "holdout_r2": 0.96951,
+          "selected": [
+            "lag_inflation",
+            "output_gap",
+            "supply_cost",
+            "policy_rate"
+          ],
+          "parent_f1": 0.8571
+        },
+        {
+          "model": "hist_gbm",
+          "holdout_rmse": 0.70963,
+          "holdout_r2": 0.84167,
+          "selected": [
+            "lag_inflation",
+            "output_gap",
+            "supply_cost",
+            "policy_rate"
+          ],
+          "parent_f1": 0.8571
+        },
+        {
+          "model": "icp_ols",
+          "holdout_rmse": 0.2647,
+          "holdout_r2": 0.97797,
+          "selected": [
+            "lag_inflation",
+            "output_gap",
+            "supply_cost"
+          ],
+          "parent_f1": 1.0
+        },
+        {
+          "model": "autolaw",
+          "holdout_rmse": 0.2647,
+          "holdout_r2": 0.97797,
+          "selected": [
+            "lag_inflation",
+            "output_gap",
+            "supply_cost"
+          ],
+          "parent_f1": 1.0
+        }
+      ]
+    },
+    {
+      "world": "spurious_confounded",
+      "description": "Unobserved confounder shifts across environments; z_spurious is a shifting child of y.",
+      "true_verdict": "spurious",
+      "audit_verdict": "spurious",
+      "autonomy_score": 0.3,
+      "icp_status": "rejected",
+      "icp_estimate": null,
+      "nonlinear_icp_estimate": null,
+      "true_parents": [
+        "x_true"
+      ],
+      "models": [
+        {
+          "model": "pooled_ols",
+          "holdout_rmse": 4.58315,
+          "holdout_r2": -6.5596,
+          "selected": [
+            "x_true",
+            "z_spurious"
+          ],
+          "parent_f1": 0.6667
+        },
+        {
+          "model": "fixed_effects",
+          "holdout_rmse": 4.51011,
+          "holdout_r2": -6.32056,
+          "selected": [
+            "x_true",
+            "z_spurious"
+          ],
+          "parent_f1": 0.6667
+        },
+        {
+          "model": "ridge",
+          "holdout_rmse": 4.58274,
+          "holdout_r2": -6.55824,
+          "selected": [
+            "x_true",
+            "z_spurious"
+          ],
+          "parent_f1": 0.6667
+        },
+        {
+          "model": "anchor_cv",
+          "holdout_rmse": 4.51011,
+          "holdout_r2": -6.32056,
+          "selected": [
+            "x_true",
+            "z_spurious"
+          ],
+          "parent_f1": 0.6667
+        },
+        {
+          "model": "irm_linear",
+          "holdout_rmse": 4.62991,
+          "holdout_r2": -6.71466,
+          "selected": [
+            "x_true",
+            "z_spurious"
+          ],
+          "parent_f1": 0.6667
+        },
+        {
+          "model": "group_dro",
+          "holdout_rmse": 4.92008,
+          "holdout_r2": -7.71195,
+          "selected": [
+            "x_true",
+            "z_spurious"
+          ],
+          "parent_f1": 0.6667
+        },
+        {
+          "model": "hist_gbm",
+          "holdout_rmse": 4.61404,
+          "holdout_r2": -6.66184,
+          "selected": [
+            "x_true",
+            "z_spurious"
+          ],
+          "parent_f1": 0.6667
+        },
+        {
+          "model": "icp_ols",
+          "holdout_rmse": 3.86921,
+          "holdout_r2": -4.38784,
+          "selected": [],
+          "parent_f1": 0.0
+        },
+        {
+          "model": "autolaw",
+          "holdout_rmse": 4.77882,
+          "holdout_r2": -7.21887,
+          "selected": [
+            "z_spurious"
+          ],
+          "parent_f1": 0.0
+        }
+      ]
+    },
+    {
+      "world": "mechanism_break",
+      "description": "True structural slope flips sign between regimes.",
+      "true_verdict": "spurious",
+      "audit_verdict": "spurious",
+      "autonomy_score": 0.2001,
+      "icp_status": "ambiguous",
+      "icp_estimate": [],
+      "nonlinear_icp_estimate": null,
+      "true_parents": null,
+      "models": [
+        {
+          "model": "pooled_ols",
+          "holdout_rmse": 2.01849,
+          "holdout_r2": -0.96756,
+          "selected": [
+            "x"
+          ],
+          "parent_f1": null
+        },
+        {
+          "model": "fixed_effects",
+          "holdout_rmse": 2.01604,
+          "holdout_r2": -0.9628,
+          "selected": [
+            "x"
+          ],
+          "parent_f1": null
+        },
+        {
+          "model": "ridge",
+          "holdout_rmse": 2.01763,
+          "holdout_r2": -0.9659,
+          "selected": [
+            "x"
+          ],
+          "parent_f1": null
+        },
+        {
+          "model": "anchor_cv",
+          "holdout_rmse": 2.01604,
+          "holdout_r2": -0.9628,
+          "selected": [
+            "x"
+          ],
+          "parent_f1": null
+        },
+        {
+          "model": "irm_linear",
+          "holdout_rmse": 1.44764,
+          "holdout_r2": -0.01204,
+          "selected": [
+            "x"
+          ],
+          "parent_f1": null
+        },
+        {
+          "model": "group_dro",
+          "holdout_rmse": 1.58025,
+          "holdout_r2": -0.20595,
+          "selected": [
+            "x"
+          ],
+          "parent_f1": null
+        },
+        {
+          "model": "hist_gbm",
+          "holdout_rmse": 1.98714,
+          "holdout_r2": -0.90693,
+          "selected": [
+            "x"
+          ],
+          "parent_f1": null
+        },
+        {
+          "model": "icp_ols",
+          "holdout_rmse": 1.43932,
+          "holdout_r2": -0.00044,
+          "selected": [],
+          "parent_f1": null
+        },
+        {
+          "model": "autolaw",
+          "holdout_rmse": 2.01849,
+          "holdout_r2": -0.96757,
+          "selected": [
+            "x"
+          ],
+          "parent_f1": null
+        }
+      ]
+    },
+    {
+      "world": "euler_consumption",
+      "description": "Stable consumption growth equation across distinct macro volatility tiers.",
+      "true_verdict": "invariant",
+      "audit_verdict": "invariant",
+      "autonomy_score": 0.942,
+      "icp_status": "identified",
+      "icp_estimate": [
+        "real_rate",
+        "income_growth"
+      ],
+      "nonlinear_icp_estimate": null,
+      "true_parents": [
+        "real_rate",
+        "income_growth"
+      ],
+      "models": [
+        {
+          "model": "pooled_ols",
+          "holdout_rmse": 0.36022,
+          "holdout_r2": 0.94287,
+          "selected": [
+            "real_rate",
+            "income_growth",
+            "noise_ind"
+          ],
+          "parent_f1": 0.8
+        },
+        {
+          "model": "fixed_effects",
+          "holdout_rmse": 0.3548,
+          "holdout_r2": 0.94458,
+          "selected": [
+            "real_rate",
+            "income_growth",
+            "noise_ind"
+          ],
+          "parent_f1": 0.8
+        },
+        {
+          "model": "ridge",
+          "holdout_rmse": 0.3597,
+          "holdout_r2": 0.94303,
+          "selected": [
+            "real_rate",
+            "income_growth",
+            "noise_ind"
+          ],
+          "parent_f1": 0.8
+        },
+        {
+          "model": "anchor_cv",
+          "holdout_rmse": 0.36524,
+          "holdout_r2": 0.94127,
+          "selected": [
+            "real_rate",
+            "income_growth",
+            "noise_ind"
+          ],
+          "parent_f1": 0.8
+        },
+        {
+          "model": "irm_linear",
+          "holdout_rmse": 0.35616,
+          "holdout_r2": 0.94415,
+          "selected": [
+            "real_rate",
+            "income_growth",
+            "noise_ind"
+          ],
+          "parent_f1": 0.8
+        },
+        {
+          "model": "group_dro",
+          "holdout_rmse": 0.33398,
+          "holdout_r2": 0.95089,
+          "selected": [
+            "real_rate",
+            "income_growth",
+            "noise_ind"
+          ],
+          "parent_f1": 0.8
+        },
+        {
+          "model": "hist_gbm",
+          "holdout_rmse": 0.67185,
+          "holdout_r2": 0.80126,
+          "selected": [
+            "real_rate",
+            "income_growth",
+            "noise_ind"
+          ],
+          "parent_f1": 0.8
+        },
+        {
+          "model": "icp_ols",
+          "holdout_rmse": 0.36021,
+          "holdout_r2": 0.94287,
+          "selected": [
+            "real_rate",
+            "income_growth"
+          ],
+          "parent_f1": 1.0
+        },
+        {
+          "model": "autolaw",
+          "holdout_rmse": 0.36021,
+          "holdout_r2": 0.94287,
+          "selected": [
+            "real_rate",
+            "income_growth"
+          ],
+          "parent_f1": 1.0
+        }
+      ]
+    },
+    {
+      "world": "rebase_jump",
+      "description": "Base-year definition jump shifts intercepts while leaving the slope unchanged.",
+      "true_verdict": "invariant",
+      "audit_verdict": "invariant",
+      "autonomy_score": 0.95,
+      "icp_status": "identified",
+      "icp_estimate": [
+        "x"
+      ],
+      "nonlinear_icp_estimate": null,
+      "true_parents": [
+        "x"
+      ],
+      "models": [
+        {
+          "model": "pooled_ols",
+          "holdout_rmse": 3.69798,
+          "holdout_r2": -9.41677,
+          "selected": [
+            "x"
+          ],
+          "parent_f1": 1.0
+        },
+        {
+          "model": "fixed_effects",
+          "holdout_rmse": 3.70508,
+          "holdout_r2": -9.45678,
+          "selected": [
+            "x"
+          ],
+          "parent_f1": 1.0
+        },
+        {
+          "model": "ridge",
+          "holdout_rmse": 3.69821,
+          "holdout_r2": -9.41803,
+          "selected": [
+            "x"
+          ],
+          "parent_f1": 1.0
+        },
+        {
+          "model": "anchor_cv",
+          "holdout_rmse": 3.70508,
+          "holdout_r2": -9.45678,
+          "selected": [
+            "x"
+          ],
+          "parent_f1": 1.0
+        },
+        {
+          "model": "irm_linear",
+          "holdout_rmse": 3.69891,
+          "holdout_r2": -9.42197,
+          "selected": [
+            "x"
+          ],
+          "parent_f1": 1.0
+        },
+        {
+          "model": "group_dro",
+          "holdout_rmse": 3.69946,
+          "holdout_r2": -9.4251,
+          "selected": [
+            "x"
+          ],
+          "parent_f1": 1.0
+        },
+        {
+          "model": "hist_gbm",
+          "holdout_rmse": 3.86226,
+          "holdout_r2": -10.36284,
+          "selected": [
+            "x"
+          ],
+          "parent_f1": 1.0
+        },
+        {
+          "model": "icp_ols",
+          "holdout_rmse": 4.0304,
+          "holdout_r2": -11.37367,
+          "selected": [],
+          "parent_f1": 0.0
+        },
+        {
+          "model": "autolaw",
+          "holdout_rmse": 3.69798,
+          "holdout_r2": -9.41677,
+          "selected": [
+            "x"
+          ],
+          "parent_f1": 1.0
+        }
+      ]
+    },
+    {
+      "world": "unidentifiable_control",
+      "description": "No interventional shift and collinear predictors; ICP should abstain.",
+      "true_verdict": "unidentified",
+      "audit_verdict": "unidentified",
+      "autonomy_score": 0.875,
+      "icp_status": "ambiguous",
+      "icp_estimate": [],
+      "nonlinear_icp_estimate": null,
+      "true_parents": [
+        "x1",
+        "x2"
+      ],
+      "models": [
+        {
+          "model": "pooled_ols",
+          "holdout_rmse": 0.41771,
+          "holdout_r2": 0.85178,
+          "selected": [
+            "x1",
+            "x2"
+          ],
+          "parent_f1": 1.0
+        },
+        {
+          "model": "fixed_effects",
+          "holdout_rmse": 0.41771,
+          "holdout_r2": 0.85178,
+          "selected": [
+            "x1",
+            "x2"
+          ],
+          "parent_f1": 1.0
+        },
+        {
+          "model": "ridge",
+          "holdout_rmse": 0.41766,
+          "holdout_r2": 0.85181,
+          "selected": [
+            "x1",
+            "x2"
+          ],
+          "parent_f1": 1.0
+        },
+        {
+          "model": "anchor_cv",
+          "holdout_rmse": 0.41771,
+          "holdout_r2": 0.85178,
+          "selected": [
+            "x1",
+            "x2"
+          ],
+          "parent_f1": 1.0
+        },
+        {
+          "model": "irm_linear",
+          "holdout_rmse": 0.44803,
+          "holdout_r2": 0.82948,
+          "selected": [
+            "x1",
+            "x2"
+          ],
+          "parent_f1": 1.0
+        },
+        {
+          "model": "group_dro",
+          "holdout_rmse": 0.41981,
+          "holdout_r2": 0.85028,
+          "selected": [
+            "x1",
+            "x2"
+          ],
+          "parent_f1": 1.0
+        },
+        {
+          "model": "hist_gbm",
+          "holdout_rmse": 0.45097,
+          "holdout_r2": 0.82724,
+          "selected": [
+            "x1",
+            "x2"
+          ],
+          "parent_f1": 1.0
+        },
+        {
+          "model": "icp_ols",
+          "holdout_rmse": 1.08497,
+          "holdout_r2": -0.0,
+          "selected": [],
+          "parent_f1": 0.0
+        },
+        {
+          "model": "autolaw",
+          "holdout_rmse": 0.42348,
+          "holdout_r2": 0.84766,
+          "selected": [
+            "x1"
+          ],
+          "parent_f1": 0.6667
+        }
+      ]
+    },
+    {
+      "world": "nonlinear_threshold",
+      "description": "Piecewise threshold slope; linear tests reject while nonlinear ICP recovers x.",
+      "true_verdict": "fragile",
+      "audit_verdict": "fragile",
+      "autonomy_score": 0.3,
+      "icp_status": "rejected",
+      "icp_estimate": null,
+      "nonlinear_icp_estimate": [
+        "x"
+      ],
+      "true_parents": [
+        "x"
+      ],
+      "models": [
+        {
+          "model": "pooled_ols",
+          "holdout_rmse": 1.23743,
+          "holdout_r2": 0.62622,
+          "selected": [
+            "x",
+            "z_noise"
+          ],
+          "parent_f1": 0.6667
+        },
+        {
+          "model": "fixed_effects",
+          "holdout_rmse": 1.39419,
+          "holdout_r2": 0.52552,
+          "selected": [
+            "x",
+            "z_noise"
+          ],
+          "parent_f1": 0.6667
+        },
+        {
+          "model": "ridge",
+          "holdout_rmse": 1.24054,
+          "holdout_r2": 0.62434,
+          "selected": [
+            "x",
+            "z_noise"
+          ],
+          "parent_f1": 0.6667
+        },
+        {
+          "model": "anchor_cv",
+          "holdout_rmse": 1.39419,
+          "holdout_r2": 0.52552,
+          "selected": [
+            "x",
+            "z_noise"
+          ],
+          "parent_f1": 0.6667
+        },
+        {
+          "model": "irm_linear",
+          "holdout_rmse": 4.12671,
+          "holdout_r2": -3.15704,
+          "selected": [
+            "x",
+            "z_noise"
+          ],
+          "parent_f1": 0.6667
+        },
+        {
+          "model": "group_dro",
+          "holdout_rmse": 1.31568,
+          "holdout_r2": 0.57745,
+          "selected": [
+            "x",
+            "z_noise"
+          ],
+          "parent_f1": 0.6667
+        },
+        {
+          "model": "hist_gbm",
+          "holdout_rmse": 0.81898,
+          "holdout_r2": 0.83627,
+          "selected": [
+            "x",
+            "z_noise"
+          ],
+          "parent_f1": 0.6667
+        },
+        {
+          "model": "icp_ols",
+          "holdout_rmse": 4.18641,
+          "holdout_r2": -3.27818,
+          "selected": [],
+          "parent_f1": 0.0
+        },
+        {
+          "model": "autolaw",
+          "holdout_rmse": 1.23743,
+          "holdout_r2": 0.62622,
+          "selected": [
+            "x",
+            "z_noise"
+          ],
+          "parent_f1": 0.6667
+        }
+      ]
+    },
+    {
+      "world": "weak_instrument_trap",
+      "description": "Tiny cross-env shift under confounding; aggressive IV amplifies noise.",
+      "true_verdict": "unidentified",
+      "audit_verdict": "unidentified",
+      "autonomy_score": 0.875,
+      "icp_status": "ambiguous",
+      "icp_estimate": [],
+      "nonlinear_icp_estimate": null,
+      "true_parents": [
+        "x"
+      ],
+      "models": [
+        {
+          "model": "pooled_ols",
+          "holdout_rmse": 0.52314,
+          "holdout_r2": 0.92629,
+          "selected": [
+            "x"
+          ],
+          "parent_f1": 1.0
+        },
+        {
+          "model": "fixed_effects",
+          "holdout_rmse": 0.52305,
+          "holdout_r2": 0.92631,
+          "selected": [
+            "x"
+          ],
+          "parent_f1": 1.0
+        },
+        {
+          "model": "ridge",
+          "holdout_rmse": 0.52351,
+          "holdout_r2": 0.92618,
+          "selected": [
+            "x"
+          ],
+          "parent_f1": 1.0
+        },
+        {
+          "model": "anchor_cv",
+          "holdout_rmse": 0.52305,
+          "holdout_r2": 0.92631,
+          "selected": [
+            "x"
+          ],
+          "parent_f1": 1.0
+        },
+        {
+          "model": "irm_linear",
+          "holdout_rmse": 0.52372,
+          "holdout_r2": 0.92612,
+          "selected": [
+            "x"
+          ],
+          "parent_f1": 1.0
+        },
+        {
+          "model": "group_dro",
+          "holdout_rmse": 0.52191,
+          "holdout_r2": 0.92663,
+          "selected": [
+            "x"
+          ],
+          "parent_f1": 1.0
+        },
+        {
+          "model": "hist_gbm",
+          "holdout_rmse": 0.56425,
+          "holdout_r2": 0.91425,
+          "selected": [
+            "x"
+          ],
+          "parent_f1": 1.0
+        },
+        {
+          "model": "icp_ols",
+          "holdout_rmse": 1.95335,
+          "holdout_r2": -0.02768,
+          "selected": [],
+          "parent_f1": 0.0
+        },
+        {
+          "model": "autolaw",
+          "holdout_rmse": 0.52314,
+          "holdout_r2": 0.92629,
+          "selected": [
+            "x"
+          ],
+          "parent_f1": 1.0
+        }
+      ]
+    },
+    {
+      "world": "debt_growth_cliff",
+      "description": "Growth slows sharply above debt=90 threshold.",
+      "true_verdict": "fragile",
+      "audit_verdict": "fragile",
+      "autonomy_score": 0.3,
+      "icp_status": "rejected",
+      "icp_estimate": null,
+      "nonlinear_icp_estimate": null,
+      "true_parents": [
+        "debt"
+      ],
+      "models": [
+        {
+          "model": "pooled_ols",
+          "holdout_rmse": 1.00675,
+          "holdout_r2": 0.22417,
+          "selected": [
+            "debt",
+            "noise_macro"
+          ],
+          "parent_f1": 0.6667
+        },
+        {
+          "model": "fixed_effects",
+          "holdout_rmse": 0.96294,
+          "holdout_r2": 0.29022,
+          "selected": [
+            "debt",
+            "noise_macro"
+          ],
+          "parent_f1": 0.6667
+        },
+        {
+          "model": "ridge",
+          "holdout_rmse": 1.00677,
+          "holdout_r2": 0.22414,
+          "selected": [
+            "debt",
+            "noise_macro"
+          ],
+          "parent_f1": 0.6667
+        },
+        {
+          "model": "anchor_cv",
+          "holdout_rmse": 0.96294,
+          "holdout_r2": 0.29022,
+          "selected": [
+            "debt",
+            "noise_macro"
+          ],
+          "parent_f1": 0.6667
+        },
+        {
+          "model": "irm_linear",
+          "holdout_rmse": 2.35592,
+          "holdout_r2": -3.24859,
+          "selected": [
+            "debt",
+            "noise_macro"
+          ],
+          "parent_f1": 0.6667
+        },
+        {
+          "model": "group_dro",
+          "holdout_rmse": 0.8726,
+          "holdout_r2": 0.41715,
+          "selected": [
+            "debt",
+            "noise_macro"
+          ],
+          "parent_f1": 0.6667
+        },
+        {
+          "model": "hist_gbm",
+          "holdout_rmse": 0.70168,
+          "holdout_r2": 0.62312,
+          "selected": [
+            "debt",
+            "noise_macro"
+          ],
+          "parent_f1": 0.6667
+        },
+        {
+          "model": "icp_ols",
+          "holdout_rmse": 2.41703,
+          "holdout_r2": -3.47184,
+          "selected": [],
+          "parent_f1": 0.0
+        },
+        {
+          "model": "autolaw",
+          "holdout_rmse": 1.00671,
+          "holdout_r2": 0.22423,
+          "selected": [
+            "debt",
+            "noise_macro"
+          ],
+          "parent_f1": 0.6667
+        }
+      ]
+    },
+    {
+      "world": "policy_feedback_reverse",
+      "description": "Simultaneous feedback shifts proxy correlation across regimes.",
+      "true_verdict": "conditional",
+      "audit_verdict": "conditional",
+      "autonomy_score": 0.75,
+      "icp_status": "identified",
+      "icp_estimate": [
+        "exog"
+      ],
+      "nonlinear_icp_estimate": null,
+      "true_parents": [
+        "exog"
+      ],
+      "models": [
+        {
+          "model": "pooled_ols",
+          "holdout_rmse": 0.42285,
+          "holdout_r2": 0.90732,
+          "selected": [
+            "exog",
+            "feedback_proxy"
+          ],
+          "parent_f1": 0.6667
+        },
+        {
+          "model": "fixed_effects",
+          "holdout_rmse": 0.42329,
+          "holdout_r2": 0.90713,
+          "selected": [
+            "exog",
+            "feedback_proxy"
+          ],
+          "parent_f1": 0.6667
+        },
+        {
+          "model": "ridge",
+          "holdout_rmse": 0.4232,
+          "holdout_r2": 0.90717,
+          "selected": [
+            "exog",
+            "feedback_proxy"
+          ],
+          "parent_f1": 0.6667
+        },
+        {
+          "model": "anchor_cv",
+          "holdout_rmse": 0.42241,
+          "holdout_r2": 0.90752,
+          "selected": [
+            "exog",
+            "feedback_proxy"
+          ],
+          "parent_f1": 0.6667
+        },
+        {
+          "model": "irm_linear",
+          "holdout_rmse": 0.4058,
+          "holdout_r2": 0.91465,
+          "selected": [
+            "exog",
+            "feedback_proxy"
+          ],
+          "parent_f1": 0.6667
+        },
+        {
+          "model": "group_dro",
+          "holdout_rmse": 0.43723,
+          "holdout_r2": 0.90091,
+          "selected": [
+            "exog",
+            "feedback_proxy"
+          ],
+          "parent_f1": 0.6667
+        },
+        {
+          "model": "hist_gbm",
+          "holdout_rmse": 0.53491,
+          "holdout_r2": 0.85169,
+          "selected": [
+            "exog",
+            "feedback_proxy"
+          ],
+          "parent_f1": 0.6667
+        },
+        {
+          "model": "icp_ols",
+          "holdout_rmse": 0.40023,
+          "holdout_r2": 0.91698,
+          "selected": [
+            "exog"
+          ],
+          "parent_f1": 1.0
+        },
+        {
+          "model": "autolaw",
+          "holdout_rmse": 0.40023,
+          "holdout_r2": 0.91698,
+          "selected": [
+            "exog"
+          ],
+          "parent_f1": 1.0
+        }
+      ]
+    },
+    {
+      "world": "irm_variance_shift",
+      "description": "Spurious child flips sign out-of-distribution; tests IRM/GroupDRO/ICP robustness.",
+      "true_verdict": "unidentified",
+      "audit_verdict": "unidentified",
+      "autonomy_score": 0.675,
+      "icp_status": "ambiguous",
+      "icp_estimate": [],
+      "nonlinear_icp_estimate": null,
+      "true_parents": [
+        "causal_x"
+      ],
+      "models": [
+        {
+          "model": "pooled_ols",
+          "holdout_rmse": 0.54446,
+          "holdout_r2": 0.89803,
+          "selected": [
+            "causal_x",
+            "spurious_s"
+          ],
+          "parent_f1": 0.6667
+        },
+        {
+          "model": "fixed_effects",
+          "holdout_rmse": 0.54667,
+          "holdout_r2": 0.8972,
+          "selected": [
+            "causal_x",
+            "spurious_s"
+          ],
+          "parent_f1": 0.6667
+        },
+        {
+          "model": "ridge",
+          "holdout_rmse": 0.55251,
+          "holdout_r2": 0.89499,
+          "selected": [
+            "causal_x",
+            "spurious_s"
+          ],
+          "parent_f1": 0.6667
+        },
+        {
+          "model": "anchor_cv",
+          "holdout_rmse": 0.46886,
+          "holdout_r2": 0.92438,
+          "selected": [
+            "causal_x",
+            "spurious_s"
+          ],
+          "parent_f1": 0.6667
+        },
+        {
+          "model": "irm_linear",
+          "holdout_rmse": 0.40859,
+          "holdout_r2": 0.94257,
+          "selected": [
+            "causal_x",
+            "spurious_s"
+          ],
+          "parent_f1": 0.6667
+        },
+        {
+          "model": "group_dro",
+          "holdout_rmse": 0.44008,
+          "holdout_r2": 0.93338,
+          "selected": [
+            "causal_x",
+            "spurious_s"
+          ],
+          "parent_f1": 0.6667
+        },
+        {
+          "model": "hist_gbm",
+          "holdout_rmse": 0.51267,
+          "holdout_r2": 0.90959,
+          "selected": [
+            "causal_x",
+            "spurious_s"
+          ],
+          "parent_f1": 0.6667
+        },
+        {
+          "model": "icp_ols",
+          "holdout_rmse": 1.70901,
+          "holdout_r2": -0.00467,
+          "selected": [],
+          "parent_f1": 0.0
+        },
+        {
+          "model": "autolaw",
+          "holdout_rmse": 0.40213,
+          "holdout_r2": 0.94437,
+          "selected": [
+            "causal_x"
+          ],
+          "parent_f1": 1.0
+        }
+      ]
+    },
+    {
+      "world": "tail_quantile_shift",
+      "description": "Stable median slope with heteroskedastic upper-tail shift across regimes.",
+      "true_verdict": "fragile",
+      "audit_verdict": "fragile",
+      "autonomy_score": 0.4506,
+      "icp_status": "rejected",
+      "icp_estimate": null,
+      "nonlinear_icp_estimate": null,
+      "true_parents": [
+        "x"
+      ],
+      "models": [
+        {
+          "model": "pooled_ols",
+          "holdout_rmse": 3.84808,
+          "holdout_r2": 0.02715,
+          "selected": [
+            "x"
+          ],
+          "parent_f1": 1.0
+        },
+        {
+          "model": "fixed_effects",
+          "holdout_rmse": 3.85131,
+          "holdout_r2": 0.02552,
+          "selected": [
+            "x"
+          ],
+          "parent_f1": 1.0
+        },
+        {
+          "model": "ridge",
+          "holdout_rmse": 3.84895,
+          "holdout_r2": 0.02671,
+          "selected": [
+            "x"
+          ],
+          "parent_f1": 1.0
+        },
+        {
+          "model": "anchor_cv",
+          "holdout_rmse": 3.85131,
+          "holdout_r2": 0.02552,
+          "selected": [
+            "x"
+          ],
+          "parent_f1": 1.0
+        },
+        {
+          "model": "irm_linear",
+          "holdout_rmse": 3.85072,
+          "holdout_r2": 0.02581,
+          "selected": [
+            "x"
+          ],
+          "parent_f1": 1.0
+        },
+        {
+          "model": "group_dro",
+          "holdout_rmse": 3.83034,
+          "holdout_r2": 0.0361,
+          "selected": [
+            "x"
+          ],
+          "parent_f1": 1.0
+        },
+        {
+          "model": "hist_gbm",
+          "holdout_rmse": 3.86192,
+          "holdout_r2": 0.02014,
+          "selected": [
+            "x"
+          ],
+          "parent_f1": 1.0
+        },
+        {
+          "model": "icp_ols",
+          "holdout_rmse": 4.09676,
+          "holdout_r2": -0.10265,
+          "selected": [],
+          "parent_f1": 0.0
+        },
+        {
+          "model": "autolaw",
+          "holdout_rmse": 3.84808,
+          "holdout_r2": 0.02715,
+          "selected": [
+            "x"
+          ],
+          "parent_f1": 1.0
+        }
+      ]
+    }
+  ],
+  "summary": [
+    {
+      "model": "group_dro",
+      "mean_holdout_rmse": 1.5569,
+      "mean_holdout_r2": -0.89839,
+      "median_holdout_r2": 0.71386,
+      "mean_skill_score": 0.19636,
+      "mean_parent_f1": 0.8173
+    },
+    {
+      "model": "anchor_cv",
+      "mean_holdout_rmse": 1.57324,
+      "mean_holdout_r2": -0.86384,
+      "median_holdout_r2": 0.68865,
+      "mean_skill_score": 0.11761,
+      "mean_parent_f1": 0.8173
+    },
+    {
+      "model": "pooled_ols",
+      "mean_holdout_rmse": 1.57836,
+      "mean_holdout_r2": -0.8804,
+      "median_holdout_r2": 0.739,
+      "mean_skill_score": 0.11763,
+      "mean_parent_f1": 0.8173
+    },
+    {
+      "model": "ridge",
+      "mean_holdout_rmse": 1.57919,
+      "mean_holdout_r2": -0.88069,
+      "median_holdout_r2": 0.73808,
+      "mean_skill_score": 0.11734,
+      "mean_parent_f1": 0.8173
+    },
+    {
+      "model": "autolaw",
+      "mean_holdout_rmse": 1.58012,
+      "mean_holdout_r2": -0.93079,
+      "median_holdout_r2": 0.73694,
+      "mean_skill_score": 0.12218,
+      "mean_parent_f1": 0.8182
+    },
+    {
+      "model": "fixed_effects",
+      "mean_holdout_rmse": 1.58163,
+      "mean_holdout_r2": -0.8663,
+      "median_holdout_r2": 0.68865,
+      "mean_skill_score": 0.11515,
+      "mean_parent_f1": 0.8173
+    },
+    {
+      "model": "hist_gbm",
+      "mean_holdout_rmse": 1.60752,
+      "mean_holdout_r2": -0.9422,
+      "median_holdout_r2": 0.81425,
+      "mean_skill_score": 0.14319,
+      "mean_parent_f1": 0.8173
+    },
+    {
+      "model": "irm_linear",
+      "mean_holdout_rmse": 1.87585,
+      "mean_holdout_r2": -1.41604,
+      "median_holdout_r2": 0.42764,
+      "mean_skill_score": -0.20418,
+      "mean_parent_f1": 0.8173
+    },
+    {
+      "model": "icp_ols",
+      "mean_holdout_rmse": 2.15097,
+      "mean_holdout_r2": -1.65076,
+      "median_holdout_r2": -0.01617,
+      "mean_skill_score": -0.44147,
+      "mean_parent_f1": 0.2727
+    }
+  ]
+}

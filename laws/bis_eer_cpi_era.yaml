@@ -1,0 +1,16 @@
+id: bis_eer_cpi_era
+title: BIS broad NEER depreciation and CPI inflation across eras
+dataset: bis_eer_panel
+target: cpi_yoy
+predictors:
+- fx_dep_yoy
+- lag_cpi_yoy
+env_col: era
+time_col: time_index
+expected_signs:
+  fx_dep_yoy: 1
+  lag_cpi_yoy: 1
+filters:
+  cpi_yoy_min: -5
+  cpi_yoy_max: 40
+notes: Cross-era shift in exchange-rate passthrough across 15 BIS economies.

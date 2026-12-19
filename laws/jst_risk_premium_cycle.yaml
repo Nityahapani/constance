@@ -1,0 +1,15 @@
+id: jst_risk_premium_cycle
+title: Risky-safe asset return spread and macro cycle (JST)
+dataset: jst_macrohistory
+target: risk_premium
+predictors:
+- gdp_growth
+- term_spread
+env_col: era
+time_col: year
+filters:
+  risk_premium_min: -50
+  risk_premium_max: 50
+  gdp_growth_min: -20
+  gdp_growth_max: 20
+notes: Jorda et al. (2019) Rate of Return on Everything total risk premium.

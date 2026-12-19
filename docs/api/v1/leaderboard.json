@@ -1,0 +1,1625 @@
+{
+  "tasks": [
+    {
+      "task": "okun_high_to_em",
+      "description": "Train High income -> test zero-shot on middle/low income countries.",
+      "n_train": 2097,
+      "n_test": 4112,
+      "holdout_envs": [
+        "Upper middle income",
+        "Lower middle income",
+        "Low income"
+      ],
+      "models": [
+        {
+          "model": "hist_gbm",
+          "ood_rmse": 0.98772,
+          "ood_r2": -0.08633,
+          "cov90": 0.9112,
+          "width90": 3.114
+        },
+        {
+          "model": "group_dro",
+          "ood_rmse": 1.00837,
+          "ood_r2": -0.13223,
+          "cov90": 0.9159,
+          "width90": 3.3183
+        },
+        {
+          "model": "ridge",
+          "ood_rmse": 1.01103,
+          "ood_r2": -0.13821,
+          "cov90": 0.9154,
+          "width90": 3.3113
+        },
+        {
+          "model": "pooled_ols",
+          "ood_rmse": 1.01104,
+          "ood_r2": -0.13823,
+          "cov90": 0.9154,
+          "width90": 3.3113
+        },
+        {
+          "model": "fixed_effects",
+          "ood_rmse": 1.01104,
+          "ood_r2": -0.13823,
+          "cov90": 0.9154,
+          "width90": 3.3113
+        },
+        {
+          "model": "anchor_cv",
+          "ood_rmse": 1.01104,
+          "ood_r2": -0.13823,
+          "cov90": 0.9154,
+          "width90": 3.3113
+        },
+        {
+          "model": "irm_linear",
+          "ood_rmse": 1.01104,
+          "ood_r2": -0.13822,
+          "cov90": 0.9154,
+          "width90": 3.3113
+        },
+        {
+          "model": "autolaw",
+          "ood_rmse": 1.01104,
+          "ood_r2": -0.13823,
+          "cov90": 0.9154,
+          "width90": 3.3113
+        }
+      ]
+    },
+    {
+      "task": "phillips_pre2020_to_post",
+      "description": "Train 1990-2019 -> test zero-shot on 2020-2025 inflation surge.",
+      "n_train": 4525,
+      "n_test": 978,
+      "holdout_envs": [
+        "2020-2025"
+      ],
+      "models": [
+        {
+          "model": "pooled_ols",
+          "ood_rmse": 4.75444,
+          "ood_r2": 0.53811,
+          "cov90": 0.911,
+          "width90": 13.3088
+        },
+        {
+          "model": "ridge",
+          "ood_rmse": 4.75444,
+          "ood_r2": 0.53811,
+          "cov90": 0.911,
+          "width90": 13.3088
+        },
+        {
+          "model": "autolaw",
+          "ood_rmse": 4.7553,
+          "ood_r2": 0.53794,
+          "cov90": 0.91,
+          "width90": 13.2884
+        },
+        {
+          "model": "fixed_effects",
+          "ood_rmse": 4.76113,
+          "ood_r2": 0.53681,
+          "cov90": 0.909,
+          "width90": 13.2961
+        },
+        {
+          "model": "anchor_cv",
+          "ood_rmse": 4.76113,
+          "ood_r2": 0.53681,
+          "cov90": 0.909,
+          "width90": 13.2961
+        },
+        {
+          "model": "group_dro",
+          "ood_rmse": 4.76782,
+          "ood_r2": 0.53551,
+          "cov90": 0.91,
+          "width90": 13.3001
+        },
+        {
+          "model": "irm_linear",
+          "ood_rmse": 4.82472,
+          "ood_r2": 0.52435,
+          "cov90": 0.909,
+          "width90": 13.5518
+        },
+        {
+          "model": "hist_gbm",
+          "ood_rmse": 4.8308,
+          "ood_r2": 0.52315,
+          "cov90": 0.8916,
+          "width90": 13.0144
+        }
+      ]
+    },
+    {
+      "task": "phillips_tail_surge",
+      "description": "Adversarial shift: train normal inflation (<2020) -> test 2020-2025 including tail surges up to 120%.",
+      "n_train": 3917,
+      "n_test": 680,
+      "holdout_envs": [
+        "2020-2025"
+      ],
+      "models": [
+        {
+          "model": "irm_linear",
+          "ood_rmse": 5.29178,
+          "ood_r2": 0.6883,
+          "cov90": 0.9221,
+          "width90": 15.7802
+        },
+        {
+          "model": "hist_gbm",
+          "ood_rmse": 5.3391,
+          "ood_r2": 0.6827,
+          "cov90": 0.9162,
+          "width90": 15.2625
+        },
+        {
+          "model": "fixed_effects",
+          "ood_rmse": 5.42248,
+          "ood_r2": 0.67272,
+          "cov90": 0.9176,
+          "width90": 16.3741
+        },
+        {
+          "model": "anchor_cv",
+          "ood_rmse": 5.42248,
+          "ood_r2": 0.67272,
+          "cov90": 0.9176,
+          "width90": 16.3741
+        },
+        {
+          "model": "pooled_ols",
+          "ood_rmse": 5.42338,
+          "ood_r2": 0.67261,
+          "cov90": 0.9191,
+          "width90": 16.362
+        },
+        {
+          "model": "ridge",
+          "ood_rmse": 5.42338,
+          "ood_r2": 0.67261,
+          "cov90": 0.9191,
+          "width90": 16.3618
+        },
+        {
+          "model": "autolaw",
+          "ood_rmse": 5.42345,
+          "ood_r2": 0.6726,
+          "cov90": 0.9191,
+          "width90": 16.3507
+        },
+        {
+          "model": "group_dro",
+          "ood_rmse": 5.42601,
+          "ood_r2": 0.67229,
+          "cov90": 0.9176,
+          "width90": 16.3872
+        }
+      ]
+    },
+    {
+      "task": "qtm_high_to_low",
+      "description": "Train High/Upper-mid income -> test Lower-mid/Low income.",
+      "n_train": 4090,
+      "n_test": 2592,
+      "holdout_envs": [
+        "Lower middle income",
+        "Low income"
+      ],
+      "models": [
+        {
+          "model": "group_dro",
+          "ood_rmse": 9.46375,
+          "ood_r2": 0.19077,
+          "cov90": 0.8445,
+          "width90": 22.1519
+        },
+        {
+          "model": "hist_gbm",
+          "ood_rmse": 9.49816,
+          "ood_r2": 0.18487,
+          "cov90": 0.8438,
+          "width90": 21.8826
+        },
+        {
+          "model": "fixed_effects",
+          "ood_rmse": 9.51525,
+          "ood_r2": 0.18194,
+          "cov90": 0.8449,
+          "width90": 22.4866
+        },
+        {
+          "model": "anchor_cv",
+          "ood_rmse": 9.51525,
+          "ood_r2": 0.18194,
+          "cov90": 0.8449,
+          "width90": 22.4866
+        },
+        {
+          "model": "irm_linear",
+          "ood_rmse": 9.52066,
+          "ood_r2": 0.18101,
+          "cov90": 0.8457,
+          "width90": 22.5621
+        },
+        {
+          "model": "pooled_ols",
+          "ood_rmse": 9.5234,
+          "ood_r2": 0.18053,
+          "cov90": 0.8453,
+          "width90": 22.5558
+        },
+        {
+          "model": "ridge",
+          "ood_rmse": 9.5234,
+          "ood_r2": 0.18053,
+          "cov90": 0.8453,
+          "width90": 22.5557
+        },
+        {
+          "model": "autolaw",
+          "ood_rmse": 9.5234,
+          "ood_r2": 0.18053,
+          "cov90": 0.8453,
+          "width90": 22.5557
+        }
+      ]
+    },
+    {
+      "task": "taylor_ae_to_em",
+      "description": "Train advanced-economy central banks -> test emerging markets.",
+      "n_train": 343,
+      "n_test": 576,
+      "holdout_envs": [
+        "EM"
+      ],
+      "models": [
+        {
+          "model": "group_dro",
+          "ood_rmse": 1.71664,
+          "ood_r2": 0.82965,
+          "cov90": 0.7969,
+          "width90": 3.2347
+        },
+        {
+          "model": "ridge",
+          "ood_rmse": 1.73405,
+          "ood_r2": 0.82618,
+          "cov90": 0.7951,
+          "width90": 3.2314
+        },
+        {
+          "model": "pooled_ols",
+          "ood_rmse": 1.73489,
+          "ood_r2": 0.82601,
+          "cov90": 0.7951,
+          "width90": 3.2346
+        },
+        {
+          "model": "fixed_effects",
+          "ood_rmse": 1.73489,
+          "ood_r2": 0.82601,
+          "cov90": 0.7951,
+          "width90": 3.2346
+        },
+        {
+          "model": "anchor_cv",
+          "ood_rmse": 1.73489,
+          "ood_r2": 0.82601,
+          "cov90": 0.7951,
+          "width90": 3.2346
+        },
+        {
+          "model": "irm_linear",
+          "ood_rmse": 1.73489,
+          "ood_r2": 0.82601,
+          "cov90": 0.7951,
+          "width90": 3.2346
+        },
+        {
+          "model": "autolaw",
+          "ood_rmse": 1.73489,
+          "ood_r2": 0.82601,
+          "cov90": 0.7951,
+          "width90": 3.2346
+        },
+        {
+          "model": "hist_gbm",
+          "ood_rmse": 2.58264,
+          "ood_r2": 0.61442,
+          "cov90": 0.6198,
+          "width90": 2.4797
+        }
+      ]
+    },
+    {
+      "task": "india_repo_pre2020_to_post",
+      "description": "Train RBI repo rule 2013-2019 -> test 2020-2025.",
+      "n_train": 74,
+      "n_test": 69,
+      "holdout_envs": [
+        "post_2020_2025"
+      ],
+      "models": [
+        {
+          "model": "irm_linear",
+          "ood_rmse": 0.15881,
+          "ood_r2": 0.97803,
+          "cov90": 0.8696,
+          "width90": 0.4656
+        },
+        {
+          "model": "fixed_effects",
+          "ood_rmse": 0.16641,
+          "ood_r2": 0.97588,
+          "cov90": 0.8406,
+          "width90": 0.4535
+        },
+        {
+          "model": "anchor_cv",
+          "ood_rmse": 0.16641,
+          "ood_r2": 0.97588,
+          "cov90": 0.8406,
+          "width90": 0.4535
+        },
+        {
+          "model": "pooled_ols",
+          "ood_rmse": 0.16644,
+          "ood_r2": 0.97587,
+          "cov90": 0.8406,
+          "width90": 0.4541
+        },
+        {
+          "model": "ridge",
+          "ood_rmse": 0.17077,
+          "ood_r2": 0.97459,
+          "cov90": 0.8406,
+          "width90": 0.462
+        },
+        {
+          "model": "autolaw",
+          "ood_rmse": 0.17879,
+          "ood_r2": 0.97215,
+          "cov90": 0.8841,
+          "width90": 0.4302
+        },
+        {
+          "model": "group_dro",
+          "ood_rmse": 0.18016,
+          "ood_r2": 0.97172,
+          "cov90": 0.8116,
+          "width90": 0.4442
+        },
+        {
+          "model": "hist_gbm",
+          "ood_rmse": 1.10183,
+          "ood_r2": -0.05766,
+          "cov90": 0.5072,
+          "width90": 0.8648
+        }
+      ]
+    },
+    {
+      "task": "us_counties_pre2020_to_post",
+      "description": "Train US county growth 2012-2019 -> test 2020-2025.",
+      "n_train": 17959,
+      "n_test": 17987,
+      "holdout_envs": [
+        "2020-2025"
+      ],
+      "models": [
+        {
+          "model": "autolaw",
+          "ood_rmse": 6.31322,
+          "ood_r2": -0.02387,
+          "cov90": 0.8926,
+          "width90": 19.9977
+        },
+        {
+          "model": "group_dro",
+          "ood_rmse": 6.32638,
+          "ood_r2": -0.02814,
+          "cov90": 0.8925,
+          "width90": 19.9951
+        },
+        {
+          "model": "pooled_ols",
+          "ood_rmse": 6.32706,
+          "ood_r2": -0.02836,
+          "cov90": 0.8925,
+          "width90": 19.9971
+        },
+        {
+          "model": "fixed_effects",
+          "ood_rmse": 6.32706,
+          "ood_r2": -0.02836,
+          "cov90": 0.8925,
+          "width90": 19.9971
+        },
+        {
+          "model": "ridge",
+          "ood_rmse": 6.32706,
+          "ood_r2": -0.02836,
+          "cov90": 0.8925,
+          "width90": 19.9972
+        },
+        {
+          "model": "anchor_cv",
+          "ood_rmse": 6.32706,
+          "ood_r2": -0.02836,
+          "cov90": 0.8925,
+          "width90": 19.9971
+        },
+        {
+          "model": "irm_linear",
+          "ood_rmse": 6.32706,
+          "ood_r2": -0.02836,
+          "cov90": 0.8925,
+          "width90": 19.9971
+        },
+        {
+          "model": "hist_gbm",
+          "ood_rmse": 6.35453,
+          "ood_r2": -0.03731,
+          "cov90": 0.8886,
+          "width90": 19.7759
+        }
+      ]
+    },
+    {
+      "task": "erpt_ae_to_em",
+      "description": "Train exchange-rate passthrough on AE -> test EM.",
+      "n_train": 2668,
+      "n_test": 2894,
+      "holdout_envs": [
+        "EM"
+      ],
+      "models": [
+        {
+          "model": "pooled_ols",
+          "ood_rmse": 0.80404,
+          "ood_r2": 0.97615,
+          "cov90": 0.7768,
+          "width90": 1.2033
+        },
+        {
+          "model": "fixed_effects",
+          "ood_rmse": 0.80404,
+          "ood_r2": 0.97615,
+          "cov90": 0.7768,
+          "width90": 1.2033
+        },
+        {
+          "model": "anchor_cv",
+          "ood_rmse": 0.80404,
+          "ood_r2": 0.97615,
+          "cov90": 0.7768,
+          "width90": 1.2033
+        },
+        {
+          "model": "irm_linear",
+          "ood_rmse": 0.80404,
+          "ood_r2": 0.97615,
+          "cov90": 0.7768,
+          "width90": 1.2033
+        },
+        {
+          "model": "ridge",
+          "ood_rmse": 0.80408,
+          "ood_r2": 0.97614,
+          "cov90": 0.7771,
+          "width90": 1.203
+        },
+        {
+          "model": "group_dro",
+          "ood_rmse": 0.80949,
+          "ood_r2": 0.97582,
+          "cov90": 0.7737,
+          "width90": 1.2083
+        },
+        {
+          "model": "autolaw",
+          "ood_rmse": 0.81671,
+          "ood_r2": 0.97539,
+          "cov90": 0.7775,
+          "width90": 1.2184
+        },
+        {
+          "model": "hist_gbm",
+          "ood_rmse": 3.52686,
+          "ood_r2": 0.54103,
+          "cov90": 0.6994,
+          "width90": 1.1692
+        }
+      ]
+    },
+    {
+      "task": "long_cpi_pre2000_to_post",
+      "description": "Train 1970-1999 monthly CPI persistence -> test 2000-2025.",
+      "n_train": 4283,
+      "n_test": 4773,
+      "holdout_envs": [
+        "2000_2007",
+        "2008_2019",
+        "2020_2025"
+      ],
+      "models": [
+        {
+          "model": "fixed_effects",
+          "ood_rmse": 0.70021,
+          "ood_r2": 0.97639,
+          "cov90": 0.9682,
+          "width90": 2.7644
+        },
+        {
+          "model": "anchor_cv",
+          "ood_rmse": 0.70021,
+          "ood_r2": 0.97639,
+          "cov90": 0.9682,
+          "width90": 2.7644
+        },
+        {
+          "model": "group_dro",
+          "ood_rmse": 0.70031,
+          "ood_r2": 0.97639,
+          "cov90": 0.9679,
+          "width90": 2.7565
+        },
+        {
+          "model": "ridge",
+          "ood_rmse": 0.7004,
+          "ood_r2": 0.97638,
+          "cov90": 0.9673,
+          "width90": 2.7434
+        },
+        {
+          "model": "pooled_ols",
+          "ood_rmse": 0.70041,
+          "ood_r2": 0.97638,
+          "cov90": 0.9673,
+          "width90": 2.7434
+        },
+        {
+          "model": "autolaw",
+          "ood_rmse": 0.70041,
+          "ood_r2": 0.97638,
+          "cov90": 0.9673,
+          "width90": 2.7434
+        },
+        {
+          "model": "irm_linear",
+          "ood_rmse": 0.70064,
+          "ood_r2": 0.97636,
+          "cov90": 0.9675,
+          "width90": 2.7408
+        },
+        {
+          "model": "hist_gbm",
+          "ood_rmse": 0.73474,
+          "ood_r2": 0.97401,
+          "cov90": 0.9671,
+          "width90": 2.787
+        }
+      ]
+    },
+    {
+      "task": "ekc_pre2005_to_post",
+      "description": "Train Environmental Kuznets Curve 1960-2004 -> test 2005-2025.",
+      "n_train": 6934,
+      "n_test": 2952,
+      "holdout_envs": [
+        "2005-2015",
+        "2016-2025"
+      ],
+      "models": [
+        {
+          "model": "fixed_effects",
+          "ood_rmse": 0.71297,
+          "ood_r2": 0.79424,
+          "cov90": 0.9438,
+          "width90": 2.5059
+        },
+        {
+          "model": "anchor_cv",
+          "ood_rmse": 0.71297,
+          "ood_r2": 0.79424,
+          "cov90": 0.9438,
+          "width90": 2.5059
+        },
+        {
+          "model": "pooled_ols",
+          "ood_rmse": 0.71535,
+          "ood_r2": 0.79286,
+          "cov90": 0.9438,
+          "width90": 2.5053
+        },
+        {
+          "model": "ridge",
+          "ood_rmse": 0.71767,
+          "ood_r2": 0.79151,
+          "cov90": 0.9434,
+          "width90": 2.5055
+        },
+        {
+          "model": "hist_gbm",
+          "ood_rmse": 0.73675,
+          "ood_r2": 0.78028,
+          "cov90": 0.9211,
+          "width90": 2.4088
+        },
+        {
+          "model": "irm_linear",
+          "ood_rmse": 0.80628,
+          "ood_r2": 0.73685,
+          "cov90": 0.9292,
+          "width90": 2.7187
+        },
+        {
+          "model": "autolaw",
+          "ood_rmse": 0.86309,
+          "ood_r2": 0.69846,
+          "cov90": 0.8967,
+          "width90": 2.6477
+        },
+        {
+          "model": "group_dro",
+          "ood_rmse": 0.96328,
+          "ood_r2": 0.62439,
+          "cov90": 0.8449,
+          "width90": 2.6549
+        }
+      ]
+    },
+    {
+      "task": "credit_ae_to_em",
+      "description": "Train BIS credit-gap growth drag on AE -> test EM.",
+      "n_train": 442,
+      "n_test": 484,
+      "holdout_envs": [
+        "EM"
+      ],
+      "models": [
+        {
+          "model": "group_dro",
+          "ood_rmse": 4.16818,
+          "ood_r2": -0.10304,
+          "cov90": 0.7004,
+          "width90": 8.3904
+        },
+        {
+          "model": "pooled_ols",
+          "ood_rmse": 4.16835,
+          "ood_r2": -0.10313,
+          "cov90": 0.7004,
+          "width90": 8.4062
+        },
+        {
+          "model": "fixed_effects",
+          "ood_rmse": 4.16835,
+          "ood_r2": -0.10313,
+          "cov90": 0.7004,
+          "width90": 8.4062
+        },
+        {
+          "model": "ridge",
+          "ood_rmse": 4.16835,
+          "ood_r2": -0.10313,
+          "cov90": 0.7004,
+          "width90": 8.4062
+        },
+        {
+          "model": "anchor_cv",
+          "ood_rmse": 4.16835,
+          "ood_r2": -0.10313,
+          "cov90": 0.7004,
+          "width90": 8.4062
+        },
+        {
+          "model": "irm_linear",
+          "ood_rmse": 4.16835,
+          "ood_r2": -0.10313,
+          "cov90": 0.7004,
+          "width90": 8.4062
+        },
+        {
+          "model": "autolaw",
+          "ood_rmse": 4.16835,
+          "ood_r2": -0.10313,
+          "cov90": 0.7004,
+          "width90": 8.4062
+        },
+        {
+          "model": "hist_gbm",
+          "ood_rmse": 4.22109,
+          "ood_r2": -0.13122,
+          "cov90": 0.6632,
+          "width90": 7.737
+        }
+      ]
+    },
+    {
+      "task": "credit_crisis_shock",
+      "description": "Adversarial shift: train normal macro years -> test GFC (2008-09) & COVID (2019-20) forward GDP crash.",
+      "n_train": 784,
+      "n_test": 118,
+      "holdout_envs": [
+        "crisis"
+      ],
+      "models": [
+        {
+          "model": "autolaw",
+          "ood_rmse": 5.53085,
+          "ood_r2": -0.12398,
+          "cov90": 0.5424,
+          "width90": 9.1509
+        },
+        {
+          "model": "pooled_ols",
+          "ood_rmse": 5.531,
+          "ood_r2": -0.12404,
+          "cov90": 0.5424,
+          "width90": 9.1285
+        },
+        {
+          "model": "fixed_effects",
+          "ood_rmse": 5.531,
+          "ood_r2": -0.12404,
+          "cov90": 0.5424,
+          "width90": 9.1285
+        },
+        {
+          "model": "ridge",
+          "ood_rmse": 5.531,
+          "ood_r2": -0.12404,
+          "cov90": 0.5424,
+          "width90": 9.1285
+        },
+        {
+          "model": "anchor_cv",
+          "ood_rmse": 5.531,
+          "ood_r2": -0.12404,
+          "cov90": 0.5424,
+          "width90": 9.1285
+        },
+        {
+          "model": "irm_linear",
+          "ood_rmse": 5.53101,
+          "ood_r2": -0.12404,
+          "cov90": 0.5424,
+          "width90": 9.1284
+        },
+        {
+          "model": "group_dro",
+          "ood_rmse": 5.53113,
+          "ood_r2": -0.12409,
+          "cov90": 0.5424,
+          "width90": 9.1268
+        },
+        {
+          "model": "hist_gbm",
+          "ood_rmse": 5.58243,
+          "ood_r2": -0.14504,
+          "cov90": 0.5085,
+          "width90": 8.4651
+        }
+      ]
+    },
+    {
+      "task": "bis_dsr_ae_to_em",
+      "description": "Train BIS private debt-service growth drag on AE -> test EM.",
+      "n_train": 286,
+      "n_test": 335,
+      "holdout_envs": [
+        "EM"
+      ],
+      "models": [
+        {
+          "model": "pooled_ols",
+          "ood_rmse": 3.62285,
+          "ood_r2": -0.13541,
+          "cov90": 0.7791,
+          "width90": 8.4131
+        },
+        {
+          "model": "fixed_effects",
+          "ood_rmse": 3.62285,
+          "ood_r2": -0.13541,
+          "cov90": 0.7791,
+          "width90": 8.4131
+        },
+        {
+          "model": "anchor_cv",
+          "ood_rmse": 3.62285,
+          "ood_r2": -0.13541,
+          "cov90": 0.7791,
+          "width90": 8.4131
+        },
+        {
+          "model": "autolaw",
+          "ood_rmse": 3.62285,
+          "ood_r2": -0.13541,
+          "cov90": 0.7791,
+          "width90": 8.4131
+        },
+        {
+          "model": "irm_linear",
+          "ood_rmse": 3.62286,
+          "ood_r2": -0.13542,
+          "cov90": 0.7791,
+          "width90": 8.4132
+        },
+        {
+          "model": "ridge",
+          "ood_rmse": 3.62288,
+          "ood_r2": -0.13543,
+          "cov90": 0.7791,
+          "width90": 8.4132
+        },
+        {
+          "model": "group_dro",
+          "ood_rmse": 3.62435,
+          "ood_r2": -0.13635,
+          "cov90": 0.7761,
+          "width90": 8.4156
+        },
+        {
+          "model": "hist_gbm",
+          "ood_rmse": 4.21515,
+          "ood_r2": -0.53702,
+          "cov90": 0.6687,
+          "width90": 8.1043
+        }
+      ]
+    },
+    {
+      "task": "eu_hicp_core_to_cee",
+      "description": "Train Eurostat HICP passthrough on EuroCore/Nordic -> test CEE.",
+      "n_train": 609,
+      "n_test": 290,
+      "holdout_envs": [
+        "CEE"
+      ],
+      "models": [
+        {
+          "model": "group_dro",
+          "ood_rmse": 0.4627,
+          "ood_r2": 0.98679,
+          "cov90": 0.8552,
+          "width90": 1.1076
+        },
+        {
+          "model": "ridge",
+          "ood_rmse": 0.53866,
+          "ood_r2": 0.9821,
+          "cov90": 0.8,
+          "width90": 0.9822
+        },
+        {
+          "model": "pooled_ols",
+          "ood_rmse": 0.53881,
+          "ood_r2": 0.98209,
+          "cov90": 0.8,
+          "width90": 0.9831
+        },
+        {
+          "model": "fixed_effects",
+          "ood_rmse": 0.54265,
+          "ood_r2": 0.98183,
+          "cov90": 0.7931,
+          "width90": 0.992
+        },
+        {
+          "model": "anchor_cv",
+          "ood_rmse": 0.54265,
+          "ood_r2": 0.98183,
+          "cov90": 0.7931,
+          "width90": 0.992
+        },
+        {
+          "model": "irm_linear",
+          "ood_rmse": 0.75718,
+          "ood_r2": 0.96463,
+          "cov90": 0.7069,
+          "width90": 0.9949
+        },
+        {
+          "model": "autolaw",
+          "ood_rmse": 1.13835,
+          "ood_r2": 0.92005,
+          "cov90": 0.8379,
+          "width90": 2.608
+        },
+        {
+          "model": "hist_gbm",
+          "ood_rmse": 4.76882,
+          "ood_r2": -0.40316,
+          "cov90": 0.8517,
+          "width90": 3.6406
+        }
+      ]
+    },
+    {
+      "task": "jst_phillips_gold_to_fiat",
+      "description": "Train 150-year JST Phillips curve on gold/interwar/BW/great_mod -> test post_gfc.",
+      "n_train": 1671,
+      "n_test": 234,
+      "holdout_envs": [
+        "post_gfc"
+      ],
+      "models": [
+        {
+          "model": "hist_gbm",
+          "ood_rmse": 1.48679,
+          "ood_r2": -0.3839,
+          "cov90": 0.9957,
+          "width90": 11.4593
+        },
+        {
+          "model": "ridge",
+          "ood_rmse": 2.57902,
+          "ood_r2": -3.16404,
+          "cov90": 1.0,
+          "width90": 18.4374
+        },
+        {
+          "model": "pooled_ols",
+          "ood_rmse": 2.57903,
+          "ood_r2": -3.16407,
+          "cov90": 1.0,
+          "width90": 18.4372
+        },
+        {
+          "model": "fixed_effects",
+          "ood_rmse": 2.59973,
+          "ood_r2": -3.2312,
+          "cov90": 1.0,
+          "width90": 18.5426
+        },
+        {
+          "model": "anchor_cv",
+          "ood_rmse": 2.59973,
+          "ood_r2": -3.2312,
+          "cov90": 1.0,
+          "width90": 18.5426
+        },
+        {
+          "model": "irm_linear",
+          "ood_rmse": 2.69576,
+          "ood_r2": -3.54955,
+          "cov90": 1.0,
+          "width90": 18.4037
+        },
+        {
+          "model": "autolaw",
+          "ood_rmse": 2.78608,
+          "ood_r2": -3.85955,
+          "cov90": 1.0,
+          "width90": 19.5516
+        },
+        {
+          "model": "group_dro",
+          "ood_rmse": 2.84201,
+          "ood_r2": -4.05661,
+          "cov90": 1.0,
+          "width90": 19.1505
+        }
+      ]
+    },
+    {
+      "task": "jst_okun_pre_to_post_gfc",
+      "description": "Train 150-year JST Okun law pre-2008 -> test post_gfc.",
+      "n_train": 1685,
+      "n_test": 231,
+      "holdout_envs": [
+        "post_gfc"
+      ],
+      "models": [
+        {
+          "model": "hist_gbm",
+          "ood_rmse": 1.05862,
+          "ood_r2": 0.26151,
+          "cov90": 0.9221,
+          "width90": 3.6923
+        },
+        {
+          "model": "irm_linear",
+          "ood_rmse": 1.07242,
+          "ood_r2": 0.24214,
+          "cov90": 0.9264,
+          "width90": 3.8169
+        },
+        {
+          "model": "pooled_ols",
+          "ood_rmse": 1.07257,
+          "ood_r2": 0.24191,
+          "cov90": 0.9264,
+          "width90": 3.7947
+        },
+        {
+          "model": "ridge",
+          "ood_rmse": 1.07257,
+          "ood_r2": 0.24191,
+          "cov90": 0.9264,
+          "width90": 3.7946
+        },
+        {
+          "model": "autolaw",
+          "ood_rmse": 1.07257,
+          "ood_r2": 0.24191,
+          "cov90": 0.9264,
+          "width90": 3.7947
+        },
+        {
+          "model": "fixed_effects",
+          "ood_rmse": 1.07376,
+          "ood_r2": 0.24024,
+          "cov90": 0.9264,
+          "width90": 3.8425
+        },
+        {
+          "model": "anchor_cv",
+          "ood_rmse": 1.07376,
+          "ood_r2": 0.24024,
+          "cov90": 0.9264,
+          "width90": 3.8425
+        },
+        {
+          "model": "group_dro",
+          "ood_rmse": 1.07426,
+          "ood_r2": 0.23953,
+          "cov90": 0.9264,
+          "width90": 3.8553
+        }
+      ]
+    },
+    {
+      "task": "bis_hpp_ae_to_em",
+      "description": "Train BIS real house price momentum on AE -> test EM.",
+      "n_train": 1132,
+      "n_test": 949,
+      "holdout_envs": [
+        "EM"
+      ],
+      "models": [
+        {
+          "model": "hist_gbm",
+          "ood_rmse": 7.0534,
+          "ood_r2": 0.15522,
+          "cov90": 0.8693,
+          "width90": 19.1125
+        },
+        {
+          "model": "group_dro",
+          "ood_rmse": 7.17663,
+          "ood_r2": 0.12545,
+          "cov90": 0.8788,
+          "width90": 20.8237
+        },
+        {
+          "model": "ridge",
+          "ood_rmse": 7.18178,
+          "ood_r2": 0.12419,
+          "cov90": 0.8788,
+          "width90": 20.823
+        },
+        {
+          "model": "pooled_ols",
+          "ood_rmse": 7.18179,
+          "ood_r2": 0.12419,
+          "cov90": 0.8788,
+          "width90": 20.8229
+        },
+        {
+          "model": "fixed_effects",
+          "ood_rmse": 7.18179,
+          "ood_r2": 0.12419,
+          "cov90": 0.8788,
+          "width90": 20.8229
+        },
+        {
+          "model": "anchor_cv",
+          "ood_rmse": 7.18179,
+          "ood_r2": 0.12419,
+          "cov90": 0.8788,
+          "width90": 20.8229
+        },
+        {
+          "model": "irm_linear",
+          "ood_rmse": 7.18179,
+          "ood_r2": 0.12419,
+          "cov90": 0.8788,
+          "width90": 20.8229
+        },
+        {
+          "model": "autolaw",
+          "ood_rmse": 7.18179,
+          "ood_r2": 0.12419,
+          "cov90": 0.8788,
+          "width90": 20.8229
+        }
+      ]
+    },
+    {
+      "task": "bis_tc_ae_to_em",
+      "description": "Train BIS total credit buildup vs growth on AE -> test EM.",
+      "n_train": 549,
+      "n_test": 768,
+      "holdout_envs": [
+        "EM"
+      ],
+      "models": [
+        {
+          "model": "autolaw",
+          "ood_rmse": 4.18558,
+          "ood_r2": -0.28542,
+          "cov90": 0.6107,
+          "width90": 6.8605
+        },
+        {
+          "model": "group_dro",
+          "ood_rmse": 4.19792,
+          "ood_r2": -0.29301,
+          "cov90": 0.6133,
+          "width90": 6.9159
+        },
+        {
+          "model": "pooled_ols",
+          "ood_rmse": 4.19816,
+          "ood_r2": -0.29316,
+          "cov90": 0.6133,
+          "width90": 6.9143
+        },
+        {
+          "model": "fixed_effects",
+          "ood_rmse": 4.19816,
+          "ood_r2": -0.29316,
+          "cov90": 0.6133,
+          "width90": 6.9143
+        },
+        {
+          "model": "ridge",
+          "ood_rmse": 4.19816,
+          "ood_r2": -0.29315,
+          "cov90": 0.6133,
+          "width90": 6.9143
+        },
+        {
+          "model": "anchor_cv",
+          "ood_rmse": 4.19816,
+          "ood_r2": -0.29316,
+          "cov90": 0.6133,
+          "width90": 6.9143
+        },
+        {
+          "model": "irm_linear",
+          "ood_rmse": 4.19816,
+          "ood_r2": -0.29316,
+          "cov90": 0.6133,
+          "width90": 6.9143
+        },
+        {
+          "model": "hist_gbm",
+          "ood_rmse": 4.2718,
+          "ood_r2": -0.33892,
+          "cov90": 0.5495,
+          "width90": 5.9471
+        }
+      ]
+    }
+  ],
+  "summary": [
+    {
+      "model": "pooled_ols",
+      "mean_ood_rmse": 3.33628,
+      "mean_ood_r2": 0.18335,
+      "median_ood_r2": 0.21122,
+      "mean_cov90": 0.836,
+      "wilcoxon_p_vs_ols": 1.0,
+      "dm_wtl_vs_ols": "0/0/0",
+      "rmse_diff_vs_ols_ci": [
+        0.0,
+        0.0
+      ],
+      "tasks": 18
+    },
+    {
+      "model": "ridge",
+      "mean_ood_rmse": 3.33659,
+      "mean_ood_r2": 0.18322,
+      "median_ood_r2": 0.21122,
+      "mean_cov90": 0.836,
+      "wilcoxon_p_vs_ols": 0.798859,
+      "dm_wtl_vs_ols": "7/7/4",
+      "rmse_diff_vs_ols_ci": [
+        -0.0001,
+        0.0008
+      ],
+      "tasks": 18
+    },
+    {
+      "model": "fixed_effects",
+      "mean_ood_rmse": 3.33743,
+      "mean_ood_r2": 0.1796,
+      "median_ood_r2": 0.21109,
+      "mean_cov90": 0.8354,
+      "wilcoxon_p_vs_ols": 0.678402,
+      "dm_wtl_vs_ols": "2/13/3",
+      "rmse_diff_vs_ols_ci": [
+        -0.0009,
+        0.0043
+      ],
+      "tasks": 18
+    },
+    {
+      "model": "anchor_cv",
+      "mean_ood_rmse": 3.33743,
+      "mean_ood_r2": 0.1796,
+      "median_ood_r2": 0.21109,
+      "mean_cov90": 0.8354,
+      "wilcoxon_p_vs_ols": 0.678402,
+      "dm_wtl_vs_ols": "2/13/3",
+      "rmse_diff_vs_ols_ci": [
+        -0.001,
+        0.0042
+      ],
+      "tasks": 18
+    },
+    {
+      "model": "irm_linear",
+      "mean_ood_rmse": 3.35597,
+      "mean_ood_r2": 0.15812,
+      "median_ood_r2": 0.21158,
+      "mean_cov90": 0.8317,
+      "wilcoxon_p_vs_ols": 0.423596,
+      "dm_wtl_vs_ols": "5/8/5",
+      "rmse_diff_vs_ols_ci": [
+        -0.0089,
+        0.0509
+      ],
+      "tasks": 18
+    },
+    {
+      "model": "group_dro",
+      "mean_ood_rmse": 3.35774,
+      "mean_ood_r2": 0.12527,
+      "median_ood_r2": 0.21515,
+      "mean_cov90": 0.8316,
+      "wilcoxon_p_vs_ols": 0.733727,
+      "dm_wtl_vs_ols": "7/6/5",
+      "rmse_diff_vs_ols_ci": [
+        -0.0139,
+        0.0652
+      ],
+      "tasks": 18
+    },
+    {
+      "model": "autolaw",
+      "mean_ood_rmse": 3.38926,
+      "mean_ood_r2": 0.13645,
+      "median_ood_r2": 0.21122,
+      "mean_cov90": 0.8377,
+      "wilcoxon_p_vs_ols": 0.168807,
+      "dm_wtl_vs_ols": "6/7/5",
+      "rmse_diff_vs_ols_ci": [
+        0.0014,
+        0.1384
+      ],
+      "tasks": 18
+    },
+    {
+      "model": "hist_gbm",
+      "mean_ood_rmse": 3.79729,
+      "mean_ood_r2": 0.14426,
+      "median_ood_r2": 0.05895,
+      "mean_cov90": 0.7886,
+      "wilcoxon_p_vs_ols": 0.09874,
+      "dm_wtl_vs_ols": "2/8/8",
+      "rmse_diff_vs_ols_ci": [
+        0.0167,
+        1.0455
+      ],
+      "tasks": 18
+    }
+  ],
+  "dm_matrix": {
+    "anchor_cv": {
+      "anchor_cv": 1.0,
+      "autolaw": 0.22133,
+      "fixed_effects": 1.0,
+      "group_dro": 0.701881,
+      "hist_gbm": 0.081429,
+      "irm_linear": 0.247746,
+      "pooled_ols": 0.678402,
+      "ridge": 0.97496
+    },
+    "autolaw": {
+      "anchor_cv": 0.22133,
+      "autolaw": 1.0,
+      "fixed_effects": 0.22133,
+      "group_dro": 0.766029,
+      "hist_gbm": 0.181465,
+      "irm_linear": 0.220899,
+      "pooled_ols": 0.168807,
+      "ridge": 0.111769
+    },
+    "fixed_effects": {
+      "anchor_cv": 1.0,
+      "autolaw": 0.22133,
+      "fixed_effects": 1.0,
+      "group_dro": 0.701881,
+      "hist_gbm": 0.081429,
+      "irm_linear": 0.247746,
+      "pooled_ols": 0.678402,
+      "ridge": 0.97496
+    },
+    "group_dro": {
+      "anchor_cv": 0.701881,
+      "autolaw": 0.766029,
+      "fixed_effects": 0.701881,
+      "group_dro": 1.0,
+      "hist_gbm": 0.154045,
+      "irm_linear": 0.966118,
+      "pooled_ols": 0.733727,
+      "ridge": 0.733727
+    },
+    "hist_gbm": {
+      "anchor_cv": 0.081429,
+      "autolaw": 0.181465,
+      "fixed_effects": 0.081429,
+      "group_dro": 0.154045,
+      "hist_gbm": 1.0,
+      "irm_linear": 0.09874,
+      "pooled_ols": 0.09874,
+      "ridge": 0.09874
+    },
+    "irm_linear": {
+      "anchor_cv": 0.247746,
+      "autolaw": 0.220899,
+      "fixed_effects": 0.247746,
+      "group_dro": 0.966118,
+      "hist_gbm": 0.09874,
+      "irm_linear": 1.0,
+      "pooled_ols": 0.423596,
+      "ridge": 0.495434
+    },
+    "pooled_ols": {
+      "anchor_cv": 0.678402,
+      "autolaw": 0.168807,
+      "fixed_effects": 0.678402,
+      "group_dro": 0.733727,
+      "hist_gbm": 0.09874,
+      "irm_linear": 0.423596,
+      "pooled_ols": 1.0,
+      "ridge": 0.798859
+    },
+    "ridge": {
+      "anchor_cv": 0.97496,
+      "autolaw": 0.111769,
+      "fixed_effects": 0.97496,
+      "group_dro": 0.733727,
+      "hist_gbm": 0.09874,
+      "irm_linear": 0.495434,
+      "pooled_ols": 0.798859,
+      "ridge": 1.0
+    }
+  },
+  "calibration_curves": {
+    "pooled_ols": [
+      {
+        "alpha": 0.05,
+        "nominal": 0.95,
+        "empirical": 0.8984,
+        "gap": -0.0516,
+        "mean_width": 12.616,
+        "winkler": 22.5537
+      },
+      {
+        "alpha": 0.1,
+        "nominal": 0.9,
+        "empirical": 0.836,
+        "gap": -0.064,
+        "mean_width": 9.032,
+        "winkler": 17.5977
+      },
+      {
+        "alpha": 0.2,
+        "nominal": 0.8,
+        "empirical": 0.7217,
+        "gap": -0.0783,
+        "mean_width": 5.8653,
+        "winkler": 13.1043
+      },
+      {
+        "alpha": 0.3,
+        "nominal": 0.7,
+        "empirical": 0.6108,
+        "gap": -0.0892,
+        "mean_width": 4.3201,
+        "winkler": 10.6934
+      },
+      {
+        "alpha": 0.5,
+        "nominal": 0.5,
+        "empirical": 0.4132,
+        "gap": -0.0868,
+        "mean_width": 2.624,
+        "winkler": 8.0187
+      }
+    ],
+    "fixed_effects": [
+      {
+        "alpha": 0.05,
+        "nominal": 0.95,
+        "empirical": 0.8983,
+        "gap": -0.0517,
+        "mean_width": 12.613,
+        "winkler": 22.5599
+      },
+      {
+        "alpha": 0.1,
+        "nominal": 0.9,
+        "empirical": 0.8354,
+        "gap": -0.0646,
+        "mean_width": 9.0383,
+        "winkler": 17.6056
+      },
+      {
+        "alpha": 0.2,
+        "nominal": 0.8,
+        "empirical": 0.722,
+        "gap": -0.078,
+        "mean_width": 5.8653,
+        "winkler": 13.102
+      },
+      {
+        "alpha": 0.3,
+        "nominal": 0.7,
+        "empirical": 0.6115,
+        "gap": -0.0885,
+        "mean_width": 4.3258,
+        "winkler": 10.697
+      },
+      {
+        "alpha": 0.5,
+        "nominal": 0.5,
+        "empirical": 0.4129,
+        "gap": -0.0871,
+        "mean_width": 2.6286,
+        "winkler": 8.0208
+      }
+    ],
+    "anchor_cv": [
+      {
+        "alpha": 0.05,
+        "nominal": 0.95,
+        "empirical": 0.8983,
+        "gap": -0.0517,
+        "mean_width": 12.613,
+        "winkler": 22.5599
+      },
+      {
+        "alpha": 0.1,
+        "nominal": 0.9,
+        "empirical": 0.8354,
+        "gap": -0.0646,
+        "mean_width": 9.0383,
+        "winkler": 17.6056
+      },
+      {
+        "alpha": 0.2,
+        "nominal": 0.8,
+        "empirical": 0.722,
+        "gap": -0.078,
+        "mean_width": 5.8653,
+        "winkler": 13.102
+      },
+      {
+        "alpha": 0.3,
+        "nominal": 0.7,
+        "empirical": 0.6115,
+        "gap": -0.0885,
+        "mean_width": 4.3258,
+        "winkler": 10.697
+      },
+      {
+        "alpha": 0.5,
+        "nominal": 0.5,
+        "empirical": 0.4129,
+        "gap": -0.0871,
+        "mean_width": 2.6286,
+        "winkler": 8.0208
+      }
+    ],
+    "group_dro": [
+      {
+        "alpha": 0.05,
+        "nominal": 0.95,
+        "empirical": 0.8965,
+        "gap": -0.0535,
+        "mean_width": 12.6581,
+        "winkler": 22.6543
+      },
+      {
+        "alpha": 0.1,
+        "nominal": 0.9,
+        "empirical": 0.8316,
+        "gap": -0.0684,
+        "mean_width": 9.0687,
+        "winkler": 17.6825
+      },
+      {
+        "alpha": 0.2,
+        "nominal": 0.8,
+        "empirical": 0.7206,
+        "gap": -0.0794,
+        "mean_width": 5.9061,
+        "winkler": 13.1534
+      },
+      {
+        "alpha": 0.3,
+        "nominal": 0.7,
+        "empirical": 0.615,
+        "gap": -0.085,
+        "mean_width": 4.3835,
+        "winkler": 10.7637
+      },
+      {
+        "alpha": 0.5,
+        "nominal": 0.5,
+        "empirical": 0.4223,
+        "gap": -0.0777,
+        "mean_width": 2.6729,
+        "winkler": 8.07
+      }
+    ],
+    "hist_gbm": [
+      {
+        "alpha": 0.05,
+        "nominal": 0.95,
+        "empirical": 0.8552,
+        "gap": -0.0948,
+        "mean_width": 12.2076,
+        "winkler": 28.7258
+      },
+      {
+        "alpha": 0.1,
+        "nominal": 0.9,
+        "empirical": 0.7886,
+        "gap": -0.1114,
+        "mean_width": 8.3843,
+        "winkler": 21.0322
+      },
+      {
+        "alpha": 0.2,
+        "nominal": 0.8,
+        "empirical": 0.6576,
+        "gap": -0.1424,
+        "mean_width": 5.4037,
+        "winkler": 15.0899
+      },
+      {
+        "alpha": 0.3,
+        "nominal": 0.7,
+        "empirical": 0.5589,
+        "gap": -0.1411,
+        "mean_width": 3.9679,
+        "winkler": 12.0215
+      },
+      {
+        "alpha": 0.5,
+        "nominal": 0.5,
+        "empirical": 0.3783,
+        "gap": -0.1217,
+        "mean_width": 2.3065,
+        "winkler": 8.7322
+      }
+    ]
+  },
+  "test_weighting": "equal_task_macro"
+}

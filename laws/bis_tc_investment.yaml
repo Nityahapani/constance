@@ -1,0 +1,14 @@
+id: bis_tc_investment
+title: Credit buildup and investment-to-GDP share (BIS)
+dataset: bis_total_credit
+target: wb_investment_gdp
+predictors:
+- d_total_credit_yoy
+- wb_gdp_growth
+env_col: econ_group
+time_col: time_index
+filters:
+  quarter: 4
+  d_total_credit_yoy_min: -40
+  d_total_credit_yoy_max: 50
+notes: Tests whether credit growth funds fixed investment or consumption/assets.
