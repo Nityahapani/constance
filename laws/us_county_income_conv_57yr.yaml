@@ -1,0 +1,19 @@
+id: us_county_income_conv_57yr
+title: US county personal income convergence (1970-2025, 5-yr waves)
+dataset: us_county_income
+target: income_growth_ann
+predictors:
+  - lag_log_pc_income
+env_col: period
+time_col: year
+expected_signs:
+  lag_log_pc_income: -1
+min_env_obs: 100
+phase_col: log_population
+phase_bins: 5
+shock:
+  lag_log_pc_income: 0.5
+filters:
+  income_growth_ann_min: -15
+  income_growth_ann_max: 20
+notes: 55-year Barro beta-convergence test across 3,149 US counties (BEA CAINC1).

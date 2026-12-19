@@ -1,0 +1,14 @@
+id: preston_curve
+title: Preston curve (life expectancy vs log GDP per capita)
+dataset: world_panel
+target: life_expectancy
+predictors:
+  - log_gdp_pc
+env_col: period
+time_col: year
+expected_signs:
+  log_gdp_pc: 1
+min_env_obs: 100
+shock:
+  log_gdp_pc: 0.5
+notes: Tests whether the income-health curve shifts upward over time while holding its slope.

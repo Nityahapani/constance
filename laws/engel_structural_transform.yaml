@@ -1,0 +1,14 @@
+id: engel_structural_transform
+title: Structural transformation (agriculture GDP share vs income)
+dataset: world_panel
+target: agri_share_gdp
+predictors:
+  - log_gdp_pc
+env_col: period
+time_col: year
+expected_signs:
+  log_gdp_pc: -1
+min_env_obs: 100
+shock:
+  log_gdp_pc: 0.5
+notes: Classic Engel / Kuznets shift out of agriculture as per-capita income rises.

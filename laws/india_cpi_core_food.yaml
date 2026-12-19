@@ -1,0 +1,16 @@
+id: india_cpi_core_food
+title: India food and fuel spillover to miscellaneous (core-proxy) CPI
+dataset: india_monthly
+target: cpi_misc_infl
+predictors:
+  - cpi_food_infl
+  - cpi_fuel_infl
+env_col: regime
+time_col: time_index
+expected_signs:
+  cpi_food_infl: 1
+  cpi_fuel_infl: 1
+min_env_obs: 20
+shock:
+  cpi_food_infl: 4.0
+notes: Tests second-round spillover from Indian food and fuel inflation into miscellaneous CPI across regimes.

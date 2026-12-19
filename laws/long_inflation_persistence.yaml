@@ -1,0 +1,19 @@
+id: long_inflation_persistence
+title: Monthly inflation persistence across monetary eras (1970-2025)
+dataset: bis_long_cpi
+target: cpi_yoy
+predictors:
+  - lag_cpi_yoy
+env_col: era
+time_col: time_index
+expected_signs:
+  lag_cpi_yoy: 1
+min_env_obs: 100
+shock:
+  lag_cpi_yoy: 2.0
+filters:
+  cpi_yoy_min: -5
+  cpi_yoy_max: 50
+  lag_cpi_yoy_min: -5
+  lag_cpi_yoy_max: 50
+notes: 55 years of monthly CPI persistence across 15 economies (BIS WS_LONG_CPI).

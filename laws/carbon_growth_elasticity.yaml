@@ -1,0 +1,21 @@
+id: carbon_growth_elasticity
+title: Carbon-GDP growth elasticity across income groups
+dataset: owid_co2_panel
+target: d_log_co2_pc
+predictors:
+  - d_log_gdp_pc
+env_col: income_group
+time_col: year
+expected_signs:
+  d_log_gdp_pc: 1
+min_env_obs: 100
+phase_col: log_gdp_pc
+phase_bins: 5
+shock:
+  d_log_gdp_pc: 3.0
+filters:
+  d_log_gdp_pc_min: -25
+  d_log_gdp_pc_max: 25
+  d_log_co2_pc_min: -40
+  d_log_co2_pc_max: 40
+notes: Tests whether emissions decouple from short-run GDP growth in high-income economies.

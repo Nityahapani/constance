@@ -1,0 +1,14 @@
+id: child_mortality_income
+title: Infant mortality vs log GDP per capita
+dataset: world_panel
+target: infant_mortality
+predictors:
+  - log_gdp_pc
+env_col: income_group
+time_col: year
+expected_signs:
+  log_gdp_pc: -1
+min_env_obs: 50
+shock:
+  log_gdp_pc: 0.5
+notes: Tests diminishing returns in infant-mortality reduction across income tiers.

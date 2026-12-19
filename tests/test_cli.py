@@ -48,6 +48,7 @@ def test_cli_bench_and_atlas(tmp_path: Path):
     html_text = atlas_out.read_text(encoding="utf-8")
     assert "okun_law" in html_text
     assert "india_taylor_rule" in html_text
-    assert "feldstein_horioka" in html_text
+    assert "environmental_kuznets" in html_text
+    assert "erpt_global" in html_text
     assert "tab-leaderboard" in html_text
-    assert len(json.loads(json_out.read_text(encoding="utf-8"))["audits"]) == 19
+    assert len(json.loads(json_out.read_text(encoding="utf-8"))["audits"]) == 35

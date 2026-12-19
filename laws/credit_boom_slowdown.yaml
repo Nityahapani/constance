@@ -1,0 +1,22 @@
+id: credit_boom_slowdown
+title: BIS credit-to-GDP gap and next-year GDP growth (eras)
+dataset: bis_credit_gap
+target: fwd_gdp_growth
+predictors:
+  - credit_gap
+env_col: era
+time_col: time_index
+expected_signs:
+  credit_gap: -1
+min_env_obs: 30
+phase_col: wb_inflation
+phase_bins: 5
+shock:
+  credit_gap: 10.0
+filters:
+  quarter: 4
+  credit_gap_min: -40
+  credit_gap_max: 60
+  fwd_gdp_growth_min: -15
+  fwd_gdp_growth_max: 15
+notes: Tests whether BIS credit-to-GDP booms consistently precede slower next-year growth across eras.

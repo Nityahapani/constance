@@ -1,0 +1,23 @@
+id: erpt_global
+title: Exchange-rate passthrough to CPI inflation (AE vs EM)
+dataset: bis_eer_panel
+target: cpi_yoy
+predictors:
+  - fx_dep_yoy
+  - lag_cpi_yoy
+env_col: econ_group
+time_col: time_index
+expected_signs:
+  fx_dep_yoy: 1
+  lag_cpi_yoy: 1
+min_env_obs: 50
+shock:
+  fx_dep_yoy: 10.0
+filters:
+  fx_dep_yoy_min: -40
+  fx_dep_yoy_max: 60
+  cpi_yoy_min: -5
+  cpi_yoy_max: 40
+  lag_cpi_yoy_min: -5
+  lag_cpi_yoy_max: 40
+notes: Monthly NEER depreciation passthrough into headline YoY CPI inflation.

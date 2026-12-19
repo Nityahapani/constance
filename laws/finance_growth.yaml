@@ -1,0 +1,22 @@
+id: finance_growth
+title: Private credit depth and GDP growth
+dataset: world_panel
+target: gdp_growth
+predictors:
+  - private_credit_gdp
+  - inflation
+env_col: period
+time_col: year
+expected_signs:
+  private_credit_gdp: 1
+  inflation: -1
+min_env_obs: 50
+shock:
+  private_credit_gdp: 20.0
+filters:
+  gdp_growth_min: -20
+  gdp_growth_max: 20
+  private_credit_gdp_max: 250
+  inflation_min: -10
+  inflation_max: 50
+notes: Tests whether private credit expansion still supports growth after the 2008 financial crisis.

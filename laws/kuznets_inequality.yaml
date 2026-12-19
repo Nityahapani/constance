@@ -1,0 +1,16 @@
+id: kuznets_inequality
+title: Inequality (Gini) vs income and secondary schooling
+dataset: world_panel
+target: gini
+predictors:
+  - log_gdp_pc
+  - secondary_enroll
+env_col: period
+time_col: year
+expected_signs:
+  log_gdp_pc: -1
+  secondary_enroll: -1
+min_env_obs: 30
+shock:
+  secondary_enroll: 10.0
+notes: Tests stability of the education-inequality gradient across global eras.

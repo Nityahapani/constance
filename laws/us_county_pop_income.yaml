@@ -1,0 +1,14 @@
+id: us_county_pop_income
+title: Urban agglomeration premium (county income vs population)
+dataset: us_county_income
+target: log_pc_income
+predictors:
+  - log_population
+env_col: region_name
+time_col: year
+expected_signs:
+  log_population: 1
+min_env_obs: 100
+shock:
+  log_population: 1.0
+notes: Cross-region stability of the county population-income scaling elasticity.

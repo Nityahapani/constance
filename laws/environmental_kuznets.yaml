@@ -1,0 +1,19 @@
+id: environmental_kuznets
+title: Environmental Kuznets Curve (CO2 vs GDP per capita)
+dataset: owid_co2_panel
+target: log_co2_pc
+predictors:
+  - log_gdp_pc
+  - log_gdp_pc_sq
+env_col: period
+time_col: year
+expected_signs:
+  log_gdp_pc: 1
+  log_gdp_pc_sq: -1
+min_env_obs: 100
+shock:
+  log_gdp_pc: 0.5
+filters:
+  log_co2_pc_min: -6
+  log_co2_pc_max: 5
+notes: Tests inverted-U relationship between income and per-capita CO2 emissions (1960-2025).

@@ -1,0 +1,20 @@
+id: trade_growth
+title: Trade openness, investment, and GDP growth
+dataset: world_panel
+target: gdp_growth
+predictors:
+  - trade_gdp
+  - investment_gdp
+env_col: income_group
+time_col: year
+expected_signs:
+  trade_gdp: 1
+  investment_gdp: 1
+min_env_obs: 50
+shock:
+  trade_gdp: 15.0
+filters:
+  gdp_growth_min: -20
+  gdp_growth_max: 20
+  trade_gdp_max: 300
+notes: Tests invariance of the trade-openness growth link across development stages.
