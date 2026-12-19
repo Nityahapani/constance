@@ -20,8 +20,27 @@ WB_INDICATORS: dict[str, str] = {
     "lending_rate": "FR.INR.LEND",
     "gdp_pc_const": "NY.GDP.PCAP.KD",
     "investment_gdp": "NE.GDI.TOTL.ZS",
+    "fixed_cap_gdp": "NE.GDI.FTOT.ZS",
+    "gross_savings_gdp": "NY.GDS.TOTL.ZS",
+    "current_account_gdp": "BN.CAB.XOKA.GD.ZS",
+    "govt_debt_gdp": "GC.DOD.TOTL.GD.ZS",
+    "pop_growth": "SP.POP.GROW",
+    "price_level_ratio": "PA.NUS.PPPC.RF",
+    "fdi_gdp": "BX.KLT.DINV.WD.GD.ZS",
     "trade_gdp": "NE.TRD.GNFS.ZS",
 }
+
+BIS_TO_ISO3: dict[str, str] = {
+    "AR": "ARG", "AU": "AUS", "BR": "BRA", "CA": "CAN", "CH": "CHE", "CL": "CHL",
+    "CN": "CHN", "CO": "COL", "CZ": "CZE", "DK": "DNK", "GB": "GBR", "HK": "HKG",
+    "HU": "HUN", "ID": "IDN", "IL": "ISR", "IN": "IND", "IS": "ISL", "JP": "JPN",
+    "KR": "KOR", "KW": "KWT", "MA": "MAR", "MK": "MKD", "MX": "MEX", "MY": "MYS",
+    "NO": "NOR", "NZ": "NZL", "PE": "PER", "PH": "PHL", "PL": "POL", "RO": "ROU",
+    "RS": "SRB", "RU": "RUS", "SA": "SAU", "SE": "SWE", "TH": "THA", "TR": "TUR",
+    "US": "USA", "ZA": "ZAF",
+}
+
+BIS_AE_CODES: set[str] = {"AU", "CA", "CH", "DK", "GB", "HK", "IL", "IS", "JP", "KR", "NO", "NZ", "SE", "US", "XM"}
 
 STATE_CAPITALS: dict[str, tuple[float, float]] = {
     "Andaman & Nicobar Islands": (11.6234, 92.7265),
@@ -144,9 +163,15 @@ def fetch_world_panel(
     merged["d_inflation"] = merged.groupby("iso3")["inflation"].diff()
     merged["lag_inflation"] = merged.groupby("iso3")["inflation"].shift(1)
     merged["d_govt_cons_gdp"] = merged.groupby("iso3")["govt_cons_gdp"].diff()
-    merged["log_gdp_pc"] = np.where(merged["gdp_pc_const"] > 0, np.log(merged["gdp_pc_const"]), np.nan)
+    merged["log_gdp_pc"] = np.log(np.where(merged["gdp_pc_const"] > 0, merged["gdp_pc_const"], np.nan))
     merged["gdp_pc_growth"] = merged.groupby("iso3")["log_gdp_pc"].diff() * 100.0
     merged["excess_money_growth"] = merged["money_growth"] - merged["gdp_growth"]
+    if "gross_savings_gdp" in merged.columns and "investment_gdp" in merged.columns:
+        merged["saving_minus_inv"] = merged["gross_savings_gdp"] - merged["investment_gdp"]
+    if "govt_debt_gdp" in merged.columns:
+        merged["lag_govt_debt_gdp"] = merged.groupby("iso3")["govt_debt_gdp"].shift(1)
+    if "price_level_ratio" in merged.columns:
+        merged["log_price_level"] = np.log(np.where(merged["price_level_ratio"] > 0, merged["price_level_ratio"], np.nan))
     merged["decade"] = (merged["year"] // 10 * 10).astype(str) + "s"
     merged["period"] = np.where(
         merged["year"] < 1990,
@@ -520,6 +545,172 @@ def fetch_india_rebase_gva(out_path: Path | str | None = None) -> pd.DataFrame:
         dest.parent.mkdir(parents=True, exist_ok=True)
         df.to_csv(dest, index=False)
     return df
+
+
+def fetch_bis_policy_rates(
+    out_path: Path | str | None = None,
+    start_year: int = 2000,
+    world_panel_path: Path | str | None = None,
+) -> pd.DataFrame:
+    resp = _http_get(
+        "https://stats.bis.org/api/v2/data/dataflow/BIS/WS_CBPOL/1.0/M.",
+        params={"startPeriod": f"{start_year}-01", "format": "csv"},
+        timeout=60,
+    )
+    raw = pd.read_csv(io.StringIO(resp.text))
+    raw["year"] = raw["TIME_PERIOD"].astype(str).str[:4].astype(int)
+    raw["month"] = raw["TIME_PERIOD"].astype(str).str[5:7].astype(int)
+    raw["policy_rate"] = pd.to_numeric(raw["OBS_VALUE"], errors="coerce")
+    raw = raw.dropna(subset=["policy_rate"]).copy()
+
+    annual = raw.groupby(["REF_AREA", "year"], as_index=False)["policy_rate"].mean()
+    annual = annual.rename(columns={"REF_AREA": "bis_area"})
+    annual["iso3"] = annual["bis_area"].map(BIS_TO_ISO3)
+    annual["econ_group"] = np.where(annual["bis_area"].isin(BIS_AE_CODES), "AE", "EM")
+    annual["period"] = np.where(
+        annual["year"] < 2009,
+        "2000-2008",
+        np.where(annual["year"] < 2020, "2009-2019", "2020-2026"),
+    )
+    annual = annual.sort_values(["bis_area", "year"]).reset_index(drop=True)
+    annual["lag_policy_rate"] = annual.groupby("bis_area")["policy_rate"].shift(1)
+    annual["d_policy_rate"] = annual.groupby("bis_area")["policy_rate"].diff()
+
+    wp_src = Path(world_panel_path) if world_panel_path else DATA_DIR / "world_panel.csv"
+    if wp_src.exists():
+        wp = pd.read_csv(wp_src)[["iso3", "year", "inflation", "gdp_growth", "income_group", "region"]]
+        annual = annual.merge(wp, on=["iso3", "year"], how="left")
+        annual["real_policy_rate"] = annual["policy_rate"] - annual["inflation"]
+    annual["policy_rate"] = annual["policy_rate"].round(4)
+    for col in ("lag_policy_rate", "d_policy_rate", "real_policy_rate"):
+        if col in annual.columns:
+            annual[col] = annual[col].round(4)
+
+    if out_path is not None:
+        dest = Path(out_path)
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        annual.to_csv(dest, index=False)
+    return annual
+
+
+def fetch_india_monthly(
+    out_path: Path | str | None = None,
+    start_year: int = 2013,
+    end_year: int = 2025,
+) -> pd.DataFrame:
+    cpi_map = {
+        "General-Overall": "cpi_general",
+        "Consumer Food Price-Overall": "cpi_food",
+        "Fuel and Light-Overall": "cpi_fuel",
+        "Housing-Overall": "cpi_housing",
+        "Miscellaneous-Overall": "cpi_misc",
+    }
+    month_to_num = {
+        "January": 1, "February": 2, "March": 3, "April": 4, "May": 5, "June": 6,
+        "July": 7, "August": 8, "September": 9, "October": 10, "November": 11, "December": 12,
+    }
+    cpi_by_ym: dict[tuple[int, int], dict[str, Any]] = {}
+    iip_by_ym: dict[tuple[int, int], dict[str, Any]] = {}
+
+    for yr in range(start_year, end_year + 1):
+        # Paginate by year with limit=200 (2 pages/year instead of 12 monthly calls)
+        page = 1
+        while True:
+            r_cpi = _http_get(
+                "https://api.mospi.gov.in/api/cpi/getCPIIndex",
+                params={"base_year": "2012", "year": yr, "sector_code": 3, "state_code": 99, "limit": 200, "page": page},
+                timeout=30,
+            ).json()
+            data = r_cpi.get("data", [])
+            for item in data:
+                sg = str(item.get("subgroup", "")).strip()
+                m_num = month_to_num.get(str(item.get("month", "")).strip())
+                if sg in cpi_map and m_num is not None:
+                    key = (yr, m_num)
+                    rec = cpi_by_ym.setdefault(key, {"year": yr, "month": m_num})
+                    prefix = cpi_map[sg]
+                    rec[f"{prefix}_idx"] = pd.to_numeric(item.get("index"), errors="coerce")
+                    rec[f"{prefix}_infl"] = pd.to_numeric(item.get("inflation"), errors="coerce")
+            meta = r_cpi.get("meta_data", {})
+            if page >= int(meta.get("totalPages", 1)) or not data:
+                break
+            page += 1
+
+        page = 1
+        while True:
+            r_iip = _http_get(
+                "https://api.mospi.gov.in/api/iip/getIIPMonthly",
+                params={"base_year": "2011-12", "year": yr, "limit": 200, "page": page},
+                timeout=30,
+            ).json()
+            data = r_iip.get("data", [])
+            for item in data:
+                if item.get("sub_category"):
+                    continue
+                cat = str(item.get("category", "")).strip()
+                m_num = month_to_num.get(str(item.get("month", "")).strip())
+                if cat in ("General", "Manufacturing", "Mining", "Electricity") and m_num is not None:
+                    key = (yr, m_num)
+                    irec = iip_by_ym.setdefault(key, {"year": yr, "month": m_num})
+                    ckey = cat.lower()
+                    irec[f"iip_{ckey}_idx"] = pd.to_numeric(item.get("index"), errors="coerce")
+                    irec[f"iip_{ckey}_growth"] = pd.to_numeric(item.get("growth_rate"), errors="coerce")
+            meta = r_iip.get("meta_data", {})
+            if page >= int(meta.get("totalPages", 1)) or not data:
+                break
+            page += 1
+
+    cpi_rows = list(cpi_by_ym.values())
+    iip_rows = list(iip_by_ym.values())
+
+    df_cpi = pd.DataFrame(cpi_rows)
+    df_iip = pd.DataFrame(iip_rows)
+    df = df_cpi.merge(df_iip, on=["year", "month"], how="outer") if not df_iip.empty else df_cpi
+    df["period_str"] = df["year"].astype(str) + "-" + df["month"].astype(str).str.zfill(2)
+
+    # Pull RBI policy rate from BIS
+    r_bis = _http_get(
+        "https://stats.bis.org/api/v2/data/dataflow/BIS/WS_CBPOL/1.0/M.IN",
+        params={"startPeriod": f"{start_year}-01", "endPeriod": f"{end_year}-12", "format": "csv"},
+        timeout=30,
+    )
+    bis_df = pd.read_csv(io.StringIO(r_bis.text))
+    bis_df["period_str"] = bis_df["TIME_PERIOD"].astype(str)
+    bis_df["repo_rate"] = pd.to_numeric(bis_df["OBS_VALUE"], errors="coerce")
+    df = df.merge(bis_df[["period_str", "repo_rate"]], on="period_str", how="left")
+
+    df = df.sort_values(["year", "month"]).reset_index(drop=True)
+    df["lag_cpi_general_infl"] = df["cpi_general_infl"].shift(1)
+    df["lag_cpi_food_infl"] = df["cpi_food_infl"].shift(1)
+    df["lag_repo_rate"] = df["repo_rate"].shift(1)
+    df["d_repo_rate"] = df["repo_rate"].diff()
+    df["d_cpi_general_infl"] = df["cpi_general_infl"].diff()
+    df["regime"] = np.where(
+        df["year"] < 2016,
+        "pre_it_2013_2015",
+        np.where(df["year"] < 2020, "it_2016_2019", "post_2020_2025"),
+    )
+    df["time_index"] = df["year"] + (df["month"] - 1) / 12.0
+
+    if out_path is not None:
+        dest = Path(out_path)
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        df.to_csv(dest, index=False)
+    return df
+
+
+def load_bis_policy_rates(path: Path | str | None = None) -> pd.DataFrame:
+    src = Path(path) if path else DATA_DIR / "bis_policy_rates.csv"
+    if not src.exists():
+        raise FileNotFoundError(f"BIS policy rates snapshot not found at {src}. Run `constance fetch --dataset bis`.")
+    return pd.read_csv(src)
+
+
+def load_india_monthly(path: Path | str | None = None) -> pd.DataFrame:
+    src = Path(path) if path else DATA_DIR / "india_monthly.csv"
+    if not src.exists():
+        raise FileNotFoundError(f"India monthly snapshot not found at {src}. Run `constance fetch --dataset india_monthly`.")
+    return pd.read_csv(src)
 
 
 def load_world_panel(path: Path | str | None = None) -> pd.DataFrame:

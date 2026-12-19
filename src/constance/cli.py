@@ -13,12 +13,16 @@ from constance.bench import run_synthetic_benchmark
 from constance.counterfactual import simulate_shift
 from constance.data import (
     DATA_DIR,
+    fetch_bis_policy_rates,
     fetch_eu_nuts3,
+    fetch_india_monthly,
     fetch_india_rebase_gva,
     fetch_india_states,
     fetch_us_counties,
     fetch_world_panel,
+    load_bis_policy_rates,
     load_eu_nuts3,
+    load_india_monthly,
     load_india_rebase_gva,
     load_india_states,
     load_us_counties,
@@ -56,6 +60,10 @@ def _load_dataset(name: str, data_dir: Path) -> pd.DataFrame:
         return load_eu_nuts3(data_dir / "eu_nuts3.csv")
     if name == "india_rebase_gva":
         return load_india_rebase_gva(data_dir / "india_rebase_gva.csv")
+    if name == "bis_policy_rates":
+        return load_bis_policy_rates(data_dir / "bis_policy_rates.csv")
+    if name == "india_monthly":
+        return load_india_monthly(data_dir / "india_monthly.csv")
     raise ValueError(f"Unknown dataset: {name!r}")
 
 
@@ -125,6 +133,12 @@ def _cmd_fetch(args: argparse.Namespace) -> int:
     if args.dataset in ("all", "rebase"):
         df_r = fetch_india_rebase_gva(out_dir / "india_rebase_gva.csv")
         print(f"india_rebase_gva: {len(df_r)} rows, {df_r['base_year'].nunique()} base years -> {out_dir / 'india_rebase_gva.csv'}")
+    if args.dataset in ("all", "bis"):
+        df_b = fetch_bis_policy_rates(out_dir / "bis_policy_rates.csv", world_panel_path=out_dir / "world_panel.csv")
+        print(f"bis_policy_rates: {len(df_b)} rows, {df_b['bis_area'].nunique()} central banks -> {out_dir / 'bis_policy_rates.csv'}")
+    if args.dataset in ("all", "india_monthly"):
+        df_m = fetch_india_monthly(out_dir / "india_monthly.csv")
+        print(f"india_monthly: {len(df_m)} rows -> {out_dir / 'india_monthly.csv'}")
     return 0
 
 
@@ -234,7 +248,7 @@ def build_parser() -> argparse.ArgumentParser:
     sub = parser.add_subparsers(dest="command", required=True)
 
     p_fetch = sub.add_parser("fetch", help="Download public macro panels (World Bank, MoSPI, NASA POWER, BEA, Eurostat).")
-    p_fetch.add_argument("--dataset", choices=["all", "world", "india", "us", "eu", "rebase"], default="all")
+    p_fetch.add_argument("--dataset", choices=["all", "world", "india", "us", "eu", "rebase", "bis", "india_monthly"], default="all")
     p_fetch.add_argument("--data-dir", default=str(DATA_DIR))
     p_fetch.add_argument("--start-year", type=int, default=1970)
     p_fetch.add_argument("--end-year", type=int, default=2025)
