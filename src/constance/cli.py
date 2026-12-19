@@ -29,7 +29,7 @@ from constance.data import (
     load_world_panel,
 )
 from constance.invariance import audit_law
-from constance.laws import LawSpec, load_law_dir
+from constance.laws import LawSpec, load_law_dir, validate_law_dir
 from constance.phase import phase_diagram
 
 
@@ -234,6 +234,17 @@ def _cmd_bench(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_validate_laws(args: argparse.Namespace) -> int:
+    errs = validate_law_dir(args.laws_dir, data_dir=args.data_dir)
+    if errs:
+        for e in errs:
+            print(f"ERROR: {e}")
+        return 1
+    specs = load_law_dir(args.laws_dir)
+    print(f"ok: {len(specs)} law specs validated against {args.data_dir}")
+    return 0
+
+
 def _cmd_atlas(args: argparse.Namespace) -> int:
     data_dir = Path(args.data_dir)
     specs = load_law_dir(args.laws_dir)
@@ -310,6 +321,11 @@ def build_parser() -> argparse.ArgumentParser:
     p_bench.add_argument("--n-per-env", type=int, default=120)
     p_bench.add_argument("--out", default=None)
     p_bench.set_defaults(func=_cmd_bench)
+
+    p_val = sub.add_parser("validate-laws", help="Validate YAML specs against bundled dataset schemas.")
+    p_val.add_argument("--laws-dir", default="laws")
+    p_val.add_argument("--data-dir", default=str(DATA_DIR))
+    p_val.set_defaults(func=_cmd_validate_laws)
 
     p_atlas = sub.add_parser("atlas", help="Build static HTML atlas from laws/ and data/.")
     p_atlas.add_argument("--laws-dir", default="laws")

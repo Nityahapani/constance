@@ -1,0 +1,18 @@
+id: balassa_samuelson
+title: Balassa-Samuelson Price Level and Income
+dataset: world_panel
+target: log_price_level
+predictors: [log_gdp_pc]
+env_col: period
+time_col: year
+expected_signs:
+  log_gdp_pc: 1
+min_env_obs: 60
+phase_col: trade_gdp
+phase_bins: 5
+shock:
+  log_gdp_pc: 0.5
+filters:
+  log_gdp_pc_min: 4
+  log_gdp_pc_max: 12
+notes: Log PPP price-level ratio to US on log real GDP per capita across eras.

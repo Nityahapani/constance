@@ -1,0 +1,16 @@
+id: india_food_passthrough
+title: India Headline CPI on Food and Core-Proxy Inflation
+dataset: india_monthly
+target: cpi_general_infl
+predictors: [cpi_food_infl, cpi_misc_infl]
+env_col: regime
+time_col: time_index
+expected_signs:
+  cpi_food_infl: 1
+  cpi_misc_infl: 1
+min_env_obs: 15
+phase_col: cpi_fuel_infl
+phase_bins: 4
+shock:
+  cpi_food_infl: 4.0
+notes: All-India monthly headline CPI inflation on Consumer Food Price and Miscellaneous (core proxy) inflation (MoSPI 2012 base).

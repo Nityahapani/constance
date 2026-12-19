@@ -1,0 +1,19 @@
+id: india_taylor_rule
+title: RBI Policy Rate Reaction Function (Monthly)
+dataset: india_monthly
+target: repo_rate
+predictors: [lag_repo_rate, cpi_general_infl, iip_general_growth]
+env_col: regime
+time_col: time_index
+expected_signs:
+  lag_repo_rate: 1
+  cpi_general_infl: 1
+min_env_obs: 15
+phase_col: cpi_general_infl
+phase_bins: 4
+shock:
+  cpi_general_infl: 2.0
+filters:
+  iip_general_growth_min: -20
+  iip_general_growth_max: 25
+notes: Monthly BIS RBI repo rate on lagged rate, headline CPI inflation, and IIP growth across monetary regimes.

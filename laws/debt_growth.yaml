@@ -1,0 +1,22 @@
+id: debt_growth
+title: Public Debt and Real GDP Growth
+dataset: world_panel
+target: gdp_growth
+predictors: [lag_govt_debt_gdp, inflation]
+env_col: income_group
+time_col: year
+expected_signs:
+  lag_govt_debt_gdp: -1
+min_env_obs: 30
+phase_col: lag_govt_debt_gdp
+phase_bins: 5
+shock:
+  lag_govt_debt_gdp: 20.0
+filters:
+  lag_govt_debt_gdp_min: 0
+  lag_govt_debt_gdp_max: 250
+  gdp_growth_min: -20
+  gdp_growth_max: 20
+  inflation_min: -10
+  inflation_max: 40
+notes: Real GDP growth on lagged central government debt (% GDP) and inflation across income groups.

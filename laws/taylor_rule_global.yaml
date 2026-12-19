@@ -1,0 +1,23 @@
+id: taylor_rule_global
+title: Taylor Rule (AE vs EM Central Banks)
+dataset: bis_policy_rates
+target: policy_rate
+predictors: [lag_policy_rate, inflation, gdp_growth]
+env_col: econ_group
+time_col: year
+expected_signs:
+  lag_policy_rate: 1
+  inflation: 1
+min_env_obs: 50
+phase_col: inflation
+phase_bins: 4
+shock:
+  inflation: 2.0
+filters:
+  policy_rate_min: -2
+  policy_rate_max: 40
+  inflation_min: -5
+  inflation_max: 40
+  gdp_growth_min: -20
+  gdp_growth_max: 20
+notes: Annual mean central bank policy rate (BIS WS_CBPOL) on lagged policy rate, CPI inflation, and GDP growth.

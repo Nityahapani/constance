@@ -1,0 +1,20 @@
+id: feldstein_horioka
+title: Feldstein-Horioka Saving-Investment Puzzle
+dataset: world_panel
+target: investment_gdp
+predictors: [gross_savings_gdp]
+env_col: period
+time_col: year
+expected_signs:
+  gross_savings_gdp: 1
+min_env_obs: 60
+phase_col: log_gdp_pc
+phase_bins: 5
+shock:
+  gross_savings_gdp: 5.0
+filters:
+  investment_gdp_min: 0
+  investment_gdp_max: 70
+  gross_savings_gdp_min: -30
+  gross_savings_gdp_max: 80
+notes: Gross capital formation (% GDP) on gross domestic savings (% GDP) across eras.

@@ -1,0 +1,18 @@
+id: india_phillips_monthly
+title: India Core-Proxy Monthly Inflation Dynamics
+dataset: india_monthly
+target: cpi_misc_infl
+predictors: [lag_cpi_general_infl, iip_general_growth, cpi_fuel_infl]
+env_col: regime
+time_col: time_index
+expected_signs:
+  lag_cpi_general_infl: 1
+min_env_obs: 15
+phase_col: iip_general_growth
+phase_bins: 4
+shock:
+  iip_general_growth: 4.0
+filters:
+  iip_general_growth_min: -20
+  iip_general_growth_max: 25
+notes: Monthly Miscellaneous CPI inflation on lagged headline CPI, IIP growth, and Fuel & Light inflation.
