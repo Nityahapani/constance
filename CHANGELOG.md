@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.0.0 (2026-12-19)
+
+- First stable release (`Development Status :: 5 - Production/Stable`).
+- Added PEP 561 `py.typed` marker (bundled via `package-data`), `python -m constance` entrypoint (`__main__.py`), and `constance --version`.
+- Added PyPI/packaging metadata (`[project.urls]`, classifiers) and `tests/test_packaging.py`.
+- Updated `README.md` and `docs/methodology.md` for all 40 laws, 12 datasets, 26 modules, and `0.8.0`/`0.9.0` findings (spatial CD, Diebold-Mariano, conformal calibration, research brief, and automated GitHub Releases).
+- Verified isolated virtual environment wheel installation and full CLI smoke suite.
+
 ## 0.9.0 (2026-12-19)
 
 - Added `spatial.py` (`pesaran_cd_test`, `collinearity_diagnostics`, `build_group_leaveout_mean`).

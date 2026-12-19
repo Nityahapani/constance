@@ -7,6 +7,7 @@ from typing import Any
 
 import pandas as pd
 
+from constance import __version__
 from constance.atlas import write_atlas
 from constance.autolaw import discover_laws
 from constance.bench import (
@@ -362,6 +363,7 @@ def _cmd_atlas(args: argparse.Namespace) -> int:
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="constance", description="Invariance testing for macroeconomic panels.")
+    parser.add_argument("--version", action="version", version=f"constance {__version__}")
     sub = parser.add_subparsers(dest="command", required=True)
 
     p_fetch = sub.add_parser("fetch", help="Download public macro panels (World Bank, MoSPI, NASA POWER, BEA, Eurostat).")

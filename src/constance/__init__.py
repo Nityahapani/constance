@@ -22,7 +22,7 @@ from constance.robustness import benjamini_hochberg, holm_bonferroni, jackknife_
 from constance.spatial import build_group_leaveout_mean, collinearity_diagnostics, pesaran_cd_test
 from constance.synth import synthetic_control
 
-__version__ = "0.9.0"
+__version__ = "1.0.0"
 
 __all__ = [
     "__version__",

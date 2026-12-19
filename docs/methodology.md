@@ -2,19 +2,25 @@
 
 `constance` evaluates whether a macroeconomic regression relationship stays stable across regimes (time periods, income groups, monetary regimes, sub-national zones, or statistical base years) using public keyless datasets and CPU-only statistical tests.
 
-## Estimators and diagnostics
+## Estimators and diagnostics (`src/constance/`)
 
 - **OLS and HAC covariance (`ols.py`)**: SVD/QR least squares with `ols`, `hc1`, `hc3`, and Newey-West `hac` covariance matrices.
 - **Structural breaks (`ols.py`, `regimes.py`)**: Fixed-date `chow_test`, unknown-break `sup_wald_test`, and dynamic-programming multi-break `bai_perron_breaks` (up to `m=3`) with BIC model selection.
 - **Panel fixed effects and IV (`panel.py`)**: One-way and two-way fixed effects with `hc1`, entity, time, Cameron-Gelbach-Miller two-way clustered, and Driscoll-Kraay SEs; Rademacher/Webb `wild_cluster_bootstrap`; `fit_2sls` with first-stage F and weak-IV check.
+- **Spatial dependence and collinearity (`spatial.py`)**: Pesaran cross-sectional dependence test (`pesaran_cd_test`), predictor VIF / condition-number diagnostics (`collinearity_diagnostics`), and leave-one-out peer means (`build_group_leaveout_mean`).
 - **Difference-in-differences (`did.py`)**: Two-way FE `event_study` (with joint pre-trend Wald test) and staggered `callaway_santanna` group-time `ATT(g, t)` with unit-bootstrap SEs.
+- **Synthetic control (`synth.py`)**: Abadie-Diamond-Hainmueller convex donor weights via SLSQP with in-space placebo RMSPE ratios (`synthetic_control`).
+- **Cointegration (`coint.py`)**: Augmented Dickey-Fuller unit-root test (`adf_test`) and residual-based Engle-Granger cointegration test (`engle_granger_coint`).
+- **Temporal and causal structure (`causality.py`)**: BIC-selected `granger_test`, pairwise `granger_network`, and Fisher-z `invariant_pc_skeleton` across environments.
 - **Local projections (`regimes.py`)**: Jorda (2005) `local_projections` and binary `state_dependent_lp` with Newey-West HAC SEs and per-horizon Wald difference p-values.
 - **Quantile tail invariance (`quantile.py`)**: Exact linear-programming quantile regression via HiGHS (`fit_quantile`) and cross-environment tail dispersion (`quantile_invariance_profile`, `tail_instability_ratio`).
 - **Multiple testing and robustness (`robustness.py`)**: `benjamini_hochberg` FDR, `holm_bonferroni` FWER, `jackknife_env_sensitivity`, and `spec_curve` across control subsets, FE choices, winsorization levels, and sample windows.
 - **Invariant ML baselines (`invariant_ml.py`)**: Linear IRMv1 (`fit_irm_linear`) and Group DRO (`fit_group_dro_linear`) for OOD transfer comparison.
 - **ICP and Anchor Regression (`invariance.py`)**: Residual-invariance subset search (`icp`, `nonlinear_icp`) and `anchor_regression` with leave-one-environment-out `select_anchor_gamma`.
-- **Conformal intervals (`conformal.py`)**: Split conformal and environment-weighted conformal intervals calibrated strictly on non-holdout observations.
+- **Conformal intervals and forecast tests (`conformal.py`, `forecast.py`)**: Split conformal and environment-weighted conformal intervals calibrated strictly on non-holdout observations, empirical coverage curves (`conformal_calibration_curve`), and Harvey-Leybourne-Newbold finite-sample `diebold_mariano_test`.
 - **AutoLaw (`autolaw.py`)**: Sparse/beam equation search with interactions, ratios, signed logs, lags/differences (`add_time_transforms`), training-only quantile hinges, unit-tag checks, and environment-stratified bootstrap selection frequencies.
+- **Phase diagrams and counterfactuals (`phase.py`, `counterfactual.py`)**: Rolling slopes, regime-binned stability diagrams, and pooled-vs-anchor counterfactual shock simulation.
+- **Case studies, benchmarks, and reporting (`case_studies.py`, `bench.py`, `report.py`, `atlas.py`)**: Live empirical policy audits, 12-world synthetic `LucasBench`, 10-task real-data OOD leaderboard, Markdown research brief generator (`docs/RESEARCH_BRIEF.md`), and zero-dependency single-file HTML atlas (`docs/index.html`).
 
 ## Keyless data sources (`data/`, 23 MB total)
 

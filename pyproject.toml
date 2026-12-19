@@ -1,14 +1,35 @@
 [build-system]
-requires = ["setuptools>=68", "wheel"]
+requires = ["setuptools>=77", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "constance"
-version = "0.9.0"
+version = "1.0.0"
 description = "Invariance testing, structural-break auditing, and equation discovery for macroeconomic panels."
 readme = "README.md"
-license = {text = "MIT"}
+license = "MIT"
+license-files = ["LICENSE"]
 requires-python = ">=3.11"
+authors = [{name = "Nitya Hapani"}]
+keywords = [
+    "econometrics",
+    "invariance",
+    "causal-inference",
+    "macroeconomics",
+    "structural-breaks",
+    "benchmark",
+]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Science/Research",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Mathematics",
+    "Typing :: Typed",
+]
 dependencies = [
     "numpy>=1.26",
     "scipy>=1.11",
@@ -20,6 +41,13 @@ dependencies = [
     "sympy>=1.12",
 ]
 
+[project.urls]
+Homepage = "https://github.com/Nityahapani/constance"
+Repository = "https://github.com/Nityahapani/constance"
+Documentation = "https://nityahapani.github.io/constance/"
+Releases = "https://github.com/Nityahapani/constance/releases"
+Issues = "https://github.com/Nityahapani/constance/issues"
+
 [project.optional-dependencies]
 dev = ["pytest>=8.0"]
 parquet = ["pyarrow>=15.0"]
@@ -29,6 +57,9 @@ constance = "constance.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.setuptools.package-data]
+constance = ["py.typed"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
