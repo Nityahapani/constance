@@ -199,7 +199,7 @@ def render_atlas_html(
 <body>
 <main>
   <h1>constance</h1>
-  <p>Cross-environment invariance audits for macroeconomic relationships. Data from World Bank, MoSPI eSankhyiki, and Open-Meteo ERA5.</p>
+  <p>Cross-environment invariance audits for macroeconomic relationships. Data from World Bank, MoSPI eSankhyiki, and NASA POWER.</p>
   <h2>Law summary</h2>
   <table>
     <thead>

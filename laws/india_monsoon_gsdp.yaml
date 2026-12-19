@@ -11,4 +11,4 @@ min_env_obs: 15
 filters:
   gsdp_growth_min: -25
   gsdp_growth_max: 30
-notes: Real GSDP growth (MoSPI NAS) on lagged growth, ERA5 monsoon anomaly, and temperature anomaly by Indian region.
+notes: Real GSDP growth (MoSPI NAS) on lagged growth, NASA POWER monsoon anomaly, and temperature anomaly by Indian region.

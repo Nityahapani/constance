@@ -24,6 +24,7 @@ WB_INDICATORS: dict[str, str] = {
 }
 
 STATE_CAPITALS: dict[str, tuple[float, float]] = {
+    "Andaman & Nicobar Islands": (11.6234, 92.7265),
     "Andhra Pradesh": (16.5062, 80.6480),
     "Arunachal Pradesh": (27.0844, 93.6053),
     "Assam": (26.1445, 91.7362),
@@ -61,18 +62,23 @@ STATE_CAPITALS: dict[str, tuple[float, float]] = {
 DATA_DIR = Path(__file__).resolve().parents[2] / "data"
 
 
-def _http_get(url: str, params: dict[str, Any] | None = None, timeout: int = 30, retries: int = 2) -> requests.Response:
+def _http_get(url: str, params: dict[str, Any] | None = None, timeout: int = 30, retries: int = 3) -> requests.Response:
     last_err: Exception | None = None
     headers = {"User-Agent": "constance/0.1 (public macro research)"}
     for attempt in range(retries + 1):
         try:
             resp = requests.get(url, params=params, headers=headers, timeout=timeout)
+            if resp.status_code == 429 and attempt < retries:
+                retry_after = resp.headers.get("Retry-After")
+                wait = int(retry_after) if retry_after and retry_after.isdigit() else 10 * (attempt + 1)
+                time.sleep(min(wait, 60))
+                continue
             resp.raise_for_status()
             return resp
         except Exception as exc:
             last_err = exc
             if attempt < retries:
-                time.sleep(1.0 + attempt)
+                time.sleep(1.5 * (attempt + 1))
     assert last_err is not None
     raise last_err
 
@@ -160,52 +166,57 @@ def fetch_world_panel(
 
 
 def _fetch_state_climate(states: list[str], start_year: int, end_year: int) -> pd.DataFrame:
+    # NASA POWER monthly endpoint is keyless and avoids per-minute burst limits on long daily queries.
     matched = [s for s in states if s in STATE_CAPITALS]
     if not matched:
         return pd.DataFrame(columns=["state", "year", "monsoon_rain_mm", "annual_temp_c"])
 
+    monsoon_days = {6: 30, 7: 31, 8: 31, 9: 30}
+    coord_cache: dict[tuple[float, float], list[dict[str, Any]]] = {}
     rows: list[dict[str, Any]] = []
-    # Open-Meteo archive supports batched lat/lon lists in one HTTP call per chunk.
-    chunk_size = 8
-    for i in range(0, len(matched), chunk_size):
-        chunk = matched[i : i + chunk_size]
-        lats = ",".join(str(STATE_CAPITALS[s][0]) for s in chunk)
-        lons = ",".join(str(STATE_CAPITALS[s][1]) for s in chunk)
-        resp = _http_get(
-            "https://archive-api.open-meteo.com/v1/archive",
-            params={
-                "latitude": lats,
-                "longitude": lons,
-                "start_date": f"{start_year}-01-01",
-                "end_date": f"{end_year}-12-31",
-                "daily": "precipitation_sum,temperature_2m_mean",
-                "timezone": "Asia/Kolkata",
-            },
-            timeout=60,
-        )
-        payload = resp.json()
-        items = payload if isinstance(payload, list) else [payload]
-        for st, item in zip(chunk, items):
-            daily = item.get("daily", {})
-            dates = pd.to_datetime(daily.get("time", []))
-            if len(dates) == 0:
-                continue
-            tmp = pd.DataFrame({
-                "date": dates,
-                "rain": pd.to_numeric(daily.get("precipitation_sum", []), errors="coerce"),
-                "temp": pd.to_numeric(daily.get("temperature_2m_mean", []), errors="coerce"),
-            })
-            tmp["year"] = tmp["date"].dt.year
-            tmp["month"] = tmp["date"].dt.month
-            monsoon = tmp[tmp["month"].isin([6, 7, 8, 9])].groupby("year")["rain"].sum(min_count=60)
-            temp_yr = tmp.groupby("year")["temp"].mean()
-            for yr in sorted(set(monsoon.index) | set(temp_yr.index)):
-                rows.append({
-                    "state": st,
-                    "year": int(yr),
-                    "monsoon_rain_mm": float(monsoon.get(yr, np.nan)),
-                    "annual_temp_c": float(temp_yr.get(yr, np.nan)),
+
+    for st in matched:
+        coords = STATE_CAPITALS[st]
+        if coords not in coord_cache:
+            lat, lon = coords
+            resp = _http_get(
+                "https://power.larc.nasa.gov/api/temporal/monthly/point",
+                params={
+                    "parameters": "PRECTOTCORR,T2M",
+                    "community": "AG",
+                    "longitude": lon,
+                    "latitude": lat,
+                    "start": start_year,
+                    "end": end_year,
+                    "format": "JSON",
+                },
+                timeout=40,
+            )
+            params_data = resp.json().get("properties", {}).get("parameter", {})
+            precip = params_data.get("PRECTOTCORR", {})
+            temp = params_data.get("T2M", {})
+
+            yearly: list[dict[str, Any]] = []
+            for yr in range(start_year, end_year + 1):
+                m_vals = []
+                for m, days in monsoon_days.items():
+                    v = precip.get(f"{yr}{m:02d}")
+                    if v is not None and float(v) > -900:
+                        m_vals.append(float(v) * days)
+                t_vals = []
+                for m in range(1, 13):
+                    v = temp.get(f"{yr}{m:02d}")
+                    if v is not None and float(v) > -900:
+                        t_vals.append(float(v))
+                yearly.append({
+                    "year": yr,
+                    "monsoon_rain_mm": float(np.sum(m_vals)) if len(m_vals) == 4 else np.nan,
+                    "annual_temp_c": float(np.mean(t_vals)) if len(t_vals) >= 10 else np.nan,
                 })
+            coord_cache[coords] = yearly
+
+        for rec in coord_cache[coords]:
+            rows.append({"state": st, **rec})
     return pd.DataFrame(rows)
 
 
