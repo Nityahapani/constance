@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "constance"
+version = "0.1.0"
+description = "Invariance testing, structural-break auditing, and equation discovery for macroeconomic panels."
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=1.26",
+    "scipy>=1.11",
+    "pandas>=2.1",
+    "scikit-learn>=1.3",
+    "pydantic>=2.5",
+    "pyyaml>=6.0",
+    "requests>=2.31",
+    "sympy>=1.12",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+parquet = ["pyarrow>=15.0"]
+
+[project.scripts]
+constance = "constance.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
