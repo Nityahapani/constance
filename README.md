@@ -1,121 +1,120 @@
 # constance
 
-Tests whether macroeconomic relationships stay constant across countries, sub-national regions, policy regimes, and statistical base-year shifts.
+Cross-environment invariance audits, structural break detection, invariant equation discovery, and out-of-distribution transfer benchmarks for macroeconomic relationships.
 
-## Install
+Everything runs on CPU with Python >= 3.11 and uses public, keyless datasets (no API keys, no account signups, no paid services).
 
-Requires Python 3.11+. Runs on CPU with no API keys or paid accounts.
+## Key findings from the bundled snapshots
+
+- **Monetary reaction rules transfer best across regimes.** `india_taylor_rule` (RBI repo rate, monthly `2013-01` to `2025-12`) scores `0.82` (`loeo_r2 = +0.921`, `het_p = 0.1624`, `icp = identified`) and flags a `sup_wald` break at `2022.33` (May 2022, when the RBI began its tightening cycle with an unscheduled 40 bps hike). Across 41 central banks (`bis_policy_rates`), `taylor_rule_eras` scores `0.75` (`loeo_r2 = +0.841`) with a break at `2008`.
+- **Two laws flip sign under Anchor regularization.** `india_rebase_gva` (`2011-12` vs `2022-23` base years) moves from `-0.177` (pooled OLS) to `+0.069` (Anchor, `gamma=5`). `india_phillips_monthly` moves from `-0.005` to `+0.088`.
+- **Linear regularized models beat gradient-boosted trees on real macro shift tasks.** Averaged across 6 zero-shot transfer benchmarks (including `2020-2025` holdouts and `AE -> EM` central banks), `ridge` reaches mean OOD `R² = 0.3925` (`RMSE = 3.9188`, 90% conformal coverage `0.869`) vs `hist_gbm` at `R² = 0.1906` (`RMSE = 4.2257`, coverage `0.772`).
+- **AutoLaw recovers interpretable structure without being told weights or thresholds.**
+  - On `global_inflation` (held-out `2020-2025`), it discovers `1.67 + 0.5594*(lag_inflation) + 0.1593*(hinge(excess_money_growth - 7.81))` (`holdout R² = +0.526`, `RMSE = 4.521`).
+  - On `india_headline_cpi` (held-out `post_2020_2025`), it recovers `0.1923 + 0.4665*(cpi_food_infl) + 0.3938*(cpi_misc_infl) + 0.1755*(cpi_fuel_infl)` (`holdout R² = +0.810`, `RMSE = 0.753`).
+
+## Bundled datasets (`data/`)
+
+| Dataset | Rows | Scope | Source |
+| --- | ---: | --- | --- |
+| `world_panel.csv` | 12,544 | 217 economies, 17 indicators, 1960–2025 | World Bank Open Data bulk CSV ZIP |
+| `bis_policy_rates.csv` | 1,076 | 41 central banks joined with WB inflation and GDP | BIS SDMX v2 `WS_CBPOL` + World Bank |
+| `india_monthly.csv` | 156 | Monthly CPI, IIP, and RBI repo rate (`2013-01` to `2025-12`) | MoSPI eSankhyiki + BIS `M.IN` |
+| `india_states.csv` | 420 | State GSDP and monsoon/temperature anomalies | MoSPI eSankhyiki NAS + NASA POWER |
+| `india_rebase_gva.csv` | 159 | Sectoral GVA across `2011-12` and `2022-23` base years | MoSPI eSankhyiki NAS |
+| `us_counties.csv` | 43,590 | Real county GDP panel | US BEA `CAGDP1.zip` |
+| `eu_nuts3.csv` | 16,598 | NUTS-3 regional GDP panel | Eurostat `nama_10r_3gdp` |
+
+## 19-law audit summary
+
+| Law | Dataset | Verdict | Score | n | LOEO R² | Het p | Break | ICP |
+| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | --- |
+| `india_taylor_rule` | `india_monthly` | conditional | 0.82 | 144 | +0.921 | 0.1624 | 2022.33 | identified |
+| `taylor_rule_eras` | `bis_policy_rates` | conditional | 0.75 | 919 | +0.841 | 0.3785 | 2008 | rejected |
+| `phillips_curve` | `world_panel` | conditional | 0.68 | 5,503 | +0.472 | 0.1432 | 2012 | rejected |
+| `taylor_rule_global` | `bis_policy_rates` | conditional | 0.55 | 919 | +0.818 | 0.0000 | 2008 | rejected |
+| `india_food_passthrough` | `india_monthly` | conditional | 0.55 | 142 | +0.750 | 0.0000 | 2018.75 | rejected |
+| `quantity_theory` | `world_panel` | conditional | 0.41 | 6,682 | +0.262 | 0.0000 | 1999 | rejected |
+| `india_state_convergence` | `india_states` | spurious | 0.34 | 360 | -0.023 | 0.8366 | 2021 | ambiguous |
+| `india_rebase_gva` | `india_rebase_gva` | spurious | 0.33 | 99 | -0.019 | 0.5503 | 2021 | rejected |
+| `feldstein_horioka` | `world_panel` | conditional | 0.30 | 7,928 | +0.079 | 0.0000 | 1997 | rejected |
+| `balassa_samuelson` | `world_panel` | fragile | 0.25 | 9,048 | -1.189 | 0.0000 | 2018 | rejected |
+| `fisher_effect` | `world_panel` | fragile | 0.25 | 4,410 | -0.193 | 0.0000 | 2008 | rejected |
+| `okun_law` | `world_panel` | fragile | 0.25 | 6,209 | -0.113 | 0.0000 | 2014 | rejected |
+| `solow_convergence` | `world_panel` | fragile | 0.17 | 7,973 | +0.030 | 0.0000 | 1995 | rejected |
+| `eu_nuts3_convergence` | `eu_nuts3` | spurious | 0.15 | 13,246 | -0.069 | 0.0000 | 2021 | rejected |
+| `india_monsoon_gsdp` | `india_states` | spurious | 0.14 | 360 | -0.007 | 0.0003 | 2021 | ambiguous |
+| `debt_growth` | `world_panel` | spurious | 0.13 | 1,554 | -0.057 | 0.0011 | 2008 | rejected |
+| `india_phillips_monthly` | `india_monthly` | spurious | 0.08 | 138 | -0.402 | 0.0000 | 2018.25 | rejected |
+| `wagner_law` | `world_panel` | spurious | 0.01 | 7,814 | +0.018 | 0.0000 | 2019 | rejected |
+| `us_county_convergence` | `us_counties` | spurious | 0.00 | 35,946 | -0.004 | 0.0000 | 2021 | rejected |
+
+## Real-data zero-shot OOD leaderboard (6 tasks)
+
+| Model | Mean OOD RMSE | Mean OOD R² | Mean 90% Cov. |
+| --- | ---: | ---: | ---: |
+| `ridge` | 3.9188 | +0.3925 | 0.869 |
+| `pooled_ols` | 3.9191 | +0.3925 | 0.874 |
+| `autolaw` | 3.9193 | +0.3925 | 0.874 |
+| `fixed_effects` | 3.9193 | +0.3923 | 0.874 |
+| `anchor_cv` | 3.9193 | +0.3923 | 0.874 |
+| `hist_gbm` | 4.2257 | +0.1906 | 0.772 |
+
+## Synthetic benchmark (10 worlds, `seed=42`, `n_per_env=120`)
+
+All 10 worlds match their expected verdicts (`invariant`, `conditional`, `fragile`, `spurious`, `unidentified`), including `nonlinear_threshold` (where degree-4 `nonlinear_icp` recovers `['x']`) and `policy_feedback_reverse` (where linear ICP drops the feedback proxy and keeps `['exog']`).
+
+| Model | Mean OOD RMSE | Mean OOD R² | Mean Parent F1 |
+| --- | ---: | ---: | ---: |
+| `pooled_ols` | 1.4548 | -1.1490 | 0.814 |
+| `ridge` | 1.4549 | -1.1490 | 0.814 |
+| `anchor_cv` | 1.4559 | -1.1316 | 0.814 |
+| `fixed_effects` | 1.4582 | -1.1318 | 0.814 |
+| `autolaw` | 1.4711 | -1.2141 | 0.778 |
+| `hist_gbm` | 1.4916 | -1.2236 | 0.814 |
+| `icp_ols` | 2.0006 | -1.9702 | 0.333 |
+
+## Install and CLI
 
 ```bash
-git clone https://github.com/Nityahapani/constance.git
-cd constance
 pip install -e ".[dev]"
-```
 
-## Modules
-
-- `constance.ols`: SVD/QR OLS with `ols`, `hc1`, `hc3`, and Newey-West (`hac`) covariance, Chow break test, and Sup-Wald test with Andrews (1993) Brownian bridge null draws over unique time boundaries.
-- `constance.invariance`: Invariant Causal Prediction (Peters, Buhlmann & Meinshausen 2016, Method II) with optional `demean_env=True` for level shifts, Anchor Regression (`gamma` sweep toward 2SLS), multivariate slope heterogeneity Wald test, leave-one-environment-out transfer R², and `audit_law()`.
-- `constance.phase`: Continuous regime-binning breakdown tables (`phase_diagram`) and rolling-window slope trajectories (`rolling_slope`).
-- `constance.counterfactual`: `simulate_shift()` compares pooled OLS, Anchor Regression, and optional ICP subset predictions under predictor shocks with environment-weighted conformal intervals and sign-disagreement flags.
-- `constance.autolaw`: Sparse subset search over raw features, optional logs, interactions, and bounded ratios using leave-one-environment-out MSE, worst-environment excess MSE, and cross-environment slope dispersion, plus Pareto frontier and scale-invariance check.
-- `constance.conformal`: Split and environment-weighted conformal prediction intervals with group coverage reporting.
-- `constance.data`: Keyless fetchers for:
-  - `world_panel.csv` — World Bank bulk indicator CSVs (12,152 rows, 217 countries, 1970–2025)
-  - `us_counties.csv` — US BEA `CAGDP1.zip` (43,590 rows, 3,124 counties, 2012–2025)
-  - `eu_nuts3.csv` — Eurostat `nama_10r_3gdp` (16,598 rows, 1,343 NUTS-3 regions, 2012–2024)
-  - `india_states.csv` — MoSPI eSankhyiki state GSDP (`indicator_code=23`, base `2011-12`) + NASA POWER monthly rainfall/temperature (420 rows, 30 states/UTs, FY 2011–12 to 2024–25)
-  - `india_rebase_gva.csv` — MoSPI National Accounts industry GVA (`indicator_code=1`) across base years `2011-12` and `2022-23` (159 rows, FY 2017–18 to 2025–26)
-- `constance.bench`: Six synthetic structural worlds with known ground truth and holdout-environment model comparison.
-- `constance.atlas`: Static single-file HTML atlas (`docs/index.html`) with inline SVG forest plots, phase strips, counterfactual comparisons, and benchmark tables.
-
-## Quick start
-
-```python
-from constance import audit_law, phase_diagram, simulate_shift
-from constance.data import load_world_panel
-
-df = load_world_panel()
-df = df[df["gdp_growth"].between(-25, 25) & df["d_unemployment"].between(-10, 10)]
-
-audit = audit_law(df, target="d_unemployment", predictors=["gdp_growth"], env_col="income_group", time_col="year", expected_signs={"gdp_growth": -1})
-phases = phase_diagram(df, target="d_unemployment", predictor="gdp_growth", regime_col="log_gdp_pc", n_bins=5)
-shock = simulate_shift(df, target="d_unemployment", predictors=["gdp_growth"], env_col="income_group", shocks={"gdp_growth": -2.0})
-```
-
-CLI commands:
-
-```bash
-constance fetch --dataset all --data-dir data
-constance audit --csv data/world_panel.csv --target inflation --predictors excess_money_growth --env-col income_group --time-col year
-constance phase --csv data/us_counties.csv --target real_gdp_growth --predictor lag_log_real_gdp --regime-col lag_log_real_gdp --controls lag_gdp_growth --bins 5
-constance simulate --csv data/india_rebase_gva.csv --target gva_growth --predictors lag_gva_growth --env-col base_regime --shock lag_gva_growth=2.0
-constance discover --csv data/india_states.csv --target gsdp_growth --predictors lag_gsdp_growth,monsoon_rain_anom_pct,temp_anom_c --env-col zone --holdout South
-constance bench --out docs/bench.json
-constance atlas --laws-dir laws --data-dir data --out docs/index.html --json-out docs/results.json --include-bench
-```
-
-## Snapshot audit results (fetched 2026-12-19)
-
-| law | dataset | verdict | score | n | envs | loeo r2 | het p | sup-wald break | icp |
-| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | --- | --- |
-| `phillips_curve` | `world_panel` | conditional | 0.57 | 5409 | 3 | +0.461 | 0.0822 | 2012 (p=0.0002) | rejected |
-| `quantity_theory` | `world_panel` | conditional | 0.40 | 6559 | 4 | +0.252 | 0.0000 | 1999 (p=0.0002) | rejected |
-| `india_state_convergence` | `india_states` | spurious | 0.34 | 360 | 4 | -0.023 | 0.8366 | 2021 (p=0.0002) | ambiguous |
-| `india_rebase_gva` | `india_rebase_gva` | spurious | 0.33 | 99 | 2 | -0.019 | 0.5503 | 2021 (p=0.0002) | rejected |
-| `okun_law` | `world_panel` | fragile | 0.25 | 6079 | 4 | -0.106 | 0.0000 | 2014 (p=0.0002) | rejected |
-| `fisher_effect` | `world_panel` | fragile | 0.25 | 4321 | 7 | -0.182 | 0.0000 | 2006 (p=0.0002) | rejected |
-| `solow_convergence` | `world_panel` | fragile | 0.18 | 7829 | 4 | +0.033 | 0.0000 | 1995 (p=0.0002) | rejected |
-| `eu_nuts3_convergence` | `eu_nuts3` | spurious | 0.15 | 13246 | 5 | -0.069 | 0.0000 | 2021 (p=0.0002) | rejected |
-| `india_monsoon_gsdp` | `india_states` | spurious | 0.14 | 360 | 4 | -0.007 | 0.0003 | 2021 (p=0.0005) | ambiguous |
-| `wagner_law` | `world_panel` | spurious | 0.01 | 7670 | 4 | +0.018 | 0.0000 | 2019 (p=0.0002) | rejected |
-| `us_county_convergence` | `us_counties` | spurious | 0.00 | 35946 | 8 | -0.004 | 0.0000 | 2021 (p=0.0002) | rejected |
-
-Notes from the phase tables in `docs/index.html`:
-- Okun's law (`d_unemployment ~ gdp_growth`) stays negative across income groups, shrinking from `-0.129` (High income) to `-0.009` (Low income).
-- Across US counties (`us_counties`), smaller counties show negative initial-GDP slopes (`-0.146`, `-0.088`), while the upper three quintiles turn positive (`+0.289`, `+0.182`, `+0.254`).
-- All four convergence/rebase panels (`us_counties`, `eu_nuts3`, `india_states`, `india_rebase_gva`) locate their Sup-Wald break at `2021`.
-
-## Counterfactual shocks (`gamma=5`, 90% conformal)
-
-| law | shock | ols delta | anchor delta | anchor 90% interval | sign flip |
-| --- | --- | ---: | ---: | --- | --- |
-| `eu_nuts3_convergence` | `lag_gdp_pc_growth-3` | -0.515 | -0.952 | [-7.79, 14.04] | no |
-| `fisher_effect` | `inflation+3` | +1.925 | +2.303 | [3.65, 28.58] | no |
-| `india_monsoon_gsdp` | `monsoon_rain_anom_pct-20` | -0.147 | -0.191 | [-1.36, 13.41] | no |
-| `india_rebase_gva` | `lag_gva_growth+2` | -0.177 | +0.069 | [-2.90, 13.66] | yes |
-| `india_state_convergence` | `lag_gsdp_growth-3` | -0.212 | -0.246 | [-2.26, 14.20] | no |
-| `okun_law` | `gdp_growth-2` | +0.141 | +0.128 | [-1.58, 1.77] | no |
-| `phillips_curve` | `unemployment+2` | -0.012 | -0.020 | [-0.65, 12.45] | no |
-| `quantity_theory` | `excess_money_growth+5` | +1.924 | +2.026 | [-3.70, 24.55] | no |
-| `us_county_convergence` | `lag_gdp_growth-3` | +0.136 | +0.093 | [-9.00, 11.70] | no |
-| `wagner_law` | `gdp_pc_growth+2` | -0.123 | -0.117 | [-2.59, 2.37] | no |
-
-## Synthetic benchmark (`seed=42`, `n_per_env=120`)
-
-| world | expected | audit | score | icp status | icp set |
-| --- | --- | --- | ---: | --- | --- |
-| `nk_phillips_taylor` | conditional | conditional | 0.65 | identified | `['lag_inflation', 'output_gap', 'supply_cost']` |
-| `spurious_confounded` | spurious | spurious | 0.30 | rejected | `None` |
-| `mechanism_break` | spurious | spurious | 0.20 | ambiguous | `[]` |
-| `euler_consumption` | invariant | invariant | 0.94 | identified | `['real_rate', 'income_growth']` |
-| `rebase_jump` | invariant | invariant | 0.95 | identified | `['x']` |
-| `unidentifiable_control` | unidentified | unidentified | 0.88 | ambiguous | `[]` |
-
-## Adding a law
-
-Drop a YAML file in `laws/` (`id`, `title`, `dataset`, `target`, `predictors`, `env_col`, optional `time_col`, `expected_signs`, `icp_demean`, `phase_col`, `phase_bins`, `shock`, `filters`), then rebuild:
-
-```bash
-constance atlas --laws-dir laws --data-dir data --out docs/index.html --json-out docs/results.json --include-bench
-```
-
-## Tests
-
-```bash
+constance validate-laws --laws-dir laws --data-dir data
+constance audit --law laws/india_taylor_rule.yaml --data-dir data
+constance discover --dataset world_panel --target inflation --predictors lag_inflation excess_money_growth gdp_growth --env-col period --hinges
+constance leaderboard --data-dir data
+constance bench --n-per-env 120
+constance atlas --include-all --laws-dir laws --data-dir data --out docs/index.html --json-out docs/results.json
+python experiments/reproduce_report.py
 pytest -v
 ```
 
+Refresh bundled panels from live APIs:
+
+```bash
+constance fetch --dataset all --data-dir data
+```
+
+## Python API
+
+Key modules under `src/constance/`:
+
+- `ols.py` — `fit_ols` (`hc1`/`hc3`/`hac`), `chow_test`, `sup_wald_test`
+- `panel.py` — `fit_panel_fe` (one-way/two-way FE; entity/time/twoway/Driscoll-Kraay SEs), `wild_cluster_bootstrap`, `fit_2sls`
+- `invariance.py` — `icp`, `nonlinear_icp`, `anchor_regression`, `select_anchor_gamma`, `audit_law`
+- `conformal.py` — `split_conformal_interval`, `env_weighted_conformal_interval`, `conformal_coverage_report`
+- `autolaw.py` — `discover_laws`, `add_time_transforms`, `check_scale_invariance`, `check_unit_tags`
+- `phase.py` — `phase_diagram`, `rolling_slope`
+- `counterfactual.py` — `simulate_shift`
+- `bench.py` — `run_synthetic_benchmark`, `run_real_transfer_benchmark`, `run_real_discovery_suite`
+
+## Documentation
+
+- Interactive single-file atlas: `docs/index.html` (no CDN dependencies; includes tabs, search/filter/sort, forest plots, Anchor gamma paths, rolling slope curves, and an interactive shock slider)
+- Methodology and data sources: `docs/methodology.md`
+- LaTeX report tables: `docs/tables.tex` (generated by `experiments/reproduce_report.py`)
+- Contributing guide: `CONTRIBUTING.md`
+
 ## License
 
-MIT
+MIT — 2026 Nitya Hapani.
