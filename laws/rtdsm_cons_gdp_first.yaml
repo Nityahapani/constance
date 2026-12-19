@@ -1,0 +1,12 @@
+id: rtdsm_cons_gdp_first
+title: US consumption-GDP elasticity (first release)
+dataset: rtdsm_vintages
+target: cons_qoq_first
+predictors:
+- gdp_qoq_first
+env_col: period
+time_col: time_index
+expected_signs:
+  gdp_qoq_first: 1
+notes: Philadelphia Fed RTDSM real-time first-release quarterly US consumption on
+  GDP.

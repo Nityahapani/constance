@@ -1,0 +1,16 @@
+id: bis_dsr_nfc_drag
+title: BIS corporate (NFC) debt-service ratio and growth
+dataset: bis_dsr
+target: fwd_gdp_growth
+predictors:
+- dsr_nfc
+- wb_real_rate
+env_col: econ_group
+time_col: time_index
+expected_signs:
+  dsr_nfc: -1
+filters:
+  quarter: 4
+  fwd_gdp_growth_min: -15
+  fwd_gdp_growth_max: 15
+notes: Tests non-financial corporate debt-service burden across AE vs EM.

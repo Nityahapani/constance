@@ -623,3 +623,133 @@ def audit_law(
         heterogeneity_p=round(q_p, 6),
         expected_signs=dict(expected_signs or {}),
     )
+
+
+def icp_robust(
+    X: np.ndarray,
+    y: np.ndarray,
+    envs: np.ndarray,
+    names: list[str] | None = None,
+    alpha: float = 0.05,
+    max_subset_size: int | None = None,
+    min_env_size: int = 5,
+    demean_env: bool = False,
+    n_boot: int = 200,
+    seed: int = 42,
+) -> ICPResult:
+    """Distribution- and dependence-robust ICP via KS test + block-bootstrap mean shift.
+
+    Mitigates IID over-rejection in serially correlated macro panels by checking
+    residual distribution equality (two-sample Kolmogorov-Smirnov across
+    environment-vs-complement) and moving-block bootstrap mean invariance.
+    """
+    X_arr = np.asarray(X, dtype=float)
+    y_arr = np.asarray(y, dtype=float).reshape(-1)
+    env_arr = np.asarray(envs)
+    if X_arr.ndim == 1:
+        X_arr = X_arr[:, None]
+    n, p = X_arr.shape
+    col_names = list(names) if names is not None else [f"x{i}" for i in range(p)]
+
+    groups = _env_groups(env_arr, min_size=min_env_size)
+    if len(groups) < 2:
+        return ICPResult(
+            predictors=col_names,
+            estimate=None,
+            accepted_sets=[],
+            predictor_pvalues={c: 1.0 for c in col_names},
+            set_pvalues={},
+            n_environments=len(groups),
+            alpha=alpha,
+            status="rejected",
+        )
+
+    keep_mask = np.zeros(n, dtype=bool)
+    for _, m in groups:
+        keep_mask |= m
+    X_use = X_arr[keep_mask]
+    y_use = y_arr[keep_mask]
+    env_use = env_arr[keep_mask]
+    if demean_env:
+        X_use = _demean_by_group(X_use, env_use)
+        y_use = _demean_by_group(y_use, env_use)
+    groups = _env_groups(env_use, min_size=min_env_size)
+    m_envs = len(groups)
+    rng = np.random.default_rng(seed)
+
+    def _block_boot_mean_p(r_e: np.ndarray, r_o: np.ndarray) -> float:
+        obs_diff = abs(float(np.mean(r_e) - np.mean(r_o)))
+        pooled_r = np.concatenate([r_e, r_o])
+        pooled_r = pooled_r - np.mean(pooled_r)
+        blk = max(2, min(4, len(r_e) // 4))
+        n_e, n_o = len(r_e), len(r_o)
+        exceed = 0
+        for _ in range(n_boot):
+            def _draw(sz: int) -> np.ndarray:
+                starts = rng.integers(0, max(len(pooled_r) - blk + 1, 1), size=(sz + blk - 1) // blk)
+                idx = np.concatenate([np.arange(s, s + blk) for s in starts])[:sz]
+                return pooled_r[idx % len(pooled_r)]
+            be = _draw(n_e)
+            bo = _draw(n_o)
+            if abs(float(np.mean(be) - np.mean(bo))) >= obs_diff:
+                exceed += 1
+        return (exceed + 1.0) / (n_boot + 1.0)
+
+    limit = p if max_subset_size is None else min(p, max_subset_size)
+    set_pvalues: dict[str, float] = {}
+    accepted_idx: list[tuple[int, ...]] = []
+    subset_scores: list[tuple[tuple[int, ...], float]] = []
+
+    for r in range(0, limit + 1):
+        for comb in combinations(range(p), r):
+            design = np.column_stack([np.ones(X_use.shape[0]), X_use[:, comb]]) if comb else np.ones((X_use.shape[0], 1))
+            beta, _ = _solve_ls(design, y_use)
+            resid = y_use - design @ beta
+            env_ps: list[float] = []
+            for _, mask in groups:
+                r_e = resid[mask]
+                r_o = resid[~mask]
+                if len(r_e) < 3 or len(r_o) < 3:
+                    continue
+                p_ks = float(stats.ks_2samp(r_e, r_o).pvalue)
+                p_bb = _block_boot_mean_p(r_e, r_o) if n_boot > 0 else 1.0
+                env_ps.append(min(1.0, 2.0 * min(p_ks, p_bb)))
+            p_set = min(1.0, m_envs * min(env_ps)) if env_ps else 1.0
+            key = ",".join(col_names[i] for i in comb) if comb else "<empty>"
+            set_pvalues[key] = float(p_set)
+            subset_scores.append((comb, float(p_set)))
+            if p_set >= alpha:
+                accepted_idx.append(comb)
+
+    pred_pvalues: dict[str, float] = {}
+    for j, cname in enumerate(col_names):
+        p_without = [pv for comb, pv in subset_scores if j not in comb]
+        pred_pvalues[cname] = float(max(p_without)) if p_without else 0.0
+
+    if not accepted_idx:
+        return ICPResult(
+            predictors=col_names,
+            estimate=None,
+            accepted_sets=[],
+            predictor_pvalues=pred_pvalues,
+            set_pvalues=set_pvalues,
+            n_environments=m_envs,
+            alpha=alpha,
+            status="rejected",
+        )
+
+    inter = set(accepted_idx[0])
+    for s in accepted_idx[1:]:
+        inter &= set(s)
+    est = [col_names[i] for i in sorted(inter)]
+    status = "identified" if est else "ambiguous"
+    return ICPResult(
+        predictors=col_names,
+        estimate=est,
+        accepted_sets=[[col_names[i] for i in s] for s in accepted_idx],
+        predictor_pvalues=pred_pvalues,
+        set_pvalues=set_pvalues,
+        n_environments=m_envs,
+        alpha=alpha,
+        status=status,
+    )

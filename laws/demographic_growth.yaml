@@ -1,0 +1,17 @@
+id: demographic_growth
+title: Population growth and aggregate output growth
+dataset: world_panel
+target: gdp_growth
+predictors:
+- pop_growth
+- fixed_cap_gdp
+env_col: income_group
+time_col: year
+expected_signs:
+  pop_growth: 1
+filters:
+  gdp_growth_min: -20
+  gdp_growth_max: 20
+  pop_growth_min: -5
+  pop_growth_max: 8
+notes: Tests labor-force expansion elasticity alongside fixed capital formation.

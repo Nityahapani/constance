@@ -12,21 +12,30 @@ from constance.conformal import split_conformal_interval
 from constance.data import (
     DATA_DIR,
     load_bis_credit_gap,
+    load_bis_dsr,
     load_bis_eer_panel,
     load_bis_long_cpi,
     load_bis_policy_rates,
+    load_eu_hicp,
+    load_eu_nuts3,
     load_india_monthly,
+    load_india_rebase_gva,
     load_india_states,
     load_owid_co2,
+    load_rtdsm_vintages,
     load_us_counties,
     load_world_panel,
 )
+from constance.forecast import conformal_calibration_curve, diebold_mariano_test
 from constance.invariant_ml import fit_group_dro_linear, fit_irm_linear
 from constance.invariance import audit_law, icp, nonlinear_icp, select_anchor_gamma
 from constance.ols import _solve_ls, fit_ols
+from constance.panel import fit_cce, fit_panel_fe
 from constance.quantile import quantile_invariance_profile
 from constance.regimes import bai_perron_breaks, local_projections, state_dependent_lp
+from constance.revisions import revision_audit, revision_summary
 from constance.robustness import benjamini_hochberg, holm_bonferroni, spec_curve
+from constance.spatial import collinearity_diagnostics, pesaran_cd_test
 from pathlib import Path
 from sklearn.ensemble import HistGradientBoostingRegressor
 
@@ -543,6 +552,8 @@ def run_synthetic_benchmark(seed: int = 42, n_per_env: int = 120) -> dict[str, A
             "model": model,
             "mean_holdout_rmse": round(float(np.mean(rmses)), 5),
             "mean_holdout_r2": round(float(np.mean(r2s)), 5),
+            "median_holdout_r2": round(float(np.median(r2s)), 5),
+            "mean_skill_score": round(float(np.mean(np.clip(r2s, -2.0, 1.0))), 5),
             "mean_parent_f1": round(float(np.mean(f1s)), 4) if f1s else None,
         })
     summary.sort(key=lambda x: x["mean_holdout_rmse"])
@@ -563,6 +574,7 @@ def _eval_transfer_task(
     predictors: list[str],
     env_col: str,
     holdout_envs: list[Any],
+    return_raw: bool = False,
 ) -> dict[str, Any]:
     sub = df[list(dict.fromkeys([target, env_col] + predictors))].dropna().copy()
     hold_set = set(holdout_envs)
@@ -575,11 +587,13 @@ def _eval_transfer_task(
     y_te = te[target].to_numpy(dtype=float)
 
     rows = []
+    raw_preds: dict[str, tuple[np.ndarray, np.ndarray]] = {}
 
     def record(model: str, pred_tr: np.ndarray, pred_te: np.ndarray) -> None:
         iv = split_conformal_interval(y_tr - pred_tr, pred_te, alpha=0.10)
         cov = float(np.mean((y_te >= iv.lower) & (y_te <= iv.upper)))
         width = float(np.mean(iv.upper - iv.lower))
+        raw_preds[model] = (y_tr - pred_tr, pred_te)
         rows.append({
             "model": model,
             "ood_rmse": round(_rmse(y_te, pred_te), 5),
@@ -625,7 +639,7 @@ def _eval_transfer_task(
     record("autolaw", best.intercept + X_tr[:, idx] @ b_auto, best.intercept + X_te[:, idx] @ b_auto)
 
     rows.sort(key=lambda r: r["ood_rmse"])
-    return {
+    out = {
         "task": name,
         "description": description,
         "n_train": int(len(tr)),
@@ -633,6 +647,9 @@ def _eval_transfer_task(
         "holdout_envs": [str(x) for x in holdout_envs],
         "models": rows,
     }
+    if return_raw:
+        out["_raw"] = (y_te, raw_preds)
+    return out
 
 
 def run_real_transfer_benchmark(data_dir: Path | str | None = None) -> dict[str, Any]:
@@ -649,6 +666,7 @@ def run_real_transfer_benchmark(data_dir: Path | str | None = None) -> dict[str,
         predictors=["gdp_growth"],
         env_col="income_group",
         holdout_envs=["Upper middle income", "Lower middle income", "Low income"],
+        return_raw=True,
     ))
 
     wp_pc = wp[wp["inflation"].between(-10, 50) & wp["lag_inflation"].between(-10, 50)]
@@ -660,6 +678,20 @@ def run_real_transfer_benchmark(data_dir: Path | str | None = None) -> dict[str,
         predictors=["lag_inflation", "unemployment"],
         env_col="period",
         holdout_envs=["2020-2025"],
+        return_raw=True,
+    ))
+
+    # High-shift adversarial task 1: extreme inflation tail (up to 120%)
+    wp_pc_hi = wp[wp["inflation"].between(-10, 120) & wp["lag_inflation"].between(-10, 120)]
+    tasks.append(_eval_transfer_task(
+        "phillips_tail_surge",
+        "Adversarial shift: train normal inflation (<2020) -> test 2020-2025 including tail surges up to 120%.",
+        wp_pc_hi,
+        target="inflation",
+        predictors=["lag_inflation", "unemployment", "excess_money_growth"],
+        env_col="period",
+        holdout_envs=["2020-2025"],
+        return_raw=True,
     ))
 
     wp_qtm = wp[wp["inflation"].between(-10, 80) & wp["excess_money_growth"].between(-40, 100)]
@@ -671,6 +703,7 @@ def run_real_transfer_benchmark(data_dir: Path | str | None = None) -> dict[str,
         predictors=["excess_money_growth"],
         env_col="income_group",
         holdout_envs=["Lower middle income", "Low income"],
+        return_raw=True,
     ))
 
     if (dd / "bis_policy_rates.csv").exists():
@@ -684,6 +717,7 @@ def run_real_transfer_benchmark(data_dir: Path | str | None = None) -> dict[str,
             predictors=["lag_policy_rate", "inflation", "gdp_growth"],
             env_col="econ_group",
             holdout_envs=["EM"],
+            return_raw=True,
         ))
 
     if (dd / "india_monthly.csv").exists():
@@ -696,6 +730,7 @@ def run_real_transfer_benchmark(data_dir: Path | str | None = None) -> dict[str,
             predictors=["lag_repo_rate", "cpi_general_infl", "iip_general_growth"],
             env_col="regime",
             holdout_envs=["post_2020_2025"],
+            return_raw=True,
         ))
 
     if (dd / "us_counties.csv").exists():
@@ -709,6 +744,7 @@ def run_real_transfer_benchmark(data_dir: Path | str | None = None) -> dict[str,
             predictors=["lag_log_real_gdp", "lag_gdp_growth"],
             env_col="period",
             holdout_envs=["2020-2025"],
+            return_raw=True,
         ))
 
     if (dd / "bis_eer_panel.csv").exists():
@@ -722,6 +758,7 @@ def run_real_transfer_benchmark(data_dir: Path | str | None = None) -> dict[str,
             predictors=["fx_dep_yoy", "lag_cpi_yoy"],
             env_col="econ_group",
             holdout_envs=["EM"],
+            return_raw=True,
         ))
 
     if (dd / "bis_long_cpi.csv").exists():
@@ -735,6 +772,7 @@ def run_real_transfer_benchmark(data_dir: Path | str | None = None) -> dict[str,
             predictors=["lag_cpi_yoy"],
             env_col="era",
             holdout_envs=["2000_2007", "2008_2019", "2020_2025"],
+            return_raw=True,
         ))
 
     if (dd / "owid_co2_panel.csv").exists():
@@ -748,11 +786,12 @@ def run_real_transfer_benchmark(data_dir: Path | str | None = None) -> dict[str,
             predictors=["log_gdp_pc", "log_gdp_pc_sq"],
             env_col="period",
             holdout_envs=["2005-2015", "2016-2025"],
+            return_raw=True,
         ))
 
     if (dd / "bis_credit_gap.csv").exists():
         cg = load_bis_credit_gap(dd / "bis_credit_gap.csv")
-        cg_f = cg[(cg["quarter"] == 4) & cg["credit_gap"].between(-40, 60) & cg["fwd_gdp_growth"].between(-15, 15)]
+        cg_f = cg[(cg["quarter"] == 4) & cg["credit_gap"].between(-40, 60) & cg["fwd_gdp_growth"].between(-15, 15)].copy()
         tasks.append(_eval_transfer_task(
             "credit_ae_to_em",
             "Train BIS credit-gap growth drag on AE -> test EM.",
@@ -761,25 +800,124 @@ def run_real_transfer_benchmark(data_dir: Path | str | None = None) -> dict[str,
             predictors=["credit_gap"],
             env_col="econ_group",
             holdout_envs=["EM"],
+            return_raw=True,
         ))
+        # High-shift adversarial task 2: train normal years -> test 2008-2009 GFC + 2020 crash
+        cg_f["shock_env"] = np.where(cg_f["year"].isin([2008, 2009, 2019, 2020]), "crisis", "normal")
+        tasks.append(_eval_transfer_task(
+            "credit_crisis_shock",
+            "Adversarial shift: train normal macro years -> test GFC (2008-09) & COVID (2019-20) forward GDP crash.",
+            cg_f,
+            target="fwd_gdp_growth",
+            predictors=["credit_gap", "wb_inflation"],
+            env_col="shock_env",
+            holdout_envs=["crisis"],
+            return_raw=True,
+        ))
+
+    if (dd / "bis_dsr.csv").exists():
+        dsr = load_bis_dsr(dd / "bis_dsr.csv")
+        dsr_f = dsr[(dsr["quarter"] == 4) & dsr["fwd_gdp_growth"].between(-15, 15)]
+        tasks.append(_eval_transfer_task(
+            "bis_dsr_ae_to_em",
+            "Train BIS private debt-service growth drag on AE -> test EM.",
+            dsr_f,
+            target="fwd_gdp_growth",
+            predictors=["dsr_private"],
+            env_col="econ_group",
+            holdout_envs=["EM"],
+            return_raw=True,
+        ))
+
+    if (dd / "eu_hicp.csv").exists():
+        eu = load_eu_hicp(dd / "eu_hicp.csv")
+        tasks.append(_eval_transfer_task(
+            "eu_hicp_core_to_cee",
+            "Train Eurostat HICP passthrough on EuroCore/Nordic -> test CEE.",
+            eu,
+            target="hicp_all",
+            predictors=["hicp_energy", "hicp_food", "hicp_core"],
+            env_col="eu_group",
+            holdout_envs=["CEE"],
+            return_raw=True,
+        ))
+
+    # Extract raw errors before stripping for JSON serialization
+    pooled_y: list[np.ndarray] = []
+    pooled_pred: dict[str, list[np.ndarray]] = {}
+    pooled_tr_res: dict[str, list[np.ndarray]] = {}
+    for t in tasks:
+        y_te, preds = t.pop("_raw")
+        scale = max(float(np.std(y_te)), 1e-6)
+        pooled_y.append(y_te / scale)
+        for m, (tr_r, p_te) in preds.items():
+            pooled_pred.setdefault(m, []).append(p_te / scale)
+            pooled_tr_res.setdefault(m, []).append(tr_r / scale)
+
+    y_all = np.concatenate(pooled_y) if pooled_y else np.array([])
+    models = sorted(pooled_pred.keys())
+    pred_all = {m: np.concatenate(pooled_pred[m]) for m in models}
+    tr_res_all = {m: np.concatenate(pooled_tr_res[m]) for m in models}
+
+    # Pairwise HLN Diebold-Mariano p-value matrix on standardized pooled OOD errors
+    dm_matrix: dict[str, dict[str, float]] = {}
+    for ma in models:
+        dm_matrix[ma] = {}
+        for mb in models:
+            if ma == mb:
+                dm_matrix[ma][mb] = 1.0
+            else:
+                dm_matrix[ma][mb] = float(diebold_mariano_test(y_all, pred_all[ma], pred_all[mb], h=1)["pvalue"])
+
+    # Calibration curves for key representative models
+    calibration_curves: dict[str, list[dict[str, Any]]] = {}
+    for m in ("pooled_ols", "fixed_effects", "anchor_cv", "group_dro", "hist_gbm"):
+        if m in pred_all:
+            calibration_curves[m] = conformal_calibration_curve(
+                tr_res_all[m], y_all, pred_all[m], alphas=(0.05, 0.10, 0.20, 0.30, 0.50)
+            )
 
     agg: dict[str, list[dict[str, Any]]] = {}
     for t in tasks:
         for m in t["models"]:
             agg.setdefault(m["model"], []).append(m)
 
+    ols_map = {t["task"]: next((m["ood_rmse"] for m in t["models"] if m["model"] == "pooled_ols"), None) for t in tasks}
+    rng = np.random.default_rng(42)
+
     summary = []
     for model, items in agg.items():
+        rmses = [x["ood_rmse"] for x in items]
+        r2s = [x["ood_r2"] for x in items]
+        diffs = np.array([
+            next(m["ood_rmse"] for m in t["models"] if m["model"] == model) - ols_map[t["task"]]
+            for t in tasks if ols_map[t["task"]] is not None
+        ], dtype=float)
+        if len(diffs) >= 2:
+            b_means = np.mean(diffs[rng.integers(0, len(diffs), size=(500, len(diffs)))], axis=1)
+            ci_lo, ci_hi = float(np.percentile(b_means, 2.5)), float(np.percentile(b_means, 97.5))
+        else:
+            ci_lo, ci_hi = 0.0, 0.0
+        dm_vs_ols = diebold_mariano_test(y_all, pred_all[model], pred_all["pooled_ols"], h=1) if ("pooled_ols" in pred_all and model != "pooled_ols") else {"dm_stat": 0.0, "pvalue": 1.0}
         summary.append({
             "model": model,
-            "mean_ood_rmse": round(float(np.mean([x["ood_rmse"] for x in items])), 5),
-            "mean_ood_r2": round(float(np.mean([x["ood_r2"] for x in items])), 5),
+            "mean_ood_rmse": round(float(np.mean(rmses)), 5),
+            "mean_ood_r2": round(float(np.mean(r2s)), 5),
+            "median_ood_r2": round(float(np.median(r2s)), 5),
             "mean_cov90": round(float(np.mean([x["cov90"] for x in items])), 4),
+            "dm_stat_vs_ols": dm_vs_ols["dm_stat"],
+            "dm_p_vs_ols": dm_vs_ols["pvalue"],
+            "rmse_diff_vs_ols_ci": [round(ci_lo, 4), round(ci_hi, 4)],
             "tasks": len(items),
         })
     summary.sort(key=lambda r: r["mean_ood_rmse"])
 
-    return {"tasks": tasks, "summary": summary}
+    return {
+        "tasks": tasks,
+        "summary": summary,
+        "dm_matrix": dm_matrix,
+        "calibration_curves": calibration_curves,
+    }
 
 
 def run_real_discovery_suite(data_dir: Path | str | None = None) -> list[dict[str, Any]]:
@@ -976,6 +1114,94 @@ def run_real_diagnostics_suite(
         **spec_curve(wp_tr, target="gdp_growth", focus="trade_gdp", env_col="income_group", controls=["investment_gdp", "inflation", "pop_growth"], time_col="year"),
     })
 
+    # Spatial cross-sectional dependence, collinearity VIF, and Pesaran CCE vs FE comparison
+    spatial_diags: list[dict[str, Any]] = []
+    panel_checks: list[tuple[str, pd.DataFrame, str, list[str], str, str]] = [
+        ("phillips_curve", wp_pc, "inflation", ["unemployment", "lag_inflation"], "iso3", "year"),
+        ("okun_law", wp_okun, "d_unemployment", ["gdp_growth"], "iso3", "year"),
+    ]
+    if (dd / "india_states.csv").exists():
+        ins = load_india_states(dd / "india_states.csv")
+        panel_checks.append(("india_monsoon_gsdp", ins, "gsdp_growth", ["monsoon_rain_anom_pct", "temp_anom_c", "lag_log_gsdp"], "state", "year"))
+    if (dd / "bis_policy_rates.csv").exists():
+        panel_checks.append(("taylor_rule_global", bis_f, "policy_rate", ["lag_policy_rate", "inflation", "gdp_growth"], "bis_area", "year"))
+    if (dd / "bis_eer_panel.csv").exists():
+        panel_checks.append(("erpt_global", ee_f, "cpi_yoy", ["fx_dep_yoy", "lag_cpi_yoy"], "bis_area", "time_index"))
+    if (dd / "bis_dsr.csv").exists():
+        dsr = load_bis_dsr(dd / "bis_dsr.csv")
+        dsr_q = dsr[(dsr["quarter"] == 4) & dsr["fwd_gdp_growth"].between(-15, 15)]
+        panel_checks.append(("bis_dsr_growth_drag", dsr_q, "fwd_gdp_growth", ["dsr_private"], "bis_area", "year"))
+    if (dd / "eu_hicp.csv").exists():
+        eu_h = load_eu_hicp(dd / "eu_hicp.csv")
+        panel_checks.append(("eu_hicp_energy_passthrough", eu_h, "hicp_all", ["hicp_energy", "hicp_core"], "geo", "year"))
+
+    for pname, pdf, tgt, preds, ecol, tcol in panel_checks:
+        try:
+            cd = pesaran_cd_test(pdf, target=tgt, predictors=preds, entity_col=ecol, time_col=tcol, min_overlap=6, max_entities=60)
+            vif = collinearity_diagnostics(pdf, preds)
+            fe = fit_panel_fe(pdf, target=tgt, predictors=preds, entity_col=ecol, time_col=tcol, twoway=False, cluster="driscoll_kraay")
+            cce = fit_cce(pdf, target=tgt, predictors=preds, entity_col=ecol, time_col=tcol, cluster="driscoll_kraay")
+            spatial_diags.append({
+                "name": pname,
+                "focus": preds[0],
+                "cd_stat": cd["cd_stat"],
+                "cd_pvalue": cd["pvalue"],
+                "avg_abs_corr": cd["avg_abs_corr"],
+                "dependent_5pct": cd["dependent_5pct"],
+                "max_vif": round(float(max(vif["vif"].values())), 3),
+                "cond_number": vif["condition_number"],
+                "fe_coef": round(float(fe.coef[0]), 5),
+                "fe_dk_se": round(float(fe.se[0]), 5),
+                "cce_coef": round(float(cce["coef"][0]), 5),
+                "cce_dk_se": round(float(cce["se"][0]), 5),
+                "cce_shift_pct": round(float((cce["coef"][0] - fe.coef[0]) / max(abs(fe.coef[0]), 1e-6) * 100.0), 1),
+            })
+        except Exception:
+            continue
+
+    # Real-time macro revision auditing (Philadelphia Fed RTDSM 1966-2026 + India NAS rebase)
+    revisions: dict[str, Any] = {"summaries": [], "audits": [], "series": []}
+    if (dd / "rtdsm_vintages.csv").exists():
+        rt = load_rtdsm_vintages(dd / "rtdsm_vintages.csv")
+        for pfx in ("gdp_qoq", "defl_qoq", "cons_qoq"):
+            revisions["summaries"].append(revision_summary(rt[f"{pfx}_first"], rt[f"{pfx}_final"], name=pfx))
+        revisions["audits"].append(revision_audit(
+            rt, "cons_qoq_first", ["gdp_qoq_first", "lag_cons_qoq_first"],
+            target_final="cons_qoq_final", predictors_final=["gdp_qoq_final", "lag_cons_qoq_final"],
+            name="us_cons_on_gdp_rtdsm",
+        ))
+        revisions["audits"].append(revision_audit(
+            rt, "gdp_qoq_first", ["lag_gdp_qoq_first"],
+            target_final="gdp_qoq_final", predictors_final=["lag_gdp_qoq_final"],
+            name="us_gdp_ar1_rtdsm",
+        ))
+        revisions["audits"].append(revision_audit(
+            rt, "defl_qoq_first", ["lag_defl_qoq_first"],
+            target_final="defl_qoq_final", predictors_final=["lag_defl_qoq_final"],
+            name="us_defl_ar1_rtdsm",
+        ))
+        rt_tail = rt.dropna(subset=["gdp_qoq_first", "gdp_qoq_final"]).tail(120)
+        revisions["series"] = [
+            {
+                "date": str(row["date"]),
+                "time_index": float(row["time_index"]),
+                "first": round(float(row["gdp_qoq_first"]), 3),
+                "final": round(float(row["gdp_qoq_final"]), 3),
+                "rev": round(float(row["gdp_qoq_rev"]), 3),
+            }
+            for _, row in rt_tail.iterrows()
+        ]
+    if (dd / "india_rebase_gva.csv").exists():
+        irg = load_india_rebase_gva(dd / "india_rebase_gva.csv")
+        b_old = irg[irg["base_regime"].astype(str).str.contains("2011")]
+        b_new = irg[irg["base_regime"].astype(str).str.contains("2022")]
+        if len(b_old) >= 12 and len(b_new) >= 12:
+            revisions["audits"].append(revision_audit(
+                b_old, "gva_growth", ["deflator_inflation", "lag_gva_growth"],
+                df_final=b_new, target_final="gva_growth", predictors_final=["deflator_inflation", "lag_gva_growth"],
+                name="india_gva_rebase_2011_vs_2022",
+            ))
+
     # Multiple testing across all audited laws
     fdr_table: list[dict[str, Any]] = []
     if audits:
@@ -997,4 +1223,6 @@ def run_real_diagnostics_suite(
         "quantile_profiles": quantiles,
         "spec_curves": spec_curves,
         "multiple_testing": fdr_table,
+        "spatial_diagnostics": spatial_diags,
+        "revisions": revisions,
     }

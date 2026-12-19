@@ -1,0 +1,18 @@
+id: fdi_growth
+title: FDI inflows and GDP growth
+dataset: world_panel
+target: gdp_growth
+predictors:
+- fdi_gdp
+- investment_gdp
+env_col: region
+time_col: year
+expected_signs:
+  fdi_gdp: 1
+filters:
+  gdp_growth_min: -20
+  gdp_growth_max: 20
+  fdi_gdp_min: -20
+  fdi_gdp_max: 40
+notes: Audits whether foreign direct investment growth spillovers generalize across
+  regions.

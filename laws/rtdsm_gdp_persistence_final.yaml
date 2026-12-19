@@ -1,0 +1,11 @@
+id: rtdsm_gdp_persistence_final
+title: US real GDP growth persistence (RTDSM final)
+dataset: rtdsm_vintages
+target: gdp_qoq_final
+predictors:
+- lag_gdp_qoq_final
+env_col: period
+time_col: time_index
+expected_signs:
+  lag_gdp_qoq_final: 1
+notes: Quarterly AR(1) persistence of US real GDP growth across 1966-2026 regimes.

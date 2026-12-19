@@ -1,0 +1,13 @@
+id: india_iip_mfg_electricity
+title: India IIP manufacturing vs electricity and mining
+dataset: india_monthly
+target: iip_manufacturing_growth
+predictors:
+- iip_electricity_growth
+- iip_mining_growth
+env_col: regime
+time_col: time_index
+expected_signs:
+  iip_electricity_growth: 1
+notes: Industrial co-movement test across pre/post-2020 Indian monthly production
+  data.

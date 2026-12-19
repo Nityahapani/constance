@@ -1,0 +1,19 @@
+id: real_rate_growth
+title: Real interest rate and GDP growth
+dataset: world_panel
+target: gdp_growth
+predictors:
+- real_rate
+- inflation
+env_col: income_group
+time_col: year
+expected_signs:
+  real_rate: -1
+filters:
+  gdp_growth_min: -20
+  gdp_growth_max: 20
+  real_rate_min: -40
+  real_rate_max: 40
+  inflation_min: -10
+  inflation_max: 50
+notes: IS-curve style inverse link between real borrowing costs and output growth.

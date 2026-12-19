@@ -44,7 +44,7 @@ def generate_research_brief(
         "## 1. Summary",
         "",
         f"This brief audits **{n_laws} macroeconomic relationships** across **{len({a.get('dataset','') for a in audits})} official keyless datasets** "
-        f"(World Bank, BIS, US BEA, Eurostat, MoSPI eSankhyiki, NASA POWER, and Our World in Data).",
+        f"(World Bank, BIS, Philadelphia Fed RTDSM, US BEA, Eurostat, MoSPI eSankhyiki, NASA POWER, and Our World in Data).",
         "",
         f"- Verdict distribution: " + ", ".join(f"`{k}`: {v}" for k, v in sorted(verdicts.items())) + ".",
         f"- Multiple testing (Benjamini-Hochberg on slope heterogeneity): **{n_fdr} / {len(fdr_rows)}** reject homogeneity at FDR < 5%.",
@@ -120,15 +120,18 @@ def generate_research_brief(
 
     if cases:
         es = cases.get("it_did_event_study", {})
+        sa = cases.get("it_did_sun_abraham", {})
+        hd = (cases.get("it_did_honest_did") or {}).get("avg_post", {})
         cs = cases.get("it_did_callaway_santanna", {})
         si = cases.get("synth_india_fit", {})
         lines += [
             "",
-            "## 7. Policy Case Studies and Cointegration",
+            "## 7. Policy Case Studies, HonestDiD, and Cointegration",
             "",
             f"- **Inflation targeting staggered DID**: `n={es.get('n_obs')}`, `units={es.get('n_entities')}`, "
             f"Callaway-Sant'Anna `ATT = {cs.get('overall_att')}` (`se={cs.get('overall_se')}`, `p={cs.get('overall_pvalue')}`), "
-            f"event-study `pretrend_p = {es.get('pretrend_pvalue')}`.",
+            f"Sun-Abraham IW `ATT = {sa.get('overall_att')}` (`se={sa.get('overall_se')}`, `p={sa.get('overall_pvalue')}`), "
+            f"event-study `pretrend_p = {es.get('pretrend_pvalue')}`, HonestDiD breakdown **`M* = {hd.get('breakdown_m_exact')}`**.",
             f"- **Synthetic India (2015 FIT)**: `donors={si.get('n_donors')}`, `pre_rmspe={si.get('pre_rmspe')}`, "
             f"`post_rmspe={si.get('post_rmspe')}`, `post_mean_gap={si.get('post_mean_gap')}`, `placebo_p={si.get('placebo_pvalue')}`.",
         ]
@@ -142,8 +145,52 @@ def generate_research_brief(
             good = [c["name"] for c in coint if c["cointegrated_5pct"]]
             lines.append(f"- **Cointegration (5% Engle-Granger)**: passed = {good}; failed = {bad}.")
 
+    if diag.get("spatial_diagnostics"):
+        lines += [
+            "",
+            "## 8. Cross-Sectional Dependence (Pesaran CD), VIF, and CCE vs FE",
+            "",
+            "| Law | Focus | CD Stat | avg |rho| | CD 5% | max VIF | FE (DK SE) | CCE (DK SE) | CCE Shift |",
+            "| --- | --- | ---: | ---: | --- | ---: | ---: | ---: | ---: |",
+        ]
+        for s in diag["spatial_diagnostics"]:
+            lines.append(
+                f"| `{s['name']}` | `{s['focus']}` | {s['cd_stat']:.2f} | {s['avg_abs_corr']:.3f} | "
+                f"{'yes' if s['dependent_5pct'] else 'no'} | {s['max_vif']:.2f} | "
+                f"{s['fe_coef']:+.4f} ({s['fe_dk_se']:.4f}) | {s['cce_coef']:+.4f} ({s['cce_dk_se']:.4f}) | {s['cce_shift_pct']:+.1f}% |"
+            )
+
+    revs = diag.get("revisions") or {}
+    if revs.get("summaries") or revs.get("audits"):
+        lines += [
+            "",
+            "## 9. Real-Time Macro Revision Auditing (Philadelphia Fed RTDSM & India Rebase)",
+            "",
+            "| Series | n | Mean Rev | Bias p | MAE | RMSE | corr(init) | corr(final) | Sign Flip | Type |",
+            "| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |",
+        ]
+        for r in revs.get("summaries", []):
+            lines.append(
+                f"| `{r['name']}` | {r['n_obs']} | {r['mean_rev']:+.4f} | {r['bias_pvalue']:.4f} | "
+                f"{r['mae_rev']:.4f} | {r['rmse_rev']:.4f} | {r['corr_with_initial']:+.3f} | {r['corr_with_final']:+.3f} | "
+                f"{r['sign_flip_rate'] * 100:.1f}% | {r['mankiw_shapiro_type']} |"
+            )
+        if revs.get("audits"):
+            lines += [
+                "",
+                "| Revision Audit | Predictor | Beta First | Beta Final | Delta | Wald p | Flip | R2 Shift |",
+                "| --- | --- | ---: | ---: | ---: | ---: | --- | --- |",
+            ]
+            for ra in revs["audits"]:
+                for pr in ra.get("predictors", []):
+                    lines.append(
+                        f"| `{ra['name']}` | `{pr['predictor_first']}` | {pr['coef_first']:+.4f} | {pr['coef_final']:+.4f} | "
+                        f"{pr['delta']:+.4f} | {pr['pvalue']:.4f} | {'yes' if pr['sign_flip'] else 'no'} | "
+                        f"{ra['r2_first']:.3f} -> {ra['r2_final']:.3f} |"
+                    )
+
     if discs:
-        lines += ["", "## 8. Equations Discovered by AutoLaw", ""]
+        lines += ["", "## 10. Equations Discovered by AutoLaw", ""]
         for d in discs:
             b = d["best"]
             lines.append(
@@ -154,25 +201,38 @@ def generate_research_brief(
     if lb.get("summary"):
         lines += [
             "",
-            f"## 9. Real-Data Zero-Shot OOD Leaderboard ({len(lb.get('tasks', []))} tasks)",
+            f"## 11. Real-Data Zero-Shot OOD Leaderboard ({len(lb.get('tasks', []))} tasks)",
             "",
-            "| Model | Mean OOD RMSE | Mean OOD R2 | Mean 90% Cov. |",
-            "| --- | ---: | ---: | ---: |",
+            "| Model | Mean OOD RMSE | Mean OOD R2 | Median R2 | 90% Cov. | DM p vs OLS | 95% CI (dRMSE) |",
+            "| --- | ---: | ---: | ---: | ---: | ---: | --- |",
         ]
         for r in lb["summary"]:
-            lines.append(f"| `{r['model']}` | {r['mean_ood_rmse']:.4f} | {r['mean_ood_r2']:+.4f} | {r['mean_cov90']:.3f} |")
+            lines.append(
+                f"| `{r['model']}` | {r['mean_ood_rmse']:.4f} | {r['mean_ood_r2']:+.4f} | "
+                f"{r.get('median_ood_r2', 0.0):+.4f} | {r['mean_cov90']:.3f} | "
+                f"{r.get('dm_p_vs_ols', 1.0):.4f} | {r.get('rmse_diff_vs_ols_ci', [0, 0])} |"
+            )
+
+    if lb.get("calibration_curves"):
+        lines += ["", "### Conformal Coverage Calibration (Pooled Standardized OOD)", "", "| Model | 50% | 70% | 80% | 90% | 95% |", "| --- | ---: | ---: | ---: | ---: | ---: |"]
+        for m, rows in lb["calibration_curves"].items():
+            vals = {round(r["nominal"], 2): r["empirical"] * 100 for r in rows}
+            lines.append(f"| `{m}` | {vals.get(0.5, 0):.1f}% | {vals.get(0.7, 0):.1f}% | {vals.get(0.8, 0):.1f}% | {vals.get(0.9, 0):.1f}% | {vals.get(0.95, 0):.1f}% |")
 
     if bench.get("summary"):
         lines += [
             "",
-            f"## 10. Synthetic LucasBench ({len(bench.get('worlds', []))} worlds)",
+            f"## 12. Synthetic LucasBench ({len(bench.get('worlds', []))} worlds)",
             "",
-            "| Model | Mean OOD RMSE | Mean OOD R2 | Mean Parent F1 |",
-            "| --- | ---: | ---: | ---: |",
+            "| Model | Mean OOD RMSE | Mean OOD R2 | Median R2 | Skill (clip) | Mean Parent F1 |",
+            "| --- | ---: | ---: | ---: | ---: | ---: |",
         ]
         for r in bench["summary"]:
             f1 = f"{r['mean_parent_f1']:.3f}" if r.get("mean_parent_f1") is not None else "n/a"
-            lines.append(f"| `{r['model']}` | {r['mean_holdout_rmse']:.4f} | {r['mean_holdout_r2']:+.4f} | {f1} |")
+            lines.append(
+                f"| `{r['model']}` | {r['mean_holdout_rmse']:.4f} | {r['mean_holdout_r2']:+.4f} | "
+                f"{r.get('median_holdout_r2', 0.0):+.4f} | {r.get('mean_skill_score', 0.0):+.4f} | {f1} |"
+            )
 
     lines += [
         "",

@@ -1,0 +1,16 @@
+id: bis_dsr_growth_drag
+title: BIS private debt-service ratio and forward growth
+dataset: bis_dsr
+target: fwd_gdp_growth
+predictors:
+- dsr_private
+env_col: econ_group
+time_col: time_index
+expected_signs:
+  dsr_private: -1
+filters:
+  quarter: 4
+  fwd_gdp_growth_min: -15
+  fwd_gdp_growth_max: 15
+notes: 'Juselius-Drehmann hypothesis: elevated private DSR predicts slower 1-year
+  GDP growth.'

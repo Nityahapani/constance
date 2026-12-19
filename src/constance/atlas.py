@@ -358,6 +358,123 @@ def _svg_synth_control(sc: dict[str, Any]) -> str:
     return "".join(parts)
 
 
+def _svg_honest_did(hd: dict[str, Any]) -> str:
+    bnds = hd.get("bounds", [])
+    if not bnds:
+        return ""
+    w, h, pl, pr, pt_pad, pb = 540, 210, 52, 18, 22, 34
+    pw, ph = w - pl - pr, h - pt_pad - pb
+    vals = [x["ci_low"] for x in bnds] + [x["ci_high"] for x in bnds] + [0.0, float(hd.get("point_est", 0.0))]
+    lo, hi = min(vals), max(vals)
+    span = max(hi - lo, 1e-6)
+    lo -= 0.1 * span
+    hi += 0.1 * span
+    xp = lambda i: pl + (i / max(len(bnds) - 1, 1)) * pw
+    yp = lambda v: pt_pad + (1.0 - (v - lo) / (hi - lo)) * ph
+    y0 = yp(0.0)
+    parts = [f'<svg viewBox="0 0 {w} {h}" width="100%" style="max-width:{w}px" role="img">']
+    parts.append(f'<line x1="{pl}" y1="{y0:.1f}" x2="{w - pr}" y2="{y0:.1f}" stroke="#a4262c" stroke-dasharray="4,3"/>')
+    for i, b in enumerate(bnds):
+        x = xp(i)
+        col = "#1f6f54" if b["excludes_zero"] else "#8c2020"
+        parts.append(f'<line x1="{x:.1f}" y1="{yp(b["ci_low"]):.1f}" x2="{x:.1f}" y2="{yp(b["ci_high"]):.1f}" stroke="{col}" stroke-width="3.2"/>')
+        parts.append(f'<circle cx="{x:.1f}" cy="{yp(hd["point_est"]):.1f}" r="3.2" fill="{col}"/>')
+        parts.append(f'<text x="{x:.1f}" y="{h - 14}" text-anchor="middle" font-size="9" fill="var(--muted)">{b["M"]:.2g}</text>')
+    parts.append(f'<text x="{pl + pw / 2:.1f}" y="{h - 2}" text-anchor="middle" font-size="9" fill="var(--muted)">Relative magnitude M (max post / max pre deviation)</text>')
+    parts.append(f'<text x="{pl - 6}" y="{pt_pad + 8}" text-anchor="end" font-size="9" fill="var(--muted)">{hi:.2g}</text>')
+    parts.append(f'<text x="{pl - 6}" y="{pt_pad + ph}" text-anchor="end" font-size="9" fill="var(--muted)">{lo:.2g}</text>')
+    bm = hd.get("breakdown_m_exact")
+    parts.append(f'<text x="{w - pr}" y="{pt_pad + 10}" text-anchor="end" font-size="10" fill="var(--muted)">Breakdown M* = {bm if bm is not None else "n/a"}</text>')
+    parts.append("</svg>")
+    return "".join(parts)
+
+
+def _svg_dm_heatmap(dm_matrix: dict[str, dict[str, float]]) -> str:
+    models = list(dm_matrix.keys())
+    if not models:
+        return ""
+    cell = 58
+    pl, pt = 104, 62
+    w = pl + cell * len(models) + 14
+    h = pt + cell * len(models) + 14
+    parts = [f'<svg viewBox="0 0 {w} {h}" width="100%" style="max-width:{w}px" role="img">']
+    for j, mb in enumerate(models):
+        cx = pl + j * cell + cell / 2
+        parts.append(f'<text x="{cx:.1f}" y="{pt - 8}" text-anchor="end" font-size="9.5" fill="var(--muted)" transform="rotate(-30 {cx:.1f} {pt - 8})">{html.escape(mb)}</text>')
+    for i, ma in enumerate(models):
+        cy = pt + i * cell + cell / 2
+        parts.append(f'<text x="{pl - 6}" y="{cy + 3:.1f}" text-anchor="end" font-size="9.5" fill="var(--muted)">{html.escape(ma)}</text>')
+        for j, mb in enumerate(models):
+            p = float(dm_matrix[ma].get(mb, 1.0))
+            if i == j:
+                fill, fg = "#e6e6e2", "#666"
+            elif p < 0.01:
+                fill, fg = "#1f4f78", "#fff"
+            elif p < 0.05:
+                fill, fg = "#5d8eb8", "#fff"
+            elif p < 0.10:
+                fill, fg = "#b5cde0", "#1a1a18"
+            else:
+                fill, fg = "#f2f2ec", "#555"
+            parts.append(f'<rect x="{pl + j * cell + 1}" y="{pt + i * cell + 1}" width="{cell - 2}" height="{cell - 2}" fill="{fill}" rx="2"/>')
+            txt = "—" if i == j else (f"{p:.3f}" if p >= 0.001 else "&lt;.001")
+            parts.append(f'<text x="{pl + j * cell + cell / 2:.1f}" y="{cy + 3:.1f}" text-anchor="middle" font-size="9" fill="{fg}">{txt}</text>')
+    parts.append("</svg>")
+    return "".join(parts)
+
+
+def _svg_calibration(cal_curves: dict[str, list[dict[str, Any]]]) -> str:
+    if not cal_curves:
+        return ""
+    w, h, pl, pr, pt_pad, pb = 460, 260, 48, 22, 22, 36
+    pw, ph = w - pl - pr, h - pt_pad - pb
+    xp = lambda v: pl + (v - 0.45) / 0.55 * pw
+    yp = lambda v: pt_pad + (1.0 - (v - 0.45) / 0.55) * ph
+    colors = {"pooled_ols": "#1f4f78", "fixed_effects": "#1f6f54", "anchor_cv": "#b36b00", "group_dro": "#6b3e99", "hist_gbm": "#a4262c"}
+    parts = [f'<svg viewBox="0 0 {w} {h}" width="100%" style="max-width:{w}px" role="img">']
+    parts.append(f'<line x1="{xp(0.5):.1f}" y1="{yp(0.5):.1f}" x2="{xp(0.95):.1f}" y2="{yp(0.95):.1f}" stroke="#888" stroke-dasharray="4,3"/>')
+    for tick in (0.5, 0.7, 0.8, 0.9, 0.95):
+        parts.append(f'<text x="{xp(tick):.1f}" y="{h - 14}" text-anchor="middle" font-size="9" fill="var(--muted)">{int(tick * 100)}%</text>')
+        parts.append(f'<text x="{pl - 6}" y="{yp(tick) + 3:.1f}" text-anchor="end" font-size="9" fill="var(--muted)">{int(tick * 100)}%</text>')
+    leg_y = pt_pad + 10
+    for name, rows in cal_curves.items():
+        col = colors.get(name, "#444")
+        pts = " ".join(f"{xp(r['nominal']):.1f},{yp(max(0.45, min(1.0, r['empirical']))):.1f}" for r in rows)
+        parts.append(f'<polyline fill="none" stroke="{col}" stroke-width="2" points="{pts}"/>')
+        for r in rows:
+            parts.append(f'<circle cx="{xp(r["nominal"]):.1f}" cy="{yp(max(0.45, min(1.0, r["empirical"]))):.1f}" r="2.8" fill="{col}"/>')
+        parts.append(f'<text x="{pl + 10}" y="{leg_y}" font-size="9.5" fill="{col}">{html.escape(name)}</text>')
+        leg_y += 12
+    parts.append("</svg>")
+    return "".join(parts)
+
+
+def _svg_revisions(series: list[dict[str, Any]]) -> str:
+    if len(series) < 5:
+        return ""
+    w, h, pl, pr, pt_pad, pb = 620, 210, 46, 18, 22, 30
+    pw, ph = w - pl - pr, h - pt_pad - pb
+    vals = [r["first"] for r in series] + [r["final"] for r in series]
+    lo, hi = max(min(vals), -15.0), min(max(vals), 15.0)
+    span = max(hi - lo, 1e-6)
+    xp = lambda i: pl + (i / max(len(series) - 1, 1)) * pw
+    yp = lambda v: pt_pad + (1.0 - (max(lo, min(hi, v)) - lo) / span) * ph
+    f_pts = " ".join(f"{xp(i):.1f},{yp(r['first']):.1f}" for i, r in enumerate(series))
+    l_pts = " ".join(f"{xp(i):.1f},{yp(r['final']):.1f}" for i, r in enumerate(series))
+    parts = [f'<svg viewBox="0 0 {w} {h}" width="100%" style="max-width:{w}px" role="img">']
+    parts.append(f'<line x1="{pl}" y1="{yp(0.0):.1f}" x2="{w - pr}" y2="{yp(0.0):.1f}" stroke="#bbb" stroke-dasharray="3,2"/>')
+    parts.append(f'<polyline fill="none" stroke="#1f4f78" stroke-width="1.6" points="{l_pts}"/>')
+    parts.append(f'<polyline fill="none" stroke="#c06c00" stroke-width="1.4" stroke-dasharray="4,2" points="{f_pts}"/>')
+    step = max(1, len(series) // 6)
+    for i in range(0, len(series), step):
+        parts.append(f'<text x="{xp(i):.1f}" y="{h - 8}" text-anchor="middle" font-size="9" fill="var(--muted)">{html.escape(series[i]["date"])}</text>')
+    parts.append(f'<text x="{w - pr}" y="{pt_pad + 10}" text-anchor="end" font-size="10" fill="#1f4f78">2026Q4 final (solid) vs <tspan fill="#c06c00">First release (dashed)</tspan></text>')
+    parts.append(f'<text x="{pl - 6}" y="{pt_pad + 8}" text-anchor="end" font-size="9" fill="var(--muted)">{hi:.1f}%</text>')
+    parts.append(f'<text x="{pl - 6}" y="{pt_pad + ph}" text-anchor="end" font-size="9" fill="var(--muted)">{lo:.1f}%</text>')
+    parts.append("</svg>")
+    return "".join(parts)
+
+
 def render_atlas_html(
     audits: list[dict[str, Any]],
     bench: dict[str, Any] | None = None,
@@ -470,11 +587,59 @@ def render_atlas_html(
             f'<table><thead><tr><th>law</th><th>raw p</th><th>BH q</th><th>Holm p</th><th>FDR &lt; 5%</th></tr></thead><tbody>{fdr_rows}</tbody></table>'
         )
 
+    spatial_html = "<p>Run with <code>--include-diagnostics</code> to populate.</p>"
+    rev_html = "<p>Run with <code>--include-diagnostics</code> to populate.</p>"
+    if diagnostics:
+        sp_rows = "".join(
+            f'<tr><td class="mono small">{html.escape(s["name"])}</td><td class="mono small">{html.escape(s["focus"])}</td>'
+            f'<td class="num">{s["cd_stat"]:.2f}</td><td class="num">{s["avg_abs_corr"]:.3f}</td>'
+            f'<td>{"yes" if s["dependent_5pct"] else "no"}</td><td class="num">{s["max_vif"]:.2f}</td>'
+            f'<td class="num">{s["fe_coef"]:+.4f} ({s["fe_dk_se"]:.4f})</td>'
+            f'<td class="num">{s["cce_coef"]:+.4f} ({s["cce_dk_se"]:.4f})</td>'
+            f'<td class="num">{s["cce_shift_pct"]:+.1f}%</td></tr>'
+            for s in diagnostics.get("spatial_diagnostics", [])
+        )
+        spatial_html = (
+            '<h2>Cross-sectional dependence (Pesaran CD), VIF, and Pesaran CCE vs FE</h2>'
+            '<p class="small">When Pesaran CD rejects (dependent=yes), IID/entity-only SEs understate uncertainty; Driscoll-Kraay SEs and CCE cross-sectional averages mitigate common-factor bias.</p>'
+            f'<table><thead><tr><th>law</th><th>focus</th><th>CD stat</th><th>avg |&rho;|</th><th>CD 5%</th><th>max VIF</th><th>FE (DK SE)</th><th>CCE (DK SE)</th><th>CCE shift</th></tr></thead><tbody>{sp_rows}</tbody></table>'
+        )
+        revs = diagnostics.get("revisions") or {}
+        rs_rows = "".join(
+            f'<tr><td class="mono small">{html.escape(r["name"])}</td><td class="num">{r["n_obs"]}</td>'
+            f'<td class="num">{r["mean_rev"]:+.4f}</td><td class="num">{r["bias_pvalue"]:.4f}</td>'
+            f'<td class="num">{r["mae_rev"]:.4f}</td><td class="num">{r["rmse_rev"]:.4f}</td>'
+            f'<td class="num">{r["corr_with_initial"]:+.3f}</td><td class="num">{r["corr_with_final"]:+.3f}</td>'
+            f'<td class="num">{r["sign_flip_rate"] * 100:.1f}%</td><td>{html.escape(r["mankiw_shapiro_type"])}</td></tr>'
+            for r in revs.get("summaries", [])
+        )
+        ra_rows = []
+        for ra in revs.get("audits", []):
+            for pr in ra.get("predictors", []):
+                ra_rows.append(
+                    f'<tr><td class="mono small">{html.escape(ra["name"])}</td><td class="mono small">{html.escape(pr["predictor_first"])}</td>'
+                    f'<td class="num">{pr["coef_first"]:+.4f}</td><td class="num">{pr["coef_final"]:+.4f}</td>'
+                    f'<td class="num">{pr["delta"]:+.4f}</td><td class="num">{pr["pvalue"]:.4f}</td>'
+                    f'<td>{"YES" if pr["sign_flip"] else "no"}</td><td class="num">{ra["r2_first"]:.3f} &rarr; {ra["r2_final"]:.3f}</td></tr>'
+                )
+        rev_html = (
+            '<h2>Real-time macro revision auditing (Philadelphia Fed RTDSM &amp; India rebase)</h2>'
+            '<section class="card"><h3>US Real GDP growth: first release vs 2026Q4 final vintage (annualized QoQ)</h3>'
+            f'<div class="svg-wrap">{_svg_revisions(revs.get("series", []))}</div></section>'
+            '<h3>First-release vs final revision statistics (Mankiw-Shapiro news vs noise)</h3>'
+            f'<table><thead><tr><th>series</th><th>n</th><th>mean rev</th><th>bias p</th><th>MAE</th><th>RMSE</th><th>corr(init)</th><th>corr(final)</th><th>sign flip</th><th>type</th></tr></thead><tbody>{rs_rows}</tbody></table>'
+            '<h3>Regression slope drift from revisions alone (HAC SEs)</h3>'
+            f'<table><thead><tr><th>audit</th><th>predictor</th><th>&beta; first</th><th>&beta; final</th><th>&Delta;&beta;</th><th>Wald p</th><th>flip</th><th>R&sup2; shift</th></tr></thead><tbody>{"".join(ra_rows)}</tbody></table>'
+        )
+
     lb_html = "<p>Run with <code>--include-leaderboard</code> to populate.</p>"
+    forecast_html = "<p>Run with <code>--include-leaderboard</code> to populate.</p>"
     if leaderboard:
         s_rows = "".join(
             f"<tr><td>{html.escape(r['model'])}</td><td class=\"num\">{r['mean_ood_rmse']:.4f}</td>"
-            f"<td class=\"num\">{r['mean_ood_r2']:+.4f}</td><td class=\"num\">{r['mean_cov90']:.3f}</td><td class=\"num\">{r['tasks']}</td></tr>"
+            f"<td class=\"num\">{r['mean_ood_r2']:+.4f}</td><td class=\"num\">{r.get('median_ood_r2', 0.0):+.4f}</td>"
+            f"<td class=\"num\">{r['mean_cov90']:.3f}</td><td class=\"num\">{r.get('dm_p_vs_ols', 1.0):.4f}</td>"
+            f"<td class=\"num small\">{r.get('rmse_diff_vs_ols_ci', [0, 0])}</td><td class=\"num\">{r['tasks']}</td></tr>"
             for r in leaderboard.get("summary", [])
         )
         t_rows = "".join(
@@ -485,8 +650,15 @@ def render_atlas_html(
         )
         lb_html = (
             f'<h2>Real-data zero-shot OOD leaderboard ({len(leaderboard.get("tasks", []))} tasks)</h2>'
-            f'<table><thead><tr><th>model</th><th>mean rmse</th><th>mean r2</th><th>mean 90% cov</th><th>tasks</th></tr></thead><tbody>{s_rows}</tbody></table>'
+            f'<table><thead><tr><th>model</th><th>mean rmse</th><th>mean r2</th><th>med r2</th><th>90% cov</th><th>DM p vs OLS</th><th>95% CI (&Delta;RMSE)</th><th>tasks</th></tr></thead><tbody>{s_rows}</tbody></table>'
             f'<h3>Task winners</h3><table><thead><tr><th>task</th><th>train &rarr; test</th><th>winner</th><th>rmse</th><th>r2</th><th>90% cov</th></tr></thead><tbody>{t_rows}</tbody></table>'
+        )
+        forecast_html = (
+            '<h2>Forecast comparison (Diebold-Mariano) &amp; conformal calibration</h2>'
+            '<section class="card"><h3>Pairwise HLN Diebold-Mariano p-values (standardized pooled OOD errors)</h3>'
+            f'<div class="svg-wrap">{_svg_dm_heatmap(leaderboard.get("dm_matrix", {}))}</div></section>'
+            '<section class="card"><h3>Conformal coverage reliability curve (nominal 50%&ndash;95% vs empirical)</h3>'
+            f'<div class="svg-wrap">{_svg_calibration(leaderboard.get("calibration_curves", {}))}</div></section>'
         )
 
     disc_html = "<p>Run with <code>--include-discover</code> to populate.</p>"
@@ -508,7 +680,8 @@ def render_atlas_html(
     if bench:
         b_rows = "".join(
             f"<tr><td>{html.escape(r['model'])}</td><td class=\"num\">{r['mean_holdout_rmse']:.4f}</td>"
-            f"<td class=\"num\">{r['mean_holdout_r2']:+.4f}</td><td class=\"num\">{r['mean_parent_f1']:.3f}</td></tr>"
+            f"<td class=\"num\">{r['mean_holdout_r2']:+.4f}</td><td class=\"num\">{r.get('median_holdout_r2', 0.0):+.4f}</td>"
+            f"<td class=\"num\">{r.get('mean_skill_score', 0.0):+.4f}</td><td class=\"num\">{r['mean_parent_f1']:.3f}</td></tr>"
             for r in bench.get("summary", [])
         )
         w_rows = []
@@ -522,7 +695,7 @@ def render_atlas_html(
         w_rows_html = "".join(w_rows)
         bench_html = (
             f'<h2>Synthetic benchmark ({len(bench.get("worlds", []))} worlds)</h2>'
-            f'<table><thead><tr><th>model</th><th>mean ood rmse</th><th>mean ood r2</th><th>mean parent f1</th></tr></thead><tbody>{b_rows}</tbody></table>'
+            f'<table><thead><tr><th>model</th><th>mean ood rmse</th><th>mean ood r2</th><th>med ood r2</th><th>skill (clip)</th><th>mean parent f1</th></tr></thead><tbody>{b_rows}</tbody></table>'
             f'<h3>Per-world audit</h3><table><thead><tr><th>world</th><th>expected</th><th>audit</th><th>score</th><th>icp status</th><th>icp set</th></tr></thead><tbody>{w_rows_html}</tbody></table>'
         )
 
@@ -537,6 +710,8 @@ def render_atlas_html(
     cases_html = "<p>Run with <code>--include-cases</code> to populate.</p>"
     if cases:
         es = cases.get("it_did_event_study", {})
+        sa = cases.get("it_did_sun_abraham", {})
+        hd = (cases.get("it_did_honest_did") or {}).get("avg_post", {})
         cs = cases.get("it_did_callaway_santanna", {})
         si = cases.get("synth_india_fit", {})
         gm = cases.get("granger_india_monthly") or {}
@@ -561,9 +736,11 @@ def render_atlas_html(
         cases_html = (
             '<h2>Policy case studies, causal graphs, and cointegration</h2>'
             '<section class="card">'
-            '<h3>Inflation targeting adoption (32 IMF adopters, staggered DID)</h3>'
-            f'<p class="small mono">n={es.get("n_obs", 0)} | units={es.get("n_entities", 0)} | pre-trend p={es.get("pretrend_pvalue", "n/a")} | CS ATT={cs.get("overall_att")} (se={cs.get("overall_se")}, p={cs.get("overall_pvalue")})</p>'
+            '<h3>Inflation targeting adoption (32 IMF adopters, staggered DID consensus)</h3>'
+            f'<p class="small mono">n={es.get("n_obs", 0)} | units={es.get("n_entities", 0)} | pre-trend p={es.get("pretrend_pvalue", "n/a")} | CS ATT={cs.get("overall_att")} (se={cs.get("overall_se")}, p={cs.get("overall_pvalue")}) | SA IW ATT={sa.get("overall_att")} (se={sa.get("overall_se")}, p={sa.get("overall_pvalue")})</p>'
             f'<div class="svg-wrap">{_svg_event_study(es)}</div>'
+            f'<h3>HonestDiD sensitivity bounds (Rambachan-Roth &Delta;<sup>RM</sup>(M), breakdown M*={hd.get("breakdown_m_exact")})</h3>'
+            f'<div class="svg-wrap">{_svg_honest_did(hd)}</div>'
             '<p class="small">Significant pre-treatment leads reflect disinflation before adoption (consistent with Ball &amp; Sheridan 2005 mean reversion).</p>'
             '</section>'
             '<section class="card">'
@@ -654,8 +831,11 @@ def render_atlas_html(
     <button class="tab" data-tab="quantile">Quantile Tails</button>
     <button class="tab" data-tab="speccurve">Spec Curves</button>
     <button class="tab" data-tab="breaks">Breaks &amp; FDR</button>
+    <button class="tab" data-tab="spatial">Spatial &amp; CCE</button>
+    <button class="tab" data-tab="revisions">Revisions</button>
     <button class="tab" data-tab="cases">Case Studies</button>
     <button class="tab" data-tab="leaderboard">OOD Leaderboard</button>
+    <button class="tab" data-tab="forecast">Forecast &amp; Cal</button>
     <button class="tab" data-tab="discover">AutoLaw</button>
     <button class="tab" data-tab="counterfactuals">Counterfactuals</button>
     <button class="tab" data-tab="bench">Synthetic Bench</button>
@@ -678,8 +858,11 @@ def render_atlas_html(
   <div class="panel" id="tab-quantile">{q_html}</div>
   <div class="panel" id="tab-speccurve">{sc_html}</div>
   <div class="panel" id="tab-breaks">{bp_html}</div>
+  <div class="panel" id="tab-spatial">{spatial_html}</div>
+  <div class="panel" id="tab-revisions">{rev_html}</div>
   <div class="panel" id="tab-cases">{cases_html}</div>
   <div class="panel" id="tab-leaderboard">{lb_html}</div>
+  <div class="panel" id="tab-forecast">{forecast_html}</div>
   <div class="panel" id="tab-discover">{disc_html}</div>
   <div class="panel" id="tab-counterfactuals">{cf_section_html}</div>
   <div class="panel" id="tab-bench">{bench_html}</div>

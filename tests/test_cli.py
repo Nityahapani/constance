@@ -51,4 +51,40 @@ def test_cli_bench_and_atlas(tmp_path: Path):
     assert "environmental_kuznets" in html_text
     assert "erpt_global" in html_text
     assert "tab-leaderboard" in html_text
-    assert len(json.loads(json_out.read_text(encoding="utf-8"))["audits"]) == 40
+    assert "tab-spatial" in html_text
+    assert "tab-revisions" in html_text
+    assert "tab-forecast" in html_text
+    assert len(json.loads(json_out.read_text(encoding="utf-8"))["audits"]) == 67
+
+
+def test_cli_new_diagnostics_commands(capsys):
+    assert main([
+        "spatial", "--csv", "data/eu_hicp.csv", "--target", "hicp_all",
+        "--predictors", "hicp_energy,hicp_core", "--entity-col", "geo", "--time-col", "year",
+    ]) == 0
+    sp = json.loads(capsys.readouterr().out)
+    assert "pesaran_cd" in sp and "cce_dk" in sp
+
+    assert main([
+        "coint", "--csv", "data/india_monthly.csv", "--y", "cpi_general_infl", "--x", "cpi_food_infl",
+    ]) == 0
+    assert "cointegrated_5pct" in json.loads(capsys.readouterr().out)
+
+    assert main([
+        "granger", "--csv", "data/india_monthly.csv", "--vars", "repo_rate,cpi_general_infl", "--time-col", "time_index", "--max-lag", "2",
+    ]) == 0
+    assert "edges" in json.loads(capsys.readouterr().out)
+
+    assert main([
+        "revisions", "--csv", "data/rtdsm_vintages.csv", "--first", "gdp_qoq_first", "--final", "gdp_qoq_final",
+        "--target-first", "cons_qoq_first", "--preds-first", "gdp_qoq_first",
+        "--target-final", "cons_qoq_final", "--preds-final", "gdp_qoq_final",
+    ]) == 0
+    rv = json.loads(capsys.readouterr().out)
+    assert "summary" in rv and "audit" in rv
+
+    assert main([
+        "compare-forecasts", "--csv", "data/rtdsm_vintages.csv", "--target", "gdp_qoq_final",
+        "--pred-a", "gdp_qoq_first", "--pred-b", "lag_gdp_qoq_final",
+    ]) == 0
+    assert "dm_stat" in json.loads(capsys.readouterr().out)

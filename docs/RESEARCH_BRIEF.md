@@ -4,10 +4,10 @@
 
 ## 1. Summary
 
-This brief audits **40 macroeconomic relationships** across **12 official keyless datasets** (World Bank, BIS, US BEA, Eurostat, MoSPI eSankhyiki, NASA POWER, and Our World in Data).
+This brief audits **67 macroeconomic relationships** across **15 official keyless datasets** (World Bank, BIS, Philadelphia Fed RTDSM, US BEA, Eurostat, MoSPI eSankhyiki, NASA POWER, and Our World in Data).
 
-- Verdict distribution: `conditional`: 19, `fragile`: 9, `spurious`: 12.
-- Multiple testing (Benjamini-Hochberg on slope heterogeneity): **32 / 40** reject homogeneity at FDR < 5%.
+- Verdict distribution: `conditional`: 35, `fragile`: 16, `spurious`: 14, `unidentified`: 2.
+- Multiple testing (Benjamini-Hochberg on slope heterogeneity): **47 / 67** reject homogeneity at FDR < 5%.
 - Sign flips between pooled OLS and Anchor regression (`gamma=5`): **3** (`india_phillips_monthly`, `india_rebase_gva`, `trade_growth`).
 
 ## 2. Highest- and Lowest-Scoring Relationships
@@ -15,19 +15,19 @@ This brief audits **40 macroeconomic relationships** across **12 official keyles
 | Law | Dataset | Verdict | Score | n | LOEO R2 | Sup-Wald Break | ICP |
 | --- | --- | --- | ---: | ---: | ---: | ---: | --- |
 | `india_taylor_rule` | `india_monthly` | conditional | 0.86 | 142 | +0.934 | 2022.33 | identified |
+| `bis_dsr_persistence` | `bis_dsr` | conditional | 0.80 | 3380 | +1.000 | 2020 | identified |
+| `eu_hicp_persistence` | `eu_hicp` | conditional | 0.75 | 961 | +0.543 | 2021 | rejected |
 | `taylor_rule_eras` | `bis_policy_rates` | conditional | 0.75 | 919 | +0.841 | 2008 | rejected |
+| `credit_gap_inflation` | `bis_credit_gap` | conditional | 0.71 | 892 | +0.439 | 2020.75 | rejected |
 | `india_iip_decomp` | `india_monthly` | conditional | 0.70 | 155 | +0.955 | 2015.33 | identified |
 | `long_inflation_persistence` | `bis_long_cpi` | conditional | 0.69 | 9056 | +0.976 | 1995.92 | rejected |
 | `phillips_curve` | `world_panel` | conditional | 0.68 | 5503 | +0.472 | 2012 | rejected |
-| `engel_structural_transform` | `world_panel` | conditional | 0.55 | 8671 | +0.562 | 1999 | rejected |
-| `environmental_kuznets` | `owid_co2_panel` | conditional | 0.55 | 9886 | +0.807 | 2006 | rejected |
-| `erpt_eras` | `bis_eer_panel` | conditional | 0.55 | 5562 | +0.975 | 2004.25 | rejected |
-| `erpt_global` | `bis_eer_panel` | conditional | 0.55 | 5562 | +0.957 | 2004.25 | rejected |
-| `india_food_passthrough` | `india_monthly` | conditional | 0.55 | 142 | +0.750 | 2018.75 | rejected |
-| `india_cpi_core_food` | `india_monthly` | spurious | 0.13 | 142 | -0.459 | 2018.25 | rejected |
+| `eu_hicp_core_second_round` | `eu_hicp` | conditional | 0.65 | 862 | +0.736 | 2021 | rejected |
+| `eu_hicp_food_passthrough` | `eu_hicp` | conditional | 0.56 | 899 | +0.866 | 2013 | rejected |
 | `finance_growth` | `world_panel` | spurious | 0.09 | 6190 | -0.010 | 2009 | rejected |
 | `india_phillips_monthly` | `india_monthly` | spurious | 0.08 | 138 | -0.402 | 2018.25 | rejected |
 | `wagner_law` | `world_panel` | spurious | 0.01 | 7814 | +0.018 | 2019 | rejected |
+| `co2_intensity_income` | `owid_co2_panel` | spurious | 0.00 | 9800 | -0.398 | 2002 | rejected |
 | `us_county_convergence` | `us_counties` | spurious | 0.00 | 35946 | -0.004 | 2021 | rejected |
 
 ## 3. Multi-Break Timelines (Bai-Perron, BIC-selected)
@@ -65,46 +65,85 @@ This brief audits **40 macroeconomic relationships** across **12 official keyles
 | `debt_growth` | 72 | -0.0007 | [-0.0052, 0.0028] | 50% | 14% |
 | `trade_growth` | 72 | +0.0052 | [0.0027, 0.0078] | 94% | 61% |
 
-## 7. Policy Case Studies and Cointegration
+## 7. Policy Case Studies, HonestDiD, and Cointegration
 
-- **Inflation targeting staggered DID**: `n=6282`, `units=166`, Callaway-Sant'Anna `ATT = -0.93538` (`se=0.15444`, `p=0.0`), event-study `pretrend_p = 1.8e-05`.
+- **Inflation targeting staggered DID**: `n=6282`, `units=166`, Callaway-Sant'Anna `ATT = -0.93538` (`se=0.15444`, `p=0.0`), Sun-Abraham IW `ATT = -0.86978` (`se=0.26025`, `p=0.000832`), event-study `pretrend_p = 1.8e-05`, HonestDiD breakdown **`M* = 0.0`**.
 - **Synthetic India (2015 FIT)**: `donors=95`, `pre_rmspe=1.93754`, `post_rmspe=1.08188`, `post_mean_gap=-0.12377`, `placebo_p=1.0`.
 - **India monthly Granger network**: `repo_rate -> cpi_misc_infl` (p=0.0005); `cpi_misc_infl -> repo_rate` (p=0.0022); `cpi_general_infl -> repo_rate` (p=0.0050); `iip_general_growth -> cpi_misc_infl` (p=0.0079).
 - **Cointegration (5% Engle-Granger)**: passed = ['us_cpi_persistence', 'in_cpi_persistence']; failed = ['india_cpi_food', 'india_repo_cpi', 'ekc_ind', 'ekc_usa', 'ekc_chn'].
 
-## 8. Equations Discovered by AutoLaw
+## 8. Cross-Sectional Dependence (Pesaran CD), VIF, and CCE vs FE
+
+| Law | Focus | CD Stat | avg |rho| | CD 5% | max VIF | FE (DK SE) | CCE (DK SE) | CCE Shift |
+| --- | --- | ---: | ---: | --- | ---: | ---: | ---: | ---: |
+| `phillips_curve` | `unemployment` | 71.31 | 0.302 | yes | 1.00 | -0.0281 (0.0500) | -0.0285 (0.0353) | -1.3% |
+| `okun_law` | `gdp_growth` | 18.34 | 0.175 | yes | 1.00 | -0.0769 (0.0106) | -0.0608 (0.0057) | +21.0% |
+| `india_monsoon_gsdp` | `monsoon_rain_anom_pct` | 33.00 | 0.456 | yes | 1.07 | +0.0218 (0.0098) | -0.0014 (0.0083) | -106.6% |
+| `taylor_rule_global` | `lag_policy_rate` | 30.75 | 0.324 | yes | 1.47 | +0.6239 (0.0298) | +0.5208 (0.0412) | -16.5% |
+| `erpt_global` | `fx_dep_yoy` | 40.24 | 0.206 | yes | 1.11 | +0.0187 (0.0039) | +0.0249 (0.0037) | +33.4% |
+| `bis_dsr_growth_drag` | `dsr_private` | 48.05 | 0.572 | yes | 1.00 | -0.2350 (0.0632) | -0.1818 (0.0303) | +22.6% |
+| `eu_hicp_energy_passthrough` | `hicp_energy` | 37.37 | 0.390 | yes | 1.54 | +0.1257 (0.0065) | +0.1129 (0.0064) | -10.2% |
+
+## 9. Real-Time Macro Revision Auditing (Philadelphia Fed RTDSM & India Rebase)
+
+| Series | n | Mean Rev | Bias p | MAE | RMSE | corr(init) | corr(final) | Sign Flip | Type |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| `gdp_qoq` | 243 | +0.4257 | 0.0007 | 1.4705 | 1.9808 | -0.196 | +0.265 | 7.0% | mixed |
+| `defl_qoq` | 243 | +0.0992 | 0.0619 | 0.6218 | 0.8291 | -0.198 | +0.138 | 2.5% | noise |
+| `cons_qoq` | 243 | +0.1933 | 0.0535 | 1.2102 | 1.5615 | -0.323 | +0.027 | 6.6% | noise |
+
+| Revision Audit | Predictor | Beta First | Beta Final | Delta | Wald p | Flip | R2 Shift |
+| --- | --- | ---: | ---: | ---: | ---: | --- | --- |
+| `us_cons_on_gdp_rtdsm` | `gdp_qoq_first` | +0.8963 | +0.8263 | -0.0700 | 0.6731 | no | 0.742 -> 0.693 |
+| `us_cons_on_gdp_rtdsm` | `lag_cons_qoq_first` | -0.1993 | -0.1048 | +0.0945 | 0.1874 | no | 0.742 -> 0.693 |
+| `us_gdp_ar1_rtdsm` | `lag_gdp_qoq_first` | +0.0352 | +0.0027 | -0.0325 | 0.9113 | no | 0.001 -> 0.000 |
+| `us_defl_ar1_rtdsm` | `lag_defl_qoq_first` | +0.8036 | +0.8718 | +0.0682 | 0.3161 | no | 0.646 -> 0.760 |
+| `india_gva_rebase_2011_vs_2022` | `deflator_inflation` | +0.3734 | -0.5319 | -0.9053 | 0.0000 | yes | 0.066 -> 0.271 |
+| `india_gva_rebase_2011_vs_2022` | `lag_gva_growth` | -0.0619 | +0.0673 | +0.1292 | 0.4569 | yes | 0.066 -> 0.271 |
+
+## 10. Equations Discovered by AutoLaw
 
 - **global_inflation** (holdout `2020-2025`): `1.67 + 0.5594*(lag_inflation) + 0.1593*(hinge(excess_money_growth-7.81))` (RMSE = `4.52142`, R2 = `0.52587`).
 - **global_debt_growth** (holdout `Low income`): `0.1136 + 0.1352*(investment_gdp)` (RMSE = `4.84476`, R2 = `-0.14478`).
 - **india_headline_cpi** (holdout `post_2020_2025`): `0.1923 + 0.4665*(cpi_food_infl) + 0.3938*(cpi_misc_infl) + 0.1755*(cpi_fuel_infl)` (RMSE = `0.75282`, R2 = `0.81035`).
 - **india_state_gsdp** (holdout `South`): `5.989 + 4.218*(temp_anom_c)` (RMSE = `4.79349`, R2 = `-0.10317`).
 
-## 9. Real-Data Zero-Shot OOD Leaderboard (10 tasks)
+## 11. Real-Data Zero-Shot OOD Leaderboard (14 tasks)
 
-| Model | Mean OOD RMSE | Mean OOD R2 | Mean 90% Cov. |
-| --- | ---: | ---: | ---: |
-| `fixed_effects` | 2.9901 | +0.4998 | 0.859 |
-| `anchor_cv` | 2.9901 | +0.4998 | 0.859 |
-| `pooled_ols` | 2.9905 | +0.4996 | 0.859 |
-| `ridge` | 2.9911 | +0.4994 | 0.859 |
-| `irm_linear` | 3.0057 | +0.4929 | 0.860 |
-| `autolaw` | 3.0065 | +0.4902 | 0.858 |
-| `group_dro` | 3.0104 | +0.4841 | 0.846 |
-| `hist_gbm` | 3.4575 | +0.3305 | 0.791 |
+| Model | Mean OOD RMSE | Mean OOD R2 | Median R2 | 90% Cov. | DM p vs OLS | 95% CI (dRMSE) |
+| --- | ---: | ---: | ---: | ---: | ---: | --- |
+| `fixed_effects` | 3.2157 | +0.4566 | +0.6048 | 0.830 | 0.0000 | [-0.0019, 0.0016] |
+| `anchor_cv` | 3.2157 | +0.4566 | +0.6048 | 0.830 | 0.0000 | [-0.0017, 0.0013] |
+| `pooled_ols` | 3.2158 | +0.4565 | +0.6054 | 0.831 | 1.0000 | [0.0, 0.0] |
+| `ridge` | 3.2162 | +0.4564 | +0.6054 | 0.831 | 0.0000 | [-0.0001, 0.0011] |
+| `group_dro` | 3.2249 | +0.4457 | +0.5799 | 0.825 | 0.0000 | [-0.0194, 0.0538] |
+| `irm_linear` | 3.2328 | +0.4516 | +0.6063 | 0.825 | 0.0000 | [-0.0179, 0.0573] |
+| `autolaw` | 3.2700 | +0.4454 | +0.6053 | 0.833 | 0.0000 | [-0.0001, 0.1407] |
+| `hist_gbm` | 3.8915 | +0.2073 | +0.0738 | 0.776 | 0.0000 | [0.1122, 1.4102] |
 
-## 10. Synthetic LucasBench (12 worlds)
+### Conformal Coverage Calibration (Pooled Standardized OOD)
 
-| Model | Mean OOD RMSE | Mean OOD R2 | Mean Parent F1 |
-| --- | ---: | ---: | ---: |
-| `group_dro` | 1.5569 | -0.8984 | 0.817 |
-| `anchor_cv` | 1.5732 | -0.8638 | 0.817 |
-| `pooled_ols` | 1.5784 | -0.8804 | 0.817 |
-| `ridge` | 1.5792 | -0.8807 | 0.817 |
-| `autolaw` | 1.5801 | -0.9308 | 0.818 |
-| `fixed_effects` | 1.5816 | -0.8663 | 0.817 |
-| `hist_gbm` | 1.6075 | -0.9422 | 0.817 |
-| `irm_linear` | 1.8759 | -1.4160 | 0.817 |
-| `icp_ols` | 2.1510 | -1.6508 | 0.273 |
+| Model | 50% | 70% | 80% | 90% | 95% |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| `pooled_ols` | 46.7% | 64.7% | 75.5% | 87.0% | 93.5% |
+| `fixed_effects` | 46.7% | 64.8% | 75.5% | 87.0% | 93.5% |
+| `anchor_cv` | 46.7% | 64.8% | 75.5% | 87.0% | 93.5% |
+| `group_dro` | 46.6% | 64.3% | 74.8% | 86.6% | 93.5% |
+| `hist_gbm` | 44.0% | 63.0% | 73.9% | 86.0% | 92.9% |
+
+## 12. Synthetic LucasBench (12 worlds)
+
+| Model | Mean OOD RMSE | Mean OOD R2 | Median R2 | Skill (clip) | Mean Parent F1 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| `group_dro` | 1.5569 | -0.8984 | +0.7139 | +0.1964 | 0.817 |
+| `anchor_cv` | 1.5732 | -0.8638 | +0.6886 | +0.1176 | 0.817 |
+| `pooled_ols` | 1.5784 | -0.8804 | +0.7390 | +0.1176 | 0.817 |
+| `ridge` | 1.5792 | -0.8807 | +0.7381 | +0.1173 | 0.817 |
+| `autolaw` | 1.5801 | -0.9308 | +0.7369 | +0.1222 | 0.818 |
+| `fixed_effects` | 1.5816 | -0.8663 | +0.6886 | +0.1152 | 0.817 |
+| `hist_gbm` | 1.6075 | -0.9422 | +0.8143 | +0.1432 | 0.817 |
+| `irm_linear` | 1.8759 | -1.4160 | +0.4276 | -0.2042 | 0.817 |
+| `icp_ols` | 2.1510 | -1.6508 | -0.0162 | -0.4415 | 0.273 |
 
 ## Reproducibility
 

@@ -1,0 +1,18 @@
+id: inflation_growth_tobin
+title: Inflation-growth tradeoff across eras
+dataset: world_panel
+target: gdp_growth
+predictors:
+- inflation
+- investment_gdp
+env_col: period
+time_col: year
+expected_signs:
+  inflation: -1
+filters:
+  gdp_growth_min: -20
+  gdp_growth_max: 20
+  inflation_min: -10
+  inflation_max: 60
+notes: Audits whether moderate/high inflation drags growth uniformly across macro
+  eras.

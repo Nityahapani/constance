@@ -1,0 +1,17 @@
+id: bis_dsr_household_drag
+title: BIS household debt-service ratio and growth
+dataset: bis_dsr
+target: fwd_gdp_growth
+predictors:
+- dsr_household
+- wb_inflation
+env_col: econ_group
+time_col: time_index
+expected_signs:
+  dsr_household: -1
+filters:
+  quarter: 4
+  fwd_gdp_growth_min: -15
+  fwd_gdp_growth_max: 15
+notes: Compares household DSR drag on forward output across advanced and emerging
+  economies.

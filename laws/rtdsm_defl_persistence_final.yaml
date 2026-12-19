@@ -1,0 +1,11 @@
+id: rtdsm_defl_persistence_final
+title: US GDP deflator inflation persistence (RTDSM final)
+dataset: rtdsm_vintages
+target: defl_qoq_final
+predictors:
+- lag_defl_qoq_final
+env_col: period
+time_col: time_index
+expected_signs:
+  lag_defl_qoq_final: 1
+notes: Tracks Great Inflation, Great Moderation, and post-2020 deflator persistence.

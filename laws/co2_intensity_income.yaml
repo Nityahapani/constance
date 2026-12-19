@@ -1,0 +1,14 @@
+id: co2_intensity_income
+title: Carbon intensity per GDP vs income level
+dataset: owid_co2_panel
+target: co2_per_gdp
+predictors:
+- log_gdp_pc
+env_col: period
+time_col: year
+expected_signs:
+  log_gdp_pc: -1
+filters:
+  co2_per_gdp_min: 0
+  co2_per_gdp_max: 2.0
+notes: Checks decarbonization gradient with log GDP per capita across historical eras.

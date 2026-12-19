@@ -1,0 +1,13 @@
+id: eu_hicp_core_second_round
+title: Eurostat energy second-round effect into core HICP
+dataset: eu_hicp
+target: hicp_core
+predictors:
+- lag_hicp_core
+- lag_hicp_energy
+env_col: era
+time_col: year
+expected_signs:
+  lag_hicp_core: 1
+  lag_hicp_energy: 1
+notes: Tests lagged energy spillover into core European inflation across regimes.

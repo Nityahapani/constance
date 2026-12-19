@@ -1,0 +1,12 @@
+id: india_state_inflation_persist
+title: India state GSDP deflator inflation persistence
+dataset: india_states
+target: deflator_inflation
+predictors:
+- lag_deflator_inflation
+- gsdp_growth
+env_col: zone
+time_col: year
+expected_signs:
+  lag_deflator_inflation: 1
+notes: Tests regional price-deflator persistence across Indian geographic zones.

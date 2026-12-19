@@ -1,0 +1,13 @@
+id: bis_dsr_persistence
+title: BIS private DSR persistence across eras
+dataset: bis_dsr
+target: dsr_private
+predictors:
+- lag_dsr_private
+- d_dsr_private_yoy
+env_col: era
+time_col: time_index
+expected_signs:
+  lag_dsr_private: 1
+notes: Checks structural stability of debt-service dynamics before/after 2008 and
+  2020.

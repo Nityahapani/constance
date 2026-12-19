@@ -1,0 +1,11 @@
+id: rtdsm_cons_gdp_final
+title: US consumption-GDP elasticity (2026Q4 final vintage)
+dataset: rtdsm_vintages
+target: cons_qoq_final
+predictors:
+- gdp_qoq_final
+env_col: period
+time_col: time_index
+expected_signs:
+  gdp_qoq_final: 1
+notes: Same regression on fully revised 2026Q4 vintage to contrast against first release.

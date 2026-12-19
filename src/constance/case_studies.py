@@ -15,7 +15,7 @@ from constance.data import (
     load_owid_co2,
     load_world_panel,
 )
-from constance.did import callaway_santanna, event_study
+from constance.did import callaway_santanna, event_study, honest_did_bounds, sun_abraham
 from constance.synth import synthetic_control
 
 # Verified IMF Finance & Development ("Inflation Targeting: Holding the Line", Hammond 2011 / Roger 2010) adoption years.
@@ -51,6 +51,17 @@ def run_case_studies(data_dir: Path | str | None = None) -> dict[str, Any]:
         min_lead=-5,
         max_lag=6,
     )
+    sa = sun_abraham(
+        did_df,
+        outcome="inflation",
+        unit_col="iso3",
+        time_col="year",
+        cohort_col="it_cohort",
+        min_lead=-5,
+        max_lag=6,
+    )
+    hd_es = honest_did_bounds(es, post_horizon=-1, alpha=0.05)
+    hd_h0 = honest_did_bounds(es, post_horizon=0, alpha=0.05)
     cs = callaway_santanna(
         did_df,
         outcome="inflation",
@@ -130,6 +141,8 @@ def run_case_studies(data_dir: Path | str | None = None) -> dict[str, Any]:
 
     return {
         "it_did_event_study": es,
+        "it_did_sun_abraham": sa,
+        "it_did_honest_did": {"avg_post": hd_es, "h0": hd_h0},
         "it_did_callaway_santanna": {k: v for k, v in cs.items() if k != "group_time"},
         "synth_india_fit": synth_india,
         "granger_india_monthly": granger_india,

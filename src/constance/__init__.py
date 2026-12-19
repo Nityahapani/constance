@@ -9,30 +9,38 @@ from constance.conformal import (
     split_conformal_interval,
 )
 from constance.counterfactual import simulate_shift
-from constance.did import callaway_santanna, event_study
+from constance.did import callaway_santanna, event_study, honest_did_bounds, sun_abraham
 from constance.forecast import conformal_calibration_curve, diebold_mariano_test
 from constance.invariant_ml import fit_group_dro_linear, fit_irm_linear
-from constance.invariance import anchor_regression, audit_law, icp, nonlinear_icp, select_anchor_gamma
+from constance.invariance import anchor_regression, audit_law, icp, icp_robust, nonlinear_icp, select_anchor_gamma
 from constance.ols import chow_test, fit_ols, sup_wald_test
-from constance.panel import fit_2sls, fit_panel_fe, wild_cluster_bootstrap
+from constance.panel import fit_2sls, fit_cce, fit_panel_fe, wild_cluster_bootstrap
 from constance.phase import phase_diagram, rolling_slope
 from constance.quantile import fit_quantile, quantile_invariance_profile
 from constance.regimes import bai_perron_breaks, local_projections, state_dependent_lp
+from constance.revisions import compare_snapshots, revision_audit, revision_summary
 from constance.robustness import benjamini_hochberg, holm_bonferroni, jackknife_env_sensitivity, spec_curve
 from constance.spatial import build_group_leaveout_mean, collinearity_diagnostics, pesaran_cd_test
 from constance.synth import synthetic_control
 
-__version__ = "1.0.0"
+__version__ = "1.1.0"
 
 __all__ = [
     "__version__",
     "adf_test",
     "build_group_leaveout_mean",
     "collinearity_diagnostics",
+    "compare_snapshots",
     "conformal_calibration_curve",
     "diebold_mariano_test",
     "engle_granger_coint",
+    "fit_cce",
+    "honest_did_bounds",
+    "icp_robust",
     "pesaran_cd_test",
+    "revision_audit",
+    "revision_summary",
+    "sun_abraham",
     "granger_test",
     "granger_network",
     "invariant_pc_skeleton",

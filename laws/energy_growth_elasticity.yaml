@@ -1,0 +1,16 @@
+id: energy_growth_elasticity
+title: Short-run CO2 growth elasticity across income groups
+dataset: owid_co2_panel
+target: d_log_co2_pc
+predictors:
+- d_log_gdp_pc
+env_col: income_group
+time_col: year
+expected_signs:
+  d_log_gdp_pc: 1
+filters:
+  d_log_gdp_pc_min: -25
+  d_log_gdp_pc_max: 25
+  d_log_co2_pc_min: -40
+  d_log_co2_pc_max: 40
+notes: First-differenced emissions-output elasticity (avoids level spuriousness).

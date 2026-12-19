@@ -437,3 +437,115 @@ def fit_2sls(
         sargan_df=int(sargan_df),
         rmse=float(np.sqrt(rss / max(n, 1))),
     )
+
+
+def fit_cce(
+    df: pd.DataFrame,
+    target: str,
+    predictors: list[str],
+    entity_col: str,
+    time_col: str,
+    cluster: str = "driscoll_kraay",
+    maxlags: int | None = None,
+) -> dict[str, Any]:
+    """Pesaran (2006) Common Correlated Effects Pooled (CCEP) estimator.
+
+    For each entity i, projects out entity-specific loadings on (1, y_bar_t, X_bar_t)
+    (leave-one-out cross-sectional time averages) via Frisch-Waugh-Lovell, then
+    pools the residualized data with Driscoll-Kraay (or entity/time/hc1) SEs.
+    """
+    cols = list(dict.fromkeys([target, entity_col, time_col] + list(predictors)))
+    work = df[cols].dropna().copy()
+    y_cnt = work.groupby(time_col)[target].transform("count")
+    work = work[y_cnt >= 2].copy()
+    y_cnt = work.groupby(time_col)[target].transform("count")
+
+    cs_cols: list[str] = []
+    work["_cs_y"] = (work.groupby(time_col)[target].transform("sum") - work[target]) / (y_cnt - 1)
+    cs_cols.append("_cs_y")
+    for p in predictors:
+        cname = f"_cs_{p}"
+        work[cname] = (work.groupby(time_col)[p].transform("sum") - work[p]) / (y_cnt - 1)
+        cs_cols.append(cname)
+
+    min_t = len(cs_cols) + len(predictors) + 2
+    # Project out (1, cs_y, cs_x...) separately per entity so heterogeneous loadings vanish
+    y_til_parts: list[np.ndarray] = []
+    X_til_parts: list[np.ndarray] = []
+    t_parts: list[np.ndarray] = []
+    e_parts: list[np.ndarray] = []
+    kept_entities = 0
+
+    for eid, grp in work.groupby(entity_col, sort=True):
+        if len(grp) < min_t:
+            continue
+        Z = np.column_stack([np.ones(len(grp)), grp[cs_cols].to_numpy(dtype=float)])
+        yi = grp[target].to_numpy(dtype=float)
+        Xi = grp[predictors].to_numpy(dtype=float)
+        # FWL residualization against unit-specific factor proxy Z
+        bz_y, _ = _solve_ls(Z, yi)
+        y_res = yi - Z @ bz_y
+        X_res = np.empty_like(Xi)
+        for j in range(Xi.shape[1]):
+            bz_x, _ = _solve_ls(Z, Xi[:, j])
+            X_res[:, j] = Xi[:, j] - Z @ bz_x
+        y_til_parts.append(y_res)
+        X_til_parts.append(X_res)
+        t_parts.append(grp[time_col].to_numpy())
+        e_parts.append(np.full(len(grp), eid))
+        kept_entities += 1
+
+    if kept_entities < 2:
+        raise ValueError(f"CCE needs >=2 entities with >= {min_t} complete time periods each.")
+
+    y_all = np.concatenate(y_til_parts)
+    X_all = np.vstack(X_til_parts)
+    t_all = np.concatenate(t_parts)
+    e_all = np.concatenate(e_parts)
+    n, k = X_all.shape
+    beta, rank = _solve_ls(X_all, y_all)
+    resid = y_all - X_all @ beta
+    rss = float(resid @ resid)
+    tss = float(y_all @ y_all)
+    within_r2 = 1.0 - rss / tss if tss > 0 else 0.0
+    absorbed = kept_entities * (1 + len(cs_cols))
+    df_resid = max(n - rank - absorbed, 1)
+    bread = np.linalg.pinv(X_all.T @ X_all)
+
+    t_codes, t_uniques = pd.factorize(t_all, sort=True)
+    e_codes, e_uniques = pd.factorize(e_all, sort=True)
+    n_t, n_e = len(t_uniques), len(e_uniques)
+    cl = cluster.lower()
+    if cl in ("driscoll_kraay", "dk") and n_t >= 3:
+        meat = _driscoll_kraay_meat(X_all, resid, t_codes, n_t, maxlags=maxlags)
+        cov = (n_t / max(n_t - 1, 1)) * (bread @ meat @ bread)
+        df_t = max(n_t - 1, 1)
+    elif cl == "entity":
+        meat = _cluster_meat(X_all, resid, e_codes, n_e)
+        cov = (n_e / max(n_e - 1, 1)) * ((n - 1) / df_resid) * (bread @ meat @ bread)
+        df_t = max(n_e - 1, 1)
+    else:
+        meat = (X_all * (resid[:, None] ** 2)).T @ X_all
+        cov = (n / df_resid) * (bread @ meat @ bread)
+        df_t = df_resid
+
+    se = np.sqrt(np.clip(np.diag(cov), 0.0, None))
+    tstat = np.zeros_like(beta)
+    pval = np.ones_like(beta)
+    nz = se > 0
+    tstat[nz] = beta[nz] / se[nz]
+    pval[nz] = 2.0 * stats.t.sf(np.abs(tstat[nz]), df=df_t)
+
+    return {
+        "names": list(predictors),
+        "coef": [round(float(v), 6) for v in beta],
+        "se": [round(float(v), 6) for v in se],
+        "tstat": [round(float(v), 4) for v in tstat],
+        "pvalue": [round(float(v), 6) for v in pval],
+        "cov_type": cl,
+        "n_obs": int(n),
+        "n_entities": int(kept_entities),
+        "n_times": int(n_t),
+        "within_r2": round(float(within_r2), 6),
+        "rmse": round(float(np.sqrt(rss / max(n, 1))), 6),
+    }

@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "constance"
-version = "1.0.0"
+version = "1.1.0"
 description = "Invariance testing, structural-break auditing, and equation discovery for macroeconomic panels."
 readme = "README.md"
 license = "MIT"
@@ -51,6 +51,7 @@ Issues = "https://github.com/Nityahapani/constance/issues"
 [project.optional-dependencies]
 dev = ["pytest>=8.0"]
 parquet = ["pyarrow>=15.0"]
+rtdsm = ["openpyxl>=3.1"]
 
 [project.scripts]
 constance = "constance.cli:main"

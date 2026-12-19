@@ -1,0 +1,12 @@
+id: eu_hicp_persistence
+title: Eurostat headline HICP persistence across eras
+dataset: eu_hicp
+target: hicp_all
+predictors:
+- lag_hicp_all
+env_col: era
+time_col: year
+expected_signs:
+  lag_hicp_all: 1
+notes: Audits annual European inflation persistence across 1997-2007, 2008-2019, and
+  2020-2026.

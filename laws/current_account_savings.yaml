@@ -1,0 +1,20 @@
+id: current_account_savings
+title: Saving-investment current account identity
+dataset: world_panel
+target: current_account_gdp
+predictors:
+- gross_savings_gdp
+- investment_gdp
+env_col: income_group
+time_col: year
+expected_signs:
+  gross_savings_gdp: 1
+  investment_gdp: -1
+filters:
+  current_account_gdp_min: -40
+  current_account_gdp_max: 40
+  gross_savings_gdp_min: -20
+  gross_savings_gdp_max: 60
+  investment_gdp_min: 0
+  investment_gdp_max: 60
+notes: Near-accounting identity positive control (CA = S - I) across income tiers.

@@ -1,0 +1,17 @@
+id: credit_inflation_nexus
+title: Private credit and inflation across regions
+dataset: world_panel
+target: inflation
+predictors:
+- private_credit_gdp
+- excess_money_growth
+env_col: region
+time_col: year
+expected_signs:
+  excess_money_growth: 1
+filters:
+  inflation_min: -10
+  inflation_max: 60
+  excess_money_growth_min: -40
+  excess_money_growth_max: 100
+notes: Tests credit depth vs excess money growth as inflation predictors across regions.

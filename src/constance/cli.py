@@ -17,38 +17,52 @@ from constance.bench import (
     run_synthetic_benchmark,
 )
 from constance.case_studies import run_case_studies
+from constance.causality import granger_network
+from constance.coint import engle_granger_coint
 from constance.counterfactual import simulate_shift
 from constance.data import (
     DATA_DIR,
     fetch_bis_credit_gap,
+    fetch_bis_dsr,
     fetch_bis_eer_panel,
     fetch_bis_long_cpi,
     fetch_bis_policy_rates,
+    fetch_eu_hicp,
     fetch_eu_nuts3,
     fetch_india_monthly,
     fetch_india_rebase_gva,
     fetch_india_states,
     fetch_owid_co2,
+    fetch_rtdsm_vintages,
     fetch_us_counties,
     fetch_us_county_income,
     fetch_world_panel,
     load_bis_credit_gap,
+    load_bis_dsr,
     load_bis_eer_panel,
     load_bis_long_cpi,
     load_bis_policy_rates,
+    load_eu_hicp,
     load_eu_nuts3,
     load_india_monthly,
     load_india_rebase_gva,
     load_india_states,
     load_owid_co2,
+    load_rtdsm_vintages,
     load_us_counties,
     load_us_county_income,
     load_world_panel,
 )
+from constance.did import callaway_santanna, event_study, honest_did_bounds, sun_abraham
+from constance.forecast import diebold_mariano_test
 from constance.invariance import audit_law
 from constance.laws import LawSpec, load_law_dir, validate_law_dir
+from constance.panel import fit_cce, fit_panel_fe
 from constance.phase import phase_diagram, rolling_slope
 from constance.report import generate_research_brief
+from constance.revisions import compare_snapshots, revision_audit, revision_summary
+from constance.spatial import collinearity_diagnostics, pesaran_cd_test
+from constance.synth import synthetic_control
 
 
 def _apply_filters(df: pd.DataFrame, filters: dict[str, Any]) -> pd.DataFrame:
@@ -92,6 +106,12 @@ def _load_dataset(name: str, data_dir: Path) -> pd.DataFrame:
         return load_owid_co2(data_dir / "owid_co2_panel.csv")
     if name == "us_county_income":
         return load_us_county_income(data_dir / "us_county_income.csv")
+    if name == "bis_dsr":
+        return load_bis_dsr(data_dir / "bis_dsr.csv")
+    if name == "eu_hicp":
+        return load_eu_hicp(data_dir / "eu_hicp.csv")
+    if name == "rtdsm_vintages":
+        return load_rtdsm_vintages(data_dir / "rtdsm_vintages.csv")
     raise ValueError(f"Unknown dataset: {name!r}")
 
 
@@ -198,6 +218,15 @@ def _cmd_fetch(args: argparse.Namespace) -> int:
     if args.dataset in ("all", "us_income"):
         df_ui = fetch_us_county_income(out_dir / "us_county_income.csv")
         print(f"us_county_income: {len(df_ui)} rows, {df_ui['GeoFIPS'].nunique()} counties -> {out_dir / 'us_county_income.csv'}")
+    if args.dataset in ("all", "dsr"):
+        df_d = fetch_bis_dsr(out_dir / "bis_dsr.csv", world_panel_path=out_dir / "world_panel.csv")
+        print(f"bis_dsr: {len(df_d)} rows, {df_d['bis_area'].nunique()} economies -> {out_dir / 'bis_dsr.csv'}")
+    if args.dataset in ("all", "eu_hicp"):
+        df_h = fetch_eu_hicp(out_dir / "eu_hicp.csv")
+        print(f"eu_hicp: {len(df_h)} rows, {df_h['geo'].nunique()} economies -> {out_dir / 'eu_hicp.csv'}")
+    if args.dataset in ("all", "rtdsm"):
+        df_rt = fetch_rtdsm_vintages(out_dir / "rtdsm_vintages.csv")
+        print(f"rtdsm_vintages: {len(df_rt)} rows -> {out_dir / 'rtdsm_vintages.csv'}")
     return 0
 
 
@@ -329,6 +358,79 @@ def _cmd_cases(args: argparse.Namespace) -> int:
     return 0
 
 
+def _emit(obj: Any, out: str | None = None) -> int:
+    text = json.dumps(obj, indent=2, default=lambda o: o.item() if hasattr(o, "item") else str(o))
+    if out:
+        Path(out).write_text(text, encoding="utf-8")
+    else:
+        print(text)
+    return 0
+
+
+def _cmd_spatial(args: argparse.Namespace) -> int:
+    df = pd.read_csv(args.csv)
+    preds = [p.strip() for p in args.predictors.split(",") if p.strip()]
+    cd = pesaran_cd_test(df, target=args.target, predictors=preds, entity_col=args.entity_col, time_col=args.time_col)
+    vif = collinearity_diagnostics(df, preds)
+    fe = fit_panel_fe(df, target=args.target, predictors=preds, entity_col=args.entity_col, time_col=args.time_col, cluster="driscoll_kraay")
+    cce = fit_cce(df, target=args.target, predictors=preds, entity_col=args.entity_col, time_col=args.time_col, cluster="driscoll_kraay")
+    return _emit({"pesaran_cd": cd, "collinearity": vif, "fe_dk": fe.to_dict(), "cce_dk": cce}, args.out)
+
+
+def _cmd_compare_forecasts(args: argparse.Namespace) -> int:
+    df = pd.read_csv(args.csv)[[args.target, args.pred_a, args.pred_b]].dropna()
+    res = diebold_mariano_test(
+        df[args.target].to_numpy(dtype=float),
+        df[args.pred_a].to_numpy(dtype=float),
+        df[args.pred_b].to_numpy(dtype=float),
+        h=args.h,
+        loss=args.loss,
+    )
+    return _emit(res, args.out)
+
+
+def _cmd_did(args: argparse.Namespace) -> int:
+    df = pd.read_csv(args.csv)
+    es = event_study(df, outcome=args.outcome, unit_col=args.unit_col, time_col=args.time_col, cohort_col=args.cohort_col, min_lead=args.min_lead, max_lag=args.max_lag)
+    sa = sun_abraham(df, outcome=args.outcome, unit_col=args.unit_col, time_col=args.time_col, cohort_col=args.cohort_col, min_lead=args.min_lead, max_lag=args.max_lag)
+    hd = honest_did_bounds(es, post_horizon=-1, alpha=0.05)
+    cs = callaway_santanna(df, outcome=args.outcome, unit_col=args.unit_col, time_col=args.time_col, cohort_col=args.cohort_col, n_boot=args.boot)
+    return _emit({"event_study": es, "sun_abraham": sa, "honest_did": hd, "callaway_santanna": {k: v for k, v in cs.items() if k != "group_time"}}, args.out)
+
+
+def _cmd_synth(args: argparse.Namespace) -> int:
+    df = pd.read_csv(args.csv)
+    res = synthetic_control(df, outcome=args.outcome, unit_col=args.unit_col, time_col=args.time_col, treated_unit=args.treated_unit, treat_time=args.treat_time, run_placebo=not args.no_placebo)
+    return _emit(res, args.out)
+
+
+def _cmd_coint(args: argparse.Namespace) -> int:
+    df = pd.read_csv(args.csv)[[args.y, args.x]].dropna()
+    res = engle_granger_coint(df[args.y].to_numpy(dtype=float), df[args.x].to_numpy(dtype=float))
+    return _emit(res, args.out)
+
+
+def _cmd_granger(args: argparse.Namespace) -> int:
+    df = pd.read_csv(args.csv)
+    vars_list = [v.strip() for v in args.vars.split(",") if v.strip()]
+    res = granger_network(df, variables=vars_list, time_col=args.time_col, max_lag=args.max_lag)
+    return _emit(res, args.out)
+
+
+def _cmd_revisions(args: argparse.Namespace) -> int:
+    df = pd.read_csv(args.csv)
+    out: dict[str, Any] = {}
+    if args.compare_csv:
+        out["drift"] = compare_snapshots(df, pd.read_csv(args.compare_csv))
+    if args.first and args.final:
+        out["summary"] = revision_summary(df[args.first].to_numpy(dtype=float), df[args.final].to_numpy(dtype=float), name=args.name or args.first)
+    if args.target_first and args.preds_first and args.target_final and args.preds_final:
+        pf = [p.strip() for p in args.preds_first.split(",") if p.strip()]
+        pl = [p.strip() for p in args.preds_final.split(",") if p.strip()]
+        out["audit"] = revision_audit(df, args.target_first, pf, target_final=args.target_final, predictors_final=pl, name=args.name or args.target_first)
+    return _emit(out, args.out)
+
+
 def _cmd_atlas(args: argparse.Namespace) -> int:
     data_dir = Path(args.data_dir)
     specs = load_law_dir(args.laws_dir)
@@ -369,7 +471,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_fetch = sub.add_parser("fetch", help="Download public macro panels (World Bank, MoSPI, NASA POWER, BEA, Eurostat).")
     p_fetch.add_argument(
         "--dataset",
-        choices=["all", "world", "india", "us", "eu", "rebase", "bis", "india_monthly", "credit_gap", "long_cpi", "eer", "co2", "us_income"],
+        choices=["all", "world", "india", "us", "eu", "rebase", "bis", "india_monthly", "credit_gap", "long_cpi", "eer", "co2", "us_income", "dsr", "eu_hicp", "rtdsm"],
         default="all",
     )
     p_fetch.add_argument("--data-dir", default=str(DATA_DIR))
@@ -441,10 +543,80 @@ def build_parser() -> argparse.ArgumentParser:
     p_rep.add_argument("--out", default="docs/RESEARCH_BRIEF.md")
     p_rep.set_defaults(func=_cmd_report)
 
-    p_cases = sub.add_parser("case-studies", help="Run IT staggered DID, Synthetic India, Granger, PC, and cointegration studies.")
+    p_cases = sub.add_parser("case-studies", help="Run IT staggered DID, Sun-Abraham, HonestDiD, Synthetic India, Granger, PC, and cointegration studies.")
     p_cases.add_argument("--data-dir", default=str(DATA_DIR))
     p_cases.add_argument("--out", default=None)
     p_cases.set_defaults(func=_cmd_cases)
+
+    p_sp = sub.add_parser("spatial", help="Run Pesaran CD test, VIF diagnostics, and FE-DK vs Pesaran CCE comparison.")
+    p_sp.add_argument("--csv", required=True)
+    p_sp.add_argument("--target", required=True)
+    p_sp.add_argument("--predictors", required=True)
+    p_sp.add_argument("--entity-col", required=True)
+    p_sp.add_argument("--time-col", required=True)
+    p_sp.add_argument("--out", default=None)
+    p_sp.set_defaults(func=_cmd_spatial)
+
+    p_dm = sub.add_parser("compare-forecasts", help="Harvey-Leybourne-Newbold Diebold-Mariano forecast comparison test.")
+    p_dm.add_argument("--csv", required=True)
+    p_dm.add_argument("--target", required=True)
+    p_dm.add_argument("--pred-a", required=True)
+    p_dm.add_argument("--pred-b", required=True)
+    p_dm.add_argument("--h", type=int, default=1)
+    p_dm.add_argument("--loss", choices=["mse", "mae"], default="mse")
+    p_dm.add_argument("--out", default=None)
+    p_dm.set_defaults(func=_cmd_compare_forecasts)
+
+    p_did = sub.add_parser("did", help="Run TWFE event study, Sun-Abraham IW, HonestDiD bounds, and Callaway-Sant'Anna.")
+    p_did.add_argument("--csv", required=True)
+    p_did.add_argument("--outcome", required=True)
+    p_did.add_argument("--unit-col", required=True)
+    p_did.add_argument("--time-col", required=True)
+    p_did.add_argument("--cohort-col", required=True)
+    p_did.add_argument("--min-lead", type=int, default=-4)
+    p_did.add_argument("--max-lag", type=int, default=4)
+    p_did.add_argument("--boot", type=int, default=120)
+    p_did.add_argument("--out", default=None)
+    p_did.set_defaults(func=_cmd_did)
+
+    p_syn = sub.add_parser("synth", help="Run Abadie synthetic control with in-space placebo RMSPE ratios.")
+    p_syn.add_argument("--csv", required=True)
+    p_syn.add_argument("--outcome", required=True)
+    p_syn.add_argument("--unit-col", required=True)
+    p_syn.add_argument("--time-col", required=True)
+    p_syn.add_argument("--treated-unit", required=True)
+    p_syn.add_argument("--treat-time", type=float, required=True)
+    p_syn.add_argument("--no-placebo", action="store_true")
+    p_syn.add_argument("--out", default=None)
+    p_syn.set_defaults(func=_cmd_synth)
+
+    p_co = sub.add_parser("coint", help="Run ADF and Engle-Granger cointegration check.")
+    p_co.add_argument("--csv", required=True)
+    p_co.add_argument("--y", required=True)
+    p_co.add_argument("--x", required=True)
+    p_co.add_argument("--out", default=None)
+    p_co.set_defaults(func=_cmd_coint)
+
+    p_gr = sub.add_parser("granger", help="Run BIC-selected pairwise Granger-causality network.")
+    p_gr.add_argument("--csv", required=True)
+    p_gr.add_argument("--vars", required=True)
+    p_gr.add_argument("--time-col", required=True)
+    p_gr.add_argument("--max-lag", type=int, default=3)
+    p_gr.add_argument("--out", default=None)
+    p_gr.set_defaults(func=_cmd_granger)
+
+    p_rev = sub.add_parser("revisions", help="Real-time macro revision summary, slope-drift audit, or snapshot diff.")
+    p_rev.add_argument("--csv", required=True)
+    p_rev.add_argument("--first", default=None)
+    p_rev.add_argument("--final", default=None)
+    p_rev.add_argument("--target-first", default=None)
+    p_rev.add_argument("--preds-first", default=None)
+    p_rev.add_argument("--target-final", default=None)
+    p_rev.add_argument("--preds-final", default=None)
+    p_rev.add_argument("--compare-csv", default=None)
+    p_rev.add_argument("--name", default=None)
+    p_rev.add_argument("--out", default=None)
+    p_rev.set_defaults(func=_cmd_revisions)
 
     p_val = sub.add_parser("validate-laws", help="Validate YAML specs against bundled dataset schemas.")
     p_val.add_argument("--laws-dir", default="laws")

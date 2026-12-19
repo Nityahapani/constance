@@ -1001,3 +1001,199 @@ def load_us_county_income(path: Path | str | None = None) -> pd.DataFrame:
     if not src.exists():
         raise FileNotFoundError(f"US county income snapshot not found at {src}.")
     return pd.read_csv(src)
+
+
+def fetch_bis_dsr(
+    out_path: Path | str | None = None,
+    world_panel_path: Path | str | None = None,
+    start_period: str = "1999",
+) -> pd.DataFrame:
+    """BIS Debt Service Ratios (private, household, non-financial corporate) joined with WB macro."""
+    r = _http_get(
+        "https://stats.bis.org/api/v2/data/dataflow/BIS/WS_DSR/1.0/Q..P+H+N",
+        params={"startPeriod": start_period, "format": "csv"},
+        timeout=45,
+    )
+    raw = pd.read_csv(io.StringIO(r.text))
+    raw["bis_area"] = raw["BORROWERS_CTY"].astype(str)
+    raw["sector"] = raw["DSR_BORROWERS"].astype(str).map({"P": "dsr_private", "H": "dsr_household", "N": "dsr_nfc"})
+    raw["value"] = pd.to_numeric(raw["OBS_VALUE"], errors="coerce")
+    raw["time_period"] = raw["TIME_PERIOD"].astype(str)
+    raw["year"] = pd.to_numeric(raw["time_period"].str.slice(0, 4), errors="coerce").astype("Int64")
+    raw["quarter"] = pd.to_numeric(raw["time_period"].str.slice(6, 7), errors="coerce").astype("Int64")
+    piv = raw.dropna(subset=["year", "quarter", "sector", "value"]).pivot_table(
+        index=["bis_area", "time_period", "year", "quarter"],
+        columns="sector",
+        values="value",
+        aggfunc="mean",
+    ).reset_index()
+    piv["year"] = piv["year"].astype(int)
+    piv["quarter"] = piv["quarter"].astype(int)
+    piv["iso3"] = piv["bis_area"].map(BIS_TO_ISO3)
+    piv["econ_group"] = np.where(piv["bis_area"].isin(BIS_AE_CODES), "AE", "EM")
+    piv["time_index"] = piv["year"] + (piv["quarter"] - 1) / 4.0
+    piv["era"] = np.where(piv["year"] < 2008, "pre_2008", np.where(piv["year"] < 2020, "2008_2019", "2020_2026"))
+    piv = piv.sort_values(["bis_area", "year", "quarter"]).reset_index(drop=True)
+    for col in ("dsr_private", "dsr_household", "dsr_nfc"):
+        if col in piv.columns:
+            piv[f"lag_{col}"] = piv.groupby("bis_area")[col].shift(4)
+            piv[f"d_{col}_yoy"] = piv[col] - piv[f"lag_{col}"]
+
+    wp_src = Path(world_panel_path) if world_panel_path else DATA_DIR / "world_panel.csv"
+    if wp_src.exists():
+        wp = pd.read_csv(wp_src, usecols=["iso3", "year", "gdp_growth", "inflation", "real_rate", "investment_gdp"])
+        wp = wp.rename(columns={
+            "gdp_growth": "wb_gdp_growth",
+            "inflation": "wb_inflation",
+            "real_rate": "wb_real_rate",
+            "investment_gdp": "wb_investment_gdp",
+        })
+        piv = piv.merge(wp, on=["iso3", "year"], how="left")
+        wp_next = wp[["iso3", "year", "wb_gdp_growth", "wb_inflation"]].copy()
+        wp_next["year"] = wp_next["year"] - 1
+        wp_next = wp_next.rename(columns={"wb_gdp_growth": "fwd_gdp_growth", "wb_inflation": "fwd_inflation"})
+        piv = piv.merge(wp_next, on=["iso3", "year"], how="left")
+
+    if out_path is not None:
+        dest = Path(out_path)
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        piv.to_csv(dest, index=False)
+    return piv
+
+
+def fetch_eu_hicp(
+    out_path: Path | str | None = None,
+    start_period: str = "1997",
+) -> pd.DataFrame:
+    """Eurostat annual HICP decomposition: headline (CP00), food, energy, and core."""
+    r = _http_get(
+        "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/prc_hicp_aind/A.RCH_A_AVG.CP00+FOOD+NRG+TOT_X_NRG_FOOD.",
+        params={"format": "SDMX-CSV", "startPeriod": start_period},
+        timeout=45,
+    )
+    raw = pd.read_csv(io.StringIO(r.text))
+    raw["year"] = pd.to_numeric(raw["TIME_PERIOD"], errors="coerce").astype("Int64")
+    raw["val"] = pd.to_numeric(raw["OBS_VALUE"], errors="coerce")
+    col_map = {"CP00": "hicp_all", "FOOD": "hicp_food", "NRG": "hicp_energy", "TOT_X_NRG_FOOD": "hicp_core"}
+    raw["comp"] = raw["coicop"].astype(str).map(col_map)
+    piv = raw.dropna(subset=["year", "geo", "comp", "val"]).pivot_table(
+        index=["geo", "year"],
+        columns="comp",
+        values="val",
+        aggfunc="mean",
+    ).reset_index()
+    piv["year"] = piv["year"].astype(int)
+    # Exclude multi-country EU/EA aggregate rows when classifying member regions
+    euro_core = {"DE", "FR", "IT", "ES", "NL", "BE", "AT", "FI", "IE", "PT", "LU", "EL"}
+    nordic = {"SE", "DK", "NO", "IS", "FI"}
+    cee = {"PL", "CZ", "HU", "RO", "BG", "SK", "SI", "HR", "EE", "LV", "LT"}
+    piv = piv[~piv["geo"].isin({"EA", "EA19", "EA20", "EU", "EU27_2020", "EU28", "EEA"})].copy()
+    piv["eu_group"] = np.where(
+        piv["geo"].isin(cee), "CEE",
+        np.where(piv["geo"].isin(nordic), "Nordic", np.where(piv["geo"].isin(euro_core), "EuroCore", "Other")),
+    )
+    piv["era"] = np.where(piv["year"] < 2008, "1997_2007", np.where(piv["year"] < 2020, "2008_2019", "2020_2026"))
+    piv = piv.sort_values(["geo", "year"]).reset_index(drop=True)
+    for col in ("hicp_all", "hicp_core", "hicp_food", "hicp_energy"):
+        if col in piv.columns:
+            piv[f"lag_{col}"] = piv.groupby("geo")[col].shift(1)
+            piv[f"d_{col}"] = piv[col] - piv[f"lag_{col}"]
+    piv["energy_minus_core"] = piv["hicp_energy"] - piv["hicp_core"]
+    if out_path is not None:
+        dest = Path(out_path)
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        piv.to_csv(dest, index=False)
+    return piv
+
+
+def _extract_rtdsm_growth(code: str, prefix: str) -> pd.DataFrame:
+    """Download a Philadelphia Fed RTDSM Excel triangle and compute within-vintage annualized QoQ growth."""
+    url = f"https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/real-time-data/data-files/xlsx/{code}.xlsx"
+    r = _http_get(url, timeout=45)
+    df = pd.read_excel(io.BytesIO(r.content))
+    date_col = df.columns[0]
+    dates = df[date_col].astype(str).str.strip()
+    vcols = list(df.columns[1:])
+    mat = df[vcols].apply(pd.to_numeric, errors="coerce").to_numpy(dtype=float)
+
+    rows = []
+    n_t, n_v = mat.shape
+    for i in range(1, n_t):
+        d_str = dates.iloc[i]
+        if ":Q" not in d_str:
+            continue
+        yr = int(d_str.split(":Q")[0])
+        qr = int(d_str.split(":Q")[1])
+        # Find first vintage column where both row i and row i-1 are finite and positive
+        valid_v = np.where(np.isfinite(mat[i]) & np.isfinite(mat[i - 1]) & (mat[i] > 0) & (mat[i - 1] > 0))[0]
+        if len(valid_v) == 0:
+            continue
+        v0 = int(valid_v[0])
+        v1 = min(v0 + 4, n_v - 1)
+        vf = int(valid_v[-1])
+
+        def _ann_qoq(v_idx: int) -> float | None:
+            if not (np.isfinite(mat[i, v_idx]) and np.isfinite(mat[i - 1, v_idx]) and mat[i - 1, v_idx] > 0 and mat[i, v_idx] > 0):
+                return None
+            return float(((mat[i, v_idx] / mat[i - 1, v_idx]) ** 4 - 1.0) * 100.0)
+
+        g_first = _ann_qoq(v0)
+        g_1yr = _ann_qoq(v1)
+        g_final = _ann_qoq(vf)
+        rows.append({
+            "date": d_str,
+            "year": yr,
+            "quarter": qr,
+            "time_index": round(yr + (qr - 1) / 4.0, 2),
+            f"{prefix}_first": round(g_first, 4) if g_first is not None else np.nan,
+            f"{prefix}_1yr": round(g_1yr, 4) if g_1yr is not None else np.nan,
+            f"{prefix}_final": round(g_final, 4) if g_final is not None else np.nan,
+        })
+    out = pd.DataFrame(rows)
+    out[f"{prefix}_rev"] = out[f"{prefix}_final"] - out[f"{prefix}_first"]
+    out[f"{prefix}_rev_1yr"] = out[f"{prefix}_1yr"] - out[f"{prefix}_first"]
+    out[f"lag_{prefix}_first"] = out[f"{prefix}_first"].shift(1)
+    out[f"lag_{prefix}_final"] = out[f"{prefix}_final"].shift(1)
+    return out
+
+
+def fetch_rtdsm_vintages(out_path: Path | str | None = None) -> pd.DataFrame:
+    """Philadelphia Fed Real-Time Data Set for Macroeconomists (US GDP, deflator, consumption)."""
+    gdp = _extract_rtdsm_growth("ROUTPUTQvQd", "gdp_qoq")
+    defl = _extract_rtdsm_growth("PQvQd", "defl_qoq")
+    cons = _extract_rtdsm_growth("RCONQvQd", "cons_qoq")
+    merged = gdp.merge(defl.drop(columns=["year", "quarter", "time_index"]), on="date", how="outer")
+    merged = merged.merge(cons.drop(columns=["year", "quarter", "time_index"]), on="date", how="outer")
+    merged = merged[merged["year"] >= 1966].sort_values(["year", "quarter"]).reset_index(drop=True)
+    merged["period"] = np.select(
+        [merged["year"] < 1985, merged["year"] < 2008, merged["year"] < 2020],
+        ["1966-1984", "1985-2007", "2008-2019"],
+        default="2020-2026",
+    )
+    merged["is_extreme"] = np.where(merged["gdp_qoq_final"].abs() > 8.0, "tail", "normal")
+    if out_path is not None:
+        dest = Path(out_path)
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        merged.to_csv(dest, index=False)
+    return merged
+
+
+def load_bis_dsr(path: Path | str | None = None) -> pd.DataFrame:
+    src = Path(path) if path else DATA_DIR / "bis_dsr.csv"
+    if not src.exists():
+        raise FileNotFoundError(f"BIS DSR snapshot not found at {src}.")
+    return pd.read_csv(src)
+
+
+def load_eu_hicp(path: Path | str | None = None) -> pd.DataFrame:
+    src = Path(path) if path else DATA_DIR / "eu_hicp.csv"
+    if not src.exists():
+        raise FileNotFoundError(f"Eurostat HICP snapshot not found at {src}.")
+    return pd.read_csv(src)
+
+
+def load_rtdsm_vintages(path: Path | str | None = None) -> pd.DataFrame:
+    src = Path(path) if path else DATA_DIR / "rtdsm_vintages.csv"
+    if not src.exists():
+        raise FileNotFoundError(f"Philadelphia Fed RTDSM snapshot not found at {src}.")
+    return pd.read_csv(src)

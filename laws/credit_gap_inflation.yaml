@@ -1,0 +1,16 @@
+id: credit_gap_inflation
+title: BIS credit-to-GDP gap and forward inflation
+dataset: bis_credit_gap
+target: fwd_inflation
+predictors:
+- credit_gap
+- wb_inflation
+env_col: econ_group
+time_col: time_index
+filters:
+  quarter: 4
+  fwd_inflation_min: -5
+  fwd_inflation_max: 40
+  wb_inflation_min: -5
+  wb_inflation_max: 40
+notes: Tests whether credit booms forecast 1-year-ahead inflation in AE vs EM.

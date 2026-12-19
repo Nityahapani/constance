@@ -60,6 +60,9 @@ def validate_law_dir(directory: Path | str, data_dir: Path | str | None = None) 
             "bis_eer_panel",
             "owid_co2_panel",
             "us_county_income",
+            "bis_dsr",
+            "eu_hicp",
+            "rtdsm_vintages",
         ):
             p = dd / f"{name}.csv"
             if p.exists():

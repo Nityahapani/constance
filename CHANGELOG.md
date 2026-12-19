@@ -1,5 +1,21 @@
 # Changelog
 
+## 1.1.0 (2026-12-19)
+
+- **Full CLI, Atlas, and Brief wiring:** added 7 CLI subcommands (`spatial`, `compare-forecasts`, `did`, `synth`, `coint`, `granger`, `revisions`), expanded `docs/index.html` to **13 tabs** (new `Spatial & CCE`, `Revisions`, and `Forecast & Cal` tabs + 4 pure-SVG charts: HonestDiD sensitivity fan, Diebold-Mariano p-value heatmap, conformal calibration reliability curve, RTDSM GDP vintage timeline), updated `docs/RESEARCH_BRIEF.md` to 12 sections, and exported 11 standalone SVGs.
+- **Econometric rigor upgrades:**
+  - `panel.py`: exact Pesaran (2006) Common Correlated Effects Pooled (`fit_cce`) via entity-specific leave-one-out factor proxy projection with Driscoll-Kraay SEs.
+  - `did.py`: `sun_abraham` (2021) interaction-weighted staggered DID estimator and `honest_did_bounds` (Rambachan-Roth 2023 relative-magnitude sensitivity bounds returning exact breakdown `M*`).
+  - `invariance.py`: `icp_robust` (two-sample Kolmogorov-Smirnov + moving-block bootstrap residual invariance for dependent macro residuals).
+- **Real-time macro revision auditing (`revisions.py`) & 3 new keyless datasets (15 total):**
+  - `rtdsm_vintages.csv` — Philadelphia Fed RTDSM quarterly US real GDP, deflator, and consumption (`1966:Q1–2026:Q3`, `243` quarters, first-release vs 1-year-revised vs `2026Q4` final vintage).
+  - `bis_dsr.csv` — BIS quarterly Debt Service Ratios (`WS_DSR`, Private/Household/NFC, `3,508` rows).
+  - `eu_hicp.csv` — Eurostat annual HICP inflation decomposition (`prc_hicp_aind`, `999` rows, headline/food/energy/core).
+  - Added `revision_summary` (Mankiw-Shapiro news vs noise), `revision_audit` (HAC slope drift + sign flip), and `compare_snapshots` (cron drift detection).
+- **Expanded law library (`40 -> 67` validated YAML specs):** +27 new specs across `world_panel`, `bis_dsr`, `eu_hicp`, `rtdsm_vintages`, `bis_credit_gap`, `owid_co2_panel`, `india_monthly`, and `india_states`.
+- **Benchmark rigor (`bench.py`):** expanded real-data OOD leaderboard from `10 -> 14` tasks (adding adversarial `phillips_tail_surge`, `credit_crisis_shock`, plus `bis_dsr_ae_to_em` and `eu_hicp_core_to_cee`), added pairwise HLN Diebold-Mariano p-value matrix, paired bootstrap 95% CIs vs OLS, conformal calibration curves (`50%–95%`), and `median_holdout_r2` + clipped skill score on `LucasBench`.
+- Added optional extra `rtdsm = ["openpyxl>=3.1"]` and `tests/test_v11.py` (`65` tests passing, zero warnings).
+
 ## 1.0.0 (2026-12-19)
 
 - First stable release (`Development Status :: 5 - Production/Stable`).

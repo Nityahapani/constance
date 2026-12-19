@@ -1,0 +1,13 @@
+id: eu_hicp_food_passthrough
+title: Eurostat HICP food-to-headline passthrough
+dataset: eu_hicp
+target: hicp_all
+predictors:
+- hicp_food
+- hicp_core
+env_col: eu_group
+time_col: year
+expected_signs:
+  hicp_food: 1
+  hicp_core: 1
+notes: Compares food inflation passthrough between EuroCore, Nordic, and CEE blocs.

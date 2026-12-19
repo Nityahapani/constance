@@ -1,0 +1,12 @@
+id: india_housing_headline_cpi
+title: India housing and misc CPI into headline CPI
+dataset: india_monthly
+target: cpi_general_infl
+predictors:
+- cpi_housing_infl
+- cpi_misc_infl
+env_col: regime
+time_col: time_index
+expected_signs:
+  cpi_housing_infl: 1
+notes: Tests non-food core-component stability in MoSPI monthly CPI (2013-2025).

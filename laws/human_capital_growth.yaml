@@ -1,0 +1,16 @@
+id: human_capital_growth
+title: Secondary schooling and per-capita growth
+dataset: world_panel
+target: gdp_pc_growth
+predictors:
+- secondary_enroll
+- investment_gdp
+env_col: period
+time_col: year
+expected_signs:
+  secondary_enroll: 1
+filters:
+  gdp_pc_growth_min: -20
+  gdp_pc_growth_max: 20
+notes: Tests stability of Barro/Mankiw-Romer-Weil human capital growth association
+  across eras.

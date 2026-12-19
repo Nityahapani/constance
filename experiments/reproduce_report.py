@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import html
 import json
 import sys
 from pathlib import Path
@@ -8,7 +9,17 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT / "src") not in sys.path:
     sys.path.insert(0, str(ROOT / "src"))
 
-from constance.atlas import _svg_event_study, _svg_irf, _svg_quantile, _svg_spec_curve, _svg_synth_control
+from constance.atlas import (
+    _svg_calibration,
+    _svg_dm_heatmap,
+    _svg_event_study,
+    _svg_honest_did,
+    _svg_irf,
+    _svg_quantile,
+    _svg_revisions,
+    _svg_spec_curve,
+    _svg_synth_control,
+)
 
 
 def _esc(s: object) -> str:
@@ -43,7 +54,7 @@ def _wrap_standalone_svg(inner_svg: str, title: str) -> str:
     idx = svg.find(">")
     bg = (
         f'<rect width="100%" height="100%" fill="#ffffff"/>'
-        f'<text x="12" y="13" font-family="sans-serif" font-size="11" font-weight="600" fill="#1a1a18">{title}</text>'
+        f'<text x="12" y="13" font-family="sans-serif" font-size="11" font-weight="600" fill="#1a1a18">{html.escape(title)}</text>'
     )
     return svg[: idx + 1] + bg + svg[idx + 1 :]
 
@@ -158,6 +169,25 @@ def build_report(
     if cases.get("synth_india_fit"):
         p = figures_dir / "synth_india_fit.svg"
         p.write_text(_wrap_standalone_svg(_svg_synth_control(cases["synth_india_fit"]), "Synthetic control: India 2015 Flexible Inflation Targeting"), encoding="utf-8")
+        figs.append(p)
+    hd = (cases.get("it_did_honest_did") or {}).get("avg_post")
+    if hd and hd.get("bounds"):
+        p = figures_dir / "honest_did_curve.svg"
+        p.write_text(_wrap_standalone_svg(_svg_honest_did(hd), "HonestDiD sensitivity bounds: Inflation targeting"), encoding="utf-8")
+        figs.append(p)
+    lb = data.get("leaderboard") or {}
+    if lb.get("dm_matrix"):
+        p = figures_dir / "dm_pvalue_heatmap.svg"
+        p.write_text(_wrap_standalone_svg(_svg_dm_heatmap(lb["dm_matrix"]), "Pairwise Diebold-Mariano p-values (OOD errors)"), encoding="utf-8")
+        figs.append(p)
+    if lb.get("calibration_curves"):
+        p = figures_dir / "conformal_calibration.svg"
+        p.write_text(_wrap_standalone_svg(_svg_calibration(lb["calibration_curves"]), "Conformal calibration reliability curve (50%-95%)"), encoding="utf-8")
+        figs.append(p)
+    revs = diag.get("revisions") or {}
+    if revs.get("series"):
+        p = figures_dir / "rtdsm_revisions.svg"
+        p.write_text(_wrap_standalone_svg(_svg_revisions(revs["series"]), "US Real GDP growth: first release vs 2026Q4 final (RTDSM)"), encoding="utf-8")
         figs.append(p)
 
     return tables_path, figs
