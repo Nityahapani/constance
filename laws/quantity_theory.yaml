@@ -8,6 +8,10 @@ time_col: year
 expected_signs:
   excess_money_growth: 1
 min_env_obs: 40
+phase_col: log_gdp_pc
+phase_bins: 5
+shock:
+  excess_money_growth: 5.0
 filters:
   inflation_min: -10
   inflation_max: 80

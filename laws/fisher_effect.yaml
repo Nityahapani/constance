@@ -8,6 +8,10 @@ time_col: year
 expected_signs:
   inflation: 1
 min_env_obs: 30
+phase_col: log_gdp_pc
+phase_bins: 5
+shock:
+  inflation: 3.0
 filters:
   inflation_min: -10
   inflation_max: 60

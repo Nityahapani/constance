@@ -20,7 +20,7 @@ def phase_diagram(
     cov_type: str = "hc1",
 ) -> dict[str, Any]:
     ctrl = list(controls or [])
-    cols = [target, predictor, regime_col] + [c for c in ctrl if c not in (target, predictor, regime_col)]
+    cols = list(dict.fromkeys([target, predictor, regime_col] + ctrl))
     sub = df[cols].dropna().copy()
     if len(sub) < max(min_obs, 10):
         raise ValueError(f"Not enough complete observations for phase diagram: {len(sub)}")
@@ -31,9 +31,10 @@ def phase_diagram(
     pooled_coef = float(pooled.coef[p_idx])
     ref_sign = int(np.sign(expected_sign)) if expected_sign else int(np.sign(pooled_coef))
 
-    series = sub[regime_col]
+    # Check `is_numeric_dtype` on a Series (safe when regime_col matches predictor)
+    series = sub.iloc[:, sub.columns.get_loc(regime_col)]
     if pd.api.types.is_numeric_dtype(series) and series.nunique() > n_bins:
-        edges = pd.qcut(series, q=n_bins, duplicates="drop")
+        edges = pd.qcut(series, q=n_bins, precision=2, duplicates="drop")
         sub["_bin"] = edges.astype(str)
         order = [str(cat) for cat in edges.cat.categories]
     else:
@@ -91,7 +92,7 @@ def rolling_slope(
     min_obs: int = 15,
 ) -> list[dict[str, Any]]:
     ctrl = list(controls or [])
-    cols = [target, predictor, time_col] + [c for c in ctrl if c not in (target, predictor, time_col)]
+    cols = list(dict.fromkeys([target, predictor, time_col] + ctrl))
     sub = df[cols].dropna().sort_values(time_col).copy()
     times = sorted(sub[time_col].unique().tolist())
     if len(times) < window:

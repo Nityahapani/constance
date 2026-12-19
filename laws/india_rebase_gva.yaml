@@ -1,0 +1,17 @@
+id: india_rebase_gva
+title: India GVA Dynamics Across Base Years (2011-12 vs 2022-23)
+dataset: india_rebase_gva
+target: gva_growth
+predictors: [lag_gva_growth]
+env_col: base_regime
+time_col: year
+icp_demean: true
+min_env_obs: 20
+shock:
+  lag_gva_growth: 2.0
+filters:
+  gva_growth_min: -30
+  gva_growth_max: 35
+  lag_gva_growth_min: -30
+  lag_gva_growth_max: 35
+notes: Industry-level real GVA growth persistence comparing MoSPI 2011-12 and 2022-23 base series.

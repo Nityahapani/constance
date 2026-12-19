@@ -8,6 +8,10 @@ time_col: year
 expected_signs:
   monsoon_rain_anom_pct: 1
 min_env_obs: 15
+phase_col: lag_log_gsdp
+phase_bins: 4
+shock:
+  monsoon_rain_anom_pct: -20.0
 filters:
   gsdp_growth_min: -25
   gsdp_growth_max: 30

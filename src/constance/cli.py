@@ -70,10 +70,40 @@ def _audit_spec(spec: LawSpec, data_dir: Path) -> dict[str, Any]:
         time_col=spec.time_col,
         expected_signs=spec.expected_signs,
         min_env_obs=spec.min_env_obs,
+        icp_demean=spec.icp_demean,
     )
     out = res.to_dict()
     out["title"] = spec.title
     out["dataset"] = spec.dataset
+    if spec.phase_col and spec.phase_col in df.columns:
+        primary = spec.predictors[0]
+        controls = spec.predictors[1:]
+        exp_sign = spec.expected_signs.get(primary)
+        try:
+            out["phase"] = phase_diagram(
+                df,
+                target=spec.target,
+                predictor=primary,
+                regime_col=spec.phase_col,
+                controls=controls,
+                n_bins=spec.phase_bins,
+                expected_sign=exp_sign,
+            )
+        except ValueError:
+            out["phase"] = None
+    if spec.shock:
+        try:
+            out["counterfactual"] = simulate_shift(
+                df,
+                target=spec.target,
+                predictors=spec.predictors,
+                env_col=spec.env_col,
+                shocks=spec.shock,
+                gamma=5.0,
+                alpha=0.10,
+            )
+        except ValueError:
+            out["counterfactual"] = None
     return out
 
 

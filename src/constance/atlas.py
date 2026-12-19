@@ -68,6 +68,31 @@ def _svg_forest(env_table: list[dict[str, Any]], predictor: str, pooled_coef: fl
     return "".join(lines)
 
 
+def _svg_phase(phase: dict[str, Any]) -> str:
+    cells = phase.get("cells", [])
+    if not cells:
+        return ""
+    colors = {
+        "holds": "#1f6f54",
+        "shifted": "#9a6700",
+        "weak": "#8b8b82",
+        "flipped": "#a4262c",
+    }
+    w = 560
+    cell_w = w / len(cells)
+    parts = [f'<svg width="{w}" height="64" viewBox="0 0 {w} 64" role="img">']
+    for i, c in enumerate(cells):
+        x = i * cell_w
+        fill = colors.get(c["status"], "#8b8b82")
+        lbl = html.escape(str(c["bin"])[:16])
+        parts.append(f'<rect x="{x + 2:.1f}" y="4" width="{cell_w - 4:.1f}" height="28" rx="3" fill="{fill}" fill-opacity="0.16" stroke="{fill}" stroke-width="1"/>')
+        parts.append(f'<text x="{x + cell_w / 2:.1f}" y="22" text-anchor="middle" font-size="11" font-family="ui-monospace, monospace" fill="#1a1a18">{c["coef"]:+.3f}</text>')
+        parts.append(f'<text x="{x + cell_w / 2:.1f}" y="46" text-anchor="middle" font-size="10" fill="#5c5c55">{lbl}</text>')
+        parts.append(f'<text x="{x + cell_w / 2:.1f}" y="58" text-anchor="middle" font-size="9" fill="{fill}">{html.escape(c["status"])}</text>')
+    parts.append("</svg>")
+    return "".join(parts)
+
+
 def render_atlas_html(
     audits: list[dict[str, Any]],
     bench: dict[str, Any] | None = None,
@@ -75,9 +100,11 @@ def render_atlas_html(
 ) -> str:
     rows_html = []
     details_html = []
+    cf_rows_html = []
 
     for a in audits:
         verdict = html.escape(a["verdict"])
+        dataset = html.escape(str(a.get("dataset", "")))
         score = float(a["autonomy_score"])
         loeo = float(a["loeo_r2_mean"])
         het_p = float(a["heterogeneity_p"])
@@ -86,6 +113,7 @@ def render_atlas_html(
         rows_html.append(
             f"<tr>"
             f'<td><a href="#law-{html.escape(a["name"])}">{html.escape(a["name"])}</a></td>'
+            f'<td class="small mono">{dataset}</td>'
             f'<td><span class="tag tag-{verdict}">{verdict}</span></td>'
             f'<td>{_svg_bar(score, verdict)} <span class="num">{score:.2f}</span></td>'
             f'<td class="num">{a["n_obs"]}</td>'
@@ -97,10 +125,34 @@ def render_atlas_html(
             f"</tr>"
         )
 
+        cf = a.get("counterfactual")
+        if cf:
+            shock_str = ", ".join(f"{k}{v:+g}" for k, v in cf["shocks"].items())
+            iv = cf["anchor"]["shocked_interval"]
+            flag = "yes" if cf["sign_disagreement"] else "no"
+            cf_rows_html.append(
+                f"<tr>"
+                f'<td>{html.escape(a["name"])}</td>'
+                f'<td class="mono small">{html.escape(shock_str)}</td>'
+                f'<td class="num">{cf["pooled_ols"]["delta"]:+.3f}</td>'
+                f'<td class="num">{cf["anchor"]["delta"]:+.3f}</td>'
+                f'<td class="num">[{iv[0]:.2f}, {iv[1]:.2f}]</td>'
+                f"<td>{flag}</td>"
+                f"</tr>"
+            )
+
         primary_pred = a["predictors"][0]
         p_idx = a["pooled"]["names"].index(primary_pred)
         pooled_c = float(a["pooled"]["coef"][p_idx])
         forest = _svg_forest(a.get("env_table", []), primary_pred, pooled_c)
+
+        phase_html = ""
+        if a.get("phase"):
+            ph = a["phase"]
+            phase_html = (
+                f'<p class="small">Slope by <code>{html.escape(ph["regime_col"])}</code> bin for <code>{html.escape(ph["predictor"])}</code></p>'
+                f'<div class="svg-wrap">{_svg_phase(ph)}</div>'
+            )
 
         env_rows = []
         for r in a.get("env_table", []):
@@ -117,12 +169,21 @@ def render_atlas_html(
             f'<section class="card" id="law-{html.escape(a["name"])}">'
             f'<div class="card-head"><h3>{html.escape(a["name"])}</h3>'
             f'<span class="tag tag-{verdict}">{verdict} ({score:.2f})</span></div>'
-            f'<p class="mono small">{html.escape(a["target"])} ~ {html.escape(" + ".join(a["predictors"]))} &nbsp;|&nbsp; env: {html.escape(a["env_col"])}</p>'
+            f'<p class="mono small">{dataset} &nbsp;|&nbsp; {html.escape(a["target"])} ~ {html.escape(" + ".join(a["predictors"]))} &nbsp;|&nbsp; env: {html.escape(a["env_col"])}</p>'
             f'<p class="small">Slope by environment for <code>{html.escape(primary_pred)}</code> (green line: pooled {pooled_c:.4f})</p>'
             f'<div class="svg-wrap">{forest}</div>'
+            f"{phase_html}"
             f'<table><thead><tr><th>env</th><th>n</th><th>coef</th><th>se</th><th>r2</th><th>loeo r2</th></tr></thead>'
             f"<tbody>{''.join(env_rows)}</tbody></table>"
             f"</section>"
+        )
+
+    cf_section_html = ""
+    if cf_rows_html:
+        cf_section_html = (
+            '<h2>Counterfactual shock comparison (gamma=5, 90% conformal)</h2>'
+            '<table><thead><tr><th>law</th><th>shock</th><th>ols delta</th><th>anchor delta</th><th>anchor 90% interval</th><th>sign flip</th></tr></thead>'
+            f"<tbody>{''.join(cf_rows_html)}</tbody></table>"
         )
 
     bench_html = ""
@@ -206,17 +267,18 @@ def render_atlas_html(
 <body>
 <main>
   <h1>constance</h1>
-  <p>Cross-environment invariance audits for macroeconomic relationships. Data from World Bank, MoSPI eSankhyiki, and NASA POWER.</p>
+  <p>Cross-environment invariance audits for macroeconomic relationships. Data from World Bank, US BEA, Eurostat, MoSPI eSankhyiki, and NASA POWER.</p>
   <h2>Law summary</h2>
   <table>
     <thead>
       <tr>
-        <th>law</th><th>verdict</th><th>score</th><th>n</th><th>envs</th>
+        <th>law</th><th>dataset</th><th>verdict</th><th>score</th><th>n</th><th>envs</th>
         <th>loeo r2</th><th>het p</th><th>break p</th><th>icp</th>
       </tr>
     </thead>
     <tbody>{''.join(rows_html)}</tbody>
   </table>
+  {cf_section_html}
   {bench_html}
   <h2>Breakdown by environment</h2>
   {''.join(details_html)}

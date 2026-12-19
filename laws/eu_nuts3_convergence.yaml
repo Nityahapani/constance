@@ -1,0 +1,20 @@
+id: eu_nuts3_convergence
+title: EU NUTS-3 Regional GDP Convergence
+dataset: eu_nuts3
+target: gdp_pc_growth
+predictors: [lag_log_gdp_pc, lag_gdp_pc_growth]
+env_col: eu_region
+time_col: year
+expected_signs:
+  lag_log_gdp_pc: -1
+min_env_obs: 100
+phase_col: lag_log_gdp_pc
+phase_bins: 5
+shock:
+  lag_gdp_pc_growth: -3.0
+filters:
+  gdp_pc_growth_min: -25
+  gdp_pc_growth_max: 25
+  lag_gdp_pc_growth_min: -25
+  lag_gdp_pc_growth_max: 25
+notes: GDP per inhabitant growth across 1,343 EU NUTS-3 regions (Eurostat nama_10r_3gdp, 2012-2024).

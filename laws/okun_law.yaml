@@ -8,6 +8,10 @@ time_col: year
 expected_signs:
   gdp_growth: -1
 min_env_obs: 30
+phase_col: log_gdp_pc
+phase_bins: 5
+shock:
+  gdp_growth: -2.0
 filters:
   gdp_growth_min: -25
   gdp_growth_max: 25

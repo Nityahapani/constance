@@ -1,0 +1,20 @@
+id: us_county_convergence
+title: US County GDP Growth Persistence and Convergence
+dataset: us_counties
+target: real_gdp_growth
+predictors: [lag_log_real_gdp, lag_gdp_growth]
+env_col: bea_region
+time_col: year
+expected_signs:
+  lag_log_real_gdp: -1
+min_env_obs: 100
+phase_col: lag_log_real_gdp
+phase_bins: 5
+shock:
+  lag_gdp_growth: -3.0
+filters:
+  real_gdp_growth_min: -25
+  real_gdp_growth_max: 25
+  lag_gdp_growth_min: -25
+  lag_gdp_growth_max: 25
+notes: Real GDP growth across 3,124 US counties (BEA CAGDP1, 2012-2025) by BEA region.

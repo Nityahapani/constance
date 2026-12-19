@@ -1,0 +1,20 @@
+id: india_state_convergence
+title: India State GSDP Persistence and Convergence
+dataset: india_states
+target: gsdp_growth
+predictors: [lag_log_gsdp, lag_gsdp_growth]
+env_col: zone
+time_col: year
+expected_signs:
+  lag_log_gsdp: -1
+min_env_obs: 20
+phase_col: lag_log_gsdp
+phase_bins: 4
+shock:
+  lag_gsdp_growth: -3.0
+filters:
+  gsdp_growth_min: -25
+  gsdp_growth_max: 30
+  lag_gsdp_growth_min: -25
+  lag_gsdp_growth_max: 30
+notes: Real GSDP growth across 30 Indian states/UTs (MoSPI NAS base 2011-12) by geographic zone.

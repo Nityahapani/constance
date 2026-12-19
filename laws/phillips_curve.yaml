@@ -9,6 +9,10 @@ expected_signs:
   lag_inflation: 1
   unemployment: -1
 min_env_obs: 40
+phase_col: log_gdp_pc
+phase_bins: 5
+shock:
+  unemployment: 2.0
 filters:
   inflation_min: -10
   inflation_max: 50

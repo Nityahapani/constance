@@ -17,6 +17,10 @@ class LawSpec(BaseModel):
     time_col: str | None = None
     expected_signs: dict[str, int] = Field(default_factory=dict)
     min_env_obs: int = 10
+    icp_demean: bool = False
+    phase_col: str | None = None
+    phase_bins: int = 5
+    shock: dict[str, float] = Field(default_factory=dict)
     filters: dict[str, Any] = Field(default_factory=dict)
     notes: str = ""
 
