@@ -28,18 +28,26 @@ def test_cli_phase_and_simulate(capsys):
     assert "pooled_ols" in sim and "anchor" in sim
 
 
+def test_cli_validate_and_leaderboard(tmp_path: Path):
+    assert main(["validate-laws", "--laws-dir", "laws", "--data-dir", "data"]) == 0
+    lb_out = tmp_path / "lb.json"
+    assert main(["leaderboard", "--data-dir", "data", "--out", str(lb_out)]) == 0
+    lb = json.loads(lb_out.read_text(encoding="utf-8"))
+    assert len(lb["tasks"]) >= 5
+
+
 def test_cli_bench_and_atlas(tmp_path: Path):
     bench_out = tmp_path / "bench.json"
     assert main(["bench", "--n-per-env", "80", "--out", str(bench_out)]) == 0
     payload = json.loads(bench_out.read_text(encoding="utf-8"))
-    assert len(payload["worlds"]) == 6
+    assert len(payload["worlds"]) == 10
 
     atlas_out = tmp_path / "index.html"
     json_out = tmp_path / "results.json"
     assert main(["atlas", "--laws-dir", "laws", "--data-dir", "data", "--out", str(atlas_out), "--json-out", str(json_out)]) == 0
     html_text = atlas_out.read_text(encoding="utf-8")
     assert "okun_law" in html_text
-    assert "us_county_convergence" in html_text
-    assert "eu_nuts3_convergence" in html_text
-    assert "india_rebase_gva" in html_text
-    assert len(json.loads(json_out.read_text(encoding="utf-8"))["audits"]) == 11
+    assert "india_taylor_rule" in html_text
+    assert "feldstein_horioka" in html_text
+    assert "tab-leaderboard" in html_text
+    assert len(json.loads(json_out.read_text(encoding="utf-8"))["audits"]) == 19

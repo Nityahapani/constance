@@ -1,5 +1,7 @@
 from constance.data import (
+    load_bis_policy_rates,
     load_eu_nuts3,
+    load_india_monthly,
     load_india_rebase_gva,
     load_india_states,
     load_us_counties,
@@ -41,3 +43,16 @@ def test_india_rebase_gva_snapshot():
     df = load_india_rebase_gva()
     assert set(df["base_year"].unique()) == {"2011-12", "2022-23"}
     assert {"gva_growth", "lag_gva_growth", "base_regime"}.issubset(df.columns)
+
+
+def test_bis_policy_rates_snapshot():
+    df = load_bis_policy_rates()
+    assert len(df) >= 900
+    assert df["bis_area"].nunique() >= 35
+    assert {"policy_rate", "inflation", "gdp_growth", "econ_group"}.issubset(df.columns)
+
+
+def test_india_monthly_snapshot():
+    df = load_india_monthly()
+    assert len(df) >= 140
+    assert {"cpi_general_infl", "cpi_food_infl", "cpi_misc_infl", "iip_general_growth", "repo_rate"}.issubset(df.columns)

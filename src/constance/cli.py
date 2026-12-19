@@ -9,7 +9,7 @@ import pandas as pd
 
 from constance.atlas import write_atlas
 from constance.autolaw import discover_laws
-from constance.bench import run_synthetic_benchmark
+from constance.bench import run_real_discovery_suite, run_real_transfer_benchmark, run_synthetic_benchmark
 from constance.counterfactual import simulate_shift
 from constance.data import (
     DATA_DIR,
@@ -30,7 +30,7 @@ from constance.data import (
 )
 from constance.invariance import audit_law
 from constance.laws import LawSpec, load_law_dir, validate_law_dir
-from constance.phase import phase_diagram
+from constance.phase import phase_diagram, rolling_slope
 
 
 def _apply_filters(df: pd.DataFrame, filters: dict[str, Any]) -> pd.DataFrame:
@@ -112,6 +112,22 @@ def _audit_spec(spec: LawSpec, data_dir: Path) -> dict[str, Any]:
             )
         except ValueError:
             out["counterfactual"] = None
+    if spec.time_col and spec.time_col in df.columns:
+        n_uniq = int(df[spec.time_col].nunique())
+        win = 10 if n_uniq >= 20 else (6 if n_uniq >= 10 else 0)
+        if win > 0:
+            try:
+                out["rolling"] = rolling_slope(
+                    df,
+                    target=spec.target,
+                    predictor=spec.predictors[0],
+                    time_col=spec.time_col,
+                    controls=spec.predictors[1:],
+                    window=win,
+                    min_obs=15,
+                )
+            except ValueError:
+                out["rolling"] = []
     return out
 
 
@@ -245,14 +261,28 @@ def _cmd_validate_laws(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_leaderboard(args: argparse.Namespace) -> int:
+    res = run_real_transfer_benchmark(args.data_dir)
+    if args.out:
+        Path(args.out).write_text(json.dumps(res, indent=2), encoding="utf-8")
+    else:
+        print(json.dumps(res, indent=2))
+    return 0
+
+
 def _cmd_atlas(args: argparse.Namespace) -> int:
     data_dir = Path(args.data_dir)
     specs = load_law_dir(args.laws_dir)
     audits = [_audit_spec(spec, data_dir) for spec in specs]
-    bench = run_synthetic_benchmark(seed=args.seed, n_per_env=args.n_per_env) if args.include_bench else None
-    dest = write_atlas(args.out, audits, bench=bench)
+    bench = run_synthetic_benchmark(seed=args.seed, n_per_env=args.n_per_env) if (args.include_bench or args.include_all) else None
+    real_board = run_real_transfer_benchmark(data_dir) if (args.include_leaderboard or args.include_all) else None
+    discoveries = run_real_discovery_suite(data_dir) if (args.include_discover or args.include_all) else None
+    dest = write_atlas(args.out, audits, bench=bench, leaderboard=real_board, discoveries=discoveries)
     if args.json_out:
-        Path(args.json_out).write_text(json.dumps({"audits": audits, "bench": bench}, indent=2), encoding="utf-8")
+        Path(args.json_out).write_text(
+            json.dumps({"audits": audits, "bench": bench, "leaderboard": real_board, "discoveries": discoveries}, indent=2),
+            encoding="utf-8",
+        )
     print(f"wrote atlas: {dest} ({len(audits)} laws)")
     return 0
 
@@ -322,6 +352,11 @@ def build_parser() -> argparse.ArgumentParser:
     p_bench.add_argument("--out", default=None)
     p_bench.set_defaults(func=_cmd_bench)
 
+    p_lb = sub.add_parser("leaderboard", help="Run real-data zero-shot OOD transfer benchmark.")
+    p_lb.add_argument("--data-dir", default=str(DATA_DIR))
+    p_lb.add_argument("--out", default=None)
+    p_lb.set_defaults(func=_cmd_leaderboard)
+
     p_val = sub.add_parser("validate-laws", help="Validate YAML specs against bundled dataset schemas.")
     p_val.add_argument("--laws-dir", default="laws")
     p_val.add_argument("--data-dir", default=str(DATA_DIR))
@@ -333,6 +368,9 @@ def build_parser() -> argparse.ArgumentParser:
     p_atlas.add_argument("--out", default="docs/index.html")
     p_atlas.add_argument("--json-out", default=None)
     p_atlas.add_argument("--include-bench", action="store_true")
+    p_atlas.add_argument("--include-leaderboard", action="store_true")
+    p_atlas.add_argument("--include-discover", action="store_true")
+    p_atlas.add_argument("--include-all", action="store_true")
     p_atlas.add_argument("--seed", type=int, default=42)
     p_atlas.add_argument("--n-per-env", type=int, default=120)
     p_atlas.set_defaults(func=_cmd_atlas)

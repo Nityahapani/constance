@@ -8,8 +8,19 @@ import pandas as pd
 from sklearn.linear_model import Ridge
 
 from constance.autolaw import discover_laws
-from constance.invariance import anchor_regression, audit_law, icp
+from constance.conformal import split_conformal_interval
+from constance.data import (
+    DATA_DIR,
+    load_bis_policy_rates,
+    load_india_monthly,
+    load_india_states,
+    load_us_counties,
+    load_world_panel,
+)
+from constance.invariance import audit_law, icp, nonlinear_icp, select_anchor_gamma
 from constance.ols import _solve_ls, fit_ols
+from pathlib import Path
+from sklearn.ensemble import HistGradientBoostingRegressor
 
 
 @dataclass
@@ -209,6 +220,102 @@ def make_synthetic_worlds(seed: int = 42, n_per_env: int = 120) -> list[Syntheti
         )
     )
 
+    # 7. Nonlinear threshold response: linear ICP rejects, nonlinear ICP identifies x.
+    rows = []
+    for env, mu_x in [("nl_lo", -1.5), ("nl_mid", 0.0), ("nl_hi", 1.8), ("nl_ext", 2.5)]:
+        x = rng.normal(mu_x, 1.0, size=n_per_env)
+        z = rng.normal(0.0, 1.0, size=n_per_env)
+        y = 0.2 * x + 1.8 * np.maximum(0.0, x) + rng.normal(0.0, 0.3, size=n_per_env)
+        for xi, zi, yi in zip(x, z, y):
+            rows.append({"env": env, "x": xi, "z_noise": zi, "y": yi})
+    worlds.append(
+        SyntheticWorld(
+            name="nonlinear_threshold",
+            description="Piecewise threshold slope; linear tests reject while nonlinear ICP recovers x.",
+            df=pd.DataFrame(rows),
+            target="y",
+            predictors=["x", "z_noise"],
+            env_col="env",
+            time_col=None,
+            true_parents=["x"],
+            true_verdict="fragile",
+            holdout_envs=["nl_ext"],
+            expected_signs={"x": 1},
+        )
+    )
+
+    # 8. Weak-instrument trap: tiny shift with strong confounding; audit abstains rather than trusting weak IV.
+    rows = []
+    for env, shift in [("w0", -0.05), ("w1", 0.0), ("w2", 0.05), ("w3", 0.1)]:
+        u = rng.normal(0.0, 1.2, size=n_per_env)
+        x = shift + 0.9 * u + rng.normal(0.0, 0.4, size=n_per_env)
+        y = 0.8 * x + 1.1 * u + rng.normal(0.0, 0.3, size=n_per_env)
+        for xi, yi in zip(x, y):
+            rows.append({"env": env, "x": xi, "y": yi})
+    worlds.append(
+        SyntheticWorld(
+            name="weak_instrument_trap",
+            description="Tiny cross-env shift under confounding; aggressive IV amplifies noise.",
+            df=pd.DataFrame(rows),
+            target="y",
+            predictors=["x"],
+            env_col="env",
+            time_col=None,
+            true_parents=["x"],
+            true_verdict="unidentified",
+            holdout_envs=["w3"],
+            expected_signs={"x": 1},
+        )
+    )
+
+    # 9. Debt-growth cliff: growth declines steeply once debt crosses 90.
+    rows = []
+    for env, mu_d in [("low_debt", 45.0), ("mid_debt", 75.0), ("high_debt", 110.0), ("stress_debt", 130.0)]:
+        d = np.clip(rng.normal(mu_d, 18.0, size=n_per_env), 5.0, 200.0)
+        z = rng.normal(0.0, 1.0, size=n_per_env)
+        g = 3.5 - 0.01 * d - 0.05 * np.maximum(0.0, d - 90.0) + rng.normal(0.0, 0.45, size=n_per_env)
+        for di, zi, gi in zip(d, z, g):
+            rows.append({"env": env, "debt": di, "noise_macro": zi, "growth": gi})
+    worlds.append(
+        SyntheticWorld(
+            name="debt_growth_cliff",
+            description="Growth slows sharply above debt=90 threshold.",
+            df=pd.DataFrame(rows),
+            target="growth",
+            predictors=["debt", "noise_macro"],
+            env_col="env",
+            time_col=None,
+            true_parents=["debt"],
+            true_verdict="fragile",
+            holdout_envs=["stress_debt"],
+            expected_signs={"debt": -1},
+        )
+    )
+
+    # 10. Reverse feedback: observed proxy reacts to target with regime-specific coefficient.
+    rows = []
+    for env, fb, mu_ex in [("fb_pos", 1.2, -1.5), ("fb_flat", 0.1, 0.0), ("fb_neg", -0.9, 1.5), ("fb_rev", -1.4, 2.5)]:
+        exog = rng.normal(mu_ex, 1.5, size=n_per_env)
+        y = 0.9 * exog + rng.normal(0.0, 0.4, size=n_per_env)
+        proxy = fb * y + rng.normal(0.0, 0.5, size=n_per_env)
+        for xi, pi, yi in zip(exog, proxy, y):
+            rows.append({"env": env, "exog": xi, "feedback_proxy": pi, "y": yi})
+    worlds.append(
+        SyntheticWorld(
+            name="policy_feedback_reverse",
+            description="Simultaneous feedback shifts proxy correlation across regimes.",
+            df=pd.DataFrame(rows),
+            target="y",
+            predictors=["exog", "feedback_proxy"],
+            env_col="env",
+            time_col=None,
+            true_parents=["exog"],
+            true_verdict="conditional",
+            holdout_envs=["fb_rev"],
+            expected_signs={"exog": 1},
+        )
+    )
+
     return worlds
 
 
@@ -280,8 +387,12 @@ def evaluate_models_on_panel(
     ridge = Ridge(alpha=1.0).fit(X_tr, y_tr)
     add_row("ridge", ridge.predict(X_te), list(predictors))
 
-    ar = anchor_regression(X_tr, y_tr, e_tr, gamma=5.0, names=predictors)
-    add_row("anchor_g5", _predict_linear(ar.intercept, np.array(ar.coef), X_te), list(predictors))
+    ar_cv = select_anchor_gamma(X_tr, y_tr, e_tr, names=predictors)["fit"]
+    add_row("anchor_cv", _predict_linear(ar_cv.intercept, np.array(ar_cv.coef), X_te), list(predictors))
+
+    gbm = HistGradientBoostingRegressor(max_depth=3, max_iter=80, learning_rate=0.08, random_state=42)
+    gbm.fit(X_tr, y_tr)
+    add_row("hist_gbm", gbm.predict(X_te), list(predictors))
 
     icp_res = icp(X_tr, y_tr, e_tr, names=predictors, alpha=0.05)
     sel_icp = icp_res.estimate if (icp_res.estimate and len(icp_res.estimate) > 0) else []
@@ -339,6 +450,15 @@ def run_synthetic_benchmark(seed: int = 42, n_per_env: int = 120) -> dict[str, A
         for r in rows:
             agg.setdefault(r["model"], []).append(r)
 
+        icp_nl = None
+        if w.name == "nonlinear_threshold":
+            icp_nl = nonlinear_icp(
+                w.df[w.predictors].to_numpy(dtype=float),
+                w.df[w.target].to_numpy(dtype=float),
+                w.df[w.env_col].to_numpy(),
+                names=w.predictors,
+                degree=4,
+            )
         per_world.append({
             "world": w.name,
             "description": w.description,
@@ -347,6 +467,7 @@ def run_synthetic_benchmark(seed: int = 42, n_per_env: int = 120) -> dict[str, A
             "autonomy_score": audit.autonomy_score,
             "icp_status": audit.icp.status if audit.icp else None,
             "icp_estimate": audit.icp.estimate if audit.icp else None,
+            "nonlinear_icp_estimate": icp_nl.estimate if icp_nl else None,
             "true_parents": w.true_parents,
             "models": rows,
         })
@@ -370,3 +491,230 @@ def run_synthetic_benchmark(seed: int = 42, n_per_env: int = 120) -> dict[str, A
         "worlds": per_world,
         "summary": summary,
     }
+
+
+def _eval_transfer_task(
+    name: str,
+    description: str,
+    df: pd.DataFrame,
+    target: str,
+    predictors: list[str],
+    env_col: str,
+    holdout_envs: list[Any],
+) -> dict[str, Any]:
+    sub = df[list(dict.fromkeys([target, env_col] + predictors))].dropna().copy()
+    hold_set = set(holdout_envs)
+    tr = sub[~sub[env_col].isin(hold_set)]
+    te = sub[sub[env_col].isin(hold_set)]
+    X_tr = tr[predictors].to_numpy(dtype=float)
+    y_tr = tr[target].to_numpy(dtype=float)
+    e_tr = tr[env_col].to_numpy()
+    X_te = te[predictors].to_numpy(dtype=float)
+    y_te = te[target].to_numpy(dtype=float)
+
+    rows = []
+
+    def record(model: str, pred_tr: np.ndarray, pred_te: np.ndarray) -> None:
+        iv = split_conformal_interval(y_tr - pred_tr, pred_te, alpha=0.10)
+        cov = float(np.mean((y_te >= iv.lower) & (y_te <= iv.upper)))
+        width = float(np.mean(iv.upper - iv.lower))
+        rows.append({
+            "model": model,
+            "ood_rmse": round(_rmse(y_te, pred_te), 5),
+            "ood_r2": round(_r2(y_te, pred_te), 5),
+            "cov90": round(cov, 4),
+            "width90": round(width, 4),
+        })
+
+    ols = fit_ols(X_tr, y_tr, names=predictors)
+    b_ols = np.array(ols.coef[1:], dtype=float)
+    record("pooled_ols", ols.coef[0] + X_tr @ b_ols, ols.coef[0] + X_te @ b_ols)
+
+    X_dm, y_dm = X_tr.copy(), y_tr.copy()
+    for lbl in pd.unique(pd.Series(e_tr)):
+        m = e_tr == lbl
+        X_dm[m] -= np.mean(X_dm[m], axis=0)
+        y_dm[m] -= np.mean(y_dm[m])
+    b_fe, _ = _solve_ls(X_dm, y_dm)
+    i_fe = float(np.mean(y_tr) - np.mean(X_tr, axis=0) @ b_fe)
+    record("fixed_effects", i_fe + X_tr @ b_fe, i_fe + X_te @ b_fe)
+
+    ridge = Ridge(alpha=1.0).fit(X_tr, y_tr)
+    record("ridge", ridge.predict(X_tr), ridge.predict(X_te))
+
+    ar = select_anchor_gamma(X_tr, y_tr, e_tr, names=predictors)["fit"]
+    b_ar = np.array(ar.coef, dtype=float)
+    record("anchor_cv", ar.intercept + X_tr @ b_ar, ar.intercept + X_te @ b_ar)
+
+    gbm = HistGradientBoostingRegressor(max_depth=3, max_iter=80, learning_rate=0.08, random_state=42)
+    gbm.fit(X_tr, y_tr)
+    record("hist_gbm", gbm.predict(X_tr), gbm.predict(X_te))
+
+    auto = discover_laws(tr, target=target, predictors=predictors, env_col=env_col, max_terms=len(predictors))
+    best = auto["best"]
+    idx = [predictors.index(t) for t in best.terms]
+    b_auto = np.array([best.coef[t] for t in best.terms], dtype=float)
+    record("autolaw", best.intercept + X_tr[:, idx] @ b_auto, best.intercept + X_te[:, idx] @ b_auto)
+
+    rows.sort(key=lambda r: r["ood_rmse"])
+    return {
+        "task": name,
+        "description": description,
+        "n_train": int(len(tr)),
+        "n_test": int(len(te)),
+        "holdout_envs": [str(x) for x in holdout_envs],
+        "models": rows,
+    }
+
+
+def run_real_transfer_benchmark(data_dir: Path | str | None = None) -> dict[str, Any]:
+    dd = Path(data_dir) if data_dir else DATA_DIR
+    tasks: list[dict[str, Any]] = []
+
+    wp = load_world_panel(dd / "world_panel.csv")
+    wp_okun = wp[wp["gdp_growth"].between(-25, 25) & wp["d_unemployment"].between(-10, 10)]
+    tasks.append(_eval_transfer_task(
+        "okun_high_to_em",
+        "Train High income -> test zero-shot on middle/low income countries.",
+        wp_okun,
+        target="d_unemployment",
+        predictors=["gdp_growth"],
+        env_col="income_group",
+        holdout_envs=["Upper middle income", "Lower middle income", "Low income"],
+    ))
+
+    wp_pc = wp[wp["inflation"].between(-10, 50) & wp["lag_inflation"].between(-10, 50)]
+    tasks.append(_eval_transfer_task(
+        "phillips_pre2020_to_post",
+        "Train 1990-2019 -> test zero-shot on 2020-2025 inflation surge.",
+        wp_pc,
+        target="inflation",
+        predictors=["lag_inflation", "unemployment"],
+        env_col="period",
+        holdout_envs=["2020-2025"],
+    ))
+
+    wp_qtm = wp[wp["inflation"].between(-10, 80) & wp["excess_money_growth"].between(-40, 100)]
+    tasks.append(_eval_transfer_task(
+        "qtm_high_to_low",
+        "Train High/Upper-mid income -> test Lower-mid/Low income.",
+        wp_qtm,
+        target="inflation",
+        predictors=["excess_money_growth"],
+        env_col="income_group",
+        holdout_envs=["Lower middle income", "Low income"],
+    ))
+
+    if (dd / "bis_policy_rates.csv").exists():
+        bis = load_bis_policy_rates(dd / "bis_policy_rates.csv")
+        bis_f = bis[bis["policy_rate"].between(-2, 40) & bis["inflation"].between(-5, 40) & bis["gdp_growth"].between(-20, 20)]
+        tasks.append(_eval_transfer_task(
+            "taylor_ae_to_em",
+            "Train advanced-economy central banks -> test emerging markets.",
+            bis_f,
+            target="policy_rate",
+            predictors=["lag_policy_rate", "inflation", "gdp_growth"],
+            env_col="econ_group",
+            holdout_envs=["EM"],
+        ))
+
+    if (dd / "india_monthly.csv").exists():
+        im = load_india_monthly(dd / "india_monthly.csv")
+        tasks.append(_eval_transfer_task(
+            "india_repo_pre2020_to_post",
+            "Train RBI repo rule 2013-2019 -> test 2020-2025.",
+            im,
+            target="repo_rate",
+            predictors=["lag_repo_rate", "cpi_general_infl", "iip_general_growth"],
+            env_col="regime",
+            holdout_envs=["post_2020_2025"],
+        ))
+
+    if (dd / "us_counties.csv").exists():
+        us = load_us_counties(dd / "us_counties.csv")
+        us_f = us[us["real_gdp_growth"].between(-25, 25) & us["lag_gdp_growth"].between(-25, 25)]
+        tasks.append(_eval_transfer_task(
+            "us_counties_pre2020_to_post",
+            "Train US county growth 2012-2019 -> test 2020-2025.",
+            us_f,
+            target="real_gdp_growth",
+            predictors=["lag_log_real_gdp", "lag_gdp_growth"],
+            env_col="period",
+            holdout_envs=["2020-2025"],
+        ))
+
+    agg: dict[str, list[dict[str, Any]]] = {}
+    for t in tasks:
+        for m in t["models"]:
+            agg.setdefault(m["model"], []).append(m)
+
+    summary = []
+    for model, items in agg.items():
+        summary.append({
+            "model": model,
+            "mean_ood_rmse": round(float(np.mean([x["ood_rmse"] for x in items])), 5),
+            "mean_ood_r2": round(float(np.mean([x["ood_r2"] for x in items])), 5),
+            "mean_cov90": round(float(np.mean([x["cov90"] for x in items])), 4),
+            "tasks": len(items),
+        })
+    summary.sort(key=lambda r: r["mean_ood_rmse"])
+
+    return {"tasks": tasks, "summary": summary}
+
+
+def run_real_discovery_suite(data_dir: Path | str | None = None) -> list[dict[str, Any]]:
+    dd = Path(data_dir) if data_dir else DATA_DIR
+    out: list[dict[str, Any]] = []
+
+    wp = load_world_panel(dd / "world_panel.csv")
+    wp_inf = wp[wp["inflation"].between(-10, 50) & wp["lag_inflation"].between(-10, 50) & wp["excess_money_growth"].between(-40, 100)]
+    r1 = discover_laws(
+        wp_inf,
+        target="inflation",
+        predictors=["lag_inflation", "excess_money_growth", "gdp_growth", "unemployment"],
+        env_col="period",
+        holdout_envs=["2020-2025"],
+        max_terms=3,
+        include_hinges=True,
+    )
+    out.append({"name": "global_inflation", "holdout": "2020-2025", "best": r1["best"].to_dict(), "pareto": [p.to_dict() for p in r1["pareto"]]})
+
+    wp_debt = wp[wp["lag_govt_debt_gdp"].between(0, 250) & wp["gdp_growth"].between(-20, 20) & wp["inflation"].between(-10, 40)]
+    r2 = discover_laws(
+        wp_debt,
+        target="gdp_growth",
+        predictors=["lag_govt_debt_gdp", "inflation", "investment_gdp"],
+        env_col="income_group",
+        holdout_envs=["Low income"],
+        max_terms=3,
+        include_hinges=True,
+    )
+    out.append({"name": "global_debt_growth", "holdout": "Low income", "best": r2["best"].to_dict(), "pareto": [p.to_dict() for p in r2["pareto"]]})
+
+    if (dd / "india_monthly.csv").exists():
+        im = load_india_monthly(dd / "india_monthly.csv")
+        r3 = discover_laws(
+            im,
+            target="cpi_general_infl",
+            predictors=["cpi_food_infl", "cpi_misc_infl", "cpi_fuel_infl", "iip_general_growth"],
+            env_col="regime",
+            holdout_envs=["post_2020_2025"],
+            max_terms=3,
+            include_hinges=False,
+        )
+        out.append({"name": "india_headline_cpi", "holdout": "post_2020_2025", "best": r3["best"].to_dict(), "pareto": [p.to_dict() for p in r3["pareto"]]})
+
+    if (dd / "india_states.csv").exists():
+        ins = load_india_states(dd / "india_states.csv")
+        r4 = discover_laws(
+            ins,
+            target="gsdp_growth",
+            predictors=["lag_gsdp_growth", "lag_log_gsdp", "monsoon_rain_anom_pct", "temp_anom_c"],
+            env_col="zone",
+            holdout_envs=["South"],
+            max_terms=3,
+            include_hinges=True,
+        )
+        out.append({"name": "india_state_gsdp", "holdout": "South", "best": r4["best"].to_dict(), "pareto": [p.to_dict() for p in r4["pareto"]]})
+
+    return out
