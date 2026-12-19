@@ -1,0 +1,16 @@
+id: quantity_theory
+title: Quantity Theory of Money
+dataset: world_panel
+target: inflation
+predictors: [excess_money_growth]
+env_col: income_group
+time_col: year
+expected_signs:
+  excess_money_growth: 1
+min_env_obs: 40
+filters:
+  inflation_min: -10
+  inflation_max: 80
+  excess_money_growth_min: -40
+  excess_money_growth_max: 100
+notes: CPI inflation on broad money growth minus real GDP growth across income groups.

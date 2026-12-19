@@ -1,0 +1,17 @@
+id: solow_convergence
+title: Conditional Income Convergence
+dataset: world_panel
+target: gdp_pc_growth
+predictors: [log_gdp_pc, investment_gdp]
+env_col: period
+time_col: year
+expected_signs:
+  log_gdp_pc: -1
+  investment_gdp: 1
+min_env_obs: 40
+filters:
+  gdp_pc_growth_min: -25
+  gdp_pc_growth_max: 25
+  investment_gdp_min: 0
+  investment_gdp_max: 70
+notes: Per-capita GDP growth on initial log GDP per capita and investment share of GDP.

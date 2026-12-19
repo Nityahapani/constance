@@ -1,0 +1,17 @@
+id: phillips_curve
+title: Expectations-Augmented Phillips Curve
+dataset: world_panel
+target: inflation
+predictors: [lag_inflation, unemployment]
+env_col: period
+time_col: year
+expected_signs:
+  lag_inflation: 1
+  unemployment: -1
+min_env_obs: 40
+filters:
+  inflation_min: -10
+  inflation_max: 50
+  lag_inflation_min: -10
+  lag_inflation_max: 50
+notes: CPI inflation on lagged inflation and unemployment rate across macro eras.

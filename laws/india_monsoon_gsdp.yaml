@@ -1,0 +1,14 @@
+id: india_monsoon_gsdp
+title: India State Monsoon and GSDP Growth
+dataset: india_states
+target: gsdp_growth
+predictors: [lag_gsdp_growth, monsoon_rain_anom_pct, temp_anom_c]
+env_col: zone
+time_col: year
+expected_signs:
+  monsoon_rain_anom_pct: 1
+min_env_obs: 15
+filters:
+  gsdp_growth_min: -25
+  gsdp_growth_max: 30
+notes: Real GSDP growth (MoSPI NAS) on lagged growth, ERA5 monsoon anomaly, and temperature anomaly by Indian region.

@@ -1,0 +1,16 @@
+id: okun_law
+title: Okun's Law (Difference Form)
+dataset: world_panel
+target: d_unemployment
+predictors: [gdp_growth]
+env_col: income_group
+time_col: year
+expected_signs:
+  gdp_growth: -1
+min_env_obs: 30
+filters:
+  gdp_growth_min: -25
+  gdp_growth_max: 25
+  d_unemployment_min: -10
+  d_unemployment_max: 10
+notes: Change in unemployment rate on real GDP growth across World Bank income groups.

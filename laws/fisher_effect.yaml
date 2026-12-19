@@ -1,0 +1,16 @@
+id: fisher_effect
+title: Fisher Effect (Lending Rate on Inflation)
+dataset: world_panel
+target: lending_rate
+predictors: [inflation]
+env_col: region
+time_col: year
+expected_signs:
+  inflation: 1
+min_env_obs: 30
+filters:
+  inflation_min: -10
+  inflation_max: 60
+  lending_rate_min: 0
+  lending_rate_max: 100
+notes: Nominal lending rate on CPI inflation across World Bank regions.
