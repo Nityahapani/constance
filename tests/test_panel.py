@@ -20,7 +20,8 @@ def test_panel_fe_oneway_twoway_and_ses():
     r2 = fit_panel_fe(df, "y", ["x"], entity_col="entity", time_col="year", twoway=True, cluster="twoway")
     dk = fit_panel_fe(df, "y", ["x"], entity_col="entity", time_col="year", twoway=True, cluster="driscoll_kraay")
     assert abs(r2.coef[0] - 1.8) < 0.08
-    assert abs(r1.coef[0] - 1.8) < 0.25
+    # Two-way FE removes the omitted time-effect bias present in one-way FE
+    assert abs(r2.coef[0] - 1.8) < abs(r1.coef[0] - 1.8)
     assert r2.se[0] > 0 and dk.se[0] > 0 and r1.se[0] > 0
     assert r2.within_r2 > 0.90
 
