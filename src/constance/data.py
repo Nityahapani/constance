@@ -252,9 +252,11 @@ def fetch_india_states(
             page += 1
 
     df = pd.DataFrame(nas_rows).drop_duplicates(subset=["state", "year"]).sort_values(["state", "year"]).reset_index(drop=True)
-    df["gsdp_growth"] = df.groupby("state")["gsdp_const_cr"].pct_change() * 100.0
+    df["gsdp_growth"] = df.groupby("state")["gsdp_const_cr"].pct_change(fill_method=None) * 100.0
+    df["log_gsdp"] = np.where(df["gsdp_const_cr"] > 0, np.log(df["gsdp_const_cr"]), np.nan)
+    df["lag_log_gsdp"] = df.groupby("state")["log_gsdp"].shift(1)
     df["gsdp_deflator"] = np.where(df["gsdp_const_cr"] > 0, df["gsdp_current_cr"] / df["gsdp_const_cr"] * 100.0, np.nan)
-    df["deflator_inflation"] = df.groupby("state")["gsdp_deflator"].pct_change() * 100.0
+    df["deflator_inflation"] = df.groupby("state")["gsdp_deflator"].pct_change(fill_method=None) * 100.0
     df["lag_gsdp_growth"] = df.groupby("state")["gsdp_growth"].shift(1)
     df["lag_deflator_inflation"] = df.groupby("state")["deflator_inflation"].shift(1)
 
@@ -291,6 +293,235 @@ def fetch_india_states(
     return df
 
 
+BEA_REGIONS: dict[int, str] = {
+    1: "New England",
+    2: "Mideast",
+    3: "Great Lakes",
+    4: "Plains",
+    5: "Southeast",
+    6: "Southwest",
+    7: "Rocky Mountain",
+    8: "Far West",
+}
+
+EU_MACRO_REGIONS: dict[str, str] = {
+    "AT": "West", "BE": "West", "DE": "West", "FR": "West", "LI": "West", "LU": "West", "NL": "West", "CH": "West",
+    "DK": "North", "EE": "North", "FI": "North", "IE": "North", "IS": "North", "LT": "North", "LV": "North", "NO": "North", "SE": "North", "UK": "North",
+    "CY": "South", "EL": "South", "ES": "South", "HR": "South", "IT": "South", "ME": "South", "MK": "South", "MT": "South", "PT": "South", "RS": "South", "SI": "South", "AL": "South",
+    "BG": "East", "CZ": "East", "HU": "East", "PL": "East", "RO": "East", "SK": "East",
+}
+
+_REVISION_PRIORITY: dict[str, int] = {
+    "First Advance Estimates": 1,
+    "Second Advance Estimates": 2,
+    "Provisional Estimates": 3,
+    "First Revised Estimates": 4,
+    "Second Revised Estimates": 5,
+    "Third Revised Estimates": 6,
+    "Final Estimates": 7,
+}
+
+
+def fetch_us_counties(
+    out_path: Path | str | None = None,
+    start_year: int = 2010,
+    end_year: int = 2025,
+) -> pd.DataFrame:
+    resp = _http_get("https://apps.bea.gov/regional/zip/CAGDP1.zip", timeout=60)
+    with zipfile.ZipFile(io.BytesIO(resp.content)) as zf:
+        matches = [n for n in zf.namelist() if "ALL_AREAS" in n and n.endswith(".csv")]
+        if not matches:
+            raise RuntimeError("CAGDP1 ALL_AREAS CSV not found in BEA archive")
+        raw = pd.read_csv(zf.open(matches[0]), encoding="latin1", dtype={"GeoFIPS": str, "GeoName": str})
+
+    raw["fips"] = raw["GeoFIPS"].str.replace('"', "", regex=False).str.strip()
+    raw["region_code"] = pd.to_numeric(raw["Region"], errors="coerce")
+    # Exclude national (00000) and state totals (XX000)
+    raw = raw[~raw["fips"].str.endswith("000") & raw["LineCode"].isin([1, 3])].copy()
+    raw["county"] = raw["GeoName"].astype(str).str.strip()
+    raw["state_abbr"] = raw["county"].str.rsplit(",", n=1).str[-1].str.strip().str.replace("*", "", regex=False)
+    raw["bea_region"] = raw["region_code"].map(BEA_REGIONS).fillna("Other")
+
+    year_cols = [c for c in raw.columns if c.isdigit() and start_year <= int(c) <= end_year]
+    parts = {}
+    for line_code, col_name in [(1, "real_gdp_k"), (3, "nom_gdp_k")]:
+        sub = raw[raw["LineCode"] == line_code]
+        m = sub.melt(
+            id_vars=["fips", "county", "state_abbr", "bea_region"],
+            value_vars=year_cols,
+            var_name="year",
+            value_name=col_name,
+        )
+        m["year"] = m["year"].astype(int)
+        m[col_name] = pd.to_numeric(m[col_name], errors="coerce")
+        parts[col_name] = m
+
+    df = parts["real_gdp_k"].merge(
+        parts["nom_gdp_k"][["fips", "year", "nom_gdp_k"]],
+        on=["fips", "year"],
+        how="outer",
+    )
+    df = df.sort_values(["fips", "year"]).reset_index(drop=True)
+    df["real_gdp_growth"] = df.groupby("fips")["real_gdp_k"].pct_change(fill_method=None) * 100.0
+    df["deflator"] = np.where(df["real_gdp_k"] > 0, df["nom_gdp_k"] / df["real_gdp_k"] * 100.0, np.nan)
+    df["deflator_inflation"] = df.groupby("fips")["deflator"].pct_change(fill_method=None) * 100.0
+    df["log_real_gdp"] = np.where(df["real_gdp_k"] > 0, np.log(df["real_gdp_k"]), np.nan)
+    df["lag_log_real_gdp"] = df.groupby("fips")["log_real_gdp"].shift(1)
+    df["lag_gdp_growth"] = df.groupby("fips")["real_gdp_growth"].shift(1)
+    df["period"] = np.where(df["year"] < 2020, "2010-2019", "2020-2025")
+
+    df = df.dropna(subset=["real_gdp_k"]).reset_index(drop=True)
+    num_cols = ["real_gdp_growth", "deflator", "deflator_inflation", "log_real_gdp", "lag_log_real_gdp", "lag_gdp_growth"]
+    df[num_cols] = df[num_cols].round(4)
+
+    if out_path is not None:
+        dest = Path(out_path)
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        df.to_csv(dest, index=False)
+    return df
+
+
+def _parse_eurostat_jsonstat(payload: dict[str, Any], value_col: str) -> pd.DataFrame:
+    dims = payload["id"]
+    sizes = payload["size"]
+    cat_index = {d: payload["dimension"][d]["category"]["index"] for d in dims}
+    inv_index = {d: {idx: code for code, idx in cat_index[d].items()} for d in dims}
+    strides = []
+    prod = 1
+    for s in reversed(sizes):
+        strides.append(prod)
+        prod *= s
+    strides.reverse()
+
+    rows = []
+    for flat_key, val in payload.get("value", {}).items():
+        k = int(flat_key)
+        rec: dict[str, Any] = {value_col: float(val)}
+        for d, st, sz in zip(dims, strides, sizes):
+            idx = (k // st) % sz
+            rec[d] = inv_index[d][idx]
+        rows.append(rec)
+    return pd.DataFrame(rows)
+
+
+def fetch_eu_nuts3(
+    out_path: Path | str | None = None,
+    start_year: int = 2010,
+    end_year: int = 2024,
+) -> pd.DataFrame:
+    url = "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nama_10r_3gdp"
+    r_hab = _http_get(url, params={"unit": "EUR_HAB", "sinceTimePeriod": start_year}, timeout=60).json()
+    r_mio = _http_get(url, params={"unit": "MIO_EUR", "sinceTimePeriod": start_year}, timeout=60).json()
+
+    df_hab = _parse_eurostat_jsonstat(r_hab, "gdp_pc_eur")
+    df_mio = _parse_eurostat_jsonstat(r_mio, "gdp_mio_eur")
+    df = df_hab[["geo", "time", "gdp_pc_eur"]].merge(
+        df_mio[["geo", "time", "gdp_mio_eur"]],
+        on=["geo", "time"],
+        how="outer",
+    )
+    # NUTS-3 regions have exactly 5 characters (e.g., DE300, FR101).
+    df = df[df["geo"].astype(str).str.len() == 5].copy()
+    df["year"] = pd.to_numeric(df["time"], errors="coerce").astype("Int64")
+    df = df[(df["year"] >= start_year) & (df["year"] <= end_year)].copy()
+    df["year"] = df["year"].astype(int)
+    df = df.drop(columns=["time"])
+    df["country"] = df["geo"].str[:2]
+    df["eu_region"] = df["country"].map(EU_MACRO_REGIONS).fillna("Other")
+    df = df.sort_values(["geo", "year"]).reset_index(drop=True)
+
+    df["log_gdp_pc"] = np.where(df["gdp_pc_eur"] > 0, np.log(df["gdp_pc_eur"]), np.nan)
+    df["lag_log_gdp_pc"] = df.groupby("geo")["log_gdp_pc"].shift(1)
+    df["gdp_pc_growth"] = df.groupby("geo")["gdp_pc_eur"].pct_change(fill_method=None) * 100.0
+    df["gdp_growth"] = df.groupby("geo")["gdp_mio_eur"].pct_change(fill_method=None) * 100.0
+    df["lag_gdp_pc_growth"] = df.groupby("geo")["gdp_pc_growth"].shift(1)
+    df["period"] = np.where(df["year"] < 2020, "2010-2019", "2020-2024")
+    num_cols = ["log_gdp_pc", "lag_log_gdp_pc", "gdp_pc_growth", "gdp_growth", "lag_gdp_pc_growth"]
+    df[num_cols] = df[num_cols].round(4)
+
+    if out_path is not None:
+        dest = Path(out_path)
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        df.to_csv(dest, index=False)
+    return df
+
+
+def _fetch_mospi_gva_base(base_year: str, years: list[str]) -> pd.DataFrame:
+    rows: list[dict[str, Any]] = []
+    for fy in years:
+        page = 1
+        while True:
+            resp = _http_get(
+                "https://api.mospi.gov.in/api/nas/getNASData",
+                params={
+                    "indicator_code": 1,
+                    "frequency_code": 1,
+                    "base_year": base_year,
+                    "year": fy,
+                    "limit": 50,
+                    "page": page,
+                },
+                timeout=30,
+            )
+            payload = resp.json()
+            data = payload.get("data", [])
+            for rec in data:
+                if rec.get("subindustry") or rec.get("institutional_sector") or rec.get("quarter"):
+                    continue
+                industry = str(rec.get("industry", "")).strip()
+                if not industry:
+                    continue
+                rev = str(rec.get("revision", "")).strip()
+                rows.append({
+                    "base_year": str(rec.get("base_year", base_year)).strip(),
+                    "fy": str(rec.get("year", fy)).strip(),
+                    "year": int(str(rec.get("year", fy))[:4]),
+                    "industry": industry,
+                    "revision": rev,
+                    "rev_rank": _REVISION_PRIORITY.get(rev, 0),
+                    "current_price_cr": pd.to_numeric(rec.get("current_price"), errors="coerce"),
+                    "constant_price_cr": pd.to_numeric(rec.get("constant_price"), errors="coerce"),
+                })
+            meta = payload.get("meta_data", {})
+            if page >= int(meta.get("totalPages", 1)) or not data:
+                break
+            page += 1
+    if not rows:
+        return pd.DataFrame()
+    df = pd.DataFrame(rows)
+    df = df.sort_values(["base_year", "year", "industry", "rev_rank"]).drop_duplicates(
+        subset=["base_year", "year", "industry"], keep="last"
+    )
+    return df.drop(columns=["rev_rank"]).reset_index(drop=True)
+
+
+def fetch_india_rebase_gva(out_path: Path | str | None = None) -> pd.DataFrame:
+    years_2011 = ["2017-18", "2018-19", "2019-20", "2020-21", "2021-22", "2022-23", "2023-24"]
+    years_2022 = ["2022-23", "2023-24", "2024-25", "2025-26"]
+    df_old = _fetch_mospi_gva_base("2011-12", years_2011)
+    df_new = _fetch_mospi_gva_base("2022-23", years_2022)
+    df = pd.concat([df_old, df_new], ignore_index=True)
+    if df.empty:
+        return df
+
+    df = df.sort_values(["base_year", "industry", "year"]).reset_index(drop=True)
+    df["gva_growth"] = df.groupby(["base_year", "industry"])["constant_price_cr"].pct_change(fill_method=None) * 100.0
+    df["deflator"] = np.where(
+        df["constant_price_cr"] > 0, df["current_price_cr"] / df["constant_price_cr"] * 100.0, np.nan
+    )
+    df["deflator_inflation"] = df.groupby(["base_year", "industry"])["deflator"].pct_change(fill_method=None) * 100.0
+    df["lag_gva_growth"] = df.groupby(["base_year", "industry"])["gva_growth"].shift(1)
+    df["base_regime"] = np.where(df["base_year"] == "2022-23", "base_2022_23", "base_2011_12")
+    num_cols = ["gva_growth", "deflator", "deflator_inflation", "lag_gva_growth"]
+    df[num_cols] = df[num_cols].round(4)
+
+    if out_path is not None:
+        dest = Path(out_path)
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        df.to_csv(dest, index=False)
+    return df
+
+
 def load_world_panel(path: Path | str | None = None) -> pd.DataFrame:
     src = Path(path) if path else DATA_DIR / "world_panel.csv"
     if not src.exists():
@@ -302,4 +533,25 @@ def load_india_states(path: Path | str | None = None) -> pd.DataFrame:
     src = Path(path) if path else DATA_DIR / "india_states.csv"
     if not src.exists():
         raise FileNotFoundError(f"India states snapshot not found at {src}. Run `constance fetch`.")
+    return pd.read_csv(src)
+
+
+def load_us_counties(path: Path | str | None = None) -> pd.DataFrame:
+    src = Path(path) if path else DATA_DIR / "us_counties.csv"
+    if not src.exists():
+        raise FileNotFoundError(f"US counties snapshot not found at {src}. Run `constance fetch --dataset us`.")
+    return pd.read_csv(src)
+
+
+def load_eu_nuts3(path: Path | str | None = None) -> pd.DataFrame:
+    src = Path(path) if path else DATA_DIR / "eu_nuts3.csv"
+    if not src.exists():
+        raise FileNotFoundError(f"EU NUTS-3 snapshot not found at {src}. Run `constance fetch --dataset eu`.")
+    return pd.read_csv(src)
+
+
+def load_india_rebase_gva(path: Path | str | None = None) -> pd.DataFrame:
+    src = Path(path) if path else DATA_DIR / "india_rebase_gva.csv"
+    if not src.exists():
+        raise FileNotFoundError(f"India rebase GVA snapshot not found at {src}. Run `constance fetch --dataset rebase`.")
     return pd.read_csv(src)

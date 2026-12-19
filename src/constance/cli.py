@@ -10,9 +10,23 @@ import pandas as pd
 from constance.atlas import write_atlas
 from constance.autolaw import discover_laws
 from constance.bench import run_synthetic_benchmark
-from constance.data import DATA_DIR, fetch_india_states, fetch_world_panel, load_india_states, load_world_panel
+from constance.counterfactual import simulate_shift
+from constance.data import (
+    DATA_DIR,
+    fetch_eu_nuts3,
+    fetch_india_rebase_gva,
+    fetch_india_states,
+    fetch_us_counties,
+    fetch_world_panel,
+    load_eu_nuts3,
+    load_india_rebase_gva,
+    load_india_states,
+    load_us_counties,
+    load_world_panel,
+)
 from constance.invariance import audit_law
 from constance.laws import LawSpec, load_law_dir
+from constance.phase import phase_diagram
 
 
 def _apply_filters(df: pd.DataFrame, filters: dict[str, Any]) -> pd.DataFrame:
@@ -36,6 +50,12 @@ def _load_dataset(name: str, data_dir: Path) -> pd.DataFrame:
         return load_world_panel(data_dir / "world_panel.csv")
     if name == "india_states":
         return load_india_states(data_dir / "india_states.csv")
+    if name == "us_counties":
+        return load_us_counties(data_dir / "us_counties.csv")
+    if name == "eu_nuts3":
+        return load_eu_nuts3(data_dir / "eu_nuts3.csv")
+    if name == "india_rebase_gva":
+        return load_india_rebase_gva(data_dir / "india_rebase_gva.csv")
     raise ValueError(f"Unknown dataset: {name!r}")
 
 
@@ -66,6 +86,15 @@ def _cmd_fetch(args: argparse.Namespace) -> int:
     if args.dataset in ("all", "india"):
         df_i = fetch_india_states(out_dir / "india_states.csv", start_fy=args.india_start_fy, end_fy=args.india_end_fy)
         print(f"india_states: {len(df_i)} rows, {df_i['state'].nunique()} states -> {out_dir / 'india_states.csv'}")
+    if args.dataset in ("all", "us"):
+        df_u = fetch_us_counties(out_dir / "us_counties.csv", start_year=args.subnat_start_year, end_year=args.end_year)
+        print(f"us_counties: {len(df_u)} rows, {df_u['fips'].nunique()} counties -> {out_dir / 'us_counties.csv'}")
+    if args.dataset in ("all", "eu"):
+        df_e = fetch_eu_nuts3(out_dir / "eu_nuts3.csv", start_year=args.subnat_start_year, end_year=min(args.end_year, 2024))
+        print(f"eu_nuts3: {len(df_e)} rows, {df_e['geo'].nunique()} regions -> {out_dir / 'eu_nuts3.csv'}")
+    if args.dataset in ("all", "rebase"):
+        df_r = fetch_india_rebase_gva(out_dir / "india_rebase_gva.csv")
+        print(f"india_rebase_gva: {len(df_r)} rows, {df_r['base_year'].nunique()} base years -> {out_dir / 'india_rebase_gva.csv'}")
     return 0
 
 
@@ -112,6 +141,43 @@ def _cmd_discover(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_phase(args: argparse.Namespace) -> int:
+    df = pd.read_csv(args.csv)
+    controls = [c.strip() for c in args.controls.split(",") if c.strip()] if args.controls else []
+    res = phase_diagram(
+        df,
+        target=args.target,
+        predictor=args.predictor,
+        regime_col=args.regime_col,
+        controls=controls,
+        n_bins=args.bins,
+    )
+    print(json.dumps(res, indent=2))
+    return 0
+
+
+def _cmd_simulate(args: argparse.Namespace) -> int:
+    df = pd.read_csv(args.csv)
+    predictors = [p.strip() for p in args.predictors.split(",") if p.strip()]
+    shocks = {}
+    for pair in args.shock:
+        k, v = pair.split("=", 1)
+        shocks[k.strip()] = float(v.strip())
+    res = simulate_shift(
+        df,
+        target=args.target,
+        predictors=predictors,
+        env_col=args.env_col,
+        shocks=shocks,
+        gamma=args.gamma,
+        alpha=args.alpha,
+        target_env=args.target_env,
+        use_icp=args.use_icp,
+    )
+    print(json.dumps(res, indent=2))
+    return 0
+
+
 def _cmd_bench(args: argparse.Namespace) -> int:
     res = run_synthetic_benchmark(seed=args.seed, n_per_env=args.n_per_env)
     if args.out:
@@ -137,13 +203,14 @@ def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="constance", description="Invariance testing for macroeconomic panels.")
     sub = parser.add_subparsers(dest="command", required=True)
 
-    p_fetch = sub.add_parser("fetch", help="Download public macro panels (World Bank, MoSPI, Open-Meteo).")
-    p_fetch.add_argument("--dataset", choices=["all", "world", "india"], default="all")
+    p_fetch = sub.add_parser("fetch", help="Download public macro panels (World Bank, MoSPI, NASA POWER, BEA, Eurostat).")
+    p_fetch.add_argument("--dataset", choices=["all", "world", "india", "us", "eu", "rebase"], default="all")
     p_fetch.add_argument("--data-dir", default=str(DATA_DIR))
     p_fetch.add_argument("--start-year", type=int, default=1970)
     p_fetch.add_argument("--end-year", type=int, default=2025)
     p_fetch.add_argument("--india-start-fy", type=int, default=2011)
     p_fetch.add_argument("--india-end-fy", type=int, default=2024)
+    p_fetch.add_argument("--subnat-start-year", type=int, default=2012)
     p_fetch.set_defaults(func=_cmd_fetch)
 
     p_audit = sub.add_parser("audit", help="Run an invariance audit on a CSV panel.")
@@ -167,6 +234,27 @@ def build_parser() -> argparse.ArgumentParser:
     p_disc.add_argument("--ratios", action="store_true")
     p_disc.add_argument("--logs", action="store_true")
     p_disc.set_defaults(func=_cmd_discover)
+
+    p_phase = sub.add_parser("phase", help="Compute slope stability across regime bins.")
+    p_phase.add_argument("--csv", required=True)
+    p_phase.add_argument("--target", required=True)
+    p_phase.add_argument("--predictor", required=True)
+    p_phase.add_argument("--regime-col", required=True)
+    p_phase.add_argument("--controls", default="")
+    p_phase.add_argument("--bins", type=int, default=5)
+    p_phase.set_defaults(func=_cmd_phase)
+
+    p_sim = sub.add_parser("simulate", help="Compare pooled OLS and anchor counterfactuals under a shock.")
+    p_sim.add_argument("--csv", required=True)
+    p_sim.add_argument("--target", required=True)
+    p_sim.add_argument("--predictors", required=True)
+    p_sim.add_argument("--env-col", required=True)
+    p_sim.add_argument("--shock", action="append", required=True, help="var=delta (repeatable)")
+    p_sim.add_argument("--gamma", type=float, default=5.0)
+    p_sim.add_argument("--alpha", type=float, default=0.10)
+    p_sim.add_argument("--target-env", default=None)
+    p_sim.add_argument("--use-icp", action="store_true")
+    p_sim.set_defaults(func=_cmd_simulate)
 
     p_bench = sub.add_parser("bench", help="Run synthetic LucasBench suite.")
     p_bench.add_argument("--seed", type=int, default=42)
