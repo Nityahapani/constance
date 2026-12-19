@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.7.0 (2026-12-19)
+
+- Added `synth.py` (Abadie-Diamond-Hainmueller synthetic control with SLSQP simplex weights and in-space placebo RMSPE ratios).
+- Added `coint.py` (`adf_test` unit-root test and `engle_granger_coint` residual cointegration check).
+- Added `causality.py` (BIC-selected `granger_test`, `granger_network`, and Fisher-z `invariant_pc_skeleton`).
+- Added `case_studies.py` with live empirical studies: Inflation Targeting staggered DID (32 IMF adopters), Synthetic India 2015 FIT, India monthly Granger network, global invariant PC skeleton, and Engle-Granger cointegration checks on level laws.
+- Added 10th atlas tab (`Case Studies`) with event-study and synthetic-control SVGs plus standalone `it_event_study.svg` and `synth_india_fit.svg` figures.
+
 ## 0.6.0 (2026-12-19)
 
 - Added 5 keyless datasets (`bis_credit_gap`, `bis_long_cpi`, `bis_eer_panel`, `owid_co2_panel`, `us_county_income`) and 8 World Bank indicators (12 datasets, 148,063 rows total).

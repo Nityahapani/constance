@@ -2,7 +2,7 @@
 
 Cross-environment invariance audits, structural break detection, local projections, quantile tail analysis, invariant equation discovery, and out-of-distribution transfer benchmarks for macroeconomic relationships.
 
-Live atlas: **https://nityahapani.github.io/constance/docs/**
+Live atlas: **https://nityahapani.github.io/constance/**
 
 Everything runs on CPU with Python >= 3.11 and uses public, keyless datasets (no API keys, no account signups, no paid services).
 
@@ -32,6 +32,19 @@ Everything runs on CPU with Python >= 3.11 and uses public, keyless datasets (no
   <img src="docs/figures/okun_law_spec_curve.svg" alt="Okun law specification curve" width="49%"/>
   <img src="docs/figures/debt_growth_spec_curve.svg" alt="Debt-growth specification curve" width="49%"/>
 </p>
+
+<p align="center">
+  <img src="docs/figures/it_event_study.svg" alt="Inflation targeting adoption event study" width="49%"/>
+  <img src="docs/figures/synth_india_fit.svg" alt="Synthetic control for India 2015 inflation targeting" width="49%"/>
+</p>
+
+## Policy case studies, causal graphs, and cointegration (`0.7.0`)
+
+- **Inflation targeting staggered DID (`166` countries, `32` IMF-verified adopters, `1985–2025`):** Callaway-Sant'Anna reports `ATT = -0.94 pp` (`se = 0.15`, `p < 0.001`), while the event study flags `pretrend p = 0.000018` (`k = -5: +5.18` down to `k = -2: +1.16`), reproducing the pre-adoption disinflation pattern noted by Ball & Sheridan (2005).
+- **Synthetic control for India's 2015 Flexible Inflation Targeting (`95` never-treated donors):** `post_mean_gap = -0.12 pp`, `pre_rmspe = 1.94`, `post_rmspe = 1.08`, `placebo_p = 1.00`.
+- **India monthly Granger network (`2013–2025`):** bidirectional `repo_rate <-> cpi_misc_infl` (`p = 0.0005` / `0.0023`), `cpi_general_infl -> repo_rate` (`p = 0.005`), and `cpi_food_infl -> iip_general_growth` (`lag = 2`, `p = 0.008`).
+- **Global invariant PC skeleton (`3` eras):** `inflation -- excess_money_growth` (`freq = 1.00`) and `excess_money_growth -- gdp_growth` (`freq = 1.00`) stay present across all eras; `gdp_growth -- unemployment` holds in `0.67`.
+- **Engle-Granger cointegration audit:** `ekc_ind` (`-2.06`), `ekc_usa` (`-1.07`), and `ekc_chn` (`-2.86`) fail cointegration at 5%, whereas `us_cpi_persistence` (`-16.80`) and `in_cpi_persistence` (`-10.63`) pass.
 
 ## Bundled datasets (`data/`, 23 MB total)
 
@@ -135,7 +148,7 @@ constance fetch --dataset all --data-dir data
 
 ## Documentation & citation
 
-- Interactive atlas (9 tabs, zero external dependencies): [`docs/index.html`](https://nityahapani.github.io/constance/docs/)
+- Interactive atlas (10 tabs, zero external dependencies): [`https://nityahapani.github.io/constance/`](https://nityahapani.github.io/constance/)
 - Methodology and data sources: `docs/methodology.md`
 - LaTeX report tables and standalone SVG figures: `docs/tables.tex`, `docs/figures/`
 - Contributing: `CONTRIBUTING.md` | Changelog: `CHANGELOG.md` | Citation: `CITATION.cff`

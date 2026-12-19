@@ -8,7 +8,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT / "src") not in sys.path:
     sys.path.insert(0, str(ROOT / "src"))
 
-from constance.atlas import _svg_irf, _svg_quantile, _svg_spec_curve
+from constance.atlas import _svg_event_study, _svg_irf, _svg_quantile, _svg_spec_curve, _svg_synth_control
 
 
 def _esc(s: object) -> str:
@@ -149,6 +149,16 @@ def build_report(
             p = figures_dir / f"{sc['name']}_spec_curve.svg"
             p.write_text(_wrap_standalone_svg(_svg_spec_curve(sc), f"Spec curve: {sc['name']}"), encoding="utf-8")
             figs.append(p)
+
+    cases = data.get("cases") or {}
+    if cases.get("it_did_event_study"):
+        p = figures_dir / "it_event_study.svg"
+        p.write_text(_wrap_standalone_svg(_svg_event_study(cases["it_did_event_study"]), "Inflation targeting adoption event study (32 IMF adopters)"), encoding="utf-8")
+        figs.append(p)
+    if cases.get("synth_india_fit"):
+        p = figures_dir / "synth_india_fit.svg"
+        p.write_text(_wrap_standalone_svg(_svg_synth_control(cases["synth_india_fit"]), "Synthetic control: India 2015 Flexible Inflation Targeting"), encoding="utf-8")
+        figs.append(p)
 
     return tables_path, figs
 

@@ -283,12 +283,88 @@ def _svg_spec_curve(sc: dict[str, Any]) -> str:
     return "".join(parts)
 
 
+def _svg_event_study(es: dict[str, Any]) -> str:
+    ev = es.get("events", [])
+    if len(ev) < 2:
+        return ""
+    vals = [e["ci_low"] for e in ev] + [e["ci_high"] for e in ev] + [0.0]
+    lo, hi = min(vals), max(vals)
+    span = hi - lo if hi > lo else 1.0
+    lo -= span * 0.1
+    hi += span * 0.1
+    w, h, pl, pr, pt_pad, pb = 620, 180, 52, 22, 20, 26
+    pw, ph = w - pl - pr, h - pt_pad - pb
+
+    def xp(i: int) -> float:
+        return pl + (i / (len(ev) - 1)) * pw
+
+    def yp(v: float) -> float:
+        return pt_pad + (1.0 - (v - lo) / (hi - lo)) * ph
+
+    parts = [f'<svg width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img">']
+    parts.append(f'<line x1="{pl}" y1="{yp(0.0):.1f}" x2="{w - pr}" y2="{yp(0.0):.1f}" stroke="#b8b8b0" stroke-dasharray="3,3"/>')
+    ref_i = next((i for i, e in enumerate(ev) if e["k"] == es.get("ref_period", -1)), None)
+    if ref_i is not None:
+        rx = xp(ref_i)
+        parts.append(f'<line x1="{rx:.1f}" y1="{pt_pad}" x2="{rx:.1f}" y2="{h - pb}" stroke="#9a6700" stroke-dasharray="3,2"/>')
+    line = " ".join(f"{xp(i):.1f},{yp(e['coef']):.1f}" for i, e in enumerate(ev))
+    parts.append(f'<polyline fill="none" stroke="#1f4f78" stroke-width="1.8" points="{line}"/>')
+    for i, e in enumerate(ev):
+        x = xp(i)
+        col = "#9a6700" if e["k"] < 0 else "#1f6f54"
+        parts.append(f'<line x1="{x:.1f}" y1="{yp(e["ci_low"]):.1f}" x2="{x:.1f}" y2="{yp(e["ci_high"]):.1f}" stroke="{col}" stroke-width="1.5"/>')
+        parts.append(f'<circle cx="{x:.1f}" cy="{yp(e["coef"]):.1f}" r="3" fill="{col}"/>')
+        parts.append(f'<text x="{x:.1f}" y="{h - 7}" text-anchor="middle" font-size="9" fill="var(--muted)">{e["k"]:+d}</text>')
+    parts.append(f'<text x="{pl - 6}" y="{pt_pad + 8}" text-anchor="end" font-size="9" fill="var(--muted)">{hi:.3g}</text>')
+    parts.append(f'<text x="{pl - 6}" y="{pt_pad + ph}" text-anchor="end" font-size="9" fill="var(--muted)">{lo:.3g}</text>')
+    parts.append("</svg>")
+    return "".join(parts)
+
+
+def _svg_synth_control(sc: dict[str, Any]) -> str:
+    ser = sc.get("series", [])
+    if len(ser) < 2:
+        return ""
+    vals = [r["treated"] for r in ser] + [r["synthetic"] for r in ser]
+    lo, hi = min(vals), max(vals)
+    span = hi - lo if hi > lo else 1.0
+    lo -= span * 0.1
+    hi += span * 0.1
+    w, h, pl, pr, pt_pad, pb = 620, 180, 52, 22, 20, 26
+    pw, ph = w - pl - pr, h - pt_pad - pb
+
+    def xp(i: int) -> float:
+        return pl + (i / (len(ser) - 1)) * pw
+
+    def yp(v: float) -> float:
+        return pt_pad + (1.0 - (v - lo) / (hi - lo)) * ph
+
+    parts = [f'<svg width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img">']
+    t_idx = next((i for i, r in enumerate(ser) if r["time"] >= sc["treat_time"]), None)
+    if t_idx is not None:
+        tx = xp(t_idx)
+        parts.append(f'<line x1="{tx:.1f}" y1="{pt_pad}" x2="{tx:.1f}" y2="{h - pb}" stroke="#a4262c" stroke-dasharray="4,2"/>')
+    t_line = " ".join(f"{xp(i):.1f},{yp(r['treated']):.1f}" for i, r in enumerate(ser))
+    s_line = " ".join(f"{xp(i):.1f},{yp(r['synthetic']):.1f}" for i, r in enumerate(ser))
+    parts.append(f'<polyline fill="none" stroke="#1f4f78" stroke-width="2.2" points="{t_line}"/>')
+    parts.append(f'<polyline fill="none" stroke="#a4262c" stroke-width="2" stroke-dasharray="5,3" points="{s_line}"/>')
+    for i, r in enumerate(ser):
+        if i % 3 == 0 or i == len(ser) - 1:
+            parts.append(f'<text x="{xp(i):.1f}" y="{h - 7}" text-anchor="middle" font-size="9" fill="var(--muted)">{int(r["time"])}</text>')
+    parts.append(f'<text x="{w - pr}" y="{pt_pad + 10}" text-anchor="end" font-size="10" fill="#1f4f78">{html.escape(sc["treated_unit"])} (solid) vs <tspan fill="#a4262c">Synthetic (dashed)</tspan></text>')
+    parts.append(f'<text x="{pl - 6}" y="{pt_pad + 8}" text-anchor="end" font-size="9" fill="var(--muted)">{hi:.3g}</text>')
+    parts.append(f'<text x="{pl - 6}" y="{pt_pad + ph}" text-anchor="end" font-size="9" fill="var(--muted)">{lo:.3g}</text>')
+    parts.append("</svg>")
+    return "".join(parts)
+
+
 def render_atlas_html(
     audits: list[dict[str, Any]],
     bench: dict[str, Any] | None = None,
     leaderboard: dict[str, Any] | None = None,
     discoveries: list[dict[str, Any]] | None = None,
     diagnostics: dict[str, Any] | None = None,
+    cases: dict[str, Any] | None = None,
     title: str = "constance — empirical invariance atlas",
 ) -> str:
     rows_html, details_html, cf_rows_html = [], [], []
@@ -458,12 +534,57 @@ def render_atlas_html(
         f'<table><thead><tr><th>law</th><th>shock</th><th>ols delta</th><th>anchor delta</th><th>anchor 90% interval</th><th>sign flip</th></tr></thead><tbody>{"".join(cf_rows_html)}</tbody></table>'
     ) if cf_rows_html else "<p>No shock definitions found.</p>"
 
+    cases_html = "<p>Run with <code>--include-cases</code> to populate.</p>"
+    if cases:
+        es = cases.get("it_did_event_study", {})
+        cs = cases.get("it_did_callaway_santanna", {})
+        si = cases.get("synth_india_fit", {})
+        gm = cases.get("granger_india_monthly") or {}
+        pc = cases.get("pc_global_skeleton") or {}
+        g_rows = "".join(
+            f'<tr><td class="mono small">{html.escape(e["cause"])} &rarr; {html.escape(e["effect"])}</td>'
+            f'<td class="num">{e["lag"]}</td><td class="num">{e["f_stat"]:.2f}</td><td class="num">{e["pvalue"]:.5f}</td></tr>'
+            for e in gm.get("edges", [])
+        )
+        p_rows = "".join(
+            f'<tr><td class="mono small">{html.escape(e["a"])} &mdash; {html.escape(e["b"])}</td>'
+            f'<td class="num">{e["env_freq"]:.2f}</td><td>{"yes" if e["invariant"] else "no"}</td></tr>'
+            for e in pc.get("edges", [])
+        )
+        c_rows = "".join(
+            f'<tr><td class="mono small">{html.escape(c["name"])}</td><td class="num">{c["stat"]:+.3f}</td>'
+            f'<td class="num">{c["pvalue_approx"]:.3f}</td><td>{"yes" if c["cointegrated_5pct"] else "no"}</td>'
+            f'<td>{"I(0)" if c["y_stationary"] else "I(1)"} / {"I(0)" if c["x_stationary"] else "I(1)"}</td></tr>'
+            for c in cases.get("cointegration", [])
+        )
+        w_str = ", ".join(f"{k}: {v:.2f}" for k, v in list(si.get("weights", {}).items())[:6])
+        cases_html = (
+            '<h2>Policy case studies, causal graphs, and cointegration</h2>'
+            '<section class="card">'
+            '<h3>Inflation targeting adoption (32 IMF adopters, staggered DID)</h3>'
+            f'<p class="small mono">n={es.get("n_obs", 0)} | units={es.get("n_entities", 0)} | pre-trend p={es.get("pretrend_pvalue", "n/a")} | CS ATT={cs.get("overall_att")} (se={cs.get("overall_se")}, p={cs.get("overall_pvalue")})</p>'
+            f'<div class="svg-wrap">{_svg_event_study(es)}</div>'
+            '<p class="small">Significant pre-treatment leads reflect disinflation before adoption (consistent with Ball &amp; Sheridan 2005 mean reversion).</p>'
+            '</section>'
+            '<section class="card">'
+            '<h3>Synthetic control: India 2015 Flexible Inflation Targeting</h3>'
+            f'<p class="small mono">donors={si.get("n_donors")} | pre RMSPE={si.get("pre_rmspe")} | post gap={si.get("post_mean_gap")} pp | placebo p={si.get("placebo_pvalue")} | weights: {html.escape(w_str)}</p>'
+            f'<div class="svg-wrap">{_svg_synth_control(si)}</div>'
+            '</section>'
+            '<h3>India monthly Granger-causality network (2013-2025)</h3>'
+            f'<table><thead><tr><th>direction</th><th>lag</th><th>F</th><th>p</th></tr></thead><tbody>{g_rows}</tbody></table>'
+            '<h3>Global invariant PC skeleton (Fisher-z across eras)</h3>'
+            f'<table><thead><tr><th>edge</th><th>env freq</th><th>invariant</th></tr></thead><tbody>{p_rows}</tbody></table>'
+            '<h3>Engle-Granger cointegration audit</h3>'
+            f'<table><thead><tr><th>pair</th><th>stat</th><th>approx p</th><th>coint (5%)</th><th>y / x</th></tr></thead><tbody>{c_rows}</tbody></table>'
+        )
+
     ds_opts = "".join(f'<option value="{html.escape(d)}">{html.escape(d)}</option>' for d in datasets)
     v_opts = "".join(f'<option value="{html.escape(v)}">{html.escape(v)}</option>' for v in verdicts)
     counts = {v: sum(1 for a in audits if a["verdict"] == v) for v in verdicts}
     stat_pills = " ".join(f'<span class="tag tag-{html.escape(v)}">{html.escape(v)}: {n}</span>' for v, n in counts.items())
     payload_json = json.dumps(
-        {"audits": audits, "bench": bench, "leaderboard": leaderboard, "discoveries": discoveries, "diagnostics": diagnostics},
+        {"audits": audits, "bench": bench, "leaderboard": leaderboard, "discoveries": discoveries, "diagnostics": diagnostics, "cases": cases},
         default=_json_default,
     ).replace("</", "<\\/")
 
@@ -533,6 +654,7 @@ def render_atlas_html(
     <button class="tab" data-tab="quantile">Quantile Tails</button>
     <button class="tab" data-tab="speccurve">Spec Curves</button>
     <button class="tab" data-tab="breaks">Breaks &amp; FDR</button>
+    <button class="tab" data-tab="cases">Case Studies</button>
     <button class="tab" data-tab="leaderboard">OOD Leaderboard</button>
     <button class="tab" data-tab="discover">AutoLaw</button>
     <button class="tab" data-tab="counterfactuals">Counterfactuals</button>
@@ -556,6 +678,7 @@ def render_atlas_html(
   <div class="panel" id="tab-quantile">{q_html}</div>
   <div class="panel" id="tab-speccurve">{sc_html}</div>
   <div class="panel" id="tab-breaks">{bp_html}</div>
+  <div class="panel" id="tab-cases">{cases_html}</div>
   <div class="panel" id="tab-leaderboard">{lb_html}</div>
   <div class="panel" id="tab-discover">{disc_html}</div>
   <div class="panel" id="tab-counterfactuals">{cf_section_html}</div>
@@ -640,12 +763,13 @@ def write_atlas(
     leaderboard: dict[str, Any] | None = None,
     discoveries: list[dict[str, Any]] | None = None,
     diagnostics: dict[str, Any] | None = None,
+    cases: dict[str, Any] | None = None,
 ) -> Path:
     dest = Path(out_path)
     dest.parent.mkdir(parents=True, exist_ok=True)
     dest.write_text(
         render_atlas_html(
-            audits, bench=bench, leaderboard=leaderboard, discoveries=discoveries, diagnostics=diagnostics
+            audits, bench=bench, leaderboard=leaderboard, discoveries=discoveries, diagnostics=diagnostics, cases=cases
         ),
         encoding="utf-8",
     )

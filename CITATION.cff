@@ -6,9 +6,9 @@ authors:
   - family-names: Hapani
     given-names: Nitya
 repository-code: "https://github.com/Nityahapani/constance"
-url: "https://nityahapani.github.io/constance/docs/"
+url: "https://nityahapani.github.io/constance/"
 license: MIT
-version: "0.6.0"
+version: "0.7.0"
 date-released: "2026-12-19"
 keywords:
   - econometrics

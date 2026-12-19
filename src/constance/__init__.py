@@ -1,5 +1,8 @@
 from constance.autolaw import add_time_transforms, check_scale_invariance, check_unit_tags, discover_laws
 from constance.bench import evaluate_models_on_panel, make_synthetic_worlds, run_synthetic_benchmark
+from constance.case_studies import run_case_studies
+from constance.causality import granger_network, granger_test, invariant_pc_skeleton
+from constance.coint import adf_test, engle_granger_coint
 from constance.conformal import (
     conformal_coverage_report,
     env_weighted_conformal_interval,
@@ -15,11 +18,19 @@ from constance.phase import phase_diagram, rolling_slope
 from constance.quantile import fit_quantile, quantile_invariance_profile
 from constance.regimes import bai_perron_breaks, local_projections, state_dependent_lp
 from constance.robustness import benjamini_hochberg, holm_bonferroni, jackknife_env_sensitivity, spec_curve
+from constance.synth import synthetic_control
 
-__version__ = "0.6.0"
+__version__ = "0.7.0"
 
 __all__ = [
     "__version__",
+    "adf_test",
+    "engle_granger_coint",
+    "granger_test",
+    "granger_network",
+    "invariant_pc_skeleton",
+    "synthetic_control",
+    "run_case_studies",
     "fit_ols",
     "fit_panel_fe",
     "fit_2sls",

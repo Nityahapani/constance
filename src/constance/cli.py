@@ -15,6 +15,7 @@ from constance.bench import (
     run_real_transfer_benchmark,
     run_synthetic_benchmark,
 )
+from constance.case_studies import run_case_studies
 from constance.counterfactual import simulate_shift
 from constance.data import (
     DATA_DIR,
@@ -318,11 +319,21 @@ def _cmd_atlas(args: argparse.Namespace) -> int:
     real_board = run_real_transfer_benchmark(data_dir) if (args.include_leaderboard or args.include_all) else None
     discoveries = run_real_discovery_suite(data_dir) if (args.include_discover or args.include_all) else None
     diagnostics = run_real_diagnostics_suite(data_dir, audits=audits) if (args.include_diagnostics or args.include_all) else None
-    dest = write_atlas(args.out, audits, bench=bench, leaderboard=real_board, discoveries=discoveries, diagnostics=diagnostics)
+    cases = run_case_studies(data_dir) if (args.include_cases or args.include_all) else None
+    dest = write_atlas(
+        args.out, audits, bench=bench, leaderboard=real_board, discoveries=discoveries, diagnostics=diagnostics, cases=cases
+    )
     if args.json_out:
         Path(args.json_out).write_text(
             json.dumps(
-                {"audits": audits, "bench": bench, "leaderboard": real_board, "discoveries": discoveries, "diagnostics": diagnostics},
+                {
+                    "audits": audits,
+                    "bench": bench,
+                    "leaderboard": real_board,
+                    "discoveries": discoveries,
+                    "diagnostics": diagnostics,
+                    "cases": cases,
+                },
                 indent=2,
                 default=lambda o: o.item() if hasattr(o, "item") else str(o),
             ),
@@ -420,6 +431,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_atlas.add_argument("--include-leaderboard", action="store_true")
     p_atlas.add_argument("--include-discover", action="store_true")
     p_atlas.add_argument("--include-diagnostics", action="store_true")
+    p_atlas.add_argument("--include-cases", action="store_true")
     p_atlas.add_argument("--include-all", action="store_true")
     p_atlas.add_argument("--seed", type=int, default=42)
     p_atlas.add_argument("--n-per-env", type=int, default=120)

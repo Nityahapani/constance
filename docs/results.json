@@ -38886,5 +38886,846 @@
         "reject_fdr_05": true
       }
     ]
+  },
+  "cases": {
+    "it_did_event_study": {
+      "n_obs": 6282,
+      "n_entities": 166,
+      "n_times": 41,
+      "ref_period": -1,
+      "pretrend_chi2": 27.1836,
+      "pretrend_pvalue": 1.8e-05,
+      "events": [
+        {
+          "k": -5,
+          "coef": 5.17897,
+          "se": 1.45541,
+          "ci_low": 2.32637,
+          "ci_high": 8.03157,
+          "pvalue": 0.000487,
+          "reference": false
+        },
+        {
+          "k": -4,
+          "coef": 2.76588,
+          "se": 1.51026,
+          "ci_low": -0.19422,
+          "ci_high": 5.72598,
+          "pvalue": 0.068845,
+          "reference": false
+        },
+        {
+          "k": -3,
+          "coef": 2.15544,
+          "se": 0.86679,
+          "ci_low": 0.45653,
+          "ci_high": 3.85434,
+          "pvalue": 0.013888,
+          "reference": false
+        },
+        {
+          "k": -2,
+          "coef": 1.1614,
+          "se": 0.52025,
+          "ci_low": 0.1417,
+          "ci_high": 2.1811,
+          "pvalue": 0.026936,
+          "reference": false
+        },
+        {
+          "k": -1,
+          "coef": 0.0,
+          "se": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "pvalue": 1.0,
+          "reference": true
+        },
+        {
+          "k": 0,
+          "coef": 0.27007,
+          "se": 0.56789,
+          "ci_low": -0.843,
+          "ci_high": 1.38314,
+          "pvalue": 0.635014,
+          "reference": false
+        },
+        {
+          "k": 1,
+          "coef": -0.82244,
+          "se": 0.74908,
+          "ci_low": -2.29065,
+          "ci_high": 0.64577,
+          "pvalue": 0.273837,
+          "reference": false
+        },
+        {
+          "k": 2,
+          "coef": -1.24184,
+          "se": 0.72147,
+          "ci_low": -2.65592,
+          "ci_high": 0.17223,
+          "pvalue": 0.087075,
+          "reference": false
+        },
+        {
+          "k": 3,
+          "coef": -2.1728,
+          "se": 0.75653,
+          "ci_low": -3.6556,
+          "ci_high": -0.69,
+          "pvalue": 0.004614,
+          "reference": false
+        },
+        {
+          "k": 4,
+          "coef": -1.97108,
+          "se": 0.81809,
+          "ci_low": -3.57453,
+          "ci_high": -0.36763,
+          "pvalue": 0.01708,
+          "reference": false
+        },
+        {
+          "k": 5,
+          "coef": -1.57149,
+          "se": 0.6784,
+          "ci_low": -2.90115,
+          "ci_high": -0.24183,
+          "pvalue": 0.021762,
+          "reference": false
+        },
+        {
+          "k": 6,
+          "coef": -1.1621,
+          "se": 0.91899,
+          "ci_low": -2.96332,
+          "ci_high": 0.63912,
+          "pvalue": 0.207818,
+          "reference": false
+        }
+      ]
+    },
+    "it_did_callaway_santanna": {
+      "control_group": "not_yet_treated",
+      "overall_att": -0.93538,
+      "overall_se": 0.15444,
+      "overall_pvalue": 0.0,
+      "pre_max_abs_att": 26.07865,
+      "n_group_times": 355,
+      "event_study": [
+        {
+          "event_time": -19,
+          "att": 9.50809,
+          "se": 6.24197,
+          "ci_low": -2.72617,
+          "ci_high": 21.74235
+        },
+        {
+          "event_time": -18,
+          "att": -14.2987,
+          "se": 5.53535,
+          "ci_low": -25.14799,
+          "ci_high": -3.44942
+        },
+        {
+          "event_time": -17,
+          "att": 0.88993,
+          "se": 2.58051,
+          "ci_low": -4.16787,
+          "ci_high": 5.94773
+        },
+        {
+          "event_time": -16,
+          "att": -1.83561,
+          "se": 1.55192,
+          "ci_low": -4.87737,
+          "ci_high": 1.20616
+        },
+        {
+          "event_time": -15,
+          "att": 1.74204,
+          "se": 1.89248,
+          "ci_low": -1.96721,
+          "ci_high": 5.4513
+        },
+        {
+          "event_time": -14,
+          "att": 1.93628,
+          "se": 1.63766,
+          "ci_low": -1.27353,
+          "ci_high": 5.1461
+        },
+        {
+          "event_time": -13,
+          "att": -2.53053,
+          "se": 1.27078,
+          "ci_low": -5.02127,
+          "ci_high": -0.03979
+        },
+        {
+          "event_time": -12,
+          "att": -1.14695,
+          "se": 1.11469,
+          "ci_low": -3.33175,
+          "ci_high": 1.03785
+        },
+        {
+          "event_time": -11,
+          "att": -0.18384,
+          "se": 0.83344,
+          "ci_low": -1.81738,
+          "ci_high": 1.4497
+        },
+        {
+          "event_time": -10,
+          "att": -0.12651,
+          "se": 0.77153,
+          "ci_low": -1.6387,
+          "ci_high": 1.38568
+        },
+        {
+          "event_time": -9,
+          "att": 0.60954,
+          "se": 0.66183,
+          "ci_low": -0.68765,
+          "ci_high": 1.90672
+        },
+        {
+          "event_time": -8,
+          "att": -1.41394,
+          "se": 1.12903,
+          "ci_low": -3.62683,
+          "ci_high": 0.79895
+        },
+        {
+          "event_time": -7,
+          "att": -0.3756,
+          "se": 1.86726,
+          "ci_low": -4.03543,
+          "ci_high": 3.28423
+        },
+        {
+          "event_time": -6,
+          "att": 0.40347,
+          "se": 1.60384,
+          "ci_low": -2.74005,
+          "ci_high": 3.54699
+        },
+        {
+          "event_time": -5,
+          "att": -0.98874,
+          "se": 0.86797,
+          "ci_low": -2.68996,
+          "ci_high": 0.71248
+        },
+        {
+          "event_time": -4,
+          "att": -1.27339,
+          "se": 0.86836,
+          "ci_low": -2.97538,
+          "ci_high": 0.4286
+        },
+        {
+          "event_time": -3,
+          "att": -0.10071,
+          "se": 0.61439,
+          "ci_low": -1.30491,
+          "ci_high": 1.10348
+        },
+        {
+          "event_time": -2,
+          "att": -0.70043,
+          "se": 0.54613,
+          "ci_low": -1.77084,
+          "ci_high": 0.36998
+        },
+        {
+          "event_time": -1,
+          "att": -0.97822,
+          "se": 0.57151,
+          "ci_low": -2.09838,
+          "ci_high": 0.14194
+        },
+        {
+          "event_time": 0,
+          "att": 0.95154,
+          "se": 0.56465,
+          "ci_low": -0.15518,
+          "ci_high": 2.05826
+        },
+        {
+          "event_time": 1,
+          "att": -0.1762,
+          "se": 0.69805,
+          "ci_low": -1.54438,
+          "ci_high": 1.19199
+        },
+        {
+          "event_time": 2,
+          "att": -0.58039,
+          "se": 0.5987,
+          "ci_low": -1.75384,
+          "ci_high": 0.59305
+        },
+        {
+          "event_time": 3,
+          "att": -0.90127,
+          "se": 0.68339,
+          "ci_low": -2.24072,
+          "ci_high": 0.43819
+        },
+        {
+          "event_time": 4,
+          "att": -1.07679,
+          "se": 0.797,
+          "ci_low": -2.63891,
+          "ci_high": 0.48534
+        },
+        {
+          "event_time": 5,
+          "att": -1.40732,
+          "se": 0.69253,
+          "ci_low": -2.76468,
+          "ci_high": -0.04997
+        },
+        {
+          "event_time": 6,
+          "att": -1.33852,
+          "se": 0.64604,
+          "ci_low": -2.60475,
+          "ci_high": -0.07229
+        },
+        {
+          "event_time": 7,
+          "att": -1.96599,
+          "se": 0.73501,
+          "ci_low": -3.40661,
+          "ci_high": -0.52537
+        },
+        {
+          "event_time": 8,
+          "att": -1.05775,
+          "se": 0.73427,
+          "ci_low": -2.49692,
+          "ci_high": 0.38143
+        },
+        {
+          "event_time": 9,
+          "att": -0.65938,
+          "se": 0.89118,
+          "ci_low": -2.40609,
+          "ci_high": 1.08734
+        },
+        {
+          "event_time": 10,
+          "att": -1.45072,
+          "se": 0.79898,
+          "ci_low": -3.01672,
+          "ci_high": 0.11528
+        },
+        {
+          "event_time": 11,
+          "att": -1.50375,
+          "se": 0.8293,
+          "ci_low": -3.12919,
+          "ci_high": 0.12168
+        },
+        {
+          "event_time": 12,
+          "att": -1.2592,
+          "se": 0.7409,
+          "ci_low": -2.71137,
+          "ci_high": 0.19297
+        },
+        {
+          "event_time": 13,
+          "att": -1.51499,
+          "se": 0.88351,
+          "ci_low": -3.24666,
+          "ci_high": 0.21669
+        },
+        {
+          "event_time": 14,
+          "att": -1.27664,
+          "se": 0.84745,
+          "ci_low": -2.93765,
+          "ci_high": 0.38436
+        },
+        {
+          "event_time": 15,
+          "att": -1.65903,
+          "se": 0.9791,
+          "ci_low": -3.57806,
+          "ci_high": 0.26
+        },
+        {
+          "event_time": 16,
+          "att": -0.87103,
+          "se": 0.84281,
+          "ci_low": -2.52294,
+          "ci_high": 0.78088
+        },
+        {
+          "event_time": 17,
+          "att": -0.87622,
+          "se": 0.79801,
+          "ci_low": -2.44031,
+          "ci_high": 0.68787
+        },
+        {
+          "event_time": 18,
+          "att": -1.64844,
+          "se": 0.76196,
+          "ci_low": -3.14188,
+          "ci_high": -0.15501
+        },
+        {
+          "event_time": 19,
+          "att": -1.4751,
+          "se": 0.75357,
+          "ci_low": -2.95209,
+          "ci_high": 0.00189
+        },
+        {
+          "event_time": 20,
+          "att": -1.44802,
+          "se": 0.82446,
+          "ci_low": -3.06396,
+          "ci_high": 0.16791
+        },
+        {
+          "event_time": 21,
+          "att": -0.99182,
+          "se": 0.8975,
+          "ci_low": -2.75091,
+          "ci_high": 0.76728
+        },
+        {
+          "event_time": 22,
+          "att": -0.65846,
+          "se": 1.27335,
+          "ci_low": -3.15422,
+          "ci_high": 1.8373
+        },
+        {
+          "event_time": 23,
+          "att": -1.3657,
+          "se": 0.93774,
+          "ci_low": -3.20366,
+          "ci_high": 0.47227
+        },
+        {
+          "event_time": 24,
+          "att": -0.27293,
+          "se": 0.92503,
+          "ci_low": -2.086,
+          "ci_high": 1.54013
+        },
+        {
+          "event_time": 25,
+          "att": -0.1444,
+          "se": 1.26257,
+          "ci_low": -2.61904,
+          "ci_high": 2.33024
+        },
+        {
+          "event_time": 26,
+          "att": -1.17977,
+          "se": 1.91806,
+          "ci_low": -4.93916,
+          "ci_high": 2.57962
+        },
+        {
+          "event_time": 27,
+          "att": -0.39699,
+          "se": 1.14859,
+          "ci_low": -2.64823,
+          "ci_high": 1.85425
+        },
+        {
+          "event_time": 28,
+          "att": 4.35539,
+          "se": 1.30089,
+          "ci_low": 1.80565,
+          "ci_high": 6.90513
+        },
+        {
+          "event_time": 29,
+          "att": 4.48552,
+          "se": 1.09643,
+          "ci_low": 2.33652,
+          "ci_high": 6.63452
+        },
+        {
+          "event_time": 30,
+          "att": 5.26614,
+          "se": 1.21945,
+          "ci_low": 2.87602,
+          "ci_high": 7.65626
+        },
+        {
+          "event_time": 31,
+          "att": 4.41197,
+          "se": 1.17771,
+          "ci_low": 2.10366,
+          "ci_high": 6.72028
+        },
+        {
+          "event_time": 32,
+          "att": 4.32407,
+          "se": 1.73964,
+          "ci_low": 0.91438,
+          "ci_high": 7.73376
+        }
+      ]
+    },
+    "synth_india_fit": {
+      "treated_unit": "IND",
+      "treat_time": 2015.0,
+      "n_donors": 95,
+      "n_pre": 10,
+      "n_post": 10,
+      "pre_rmspe": 1.93754,
+      "post_rmspe": 1.08188,
+      "rmspe_ratio": 0.5584,
+      "post_mean_gap": -0.12377,
+      "placebo_pvalue": 1.0,
+      "n_placebos": 30,
+      "weights": {
+        "URY": 0.3558,
+        "TZA": 0.3371,
+        "ARM": 0.1618,
+        "TTO": 0.0778,
+        "JAM": 0.0676
+      },
+      "series": [
+        {
+          "time": 2005.0,
+          "treated": 4.2463,
+          "synthetic": 5.0242,
+          "gap": -0.7778,
+          "post": false
+        },
+        {
+          "time": 2006.0,
+          "treated": 5.7965,
+          "synthetic": 6.4146,
+          "gap": -0.6181,
+          "post": false
+        },
+        {
+          "time": 2007.0,
+          "treated": 6.3729,
+          "synthetic": 7.2069,
+          "gap": -0.834,
+          "post": false
+        },
+        {
+          "time": 2008.0,
+          "treated": 8.3493,
+          "synthetic": 10.1391,
+          "gap": -1.7898,
+          "post": false
+        },
+        {
+          "time": 2009.0,
+          "treated": 10.8824,
+          "synthetic": 8.3476,
+          "gap": 2.5347,
+          "post": false
+        },
+        {
+          "time": 2010.0,
+          "treated": 11.9894,
+          "synthetic": 7.4687,
+          "gap": 4.5207,
+          "post": false
+        },
+        {
+          "time": 2011.0,
+          "treated": 8.9118,
+          "synthetic": 9.3027,
+          "gap": -0.3909,
+          "post": false
+        },
+        {
+          "time": 2012.0,
+          "treated": 9.479,
+          "synthetic": 9.8733,
+          "gap": -0.3943,
+          "post": false
+        },
+        {
+          "time": 2013.0,
+          "treated": 10.0179,
+          "synthetic": 7.6763,
+          "gap": 2.3416,
+          "post": false
+        },
+        {
+          "time": 2014.0,
+          "treated": 6.6657,
+          "synthetic": 6.7087,
+          "gap": -0.0431,
+          "post": false
+        },
+        {
+          "time": 2015.0,
+          "treated": 4.907,
+          "synthetic": 6.1826,
+          "gap": -1.2756,
+          "post": true
+        },
+        {
+          "time": 2016.0,
+          "treated": 4.9482,
+          "synthetic": 5.3443,
+          "gap": -0.3961,
+          "post": true
+        },
+        {
+          "time": 2017.0,
+          "treated": 3.3282,
+          "synthetic": 4.604,
+          "gap": -1.2758,
+          "post": true
+        },
+        {
+          "time": 2018.0,
+          "treated": 3.9388,
+          "synthetic": 4.6235,
+          "gap": -0.6847,
+          "post": true
+        },
+        {
+          "time": 2019.0,
+          "treated": 3.7295,
+          "synthetic": 4.5471,
+          "gap": -0.8176,
+          "post": true
+        },
+        {
+          "time": 2020.0,
+          "treated": 6.6234,
+          "synthetic": 5.1758,
+          "gap": 1.4476,
+          "post": true
+        },
+        {
+          "time": 2021.0,
+          "treated": 5.1314,
+          "synthetic": 5.7194,
+          "gap": -0.588,
+          "post": true
+        },
+        {
+          "time": 2022.0,
+          "treated": 6.699,
+          "synthetic": 7.2562,
+          "gap": -0.5571,
+          "post": true
+        },
+        {
+          "time": 2023.0,
+          "treated": 5.6491,
+          "synthetic": 4.4866,
+          "gap": 1.1625,
+          "post": true
+        },
+        {
+          "time": 2024.0,
+          "treated": 4.953,
+          "synthetic": 3.2059,
+          "gap": 1.7471,
+          "post": true
+        }
+      ]
+    },
+    "granger_india_monthly": {
+      "variables": [
+        "repo_rate",
+        "cpi_general_infl",
+        "cpi_food_infl",
+        "cpi_misc_infl",
+        "iip_general_growth"
+      ],
+      "n_pairs": 20,
+      "n_edges": 6,
+      "edges": [
+        {
+          "cause": "repo_rate",
+          "effect": "cpi_misc_infl",
+          "lag": 1,
+          "f_stat": 12.727,
+          "pvalue": 0.000496,
+          "n_obs": 141,
+          "significant_5pct": true
+        },
+        {
+          "cause": "cpi_misc_infl",
+          "effect": "repo_rate",
+          "lag": 1,
+          "f_stat": 9.6922,
+          "pvalue": 0.00225,
+          "n_obs": 141,
+          "significant_5pct": true
+        },
+        {
+          "cause": "cpi_general_infl",
+          "effect": "repo_rate",
+          "lag": 1,
+          "f_stat": 8.1341,
+          "pvalue": 0.004998,
+          "n_obs": 144,
+          "significant_5pct": true
+        },
+        {
+          "cause": "iip_general_growth",
+          "effect": "cpi_misc_infl",
+          "lag": 1,
+          "f_stat": 7.2635,
+          "pvalue": 0.007919,
+          "n_obs": 140,
+          "significant_5pct": true
+        },
+        {
+          "cause": "iip_general_growth",
+          "effect": "repo_rate",
+          "lag": 1,
+          "f_stat": 7.2018,
+          "pvalue": 0.008096,
+          "n_obs": 154,
+          "significant_5pct": true
+        },
+        {
+          "cause": "cpi_food_infl",
+          "effect": "iip_general_growth",
+          "lag": 2,
+          "f_stat": 4.9871,
+          "pvalue": 0.008136,
+          "n_obs": 140,
+          "significant_5pct": true
+        }
+      ]
+    },
+    "pc_global_skeleton": {
+      "variables": [
+        "inflation",
+        "excess_money_growth",
+        "gdp_growth",
+        "unemployment"
+      ],
+      "n_envs": 3,
+      "edges": [
+        {
+          "a": "inflation",
+          "b": "excess_money_growth",
+          "env_freq": 1.0,
+          "n_envs_present": 3,
+          "invariant": true
+        },
+        {
+          "a": "excess_money_growth",
+          "b": "gdp_growth",
+          "env_freq": 1.0,
+          "n_envs_present": 3,
+          "invariant": true
+        },
+        {
+          "a": "gdp_growth",
+          "b": "unemployment",
+          "env_freq": 0.667,
+          "n_envs_present": 2,
+          "invariant": false
+        }
+      ]
+    },
+    "cointegration": [
+      {
+        "name": "us_cpi_persistence",
+        "n_obs": 666,
+        "coint_slope": 0.98984,
+        "lag": 0,
+        "stat": -16.8043,
+        "crit_5pct": -3.338,
+        "pvalue_approx": 0.005,
+        "cointegrated_5pct": true,
+        "y_stationary": false,
+        "x_stationary": false
+      },
+      {
+        "name": "in_cpi_persistence",
+        "n_obs": 668,
+        "coint_slope": 0.97448,
+        "lag": 2,
+        "stat": -10.6303,
+        "crit_5pct": -3.338,
+        "pvalue_approx": 0.005,
+        "cointegrated_5pct": true,
+        "y_stationary": true,
+        "x_stationary": true
+      },
+      {
+        "name": "india_cpi_food",
+        "n_obs": 142,
+        "coint_slope": 0.39227,
+        "lag": 0,
+        "stat": -2.2944,
+        "crit_5pct": -3.338,
+        "pvalue_approx": 0.1864,
+        "cointegrated_5pct": false,
+        "y_stationary": false,
+        "x_stationary": false
+      },
+      {
+        "name": "india_repo_cpi",
+        "n_obs": 145,
+        "coint_slope": 0.03586,
+        "lag": 3,
+        "stat": -2.0325,
+        "crit_5pct": -3.338,
+        "pvalue_approx": 0.2165,
+        "cointegrated_5pct": false,
+        "y_stationary": false,
+        "x_stationary": false
+      },
+      {
+        "name": "ekc_ind",
+        "n_obs": 63,
+        "coint_slope": 1.07086,
+        "lag": 0,
+        "stat": -2.0559,
+        "crit_5pct": -3.338,
+        "pvalue_approx": 0.2138,
+        "cointegrated_5pct": false,
+        "y_stationary": false,
+        "x_stationary": false
+      },
+      {
+        "name": "ekc_usa",
+        "n_obs": 63,
+        "coint_slope": -0.05285,
+        "lag": 0,
+        "stat": -1.0739,
+        "crit_5pct": -3.338,
+        "pvalue_approx": 0.3266,
+        "cointegrated_5pct": false,
+        "y_stationary": false,
+        "x_stationary": false
+      },
+      {
+        "name": "ekc_chn",
+        "n_obs": 63,
+        "coint_slope": 0.87396,
+        "lag": 2,
+        "stat": -2.856,
+        "crit_5pct": -3.338,
+        "pvalue_approx": 0.1218,
+        "cointegrated_5pct": false,
+        "y_stationary": false,
+        "x_stationary": false
+      }
+    ]
   }
 }
