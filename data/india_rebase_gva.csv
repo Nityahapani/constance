@@ -1,0 +1,160 @@
+base_year,fy,year,industry,revision,current_price_cr,constant_price_cr,gva_growth,deflator,deflator_inflation,lag_gva_growth,base_regime
+2011-12,2017-18,2017,"Agriculture, Livestock, Forestry and Fishing",Third Revised Estimates,2829825,1840022,,153.793,,,base_2011_12
+2011-12,2018-19,2018,"Agriculture, Livestock, Forestry and Fishing",Third Revised Estimates,3029925,1878598,2.0965,161.2865,4.8725,,base_2011_12
+2011-12,2019-20,2019,"Agriculture, Livestock, Forestry and Fishing",Third Revised Estimates,3368471,1994325,6.1603,168.9028,4.7222,2.0965,base_2011_12
+2011-12,2020-21,2020,"Agriculture, Livestock, Forestry and Fishing",Third Revised Estimates,3706469,2074212,4.0057,178.6929,5.7963,6.1603,base_2011_12
+2011-12,2021-22,2021,"Agriculture, Livestock, Forestry and Fishing",Second Revised Estimates,4099472,2170106,4.6232,188.9065,5.7158,4.0057,base_2011_12
+2011-12,2022-23,2022,"Agriculture, Livestock, Forestry and Fishing",Final Estimates,4449332,2305977,6.261,192.9478,2.1393,4.6232,base_2011_12
+2011-12,2023-24,2023,"Agriculture, Livestock, Forestry and Fishing",First Revised Estimates,4877867,2367286,2.6587,206.0531,6.7922,6.261,base_2011_12
+2011-12,2017-18,2017,Construction,Third Revised Estimates,1200413,964305,,124.4848,,,base_2011_12
+2011-12,2018-19,2018,Construction,Third Revised Estimates,1352117,1026789,6.4797,131.684,5.7832,,base_2011_12
+2011-12,2019-20,2019,Construction,Third Revised Estimates,1378669,1043429,1.6206,132.1287,0.3377,6.4797,base_2011_12
+2011-12,2020-21,2020,Construction,Third Revised Estimates,1359511,995370,-4.6059,136.5835,3.3716,1.6206,base_2011_12
+2011-12,2021-22,2021,Construction,Second Revised Estimates,1835674,1193532,19.9084,153.8018,12.6065,-4.6059,base_2011_12
+2011-12,2022-23,2022,Construction,Final Estimates,2171401,1302245,9.1085,166.7429,8.4141,19.9084,base_2011_12
+2011-12,2023-24,2023,Construction,First Revised Estimates,2401618,1437788,10.4084,167.0356,0.1756,9.1085,base_2011_12
+2011-12,2017-18,2017,"Electricity, Gas, Water Supply & Other Utility Services",Third Revised Estimates,425717,272650,,156.1405,,,base_2011_12
+2011-12,2018-19,2018,"Electricity, Gas, Water Supply & Other Utility Services",Third Revised Estimates,449458,294147,7.8845,152.8005,-2.1391,,base_2011_12
+2011-12,2019-20,2019,"Electricity, Gas, Water Supply & Other Utility Services",Third Revised Estimates,502999,300797,2.2608,167.2221,9.4382,7.8845,base_2011_12
+2011-12,2020-21,2020,"Electricity, Gas, Water Supply & Other Utility Services",Third Revised Estimates,500779,288213,-4.1836,173.7531,3.9056,2.2608,base_2011_12
+2011-12,2021-22,2021,"Electricity, Gas, Water Supply & Other Utility Services",Second Revised Estimates,577792,317966,10.3233,181.715,4.5823,-4.1836,base_2011_12
+2011-12,2022-23,2022,"Electricity, Gas, Water Supply & Other Utility Services",Final Estimates,609067,352331,10.8078,172.8678,-4.8687,10.3233,base_2011_12
+2011-12,2023-24,2023,"Electricity, Gas, Water Supply & Other Utility Services",First Revised Estimates,766435,382775,8.6407,200.2312,15.8291,10.8078,base_2011_12
+2011-12,2017-18,2017,Financial Services,Third Revised Estimates,846194,728669,,116.1287,,,base_2011_12
+2011-12,2018-19,2018,Financial Services,Third Revised Estimates,941777,758170,4.0486,124.2171,6.965,,base_2011_12
+2011-12,2019-20,2019,Financial Services,Third Revised Estimates,1027635,784535,3.4775,130.9865,5.4496,4.0486,base_2011_12
+2011-12,2020-21,2020,Financial Services,Third Revised Estimates,1086370,824293,5.0677,131.7942,0.6166,3.4775,base_2011_12
+2011-12,2021-22,2021,Financial Services,Second Revised Estimates,1173239,831305,0.8507,141.1322,7.0853,5.0677,base_2011_12
+2011-12,2022-23,2022,Financial Services,Final Estimates,1452678,903367,8.6685,160.8071,13.9407,0.8507,base_2011_12
+2011-12,2023-24,2023,Financial Services,First Revised Estimates,1598185,972874,7.6942,164.2746,2.1563,8.6685,base_2011_12
+2011-12,2017-18,2017,"Financial, Real Estate & Professional Services",Provisional Estimates,3164547,2599927,,121.7168,,,base_2011_12
+2011-12,2018-19,2018,"Financial, Real Estate & Professional Services",Provisional Estimates,3666326,2846393,9.4797,128.806,5.8244,,base_2011_12
+2011-12,2019-20,2019,"Financial, Real Estate & Professional Services",Provisional Estimates,3842524,2915680,2.4342,131.7883,2.3153,9.4797,base_2011_12
+2011-12,2020-21,2020,"Financial, Real Estate & Professional Services",Provisional Estimates,3950785,2872815,-1.4702,137.5231,4.3516,2.4342,base_2011_12
+2011-12,2021-22,2021,"Financial, Real Estate & Professional Services",Provisional Estimates,4543303,3087359,7.4681,147.1582,7.0062,-1.4702,base_2011_12
+2011-12,2022-23,2022,"Financial, Real Estate & Professional Services",Provisional Estimates,5300146,3320305,7.5452,159.6283,8.4739,7.4681,base_2011_12
+2011-12,2023-24,2023,"Financial, Real Estate & Professional Services",Provisional Estimates,6064250,3691644,11.1839,164.2696,2.9076,7.5452,base_2011_12
+2011-12,2017-18,2017,Manufacturing,Third Revised Estimates,2566623,2209427,,116.1669,,,base_2011_12
+2011-12,2018-19,2018,Manufacturing,Third Revised Estimates,2812559,2328992,5.4116,120.7629,3.9564,,base_2011_12
+2011-12,2019-20,2019,Manufacturing,Third Revised Estimates,2705100,2259705,-2.975,119.7103,-0.8716,5.4116,base_2011_12
+2011-12,2020-21,2020,Manufacturing,Third Revised Estimates,2803494,2329160,3.0736,120.365,0.5469,-2.975,base_2011_12
+2011-12,2021-22,2021,Manufacturing,Second Revised Estimates,3392604,2561033,9.9552,132.4701,10.057,3.0736,base_2011_12
+2011-12,2022-23,2022,Manufacturing,Final Estimates,3534866,2516363,-1.7442,140.4752,6.0429,9.9552,base_2011_12
+2011-12,2023-24,2023,Manufacturing,First Revised Estimates,3921595,2825935,12.3024,138.7716,-1.2127,-1.7442,base_2011_12
+2011-12,2017-18,2017,Mining and Quarrying,Third Revised Estimates,336109,329612,,101.9711,,,base_2011_12
+2011-12,2018-19,2018,Mining and Quarrying,Third Revised Estimates,377661,326814,-0.8489,115.5584,13.3246,,base_2011_12
+2011-12,2019-20,2019,Mining and Quarrying,Third Revised Estimates,357000,317134,-2.9619,112.5707,-2.5854,-0.8489,base_2011_12
+2011-12,2020-21,2020,Mining and Quarrying,Third Revised Estimates,324140,291075,-8.217,111.3596,-1.0759,-2.9619,base_2011_12
+2011-12,2021-22,2021,Mining and Quarrying,Second Revised Estimates,439339,309276,6.253,142.054,27.5633,-8.217,base_2011_12
+2011-12,2022-23,2022,Mining and Quarrying,Final Estimates,510682,319733,3.3811,159.7214,12.4371,6.253,base_2011_12
+2011-12,2023-24,2023,Mining and Quarrying,First Revised Estimates,532342,330007,3.2133,161.3123,0.9961,3.3811,base_2011_12
+2011-12,2017-18,2017,Other Services,Third Revised Estimates,1195759,836035,,143.0274,,,base_2011_12
+2011-12,2018-19,2018,Other Services,Third Revised Estimates,1375657,902704,7.9744,152.3929,6.5481,,base_2011_12
+2011-12,2019-20,2019,Other Services,Third Revised Estimates,1557138,969872,7.4408,160.5509,5.3532,7.9744,base_2011_12
+2011-12,2020-21,2020,Other Services,Third Revised Estimates,1419414,843408,-13.0392,168.2951,4.8235,7.4408,base_2011_12
+2011-12,2021-22,2021,Other Services,Second Revised Estimates,1654052,940852,11.5536,175.8036,4.4616,-13.0392,base_2011_12
+2011-12,2022-23,2022,Other Services,Final Estimates,1915416,1033017,9.7959,185.4196,5.4697,11.5536,base_2011_12
+2011-12,2023-24,2023,Other Services,First Revised Estimates,2240636,1149180,11.245,194.9769,5.1544,9.7959,base_2011_12
+2011-12,2017-18,2017,Public Administration and Defence,Third Revised Estimates,945082,676507,,139.7003,,,base_2011_12
+2011-12,2018-19,2018,Public Administration and Defence,Third Revised Estimates,1045487,722772,6.8388,144.6496,3.5429,,base_2011_12
+2011-12,2019-20,2019,Public Administration and Defence,Third Revised Estimates,1151735,762531,5.5009,151.0411,4.4186,6.8388,base_2011_12
+2011-12,2020-21,2020,Public Administration and Defence,Third Revised Estimates,1206853,757886,-0.6092,159.2394,5.4279,5.5009,base_2011_12
+2011-12,2021-22,2021,Public Administration and Defence,Second Revised Estimates,1315856,780845,3.0293,168.5169,5.8262,-0.6092,base_2011_12
+2011-12,2022-23,2022,Public Administration and Defence,Final Estimates,1443484,803342,2.8811,179.6849,6.6272,3.0293,base_2011_12
+2011-12,2023-24,2023,Public Administration and Defence,First Revised Estimates,1599733,849380,5.7308,188.3413,4.8175,2.8811,base_2011_12
+2011-12,2017-18,2017,"Public Administration, Defence & Other Services",Provisional Estimates,2201707,1554759,,141.6108,,,base_2011_12
+2011-12,2018-19,2018,"Public Administration, Defence & Other Services",Provisional Estimates,2521395,1694851,9.0105,148.7679,5.0541,,base_2011_12
+2011-12,2019-20,2019,"Public Administration, Defence & Other Services",Provisional Estimates,2886517,1844316,8.8188,156.5088,5.2033,9.0105,base_2011_12
+2011-12,2020-21,2020,"Public Administration, Defence & Other Services",Provisional Estimates,2761995,1677785,-9.0294,164.6215,5.1835,8.8188,base_2011_12
+2011-12,2021-22,2021,"Public Administration, Defence & Other Services",Provisional Estimates,3170965,1838813,9.5977,172.4463,4.7532,-9.0294,base_2011_12
+2011-12,2022-23,2022,"Public Administration, Defence & Other Services",Provisional Estimates,3448178,1881614,2.3276,183.2564,6.2687,9.5977,base_2011_12
+2011-12,2023-24,2023,"Public Administration, Defence & Other Services",Provisional Estimates,3895166,2021798,7.4502,192.6585,5.1306,2.3276,base_2011_12
+2011-12,2017-18,2017,"Real Estate, Ownership of Dwelling & Professional Services",Third Revised Estimates,2281017,1808520,,126.1262,,,base_2011_12
+2011-12,2018-19,2018,"Real Estate, Ownership of Dwelling & Professional Services",Third Revised Estimates,2587720,1956051,8.1576,132.2931,4.8895,,base_2011_12
+2011-12,2019-20,2019,"Real Estate, Ownership of Dwelling & Professional Services",Third Revised Estimates,2853477,2113707,8.0599,134.9987,2.0452,8.1576,base_2011_12
+2011-12,2020-21,2020,"Real Estate, Ownership of Dwelling & Professional Services",Third Revised Estimates,2941808,2129836,0.7631,138.1237,2.3148,8.0599,base_2011_12
+2011-12,2021-22,2021,"Real Estate, Ownership of Dwelling & Professional Services",Second Revised Estimates,3472633,2291541,7.5924,151.5414,9.7143,0.7631,base_2011_12
+2011-12,2022-23,2022,"Real Estate, Ownership of Dwelling & Professional Services",Final Estimates,4147760,2555908,11.5366,162.2813,7.0871,7.5924,base_2011_12
+2011-12,2023-24,2023,"Real Estate, Ownership of Dwelling & Professional Services",First Revised Estimates,4645967,2841712,11.1821,163.4918,0.746,11.5366,base_2011_12
+2011-12,2017-18,2017,Total Gross Value Added,Third Revised Estimates,15505665,12034170,,128.847,,,base_2011_12
+2011-12,2018-19,2018,Total Gross Value Added,Third Revised Estimates,17175128,12733797,5.8137,134.8783,4.681,,base_2011_12
+2011-12,2019-20,2019,Total Gross Value Added,Third Revised Estimates,18381117,13236100,3.9446,138.8711,2.9603,5.8137,base_2011_12
+2011-12,2020-21,2020,Total Gross Value Added,Third Revised Estimates,18210997,12687344,-4.1459,143.5367,3.3597,3.9446,base_2011_12
+2011-12,2021-22,2021,Total Gross Value Added,Second Revised Estimates,21635583,13876840,9.3755,155.9115,8.6213,-4.1459,base_2011_12
+2011-12,2022-23,2022,Total Gross Value Added,Final Estimates,24646697,14878028,7.2148,165.6584,6.2516,9.3755,base_2011_12
+2011-12,2023-24,2023,Total Gross Value Added,First Revised Estimates,27412888,16151476,8.5593,169.7237,2.4541,7.2148,base_2011_12
+2011-12,2017-18,2017,"Trade, Hotels, Transport, Communication & Services Related to Broadcasting",Provisional Estimates,2809748,2307684,,121.7562,,,base_2011_12
+2011-12,2018-19,2018,"Trade, Hotels, Transport, Communication & Services Related to Broadcasting",Provisional Estimates,3151709,2471128,7.0826,127.5413,4.7514,,base_2011_12
+2011-12,2019-20,2019,"Trade, Hotels, Transport, Communication & Services Related to Broadcasting",Provisional Estimates,3316653,2577945,4.3226,128.6549,0.8731,7.0826,base_2011_12
+2011-12,2020-21,2020,"Trade, Hotels, Transport, Communication & Services Related to Broadcasting",Provisional Estimates,2941476,2208387,-14.3354,133.1957,3.5294,4.3226,base_2011_12
+2011-12,2021-22,2021,"Trade, Hotels, Transport, Communication & Services Related to Broadcasting",Provisional Estimates,3528895,2385604,8.0247,147.9246,11.0581,-14.3354,base_2011_12
+2011-12,2022-23,2022,"Trade, Hotels, Transport, Communication & Services Related to Broadcasting",Provisional Estimates,4448155,2800111,17.3753,158.8564,7.3901,8.0247,base_2011_12
+2011-12,2023-24,2023,"Trade, Hotels, Transport, Communication & Services Related to Broadcasting",Provisional Estimates,4684542,2955766,5.5589,158.4883,-0.2317,17.3753,base_2011_12
+2011-12,2017-18,2017,"Trade, Repair, Hotels and Restaurants",Third Revised Estimates,1881394,1568174,,119.9735,,,base_2011_12
+2011-12,2018-19,2018,"Trade, Repair, Hotels and Restaurants",Third Revised Estimates,2136707,1707780,8.9025,125.1161,4.2864,,base_2011_12
+2011-12,2019-20,2019,"Trade, Repair, Hotels and Restaurants",Third Revised Estimates,2326330,1828867,7.0903,127.2006,1.6661,8.9025,base_2011_12
+2011-12,2020-21,2020,"Trade, Repair, Hotels and Restaurants",Third Revised Estimates,1845439,1438477,-21.346,128.2912,0.8574,7.0903,base_2011_12
+2011-12,2021-22,2021,"Trade, Repair, Hotels and Restaurants",Second Revised Estimates,2309096,1614779,12.2562,142.9976,11.4634,-21.346,base_2011_12
+2011-12,2022-23,2022,"Trade, Repair, Hotels and Restaurants",Final Estimates,2869545,1848277,14.4601,155.2551,8.5718,12.2562,base_2011_12
+2011-12,2023-24,2023,"Trade, Repair, Hotels and Restaurants",First Revised Estimates,3128534,1999558,8.185,156.4613,0.7769,14.4601,base_2011_12
+2011-12,2017-18,2017,"Transport, Storage, Communication & Services Related to Broadcasting",Third Revised Estimates,997527,800244,,124.6529,,,base_2011_12
+2011-12,2018-19,2018,"Transport, Storage, Communication & Services Related to Broadcasting",Third Revised Estimates,1066054,830976,3.8403,128.2894,2.9173,,base_2011_12
+2011-12,2019-20,2019,"Transport, Storage, Communication & Services Related to Broadcasting",Third Revised Estimates,1152557,861191,3.6361,133.8329,4.3211,3.8403,base_2011_12
+2011-12,2020-21,2020,"Transport, Storage, Communication & Services Related to Broadcasting",Third Revised Estimates,1016715,715411,-16.9277,142.1162,6.1893,3.6361,base_2011_12
+2011-12,2021-22,2021,"Transport, Storage, Communication & Services Related to Broadcasting",Second Revised Estimates,1365821,865600,20.9934,157.7889,11.0281,-16.9277,base_2011_12
+2011-12,2022-23,2022,"Transport, Storage, Communication & Services Related to Broadcasting",Final Estimates,1542461,937462,8.302,164.5358,4.2759,20.9934,base_2011_12
+2011-12,2023-24,2023,"Transport, Storage, Communication & Services Related to Broadcasting",First Revised Estimates,1699970,994977,6.1352,170.8552,3.8407,8.302,base_2011_12
+2022-23,2022-23,2022,"Agriculture, Livestock, Forestry and Fishing",Final Estimates,4744554,4744554,,100.0,,,base_2022_23
+2022-23,2023-24,2023,"Agriculture, Livestock, Forestry and Fishing",Final Estimates,5105553,4872239,2.6912,104.7886,4.7886,,base_2022_23
+2022-23,2024-25,2024,"Agriculture, Livestock, Forestry and Fishing",First Revised Estimates,5576710,5074193,4.145,109.9034,4.881,2.6912,base_2022_23
+2022-23,2025-26,2025,"Agriculture, Livestock, Forestry and Fishing",Provisional Estimates,5713629,5240222,3.272,109.0341,-0.791,4.145,base_2022_23
+2022-23,2022-23,2022,Construction,Final Estimates,2112811,2112811,,100.0,,,base_2022_23
+2022-23,2023-24,2023,Construction,Final Estimates,2277370,2318022,9.7127,98.2463,-1.7537,,base_2022_23
+2022-23,2024-25,2024,Construction,First Revised Estimates,2452444,2470650,6.5844,99.2631,1.035,9.7127,base_2022_23
+2022-23,2025-26,2025,Construction,Provisional Estimates,2632585,2648587,7.202,99.3958,0.1337,6.5844,base_2022_23
+2022-23,2022-23,2022,"Electricity, Gas, Water Supply & Other Utility Services",Final Estimates,590956,590956,,100.0,,,base_2022_23
+2022-23,2023-24,2023,"Electricity, Gas, Water Supply & Other Utility Services",Final Estimates,732148,660193,11.7161,110.8991,10.8991,,base_2022_23
+2022-23,2024-25,2024,"Electricity, Gas, Water Supply & Other Utility Services",First Revised Estimates,804842,678703,2.8037,118.5853,6.9308,11.7161,base_2022_23
+2022-23,2025-26,2025,"Electricity, Gas, Water Supply & Other Utility Services",Provisional Estimates,819870,693068,2.1165,118.2958,-0.2442,2.8037,base_2022_23
+2022-23,2022-23,2022,Financial Services,Final Estimates,1477694,1477694,,100.0,,,base_2022_23
+2022-23,2023-24,2023,Financial Services,Final Estimates,1658055,1580511,6.9579,104.9063,4.9063,,base_2022_23
+2022-23,2024-25,2024,Financial Services,First Revised Estimates,1839682,1731762,9.5698,106.2318,1.2635,6.9579,base_2022_23
+2022-23,2022-23,2022,"Financial, Real Estate & Professional Services",Final Estimates,6045177,6045177,,100.0,,,base_2022_23
+2022-23,2023-24,2023,"Financial, Real Estate & Professional Services",Final Estimates,6729875,6446738,6.6427,104.3919,4.3919,,base_2022_23
+2022-23,2024-25,2024,"Financial, Real Estate & Professional Services",First Revised Estimates,7498888,7025521,8.9779,106.7378,2.2472,6.6427,base_2022_23
+2022-23,2025-26,2025,"Financial, Real Estate & Professional Services",Provisional Estimates,8336609,7765987,10.5397,107.3477,0.5714,8.9779,base_2022_23
+2022-23,2022-23,2022,Manufacturing,Final Estimates,3482848,3482848,,100.0,,,base_2022_23
+2022-23,2023-24,2023,Manufacturing,Final Estimates,3859133,3854479,10.6703,100.1207,0.1207,,base_2022_23
+2022-23,2024-25,2024,Manufacturing,First Revised Estimates,4184702,4239607,9.9917,98.705,-1.4141,10.6703,base_2022_23
+2022-23,2025-26,2025,Manufacturing,Provisional Estimates,4670561,4612111,8.7863,101.2673,2.596,9.9917,base_2022_23
+2022-23,2022-23,2022,Mining and Quarrying,Final Estimates,506017,506017,,100.0,,,base_2022_23
+2022-23,2023-24,2023,Mining and Quarrying,Final Estimates,538030,510661,0.9178,105.3595,5.3595,,base_2022_23
+2022-23,2024-25,2024,Mining and Quarrying,First Revised Estimates,572560,579349,13.4508,98.8282,-6.1991,0.9178,base_2022_23
+2022-23,2025-26,2025,Mining and Quarrying,Provisional Estimates,594023,620560,7.1133,95.7237,-3.1413,13.4508,base_2022_23
+2022-23,2022-23,2022,Other Services,Final Estimates,1646173,1646173,,100.0,,,base_2022_23
+2022-23,2023-24,2023,Other Services,Final Estimates,1911851,1814439,10.2216,105.3687,5.3687,,base_2022_23
+2022-23,2024-25,2024,Other Services,First Revised Estimates,2087621,1899016,4.6613,109.9317,4.3305,10.2216,base_2022_23
+2022-23,2022-23,2022,Public Administration and Defence,Final Estimates,1430119,1430119,,100.0,,,base_2022_23
+2022-23,2023-24,2023,Public Administration and Defence,Final Estimates,1536920,1474951,3.1348,104.2014,4.2014,,base_2022_23
+2022-23,2024-25,2024,Public Administration and Defence,First Revised Estimates,1671523,1559043,5.7013,107.2147,2.8918,3.1348,base_2022_23
+2022-23,2022-23,2022,"Public Administration, Defence & Other Services",Final Estimates,3076292,3076292,,100.0,,,base_2022_23
+2022-23,2023-24,2023,"Public Administration, Defence & Other Services",Final Estimates,3448771,3289390,6.9271,104.8453,4.8453,,base_2022_23
+2022-23,2024-25,2024,"Public Administration, Defence & Other Services",First Revised Estimates,3759144,3458058,5.1276,108.7068,3.683,6.9271,base_2022_23
+2022-23,2025-26,2025,"Public Administration, Defence & Other Services",Provisional Estimates,4136361,3674461,6.2579,112.5706,3.5543,5.1276,base_2022_23
+2022-23,2022-23,2022,"Real Estate, Ownership of Dwelling & Professional Services",Final Estimates,4567483,4567483,,100.0,,,base_2022_23
+2022-23,2023-24,2023,"Real Estate, Ownership of Dwelling & Professional Services",Final Estimates,5071820,4866227,6.5407,104.2249,4.2249,,base_2022_23
+2022-23,2024-25,2024,"Real Estate, Ownership of Dwelling & Professional Services",First Revised Estimates,5659206,5293759,8.7857,106.9034,2.5699,6.5407,base_2022_23
+2022-23,2022-23,2022,Total Gross Value Added,Final Estimates,23823136,23823136,,100.0,,,base_2022_23
+2022-23,2023-24,2023,Total Gross Value Added,Final Estimates,26405480,25592651,7.4277,103.176,3.176,,base_2022_23
+2022-23,2024-25,2024,Total Gross Value Added,First Revised Estimates,28845683,27421770,7.147,105.1926,1.9545,7.4277,base_2022_23
+2022-23,2025-26,2025,Total Gross Value Added,Provisional Estimates,31394691,29590329,7.9082,106.0978,0.8605,7.147,base_2022_23
+2022-23,2022-23,2022,"Trade, Hotels, Transport, Communication & Services Related to Broadcasting",Final Estimates,3264481,3264481,,100.0,,,base_2022_23
+2022-23,2023-24,2023,"Trade, Hotels, Transport, Communication & Services Related to Broadcasting",Final Estimates,3714601,3640930,11.5317,102.0234,2.0234,,base_2022_23
+2022-23,2024-25,2024,"Trade, Hotels, Transport, Communication & Services Related to Broadcasting",First Revised Estimates,3996393,3895688,6.9971,102.585,0.5505,11.5317,base_2022_23
+2022-23,2025-26,2025,"Trade, Hotels, Transport, Communication & Services Related to Broadcasting",Provisional Estimates,4491053,4335333,11.2854,103.5919,0.9815,6.9971,base_2022_23
+2022-23,2022-23,2022,"Trade, Repair, Hotels and Restaurants",Final Estimates,1946700,1946700,,100.0,,,base_2022_23
+2022-23,2023-24,2023,"Trade, Repair, Hotels and Restaurants",Final Estimates,2255038,2221865,14.1349,101.493,1.493,,base_2022_23
+2022-23,2024-25,2024,"Trade, Repair, Hotels and Restaurants",First Revised Estimates,2451434,2381400,7.1802,102.9409,1.4266,14.1349,base_2022_23
+2022-23,2022-23,2022,"Transport, Storage, Communication & Services Related to Broadcasting",Final Estimates,1317781,1317781,,100.0,,,base_2022_23
+2022-23,2023-24,2023,"Transport, Storage, Communication & Services Related to Broadcasting",Final Estimates,1459563,1419065,7.686,102.8539,2.8539,,base_2022_23
+2022-23,2024-25,2024,"Transport, Storage, Communication & Services Related to Broadcasting",First Revised Estimates,1544959,1514288,6.7103,102.0254,-0.8054,7.686,base_2022_23
