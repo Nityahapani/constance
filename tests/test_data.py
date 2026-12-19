@@ -1,4 +1,10 @@
-from constance.data import load_india_states, load_world_panel
+from constance.data import (
+    load_eu_nuts3,
+    load_india_rebase_gva,
+    load_india_states,
+    load_us_counties,
+    load_world_panel,
+)
 
 
 def test_world_panel_snapshot():
@@ -13,5 +19,25 @@ def test_india_states_snapshot():
     df = load_india_states()
     assert len(df) >= 350
     assert df["state"].nunique() >= 28
-    assert {"gsdp_growth", "monsoon_rain_anom_pct", "temp_anom_c", "zone"}.issubset(df.columns)
+    assert {"gsdp_growth", "log_gsdp", "monsoon_rain_anom_pct", "temp_anom_c", "zone"}.issubset(df.columns)
     assert df["monsoon_rain_mm"].notna().all()
+
+
+def test_us_counties_snapshot():
+    df = load_us_counties()
+    assert len(df) > 30000
+    assert df["fips"].nunique() >= 3000
+    assert {"real_gdp_growth", "lag_log_real_gdp", "bea_region"}.issubset(df.columns)
+
+
+def test_eu_nuts3_snapshot():
+    df = load_eu_nuts3()
+    assert len(df) > 10000
+    assert df["geo"].nunique() >= 1000
+    assert {"gdp_pc_growth", "lag_log_gdp_pc", "eu_region"}.issubset(df.columns)
+
+
+def test_india_rebase_gva_snapshot():
+    df = load_india_rebase_gva()
+    assert set(df["base_year"].unique()) == {"2011-12", "2022-23"}
+    assert {"gva_growth", "lag_gva_growth", "base_regime"}.issubset(df.columns)

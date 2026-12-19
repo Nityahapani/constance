@@ -4,6 +4,30 @@ from pathlib import Path
 from constance.cli import main
 
 
+def test_cli_phase_and_simulate(capsys):
+    assert main([
+        "phase",
+        "--csv", "data/world_panel.csv",
+        "--target", "d_unemployment",
+        "--predictor", "gdp_growth",
+        "--regime-col", "log_gdp_pc",
+        "--bins", "4",
+    ]) == 0
+    ph = json.loads(capsys.readouterr().out)
+    assert len(ph["cells"]) == 4
+
+    assert main([
+        "simulate",
+        "--csv", "data/india_rebase_gva.csv",
+        "--target", "gva_growth",
+        "--predictors", "lag_gva_growth",
+        "--env-col", "base_regime",
+        "--shock", "lag_gva_growth=2.0",
+    ]) == 0
+    sim = json.loads(capsys.readouterr().out)
+    assert "pooled_ols" in sim and "anchor" in sim
+
+
 def test_cli_bench_and_atlas(tmp_path: Path):
     bench_out = tmp_path / "bench.json"
     assert main(["bench", "--n-per-env", "80", "--out", str(bench_out)]) == 0
@@ -15,5 +39,7 @@ def test_cli_bench_and_atlas(tmp_path: Path):
     assert main(["atlas", "--laws-dir", "laws", "--data-dir", "data", "--out", str(atlas_out), "--json-out", str(json_out)]) == 0
     html_text = atlas_out.read_text(encoding="utf-8")
     assert "okun_law" in html_text
-    assert "india_monsoon_gsdp" in html_text
-    assert len(json.loads(json_out.read_text(encoding="utf-8"))["audits"]) == 6
+    assert "us_county_convergence" in html_text
+    assert "eu_nuts3_convergence" in html_text
+    assert "india_rebase_gva" in html_text
+    assert len(json.loads(json_out.read_text(encoding="utf-8"))["audits"]) == 11
