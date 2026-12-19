@@ -1,0 +1,16 @@
+id: india_iip_decomp
+title: India monthly IIP decomposition (manufacturing and electricity)
+dataset: india_monthly
+target: iip_general_growth
+predictors:
+  - iip_manufacturing_growth
+  - iip_electricity_growth
+env_col: regime
+time_col: time_index
+expected_signs:
+  iip_manufacturing_growth: 1
+  iip_electricity_growth: 1
+min_env_obs: 20
+shock:
+  iip_manufacturing_growth: 5.0
+notes: Structural check verifying stability of manufacturing and electricity weights in Indian headline IIP.

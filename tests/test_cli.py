@@ -51,4 +51,4 @@ def test_cli_bench_and_atlas(tmp_path: Path):
     assert "environmental_kuznets" in html_text
     assert "erpt_global" in html_text
     assert "tab-leaderboard" in html_text
-    assert len(json.loads(json_out.read_text(encoding="utf-8"))["audits"]) == 35
+    assert len(json.loads(json_out.read_text(encoding="utf-8"))["audits"]) == 40

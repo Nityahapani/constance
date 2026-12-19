@@ -1,0 +1,13 @@
+id: female_lfpr_income
+title: Female labor force participation vs log GDP per capita
+dataset: world_panel
+target: female_lfpr
+predictors:
+  - log_gdp_pc
+env_col: income_group
+time_col: year
+expected_signs: {}
+min_env_obs: 50
+shock:
+  log_gdp_pc: 0.5
+notes: Tests whether female labor participation relates linearly or shifts across income tiers (Goldin U-shape).

@@ -10,6 +10,7 @@ from constance.conformal import (
 )
 from constance.counterfactual import simulate_shift
 from constance.did import callaway_santanna, event_study
+from constance.forecast import conformal_calibration_curve, diebold_mariano_test
 from constance.invariant_ml import fit_group_dro_linear, fit_irm_linear
 from constance.invariance import anchor_regression, audit_law, icp, nonlinear_icp, select_anchor_gamma
 from constance.ols import chow_test, fit_ols, sup_wald_test
@@ -18,14 +19,20 @@ from constance.phase import phase_diagram, rolling_slope
 from constance.quantile import fit_quantile, quantile_invariance_profile
 from constance.regimes import bai_perron_breaks, local_projections, state_dependent_lp
 from constance.robustness import benjamini_hochberg, holm_bonferroni, jackknife_env_sensitivity, spec_curve
+from constance.spatial import build_group_leaveout_mean, collinearity_diagnostics, pesaran_cd_test
 from constance.synth import synthetic_control
 
-__version__ = "0.8.0"
+__version__ = "0.9.0"
 
 __all__ = [
     "__version__",
     "adf_test",
+    "build_group_leaveout_mean",
+    "collinearity_diagnostics",
+    "conformal_calibration_curve",
+    "diebold_mariano_test",
     "engle_granger_coint",
+    "pesaran_cd_test",
     "granger_test",
     "granger_network",
     "invariant_pc_skeleton",

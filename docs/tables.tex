@@ -2,7 +2,7 @@
 
 \begin{table}[ht]
 \centering
-\caption{Cross-environment invariance audit of 35 macroeconomic relationships.}
+\caption{Cross-environment invariance audit of 40 macroeconomic relationships.}
 \label{tab:audits}
 \begin{tabular}{lllrrcrl}
 \toprule
@@ -20,10 +20,14 @@ erpt\_eras & bis\_eer\_panel & conditional & 0.55 & 5562 & +0.975 & 2004.25 & re
 erpt\_global & bis\_eer\_panel & conditional & 0.55 & 5562 & +0.957 & 2004.25 & rejected \\
 eu\_nuts3\_convergence & eu\_nuts3 & spurious & 0.15 & 13246 & -0.069 & 2021 & rejected \\
 feldstein\_horioka & world\_panel & conditional & 0.30 & 7928 & +0.079 & 1997 & rejected \\
+female\_lfpr\_income & world\_panel & fragile & 0.19 & 6630 & -0.815 & 2006 & rejected \\
 finance\_growth & world\_panel & spurious & 0.09 & 6190 & -0.010 & 2009 & rejected \\
 fisher\_effect & world\_panel & fragile & 0.25 & 4410 & -0.193 & 2008 & rejected \\
+fx\_reserves\_inflation & world\_panel & conditional & 0.33 & 5384 & +0.139 & 1998 & rejected \\
 india\_cpi\_core\_food & india\_monthly & spurious & 0.13 & 142 & -0.459 & 2018.25 & rejected \\
 india\_food\_passthrough & india\_monthly & conditional & 0.55 & 142 & +0.750 & 2018.75 & rejected \\
+india\_fuel\_food\_cpi & india\_monthly & spurious & 0.17 & 141 & -0.679 & 2023.67 & rejected \\
+india\_iip\_decomp & india\_monthly & conditional & 0.70 & 155 & +0.955 & 2015.33 & identified \\
 india\_monsoon\_gsdp & india\_states & spurious & 0.14 & 360 & -0.007 & 2021 & ambiguous \\
 india\_phillips\_monthly & india\_monthly & spurious & 0.08 & 138 & -0.402 & 2018.25 & rejected \\
 india\_rebase\_gva & india\_rebase\_gva & spurious & 0.33 & 99 & -0.019 & 2021 & rejected \\
@@ -41,6 +45,7 @@ taylor\_rule\_global & bis\_policy\_rates & conditional & 0.55 & 919 & +0.818 & 
 trade\_growth & world\_panel & conditional & 0.27 & 7835 & +0.023 & 2009 & rejected \\
 us\_county\_convergence & us\_counties & spurious & 0.00 & 35946 & -0.004 & 2021 & rejected \\
 us\_county\_income\_conv\_57yr & us\_county\_income & fragile & 0.19 & 34140 & -1.289 & 1995 & rejected \\
+us\_county\_pop\_growth & us\_county\_income & conditional & 0.51 & 34140 & +0.433 & 2000 & rejected \\
 us\_county\_pop\_income & us\_county\_income & fragile & 0.25 & 37319 & +0.002 & 1990 & rejected \\
 wagner\_law & world\_panel & spurious & 0.01 & 7814 & +0.018 & 2019 & rejected \\
 \bottomrule

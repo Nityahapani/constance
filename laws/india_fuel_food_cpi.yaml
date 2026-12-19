@@ -1,0 +1,14 @@
+id: india_fuel_food_cpi
+title: India monthly fuel CPI vs food CPI and industrial growth
+dataset: india_monthly
+target: cpi_fuel_infl
+predictors:
+  - cpi_food_infl
+  - iip_general_growth
+env_col: regime
+time_col: time_index
+expected_signs: {}
+min_env_obs: 20
+shock:
+  iip_general_growth: 4.0
+notes: Tests whether fuel inflation comoves with food shocks and industrial activity across regimes.

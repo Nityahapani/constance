@@ -4,10 +4,10 @@
 
 ## 1. Summary
 
-This brief audits **35 macroeconomic relationships** across **12 official keyless datasets** (World Bank, BIS, US BEA, Eurostat, MoSPI eSankhyiki, NASA POWER, and Our World in Data).
+This brief audits **40 macroeconomic relationships** across **12 official keyless datasets** (World Bank, BIS, US BEA, Eurostat, MoSPI eSankhyiki, NASA POWER, and Our World in Data).
 
-- Verdict distribution: `conditional`: 16, `fragile`: 8, `spurious`: 11.
-- Multiple testing (Benjamini-Hochberg on slope heterogeneity): **27 / 35** reject homogeneity at FDR < 5%.
+- Verdict distribution: `conditional`: 19, `fragile`: 9, `spurious`: 12.
+- Multiple testing (Benjamini-Hochberg on slope heterogeneity): **32 / 40** reject homogeneity at FDR < 5%.
 - Sign flips between pooled OLS and Anchor regression (`gamma=5`): **3** (`india_phillips_monthly`, `india_rebase_gva`, `trade_growth`).
 
 ## 2. Highest- and Lowest-Scoring Relationships
@@ -16,6 +16,7 @@ This brief audits **35 macroeconomic relationships** across **12 official keyles
 | --- | --- | --- | ---: | ---: | ---: | ---: | --- |
 | `india_taylor_rule` | `india_monthly` | conditional | 0.86 | 142 | +0.934 | 2022.33 | identified |
 | `taylor_rule_eras` | `bis_policy_rates` | conditional | 0.75 | 919 | +0.841 | 2008 | rejected |
+| `india_iip_decomp` | `india_monthly` | conditional | 0.70 | 155 | +0.955 | 2015.33 | identified |
 | `long_inflation_persistence` | `bis_long_cpi` | conditional | 0.69 | 9056 | +0.976 | 1995.92 | rejected |
 | `phillips_curve` | `world_panel` | conditional | 0.68 | 5503 | +0.472 | 2012 | rejected |
 | `engel_structural_transform` | `world_panel` | conditional | 0.55 | 8671 | +0.562 | 1999 | rejected |
@@ -23,7 +24,6 @@ This brief audits **35 macroeconomic relationships** across **12 official keyles
 | `erpt_eras` | `bis_eer_panel` | conditional | 0.55 | 5562 | +0.975 | 2004.25 | rejected |
 | `erpt_global` | `bis_eer_panel` | conditional | 0.55 | 5562 | +0.957 | 2004.25 | rejected |
 | `india_food_passthrough` | `india_monthly` | conditional | 0.55 | 142 | +0.750 | 2018.75 | rejected |
-| `taylor_rule_global` | `bis_policy_rates` | conditional | 0.55 | 919 | +0.818 | 2008 | rejected |
 | `india_cpi_core_food` | `india_monthly` | spurious | 0.13 | 142 | -0.459 | 2018.25 | rejected |
 | `finance_growth` | `world_panel` | spurious | 0.09 | 6190 | -0.010 | 2009 | rejected |
 | `india_phillips_monthly` | `india_monthly` | spurious | 0.08 | 138 | -0.402 | 2018.25 | rejected |

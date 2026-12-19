@@ -1,0 +1,22 @@
+id: fx_reserves_inflation
+title: FX reserves buffer, money growth, and inflation
+dataset: world_panel
+target: inflation
+predictors:
+  - fx_reserves_months
+  - money_growth
+env_col: income_group
+time_col: year
+expected_signs:
+  fx_reserves_months: -1
+  money_growth: 1
+min_env_obs: 40
+shock:
+  fx_reserves_months: 3.0
+filters:
+  inflation_min: -10
+  inflation_max: 50
+  money_growth_min: -40
+  money_growth_max: 100
+  fx_reserves_months_max: 40
+notes: Tests whether higher FX reserve buffers associate with lower inflation across income groups.

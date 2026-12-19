@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.9.0 (2026-12-19)
+
+- Added `spatial.py` (`pesaran_cd_test`, `collinearity_diagnostics`, `build_group_leaveout_mean`).
+- Added `forecast.py` (Harvey-Leybourne-Newbold `diebold_mariano_test` and `conformal_calibration_curve`).
+- Added 5 YAML law specs (`female_lfpr_income`, `fx_reserves_inflation`, `india_iip_decomp`, `india_fuel_food_cpi`, `us_county_pop_growth`; 40 total).
+- Added `.github/workflows/release.yml` to automatically build wheels/sdists and publish GitHub Releases with attached artifacts on every `v*` tag.
+
 ## 0.8.0 (2026-12-19)
 
 - Added `report.py` and CLI commands `constance report` and `constance case-studies`.

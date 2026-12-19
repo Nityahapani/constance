@@ -1,0 +1,18 @@
+id: us_county_pop_growth
+title: US county income growth vs urban scale and initial income (1970-2025)
+dataset: us_county_income
+target: income_growth_ann
+predictors:
+  - log_population
+  - lag_log_pc_income
+env_col: region_name
+time_col: year
+expected_signs:
+  lag_log_pc_income: -1
+min_env_obs: 100
+shock:
+  log_population: 1.0
+filters:
+  income_growth_ann_min: -15
+  income_growth_ann_max: 20
+notes: Conditional beta-convergence controlling for county population scale across 8 BEA regions.
