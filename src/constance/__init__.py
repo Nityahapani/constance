@@ -20,7 +20,7 @@ from constance.regimes import bai_perron_breaks, local_projections, state_depend
 from constance.robustness import benjamini_hochberg, holm_bonferroni, jackknife_env_sensitivity, spec_curve
 from constance.synth import synthetic_control
 
-__version__ = "0.7.0"
+__version__ = "0.8.0"
 
 __all__ = [
     "__version__",

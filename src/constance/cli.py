@@ -47,6 +47,7 @@ from constance.data import (
 from constance.invariance import audit_law
 from constance.laws import LawSpec, load_law_dir, validate_law_dir
 from constance.phase import phase_diagram, rolling_slope
+from constance.report import generate_research_brief
 
 
 def _apply_filters(df: pd.DataFrame, filters: dict[str, Any]) -> pd.DataFrame:
@@ -311,6 +312,22 @@ def _cmd_leaderboard(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_report(args: argparse.Namespace) -> int:
+    dest = generate_research_brief(args.results, args.out)
+    print(f"wrote report: {dest}")
+    return 0
+
+
+def _cmd_cases(args: argparse.Namespace) -> int:
+    res = run_case_studies(args.data_dir)
+    text = json.dumps(res, indent=2, default=lambda o: o.item() if hasattr(o, "item") else str(o))
+    if args.out:
+        Path(args.out).write_text(text, encoding="utf-8")
+    else:
+        print(text)
+    return 0
+
+
 def _cmd_atlas(args: argparse.Namespace) -> int:
     data_dir = Path(args.data_dir)
     specs = load_law_dir(args.laws_dir)
@@ -416,6 +433,16 @@ def build_parser() -> argparse.ArgumentParser:
     p_lb.add_argument("--data-dir", default=str(DATA_DIR))
     p_lb.add_argument("--out", default=None)
     p_lb.set_defaults(func=_cmd_leaderboard)
+
+    p_rep = sub.add_parser("report", help="Generate Markdown research brief from results JSON.")
+    p_rep.add_argument("--results", default="docs/results.json")
+    p_rep.add_argument("--out", default="docs/RESEARCH_BRIEF.md")
+    p_rep.set_defaults(func=_cmd_report)
+
+    p_cases = sub.add_parser("case-studies", help="Run IT staggered DID, Synthetic India, Granger, PC, and cointegration studies.")
+    p_cases.add_argument("--data-dir", default=str(DATA_DIR))
+    p_cases.add_argument("--out", default=None)
+    p_cases.set_defaults(func=_cmd_cases)
 
     p_val = sub.add_parser("validate-laws", help="Validate YAML specs against bundled dataset schemas.")
     p_val.add_argument("--laws-dir", default="laws")

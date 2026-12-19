@@ -1,0 +1,193 @@
+from __future__ import annotations
+
+import json
+from pathlib import Path
+from typing import Any
+
+
+def _fmt(val: Any) -> str:
+    if val is None:
+        return "n/a"
+    try:
+        f = float(val)
+        return str(int(round(f))) if abs(f - round(f)) < 1e-6 else f"{f:.2f}"
+    except Exception:
+        return str(val)
+
+
+def generate_research_brief(
+    results_path: Path | str = Path("docs/results.json"),
+    out_path: Path | str = Path("docs/RESEARCH_BRIEF.md"),
+) -> Path:
+    """Compile a self-contained Markdown working-paper brief strictly from docs/results.json."""
+    data = json.loads(Path(results_path).read_text(encoding="utf-8"))
+    audits = data.get("audits", [])
+    diag = data.get("diagnostics") or {}
+    cases = data.get("cases") or {}
+    lb = data.get("leaderboard") or {}
+    bench = data.get("bench") or {}
+    discs = data.get("discoveries") or []
+
+    n_laws = len(audits)
+    verdicts: dict[str, int] = {}
+    for a in audits:
+        verdicts[a["verdict"]] = verdicts.get(a["verdict"], 0) + 1
+    fdr_rows = diag.get("multiple_testing", [])
+    n_fdr = sum(1 for r in fdr_rows if r["reject_fdr_05"])
+    flips = [a for a in audits if a.get("counterfactual") and a["counterfactual"]["sign_disagreement"]]
+
+    lines: list[str] = [
+        "# Empirical Invariance of Macroeconomic Relationships",
+        "",
+        "*Auto-generated from `docs/results.json` by `constance report`.*",
+        "",
+        "## 1. Summary",
+        "",
+        f"This brief audits **{n_laws} macroeconomic relationships** across **{len({a.get('dataset','') for a in audits})} official keyless datasets** "
+        f"(World Bank, BIS, US BEA, Eurostat, MoSPI eSankhyiki, NASA POWER, and Our World in Data).",
+        "",
+        f"- Verdict distribution: " + ", ".join(f"`{k}`: {v}" for k, v in sorted(verdicts.items())) + ".",
+        f"- Multiple testing (Benjamini-Hochberg on slope heterogeneity): **{n_fdr} / {len(fdr_rows)}** reject homogeneity at FDR < 5%.",
+        f"- Sign flips between pooled OLS and Anchor regression (`gamma=5`): **{len(flips)}** (" + ", ".join(f"`{a['name']}`" for a in flips) + ").",
+        "",
+        "## 2. Highest- and Lowest-Scoring Relationships",
+        "",
+        "| Law | Dataset | Verdict | Score | n | LOEO R2 | Sup-Wald Break | ICP |",
+        "| --- | --- | --- | ---: | ---: | ---: | ---: | --- |",
+    ]
+    ranked = sorted(audits, key=lambda x: -x["autonomy_score"])
+    for a in ranked[:10] + ranked[-5:]:
+        brk = _fmt(a["break_test"]["break_value"]) if a.get("break_test") else "n/a"
+        icp = a["icp"]["status"] if a.get("icp") else "n/a"
+        lines.append(
+            f"| `{a['name']}` | `{a.get('dataset', '')}` | {a['verdict']} | {a['autonomy_score']:.2f} | "
+            f"{a['n_obs']} | {a['loeo_r2_mean']:+.3f} | {brk} | {icp} |"
+        )
+
+    if diag.get("bai_perron"):
+        lines += [
+            "",
+            "## 3. Multi-Break Timelines (Bai-Perron, BIC-selected)",
+            "",
+            "| Series | n | Breaks | Dates |",
+            "| --- | ---: | ---: | --- |",
+        ]
+        for b in diag["bai_perron"]:
+            ds = ", ".join(_fmt(x) for x in b["breaks"]) or "none"
+            lines.append(f"| {b['title']} | {b['n_obs']} | {b['optimal_breaks']} | {ds} |")
+
+    if diag.get("local_projections"):
+        lines += ["", "## 4. Dynamic Responses (Jorda Local Projections)", ""]
+        for irf in diag["local_projections"]:
+            pts = irf["points"]
+            if irf.get("state_dependent") and len(pts) >= 4:
+                p3 = next((p for p in pts if p["h"] == 3), pts[-1])
+                lines.append(
+                    f"- **{irf['title']}**: at horizon `h={p3['h']}`, {irf.get('state0_label', 'S0')} = `{p3['state0_coef']:+.4f}` "
+                    f"vs {irf.get('state1_label', 'S1')} = `{p3['state1_coef']:+.4f}` (`diff p = {p3['diff_pvalue']:.6f}`)."
+                )
+            elif len(pts) >= 2:
+                p0, p1 = pts[0], pts[min(1, len(pts) - 1)]
+                lines.append(
+                    f"- **{irf['title']}**: `h=0` = `{p0['coef']:+.4f}` (`p={p0['pvalue']:.4f}`), "
+                    f"`h={p1['h']}` = `{p1['coef']:+.4f}` (`p={p1['pvalue']:.4f}`)."
+                )
+
+    if diag.get("quantile_profiles"):
+        lines += [
+            "",
+            "## 5. Tail vs Median Stability (Quantile Invariance)",
+            "",
+            "| Relationship | Environments | Tail Instability Ratio | Warning (>=2.0) |",
+            "| --- | ---: | ---: | --- |",
+        ]
+        for q in diag["quantile_profiles"]:
+            lines.append(f"| `{q['name']}` | {q['n_envs']} | {q['tail_instability_ratio']:.2f} | {'yes' if q['tail_warning'] else 'no'} |")
+
+    if diag.get("spec_curves"):
+        lines += [
+            "",
+            "## 6. Specification Curve Summaries",
+            "",
+            "| Law | Specs | Median Coef | IQR | Same Sign | p < 0.05 |",
+            "| --- | ---: | ---: | --- | ---: | ---: |",
+        ]
+        for s in diag["spec_curves"]:
+            lines.append(
+                f"| `{s['name']}` | {s['n_specs']} | {s['median_coef']:+.4f} | "
+                f"[{s['iqr'][0]:.4f}, {s['iqr'][1]:.4f}] | {s['share_same_sign'] * 100:.0f}% | {s['share_sig_5pct'] * 100:.0f}% |"
+            )
+
+    if cases:
+        es = cases.get("it_did_event_study", {})
+        cs = cases.get("it_did_callaway_santanna", {})
+        si = cases.get("synth_india_fit", {})
+        lines += [
+            "",
+            "## 7. Policy Case Studies and Cointegration",
+            "",
+            f"- **Inflation targeting staggered DID**: `n={es.get('n_obs')}`, `units={es.get('n_entities')}`, "
+            f"Callaway-Sant'Anna `ATT = {cs.get('overall_att')}` (`se={cs.get('overall_se')}`, `p={cs.get('overall_pvalue')}`), "
+            f"event-study `pretrend_p = {es.get('pretrend_pvalue')}`.",
+            f"- **Synthetic India (2015 FIT)**: `donors={si.get('n_donors')}`, `pre_rmspe={si.get('pre_rmspe')}`, "
+            f"`post_rmspe={si.get('post_rmspe')}`, `post_mean_gap={si.get('post_mean_gap')}`, `placebo_p={si.get('placebo_pvalue')}`.",
+        ]
+        gm = cases.get("granger_india_monthly") or {}
+        if gm.get("edges"):
+            top_g = "; ".join(f"`{e['cause']} -> {e['effect']}` (p={e['pvalue']:.4f})" for e in gm["edges"][:4])
+            lines.append(f"- **India monthly Granger network**: {top_g}.")
+        coint = cases.get("cointegration", [])
+        if coint:
+            bad = [c["name"] for c in coint if not c["cointegrated_5pct"]]
+            good = [c["name"] for c in coint if c["cointegrated_5pct"]]
+            lines.append(f"- **Cointegration (5% Engle-Granger)**: passed = {good}; failed = {bad}.")
+
+    if discs:
+        lines += ["", "## 8. Equations Discovered by AutoLaw", ""]
+        for d in discs:
+            b = d["best"]
+            lines.append(
+                f"- **{d['name']}** (holdout `{d['holdout']}`): `{b['expression']}` "
+                f"(RMSE = `{b['holdout_rmse']}`, R2 = `{b['holdout_r2']}`)."
+            )
+
+    if lb.get("summary"):
+        lines += [
+            "",
+            f"## 9. Real-Data Zero-Shot OOD Leaderboard ({len(lb.get('tasks', []))} tasks)",
+            "",
+            "| Model | Mean OOD RMSE | Mean OOD R2 | Mean 90% Cov. |",
+            "| --- | ---: | ---: | ---: |",
+        ]
+        for r in lb["summary"]:
+            lines.append(f"| `{r['model']}` | {r['mean_ood_rmse']:.4f} | {r['mean_ood_r2']:+.4f} | {r['mean_cov90']:.3f} |")
+
+    if bench.get("summary"):
+        lines += [
+            "",
+            f"## 10. Synthetic LucasBench ({len(bench.get('worlds', []))} worlds)",
+            "",
+            "| Model | Mean OOD RMSE | Mean OOD R2 | Mean Parent F1 |",
+            "| --- | ---: | ---: | ---: |",
+        ]
+        for r in bench["summary"]:
+            f1 = f"{r['mean_parent_f1']:.3f}" if r.get("mean_parent_f1") is not None else "n/a"
+            lines.append(f"| `{r['model']}` | {r['mean_holdout_rmse']:.4f} | {r['mean_holdout_r2']:+.4f} | {f1} |")
+
+    lines += [
+        "",
+        "## Reproducibility",
+        "",
+        "```bash",
+        "constance validate-laws --laws-dir laws --data-dir data",
+        "constance atlas --include-all --laws-dir laws --data-dir data --out docs/index.html --json-out docs/results.json",
+        "constance report --results docs/results.json --out docs/RESEARCH_BRIEF.md",
+        "python experiments/reproduce_report.py",
+        "```",
+        "",
+    ]
+
+    dest = Path(out_path)
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    dest.write_text("\n".join(lines), encoding="utf-8")
+    return dest

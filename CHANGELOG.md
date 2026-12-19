@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.8.0 (2026-12-19)
+
+- Added `report.py` and CLI commands `constance report` and `constance case-studies`.
+- Generated self-contained `docs/RESEARCH_BRIEF.md` from `docs/results.json`.
+
 ## 0.7.0 (2026-12-19)
 
 - Added `synth.py` (Abadie-Diamond-Hainmueller synthetic control with SLSQP simplex weights and in-space placebo RMSPE ratios).
