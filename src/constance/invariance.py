@@ -217,6 +217,140 @@ def anchor_regression(
     )
 
 
+def select_anchor_gamma(
+    X: np.ndarray,
+    y: np.ndarray,
+    envs: np.ndarray,
+    gammas: tuple[float, ...] = (0.0, 0.25, 0.5, 1.0, 2.0, 5.0, 10.0, 25.0, 100.0),
+    names: list[str] | None = None,
+    anchor_matrix: np.ndarray | None = None,
+) -> dict[str, Any]:
+    # Leave-one-environment-out CV over gamma
+    X_arr = np.asarray(X, dtype=float)
+    y_arr = np.asarray(y, dtype=float).reshape(-1)
+    env_arr = np.asarray(envs)
+    if X_arr.ndim == 1:
+        X_arr = X_arr[:, None]
+    A_arr = np.asarray(anchor_matrix, dtype=float) if anchor_matrix is not None else None
+    groups = _env_groups(env_arr, min_size=3)
+    if len(groups) < 2:
+        fit = anchor_regression(X_arr, y_arr, env_arr, gamma=1.0, names=names, anchor_matrix=A_arr)
+        return {"best_gamma": 1.0, "cv_curve": [], "fit": fit}
+
+    cv_curve = []
+    best_g = 1.0
+    best_score = float("inf")
+    for g in gammas:
+        env_mses = []
+        for _, mask in groups:
+            tr = ~mask
+            A_tr = A_arr[tr] if A_arr is not None else None
+            fit_tr = anchor_regression(X_arr[tr], y_arr[tr], env_arr[tr], gamma=g, names=names, anchor_matrix=A_tr)
+            pred = fit_tr.intercept + X_arr[mask] @ np.array(fit_tr.coef, dtype=float)
+            env_mses.append(float(np.mean((y_arr[mask] - pred) ** 2)))
+        mean_rmse = float(np.sqrt(np.mean(env_mses)))
+        worst_rmse = float(np.sqrt(np.max(env_mses)))
+        cv_curve.append({"gamma": float(g), "mean_loeo_rmse": round(mean_rmse, 5), "worst_loeo_rmse": round(worst_rmse, 5)})
+        if mean_rmse < best_score:
+            best_score = mean_rmse
+            best_g = float(g)
+
+    best_fit = anchor_regression(X_arr, y_arr, env_arr, gamma=best_g, names=names, anchor_matrix=A_arr)
+    return {"best_gamma": best_g, "cv_curve": cv_curve, "fit": best_fit}
+
+
+def nonlinear_icp(
+    X: np.ndarray,
+    y: np.ndarray,
+    envs: np.ndarray,
+    names: list[str] | None = None,
+    alpha: float = 0.05,
+    degree: int = 2,
+    max_subset_size: int | None = None,
+    min_env_size: int = 8,
+) -> ICPResult:
+    # Polynomial conditional mean + KS two-sample residual distribution invariance test.
+    from sklearn.preprocessing import PolynomialFeatures
+
+    X_arr = np.asarray(X, dtype=float)
+    y_arr = np.asarray(y, dtype=float).reshape(-1)
+    env_arr = np.asarray(envs)
+    if X_arr.ndim == 1:
+        X_arr = X_arr[:, None]
+    n, p = X_arr.shape
+    col_names = list(names) if names is not None else [f"x{i}" for i in range(p)]
+
+    groups = _env_groups(env_arr, min_size=min_env_size)
+    if len(groups) < 2:
+        return ICPResult(col_names, None, [], {c: 1.0 for c in col_names}, {}, len(groups), alpha, "rejected")
+
+    keep_mask = np.zeros(n, dtype=bool)
+    for _, m in groups:
+        keep_mask |= m
+    X_use = X_arr[keep_mask]
+    y_use = y_arr[keep_mask]
+    env_use = env_arr[keep_mask]
+    groups = _env_groups(env_use, min_size=min_env_size)
+    m_envs = len(groups)
+
+    limit = p if max_subset_size is None else min(p, max_subset_size)
+    set_pvalues: dict[str, float] = {}
+    accepted_idx: list[tuple[int, ...]] = []
+    subset_scores: list[tuple[tuple[int, ...], float]] = []
+
+    for r in range(0, limit + 1):
+        for comb in combinations(range(p), r):
+            if comb:
+                xs = X_use[:, comb]
+                mu = np.mean(xs, axis=0)
+                sd = np.where(np.std(xs, axis=0) > 1e-12, np.std(xs, axis=0), 1.0)
+                poly = PolynomialFeatures(degree=degree, include_bias=True)
+                design = poly.fit_transform((xs - mu) / sd)
+            else:
+                design = np.ones((X_use.shape[0], 1))
+            beta, _ = _solve_ls(design, y_use)
+            resid = y_use - design @ beta
+
+            min_p = 1.0
+            for _, mask in groups:
+                re = resid[mask]
+                rc = resid[~mask]
+                if re.size < 4 or rc.size < 4:
+                    continue
+                ks_p = float(stats.ks_2samp(re, rc).pvalue)
+                min_p = min(min_p, ks_p)
+
+            p_adj = float(min(1.0, m_envs * min_p))
+            key = ",".join(col_names[i] for i in comb) if comb else "<empty>"
+            set_pvalues[key] = p_adj
+            subset_scores.append((comb, p_adj))
+            if p_adj > alpha:
+                accepted_idx.append(comb)
+
+    pred_pvals = {
+        col: float(max([pv for comb, pv in subset_scores if j not in comb], default=1.0))
+        for j, col in enumerate(col_names)
+    }
+    if not accepted_idx:
+        return ICPResult(col_names, None, [], pred_pvals, set_pvalues, m_envs, alpha, "rejected")
+
+    inter = set(accepted_idx[0])
+    for comb in accepted_idx[1:]:
+        inter &= set(comb)
+    estimate = [col_names[i] for i in sorted(inter)]
+    accepted_names = [[col_names[i] for i in c] for c in accepted_idx]
+    return ICPResult(
+        predictors=col_names,
+        estimate=estimate,
+        accepted_sets=accepted_names,
+        predictor_pvalues=pred_pvals,
+        set_pvalues=set_pvalues,
+        n_environments=m_envs,
+        alpha=alpha,
+        status="identified" if estimate else "ambiguous",
+    )
+
+
 def _demean_by_group(arr: np.ndarray, groups: np.ndarray) -> np.ndarray:
     out = np.asarray(arr, dtype=float).copy()
     for label in pd.unique(pd.Series(groups)):

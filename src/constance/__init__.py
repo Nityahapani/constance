@@ -6,19 +6,25 @@ from constance.conformal import (
     split_conformal_interval,
 )
 from constance.counterfactual import simulate_shift
-from constance.invariance import anchor_regression, audit_law, icp
+from constance.invariance import anchor_regression, audit_law, icp, nonlinear_icp, select_anchor_gamma
 from constance.ols import chow_test, fit_ols, sup_wald_test
+from constance.panel import fit_2sls, fit_panel_fe, wild_cluster_bootstrap
 from constance.phase import phase_diagram, rolling_slope
 
-__version__ = "0.2.0"
+__version__ = "0.3.0"
 
 __all__ = [
     "__version__",
     "fit_ols",
+    "fit_panel_fe",
+    "fit_2sls",
+    "wild_cluster_bootstrap",
     "chow_test",
     "sup_wald_test",
     "icp",
+    "nonlinear_icp",
     "anchor_regression",
+    "select_anchor_gamma",
     "audit_law",
     "discover_laws",
     "check_scale_invariance",
