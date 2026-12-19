@@ -1,0 +1,369 @@
+from __future__ import annotations
+
+from dataclasses import dataclass
+from typing import Any
+
+import numpy as np
+import pandas as pd
+from sklearn.linear_model import Ridge
+
+from constance.autolaw import discover_laws
+from constance.invariance import anchor_regression, audit_law, icp
+from constance.ols import _solve_ls, fit_ols
+
+
+@dataclass
+class SyntheticWorld:
+    name: str
+    description: str
+    df: pd.DataFrame
+    target: str
+    predictors: list[str]
+    env_col: str
+    time_col: str | None
+    true_parents: list[str] | None
+    true_verdict: str
+    holdout_envs: list[str]
+    expected_signs: dict[str, int]
+
+
+def make_synthetic_worlds(seed: int = 42, n_per_env: int = 120) -> list[SyntheticWorld]:
+    rng = np.random.default_rng(seed)
+    worlds: list[SyntheticWorld] = []
+
+    # 1. New Keynesian Phillips curve with Taylor-rule regime switches.
+    rows = []
+    # (env_name, policy_phi_pi, demand_mean, demand_sd, supply_sd, is_holdout)
+    regimes = [
+        ("passive_70s", 0.7, 1.5, 1.4, 0.8),
+        ("disinflation_80s", 2.1, -0.8, 1.6, 0.6),
+        ("great_mod", 1.5, 0.1, 0.8, 0.4),
+        ("low_rate_10s", 1.1, -0.4, 1.0, 0.5),
+        ("supply_shock_20s", 1.8, 0.7, 1.3, 1.4),
+    ]
+    for env, phi, d_mu, d_sd, s_sd in regimes:
+        pi_prev = 2.0
+        for t in range(n_per_env):
+            supply = rng.normal(0.0, s_sd)
+            d_shock = rng.normal(d_mu, d_sd)
+            gap = (d_shock - 0.5 * phi * pi_prev) / (1.0 + 0.15 * phi) + rng.normal(0.0, 0.4)
+            pi = 0.65 * pi_prev + 0.35 * gap + supply + rng.normal(0.0, 0.25)
+            # Observed policy rate reacts differently in every regime (spurious downstream child)
+            rate = phi * pi + 0.4 * gap + rng.normal(0.0, 0.3)
+            rows.append({
+                "env": env,
+                "t": t,
+                "inflation": pi,
+                "lag_inflation": pi_prev,
+                "output_gap": gap,
+                "policy_rate": rate,
+                "supply_cost": supply,
+            })
+            pi_prev = pi
+    worlds.append(
+        SyntheticWorld(
+            name="nk_phillips_taylor",
+            description="Phillips curve under shifting Taylor-rule policy weights; policy_rate is endogenous.",
+            df=pd.DataFrame(rows),
+            target="inflation",
+            predictors=["lag_inflation", "output_gap", "supply_cost", "policy_rate"],
+            env_col="env",
+            time_col="t",
+            true_parents=["lag_inflation", "output_gap", "supply_cost"],
+            true_verdict="invariant",
+            holdout_envs=["supply_shock_20s"],
+            expected_signs={"lag_inflation": 1, "output_gap": 1, "supply_cost": 1},
+        )
+    )
+
+    # 2. Spurious hidden confounder: z is strongly correlated in-sample but driven by shifting confounder u.
+    rows = []
+    for env, u_shift, x_shift in [
+        ("env_a", 0.0, 0.0),
+        ("env_b", 2.5, -1.5),
+        ("env_c", -2.0, 2.0),
+        ("env_d", 4.0, 0.5),
+    ]:
+        for t in range(n_per_env):
+            u = rng.normal(u_shift, 1.0)
+            x_true = rng.normal(x_shift, 1.2)
+            y = 1.2 * x_true + 0.9 * u + rng.normal(0.0, 0.3)
+            # z_child follows y + env-dependent drift, creating spurious pooled correlation
+            z_child = 0.8 * y + (1.0 if env in ("env_a", "env_b") else -0.8) * u + rng.normal(0.0, 0.25)
+            rows.append({"env": env, "t": t, "y": y, "x_true": x_true, "z_spurious": z_child})
+    worlds.append(
+        SyntheticWorld(
+            name="spurious_confounded",
+            description="Unobserved confounder shifts across environments; z_spurious is a shifting child of y.",
+            df=pd.DataFrame(rows),
+            target="y",
+            predictors=["x_true", "z_spurious"],
+            env_col="env",
+            time_col=None,
+            true_parents=["x_true"],
+            true_verdict="conditional",
+            holdout_envs=["env_d"],
+            expected_signs={"x_true": 1},
+        )
+    )
+
+    # 3. True mechanism break (negative control): slope changes sign across regimes.
+    rows = []
+    for env, slope in [("regime_1", 1.1), ("regime_2", 0.9), ("regime_3", -0.8), ("regime_4", -1.0)]:
+        for t in range(n_per_env):
+            x = rng.normal(0.0, 1.5)
+            y = slope * x + rng.normal(0.0, 0.4)
+            rows.append({"env": env, "t": t + len(rows), "y": y, "x": x})
+    worlds.append(
+        SyntheticWorld(
+            name="mechanism_break",
+            description="True structural slope flips sign between regimes.",
+            df=pd.DataFrame(rows),
+            target="y",
+            predictors=["x"],
+            env_col="env",
+            time_col="t",
+            true_parents=None,
+            true_verdict="fragile",
+            holdout_envs=["regime_4"],
+            expected_signs={},
+        )
+    )
+
+    # 4. Invariant Euler-style consumption growth law across income tiers.
+    rows = []
+    for env, mu_r, sd_r, mu_y in [
+        ("low_inc", 4.0, 2.0, 5.5),
+        ("mid_inc", 2.5, 1.5, 3.8),
+        ("high_inc", 0.8, 1.0, 2.0),
+        ("em_shift", 5.5, 2.5, 6.2),
+    ]:
+        for t in range(n_per_env):
+            r = rng.normal(mu_r, sd_r)
+            dy = rng.normal(mu_y, 1.2)
+            dc = 0.55 * r + 0.40 * dy + rng.normal(0.0, 0.35)
+            noise_ind = rng.normal(0.0, 2.0)
+            rows.append({"env": env, "t": t, "dc": dc, "real_rate": r, "income_growth": dy, "noise_ind": noise_ind})
+    worlds.append(
+        SyntheticWorld(
+            name="euler_consumption",
+            description="Stable consumption growth equation across distinct macro volatility tiers.",
+            df=pd.DataFrame(rows),
+            target="dc",
+            predictors=["real_rate", "income_growth", "noise_ind"],
+            env_col="env",
+            time_col=None,
+            true_parents=["real_rate", "income_growth"],
+            true_verdict="invariant",
+            holdout_envs=["em_shift"],
+            expected_signs={"real_rate": 1, "income_growth": 1},
+        )
+    )
+
+    # 5. Base-year rebase jump: same real elasticity, level shift mimics CPI/GDP rebase.
+    rows = []
+    for env, scale, level_jump in [("base_2012", 1.0, 0.0), ("base_2022", 1.0, 3.5), ("base_2024", 1.0, -2.0)]:
+        for t in range(n_per_env):
+            x = rng.normal(0.0, 1.5)
+            y = level_jump + 0.75 * scale * x + rng.normal(0.0, 0.3)
+            rows.append({"env": env, "t": t, "y": y, "x": x})
+    worlds.append(
+        SyntheticWorld(
+            name="rebase_jump",
+            description="Base-year definition jump shifts intercepts while leaving the slope unchanged.",
+            df=pd.DataFrame(rows),
+            target="y",
+            predictors=["x"],
+            env_col="env",
+            time_col=None,
+            true_parents=["x"],
+            true_verdict="invariant",
+            holdout_envs=["base_2024"],
+            expected_signs={"x": 1},
+        )
+    )
+
+    # 6. Unidentifiable control: identical distributions across environments (no shift to separate x1, x2).
+    rows = []
+    for env in ["e1", "e2", "e3"]:
+        for t in range(n_per_env):
+            x1 = rng.normal(0.0, 1.0)
+            x2 = 0.99 * x1 + rng.normal(0.0, 0.14)
+            y = 0.5 * x1 + 0.5 * x2 + rng.normal(0.0, 0.4)
+            rows.append({"env": env, "t": t, "y": y, "x1": x1, "x2": x2})
+    worlds.append(
+        SyntheticWorld(
+            name="unidentifiable_control",
+            description="No interventional shift and collinear predictors; ICP should abstain.",
+            df=pd.DataFrame(rows),
+            target="y",
+            predictors=["x1", "x2"],
+            env_col="env",
+            time_col=None,
+            true_parents=["x1", "x2"],
+            true_verdict="unidentified",
+            holdout_envs=["e3"],
+            expected_signs={},
+        )
+    )
+
+    return worlds
+
+
+def _predict_linear(intercept: float, coef: np.ndarray, X: np.ndarray) -> np.ndarray:
+    return intercept + X @ coef
+
+
+def _rmse(y: np.ndarray, pred: np.ndarray) -> float:
+    return float(np.sqrt(np.mean((y - pred) ** 2)))
+
+
+def _r2(y: np.ndarray, pred: np.ndarray) -> float:
+    rss = float(np.sum((y - pred) ** 2))
+    tss = float(np.sum((y - np.mean(y)) ** 2))
+    return float(1.0 - rss / tss) if tss > 0 else 0.0
+
+
+def evaluate_models_on_panel(
+    df: pd.DataFrame,
+    target: str,
+    predictors: list[str],
+    env_col: str,
+    holdout_envs: list[Any],
+    true_parents: list[str] | None = None,
+) -> list[dict[str, Any]]:
+    sub = df[[target, env_col] + predictors].dropna().copy()
+    hold_set = set(holdout_envs)
+    tr = sub[~sub[env_col].isin(hold_set)]
+    te = sub[sub[env_col].isin(hold_set)]
+    if len(tr) < 10 or len(te) < 3:
+        raise ValueError("Train/holdout split too small")
+
+    X_tr = tr[predictors].to_numpy(dtype=float)
+    y_tr = tr[target].to_numpy(dtype=float)
+    e_tr = tr[env_col].to_numpy()
+    X_te = te[predictors].to_numpy(dtype=float)
+    y_te = te[target].to_numpy(dtype=float)
+
+    results: list[dict[str, Any]] = []
+
+    def add_row(model: str, pred: np.ndarray, selected: list[str]) -> None:
+        f1 = None
+        if true_parents is not None:
+            tp = len(set(selected) & set(true_parents))
+            denom = len(selected) + len(true_parents)
+            f1 = round(2.0 * tp / denom, 4) if denom > 0 else 1.0
+        results.append({
+            "model": model,
+            "holdout_rmse": round(_rmse(y_te, pred), 5),
+            "holdout_r2": round(_r2(y_te, pred), 5),
+            "selected": selected,
+            "parent_f1": f1,
+        })
+
+    ols = fit_ols(X_tr, y_tr, names=predictors)
+    add_row("pooled_ols", _predict_linear(ols.coef[0], np.array(ols.coef[1:]), X_te), list(predictors))
+
+    # Fixed effects (within estimator; uses training global mean as intercept for OOD)
+    X_dm = X_tr.copy()
+    y_dm = y_tr.copy()
+    for lbl in pd.unique(pd.Series(e_tr)):
+        m = e_tr == lbl
+        X_dm[m] -= np.mean(X_dm[m], axis=0)
+        y_dm[m] -= np.mean(y_dm[m])
+    b_fe, _ = _solve_ls(X_dm, y_dm)
+    i_fe = float(np.mean(y_tr) - np.mean(X_tr, axis=0) @ b_fe)
+    add_row("fixed_effects", _predict_linear(i_fe, b_fe, X_te), list(predictors))
+
+    ridge = Ridge(alpha=1.0).fit(X_tr, y_tr)
+    add_row("ridge", ridge.predict(X_te), list(predictors))
+
+    ar = anchor_regression(X_tr, y_tr, e_tr, gamma=5.0, names=predictors)
+    add_row("anchor_g5", _predict_linear(ar.intercept, np.array(ar.coef), X_te), list(predictors))
+
+    icp_res = icp(X_tr, y_tr, e_tr, names=predictors, alpha=0.05)
+    sel_icp = icp_res.estimate if (icp_res.estimate and len(icp_res.estimate) > 0) else []
+    if sel_icp:
+        idx = [predictors.index(p) for p in sel_icp]
+        fit_i = fit_ols(X_tr[:, idx], y_tr, names=sel_icp)
+        pred_i = _predict_linear(fit_i.coef[0], np.array(fit_i.coef[1:]), X_te[:, idx])
+        add_row("icp_ols", pred_i, sel_icp)
+    else:
+        pred_i = np.full_like(y_te, float(np.mean(y_tr)))
+        add_row("icp_ols", pred_i, [])
+
+    auto = discover_laws(
+        tr,
+        target=target,
+        predictors=predictors,
+        env_col=env_col,
+        max_terms=min(3, len(predictors)),
+        include_interactions=False,
+        include_ratios=False,
+        include_logs=False,
+    )
+    best = auto["best"]
+    b_vec = np.array([best.coef[t] for t in best.terms], dtype=float)
+    idx_a = [predictors.index(t) for t in best.terms]
+    add_row("autolaw", _predict_linear(best.intercept, b_vec, X_te[:, idx_a]), list(best.terms))
+
+    return results
+
+
+def run_synthetic_benchmark(seed: int = 42, n_per_env: int = 120) -> dict[str, Any]:
+    worlds = make_synthetic_worlds(seed=seed, n_per_env=n_per_env)
+    per_world = []
+    agg: dict[str, list[dict[str, Any]]] = {}
+
+    for w in worlds:
+        audit = audit_law(
+            w.df,
+            target=w.target,
+            predictors=w.predictors,
+            env_col=w.env_col,
+            name=w.name,
+            time_col=w.time_col,
+            expected_signs=w.expected_signs,
+        )
+        rows = evaluate_models_on_panel(
+            w.df,
+            target=w.target,
+            predictors=w.predictors,
+            env_col=w.env_col,
+            holdout_envs=w.holdout_envs,
+            true_parents=w.true_parents,
+        )
+        for r in rows:
+            agg.setdefault(r["model"], []).append(r)
+
+        per_world.append({
+            "world": w.name,
+            "description": w.description,
+            "true_verdict": w.true_verdict,
+            "audit_verdict": audit.verdict,
+            "autonomy_score": audit.autonomy_score,
+            "icp_status": audit.icp.status if audit.icp else None,
+            "icp_estimate": audit.icp.estimate if audit.icp else None,
+            "true_parents": w.true_parents,
+            "models": rows,
+        })
+
+    summary = []
+    for model, items in agg.items():
+        rmses = [x["holdout_rmse"] for x in items]
+        r2s = [x["holdout_r2"] for x in items]
+        f1s = [x["parent_f1"] for x in items if x["parent_f1"] is not None]
+        summary.append({
+            "model": model,
+            "mean_holdout_rmse": round(float(np.mean(rmses)), 5),
+            "mean_holdout_r2": round(float(np.mean(r2s)), 5),
+            "mean_parent_f1": round(float(np.mean(f1s)), 4) if f1s else None,
+        })
+    summary.sort(key=lambda x: x["mean_holdout_rmse"])
+
+    return {
+        "seed": seed,
+        "n_per_env": n_per_env,
+        "worlds": per_world,
+        "summary": summary,
+    }
