@@ -5,10 +5,12 @@ from constance.conformal import (
     env_weighted_conformal_interval,
     split_conformal_interval,
 )
+from constance.counterfactual import simulate_shift
 from constance.invariance import anchor_regression, audit_law, icp
 from constance.ols import chow_test, fit_ols, sup_wald_test
+from constance.phase import phase_diagram, rolling_slope
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"
 
 __all__ = [
     "__version__",
@@ -23,6 +25,9 @@ __all__ = [
     "split_conformal_interval",
     "env_weighted_conformal_interval",
     "conformal_coverage_report",
+    "simulate_shift",
+    "phase_diagram",
+    "rolling_slope",
     "make_synthetic_worlds",
     "evaluate_models_on_panel",
     "run_synthetic_benchmark",
