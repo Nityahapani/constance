@@ -1,4 +1,4 @@
-from constance.autolaw import check_scale_invariance, discover_laws
+from constance.autolaw import add_time_transforms, check_scale_invariance, check_unit_tags, discover_laws
 from constance.bench import evaluate_models_on_panel, make_synthetic_worlds, run_synthetic_benchmark
 from constance.conformal import (
     conformal_coverage_report,
@@ -27,6 +27,8 @@ __all__ = [
     "select_anchor_gamma",
     "audit_law",
     "discover_laws",
+    "add_time_transforms",
+    "check_unit_tags",
     "check_scale_invariance",
     "split_conformal_interval",
     "env_weighted_conformal_interval",

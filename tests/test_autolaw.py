@@ -1,7 +1,7 @@
 import numpy as np
 import pandas as pd
 
-from constance.autolaw import check_scale_invariance, discover_laws
+from constance.autolaw import add_time_transforms, check_scale_invariance, check_unit_tags, discover_laws
 
 
 def test_discover_laws_recovers_invariant_terms():
@@ -35,3 +35,44 @@ def test_check_scale_invariance():
     df = pd.DataFrame({"x": rng.normal(size=80)})
     df["y"] = 2.0 + 3.0 * df["x"] + rng.normal(0.0, 0.2, size=80)
     assert check_scale_invariance(df, target="y", terms=["x"], scale_factor=100.0)
+
+
+def test_hinge_discovery_and_bootstrap_stability():
+    rng = np.random.default_rng(229)
+    rows = []
+    for env in ("a", "b", "c", "d"):
+        x = rng.normal(0.0, 2.0, size=100)
+        noise = rng.normal(0.0, 1.0, size=100)
+        y = 0.5 + 0.2 * x + 1.8 * np.maximum(0.0, x - 0.0) + rng.normal(0.0, 0.25, size=100)
+        for xi, ni, yi in zip(x, noise, y):
+            rows.append({"env": env, "x": xi, "noise": ni, "y": yi})
+    df = pd.DataFrame(rows)
+    res = discover_laws(
+        df,
+        target="y",
+        predictors=["x", "noise"],
+        env_col="env",
+        holdout_envs=["d"],
+        max_terms=2,
+        include_hinges=True,
+        n_bootstrap=10,
+        seed=7,
+    )
+    assert any(t.startswith("hinge(x-") for t in res["best"].terms)
+    assert res["best"].holdout_r2 is not None and res["best"].holdout_r2 > 0.90
+    assert res["selection_freq"] is not None and max(res["selection_freq"].values()) >= 0.7
+
+
+def test_add_time_transforms_no_cross_entity_bleed():
+    df = pd.DataFrame({"iso": ["A", "A", "B", "B"], "year": [1, 2, 1, 2], "v": [10.0, 12.0, 100.0, 105.0]})
+    out, new_cols = add_time_transforms(df, time_col="year", cols=["v"], entity_col="iso", lags=(1,), diffs=True)
+    assert new_cols == ["lag1_v", "d_v"]
+    assert pd.isna(out.loc[out["iso"] == "B", "lag1_v"].iloc[0])
+    assert out.loc[out["iso"] == "B", "d_v"].iloc[1] == 5.0
+
+
+def test_check_unit_tags():
+    u1 = check_unit_tags(["a", "b"], {"a": "pct", "b": "pct"})
+    u2 = check_unit_tags(["a", "b"], {"a": "pct", "b": "usd"})
+    assert u1["homogeneous"] is True
+    assert u2["homogeneous"] is False

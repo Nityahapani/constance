@@ -175,11 +175,14 @@ def _cmd_discover(args: argparse.Namespace) -> int:
         include_interactions=args.interactions,
         include_ratios=args.ratios,
         include_logs=args.logs,
+        include_hinges=args.hinges,
+        n_bootstrap=args.bootstrap,
     )
     out = {
         "best": res["best"].to_dict(),
         "pareto": [x.to_dict() for x in res["pareto"]],
         "sympy_template": res["sympy_template"],
+        "selection_freq": res["selection_freq"],
     }
     print(json.dumps(out, indent=2))
     return 0
@@ -277,6 +280,8 @@ def build_parser() -> argparse.ArgumentParser:
     p_disc.add_argument("--interactions", action="store_true")
     p_disc.add_argument("--ratios", action="store_true")
     p_disc.add_argument("--logs", action="store_true")
+    p_disc.add_argument("--hinges", action="store_true")
+    p_disc.add_argument("--bootstrap", type=int, default=0)
     p_disc.set_defaults(func=_cmd_discover)
 
     p_phase = sub.add_parser("phase", help="Compute slope stability across regime bins.")

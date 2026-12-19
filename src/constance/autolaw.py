@@ -15,22 +15,69 @@ def _signed_log1p(v: np.ndarray) -> np.ndarray:
     return np.sign(v) * np.log1p(np.abs(v))
 
 
+def add_time_transforms(
+    df: pd.DataFrame,
+    time_col: str,
+    cols: list[str],
+    entity_col: str | None = None,
+    lags: tuple[int, ...] = (1,),
+    diffs: bool = False,
+) -> tuple[pd.DataFrame, list[str]]:
+    out = df.copy()
+    new_cols: list[str] = []
+    if entity_col is not None:
+        out = out.sort_values([entity_col, time_col]).reset_index(drop=True)
+        grp = out.groupby(entity_col)
+        for col in cols:
+            for lag in lags:
+                name = f"lag{lag}_{col}"
+                out[name] = grp[col].shift(lag)
+                new_cols.append(name)
+            if diffs:
+                name = f"d_{col}"
+                out[name] = grp[col].diff()
+                new_cols.append(name)
+    else:
+        out = out.sort_values(time_col).reset_index(drop=True)
+        for col in cols:
+            for lag in lags:
+                name = f"lag{lag}_{col}"
+                out[name] = out[col].shift(lag)
+                new_cols.append(name)
+            if diffs:
+                name = f"d_{col}"
+                out[name] = out[col].diff()
+                new_cols.append(name)
+    return out, new_cols
+
+
 def build_candidate_frame(
     df: pd.DataFrame,
     predictors: list[str],
     include_interactions: bool = True,
     include_ratios: bool = False,
     include_logs: bool = False,
+    include_hinges: bool = False,
+    hinge_quantiles: tuple[float, ...] = (0.5,),
     ratio_scales: dict[str, float] | None = None,
-) -> tuple[pd.DataFrame, dict[str, float]]:
+    hinge_knots: dict[str, float] | None = None,
+) -> tuple[pd.DataFrame, dict[str, float], dict[str, float]]:
     out = pd.DataFrame(index=df.index)
     scales: dict[str, float] = dict(ratio_scales or {})
+    knots: dict[str, float] = dict(hinge_knots or {})
 
     for col in predictors:
         vals = df[col].to_numpy(dtype=float)
         out[col] = vals
         if include_logs:
             out[f"slog({col})"] = _signed_log1p(vals)
+        if include_hinges:
+            for q in hinge_quantiles:
+                kname = f"knot:{col}:{q:.2f}"
+                if kname not in knots:
+                    knots[kname] = float(np.nanquantile(vals, q))
+                kv = knots[kname]
+                out[f"hinge({col}-{kv:.3g})"] = np.maximum(0.0, vals - kv)
 
     if include_interactions:
         for a, b in combinations(predictors, 2):
@@ -47,7 +94,7 @@ def build_candidate_frame(
             s = scales[key]
             out[f"{a}/(|{b}|+{s:.3g})"] = va / (np.abs(vb) + s)
 
-    return out, scales
+    return out, scales, knots
 
 
 def _format_expression(intercept: float, coef_map: dict[str, float], digits: int = 4) -> str:
@@ -66,7 +113,6 @@ def check_scale_invariance(
     terms: list[str],
     scale_factor: float = 10.0,
 ) -> bool:
-    # Linear equations with intercept must produce identical predictions under predictor rescaling.
     sub = df[[target] + terms].dropna()
     if len(sub) < len(terms) + 3:
         return False
@@ -81,6 +127,16 @@ def check_scale_invariance(
     b2, _ = _solve_ls(D2, y)
     p2 = D2 @ b2
     return bool(np.allclose(p1, p2, rtol=1e-6, atol=1e-6))
+
+
+def check_unit_tags(terms: list[str], units: dict[str, str]) -> dict[str, Any]:
+    known = {t: units[t] for t in terms if t in units}
+    unique_units = sorted(set(known.values()))
+    return {
+        "term_units": known,
+        "distinct_units": unique_units,
+        "homogeneous": len(unique_units) <= 1,
+    }
 
 
 def _evaluate_subset(
@@ -98,7 +154,6 @@ def _evaluate_subset(
 
     env_mses: list[float] = []
     env_betas: list[np.ndarray] = []
-    # Scale slopes by pooled feature std so dispersion is unit-free.
     stds = np.std(Xs, axis=0)
     stds = np.where(stds > 1e-12, stds, 1.0)
 
@@ -106,11 +161,9 @@ def _evaluate_subset(
         Xe = Xs[mask]
         ye = y_all[mask]
         de = design[mask]
-        # Leave-one-environment-out residual for OOD penalty on training environments
         if len(env_masks) >= 2:
             train_m = ~mask
-            d_tr = design[train_m]
-            b_tr, _ = _solve_ls(d_tr, y_all[train_m])
+            b_tr, _ = _solve_ls(design[train_m], y_all[train_m])
             loeo_resid = ye - de @ b_tr
             env_mses.append(float(np.mean(loeo_resid ** 2)))
         else:
@@ -174,14 +227,19 @@ def discover_laws(
     include_interactions: bool = False,
     include_ratios: bool = False,
     include_logs: bool = False,
+    include_hinges: bool = False,
+    hinge_quantiles: tuple[float, ...] = (0.5,),
     env_var_penalty: float = 0.5,
     worst_env_penalty: float = 0.5,
     complexity_penalty: float = 0.02,
-    max_candidates: int = 14,
+    max_candidates: int = 16,
     min_env_obs: int = 6,
     beam_width: int = 20,
+    units: dict[str, str] | None = None,
+    n_bootstrap: int = 0,
+    seed: int = 42,
 ) -> dict[str, Any]:
-    cols = [target, env_col] + list(predictors)
+    cols = list(dict.fromkeys([target, env_col] + list(predictors)))
     clean = df[cols].dropna().copy()
     if holdout_envs:
         hold_set = set(holdout_envs)
@@ -191,17 +249,18 @@ def discover_laws(
         train_df = clean
         test_df = None
 
-    cand_train, scales = build_candidate_frame(
+    cand_train, scales, knots = build_candidate_frame(
         train_df,
         predictors,
         include_interactions=include_interactions,
         include_ratios=include_ratios,
         include_logs=include_logs,
+        include_hinges=include_hinges,
+        hinge_quantiles=hinge_quantiles,
     )
     cand_cols = [c for c in cand_train.columns if np.all(np.isfinite(cand_train[c].to_numpy(dtype=float)))]
     cand_cols = [c for c in cand_cols if float(np.std(cand_train[c].to_numpy(dtype=float))) > 1e-12]
 
-    # Cap wide expansions using correlation pre-screening on training envs only
     if len(cand_cols) > max_candidates:
         y_tr_tmp = train_df[target].to_numpy(dtype=float)
         scored = []
@@ -229,9 +288,7 @@ def discover_laws(
     if not env_masks:
         env_masks = [np.ones(len(train_df), dtype=bool)]
 
-    evaluated: list[DiscoveredLaw] = []
-    total_exact = sum(len(list(combinations(range(len(cand_cols)), r))) for r in range(1, max_terms + 1))
-
+    total_exact = sum(len(list(combinations(range(len(cand_cols)), r))) for r in range(1, min(max_terms, len(cand_cols)) + 1))
     if total_exact <= 600:
         subsets = [
             comb
@@ -239,7 +296,6 @@ def discover_laws(
             for comb in combinations(range(len(cand_cols)), r)
         ]
     else:
-        # Beam search keeps wide nonlinear basis tractable on CPU
         subsets_set: set[tuple[int, ...]] = {(i,) for i in range(len(cand_cols))}
         frontier_idx: list[tuple[float, tuple[int, ...]]] = []
         for i in range(len(cand_cols)):
@@ -247,7 +303,7 @@ def discover_laws(
             frontier_idx.append((obj, (i,)))
         frontier_idx.sort(key=lambda x: x[0])
         beam = [c for _, c in frontier_idx[:beam_width]]
-        for _ in range(2, max_terms + 1):
+        for _ in range(2, min(max_terms, len(cand_cols)) + 1):
             next_cands: list[tuple[float, tuple[int, ...]]] = []
             seen: set[tuple[int, ...]] = set()
             for base in beam:
@@ -268,25 +324,23 @@ def discover_laws(
     cand_test = None
     y_te = None
     if test_df is not None and len(test_df) > 0:
-        cand_test, _ = build_candidate_frame(
+        cand_test, _, _ = build_candidate_frame(
             test_df,
             predictors,
             include_interactions=include_interactions,
             include_ratios=include_ratios,
             include_logs=include_logs,
+            include_hinges=include_hinges,
+            hinge_quantiles=hinge_quantiles,
             ratio_scales=scales,
+            hinge_knots=knots,
         )
         y_te = test_df[target].to_numpy(dtype=float)
 
+    evaluated: list[DiscoveredLaw] = []
     for comb in subsets:
         obj, mean_rmse, worst_rmse, disp, intercept, slopes = _evaluate_subset(
-            X_tr,
-            y_tr,
-            env_masks,
-            comb,
-            env_var_penalty,
-            worst_env_penalty,
-            complexity_penalty,
+            X_tr, y_tr, env_masks, comb, env_var_penalty, worst_env_penalty, complexity_penalty
         )
         terms = [cand_cols[i] for i in comb]
         coef_map = {t: round(float(slopes[k]), 6) for k, t in enumerate(terms)}
@@ -322,14 +376,39 @@ def discover_laws(
     best = evaluated[0]
     pareto = _pareto_frontier(evaluated)
 
-    # Canonical symbolic string using sympy when terms are plain identifiers/products
-    sympy_expr = None
+    stability: dict[str, float] | None = None
+    if n_bootstrap > 0:
+        rng = np.random.default_rng(seed)
+        counts: dict[str, int] = {t: 0 for t in cand_cols}
+        for _ in range(n_bootstrap):
+            b_idx = []
+            for mask in env_masks:
+                pos = np.flatnonzero(mask)
+                b_idx.append(rng.choice(pos, size=pos.size, replace=True))
+            idx_all = np.concatenate(b_idx)
+            Xb = X_tr[idx_all]
+            yb = y_tr[idx_all]
+            eb = envs_tr[idx_all]
+            masks_b = [eb == lbl for lbl in pd.unique(pd.Series(eb)) if int(np.sum(eb == lbl)) >= min_env_obs]
+            if not masks_b:
+                masks_b = [np.ones(len(yb), dtype=bool)]
+            best_obj = float("inf")
+            best_comb = subsets[0]
+            for comb in subsets:
+                obj_b = _evaluate_subset(Xb, yb, masks_b, comb, env_var_penalty, worst_env_penalty, complexity_penalty)[0]
+                if obj_b < best_obj:
+                    best_obj = obj_b
+                    best_comb = comb
+            for j in best_comb:
+                counts[cand_cols[j]] += 1
+        stability = {t: round(counts[t] / n_bootstrap, 4) for t in cand_cols if counts[t] > 0}
+
     try:
         sym_map = {t: sp.Symbol(f"x{k}") for k, t in enumerate(best.terms)}
         ex = sp.Float(best.intercept)
         for t, c in best.coef.items():
             ex += sp.Float(c) * sym_map[t]
-        sympy_expr = str(ex)
+        sympy_expr = str(sp.simplify(ex))
     except Exception:
         sympy_expr = best.expression
 
@@ -341,4 +420,6 @@ def discover_laws(
         "pareto": pareto,
         "top": evaluated[:10],
         "sympy_template": sympy_expr,
+        "unit_check": check_unit_tags(best.terms, units) if units else None,
+        "selection_freq": stability,
     }
