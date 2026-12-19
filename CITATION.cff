@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+title: "constance: Cross-Environment Invariance Audits and Transfer Benchmarks for Macroeconomics"
+message: "If you use constance in your research, please cite it using this metadata."
+type: software
+authors:
+  - family-names: Hapani
+    given-names: Nitya
+repository-code: "https://github.com/Nityahapani/constance"
+url: "https://nityahapani.github.io/constance/docs/"
+license: MIT
+version: "0.6.0"
+date-released: "2026-12-19"
+keywords:
+  - econometrics
+  - invariance
+  - causal-inference
+  - macroeconomics
+  - structural-breaks
+  - benchmark

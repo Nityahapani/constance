@@ -16,7 +16,7 @@ from constance.quantile import fit_quantile, quantile_invariance_profile
 from constance.regimes import bai_perron_breaks, local_projections, state_dependent_lp
 from constance.robustness import benjamini_hochberg, holm_bonferroni, jackknife_env_sensitivity, spec_curve
 
-__version__ = "0.4.0"
+__version__ = "0.6.0"
 
 __all__ = [
     "__version__",

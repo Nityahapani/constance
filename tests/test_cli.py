@@ -40,7 +40,7 @@ def test_cli_bench_and_atlas(tmp_path: Path):
     bench_out = tmp_path / "bench.json"
     assert main(["bench", "--n-per-env", "80", "--out", str(bench_out)]) == 0
     payload = json.loads(bench_out.read_text(encoding="utf-8"))
-    assert len(payload["worlds"]) == 10
+    assert len(payload["worlds"]) == 12
 
     atlas_out = tmp_path / "index.html"
     json_out = tmp_path / "results.json"
