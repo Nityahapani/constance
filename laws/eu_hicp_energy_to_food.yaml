@@ -1,0 +1,16 @@
+id: eu_hicp_energy_to_food
+title: EU HICP energy passthrough to food inflation
+dataset: eu_hicp
+target: hicp_food
+predictors:
+- hicp_energy
+- lag_hicp_food
+env_col: eu_group
+time_col: year
+expected_signs:
+  hicp_energy: 1
+  lag_hicp_food: 1
+filters:
+  hicp_energy_min: -30
+  hicp_energy_max: 60
+notes: Fertilizer and transport cost passthrough from energy HICP to food HICP.

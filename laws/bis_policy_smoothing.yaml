@@ -1,0 +1,18 @@
+id: bis_policy_smoothing
+title: Policy-rate inertia and inflation smoothing (AE vs EM)
+dataset: bis_policy_rates
+target: policy_rate
+predictors:
+- lag_policy_rate
+- inflation
+env_col: econ_group
+time_col: year
+expected_signs:
+  lag_policy_rate: 1
+  inflation: 1
+filters:
+  inflation_min: -5
+  inflation_max: 30
+  policy_rate_max: 40
+notes: 'Inertial Taylor rule: tests invariance of interest-rate smoothing across AE
+  and EM.'

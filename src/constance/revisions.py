@@ -136,7 +136,7 @@ def compare_snapshots(
         c for c in old_df.columns
         if c in new_df.columns and pd.api.types.is_numeric_dtype(old_df[c]) and pd.api.types.is_numeric_dtype(new_df[c])
     ]
-    drifts = []
+    drifts: list[dict[str, Any]] = []
     for c in cols:
         o = old_df[c].dropna().to_numpy(dtype=float)
         n = new_df[c].dropna().to_numpy(dtype=float)

@@ -13,25 +13,26 @@ Cross-environment invariance audits, structural break detection, local projectio
 
 Everything runs on CPU with Python >= 3.11 and uses public, keyless datasets (no API keys, no account signups, no paid services).
 
-## Key findings (`v1.1.0`, 67 laws across 15 datasets / 152,813 rows)
+## Key findings (`v1.2.0`, 83 laws across 15 datasets / 152,813 rows)
 
-- **47 of 67 macroeconomic relationships reject slope homogeneity at FDR < 5%** (`benjamini_hochberg`), with **35 `conditional`**, **16 `fragile`**, **14 `spurious`**, and **2 `unidentified`** verdicts.
-- **Break dates align with major monetary and financial events:**
-  - `india_taylor_rule` (`india_monthly`, `2013–2025`) ranks #1 at `0.86` (`loeo_r2 = +0.934`, `icp = identified`). Bai-Perron flags `2020.17` and `2022.33`.
+- **58 of 83 macroeconomic relationships reject slope homogeneity at FDR < 5%** (`benjamini_hochberg`), with **41 `conditional`**, **20 `fragile`**, **20 `spurious`**, and **2 `unidentified`** verdicts.
+- **Break dates and two-state Markov regimes align with major monetary events (`regimes.py`, `structural.py`):**
+  - `india_taylor_rule` (`india_monthly`, `2013–2025`) ranks #1 at `0.86` (`loeo_r2 = +0.934`, `icp = identified`). Bai-Perron flags `2020.17` and `2022.33`; Markov switching splits headline CPI into `+2.80%` low vs `+5.76%` high regimes.
   - `bis_dsr_persistence` (`bis_dsr`, `n = 3,380`) ranks #2 at `0.80` (`loeo_r2 = +1.000`, `icp = identified`, break `2020`).
-  - `eu_hicp_persistence` (`eu_hicp`, `n = 961`) ranks #3 at `0.75` (`loeo_r2 = +0.543`, break `2021`).
-  - `us_long_cpi` (`bis_long_cpi`, 1970–2025) flags `1980.58`; `bis_taylor_rule` flags `2007` and `2021`.
+  - `eu_hicp_food_to_core` (`eu_hicp`, `n = 853`) and `eu_hicp_persistence` (`n = 961`) tie at `0.75`.
+  - US RTDSM GDP deflator QoQ (`1966–2026`) cleanly separates `+2.31%` low-inflation (`72.3 qtr` expected duration) vs `+6.59%` high-inflation (`31.4 qtr`, `28.0%` share) regimes.
 - **Three laws flip sign between pooled OLS and Anchor regularization (`gamma=5`):** `india_phillips_monthly`, `india_rebase_gva`, and `trade_growth`.
-- **Cross-sectional dependence is universal, and Pesaran (2006) CCE sharply shifts several flagship slopes (`panel.py`, `spatial.py`):**
+- **Cross-sectional dependence is universal; Pesaran `CCEP` and heterogeneous `CCEMG` agree on flagship shifts (`panel.py`, `spatial.py`):**
   - All 7 audited panels reject Pesaran CD at 5% (`avg |ρ| = 0.175` to `0.572`).
-  - `india_monsoon_gsdp` collapses by **`-106.6%`** (`+0.0218` FE → `-0.0014` CCE), showing common regional shocks drive most of the pooled slope.
-  - `erpt_global` strengthens by **`+33.4%`** (`+0.0187` → `+0.0249`); `bis_dsr_growth_drag` moderates by **`+22.6%`** (`-0.2350` → `-0.1818`, DK SE halves from `0.0632` → `0.0303`); `okun_law` shifts `+21.0%` (`-0.0769` → `-0.0608`); `phillips_curve` remains flat (`-0.0281` → `-0.0285`).
+  - `india_monsoon_gsdp` collapses from `+0.0218` (FE) to `-0.0014` (`CCEP`, `-106.6%`) and `-0.0059` (`CCEMG`), confirming common regional shocks drive the pooled slope.
+  - `taylor_rule_global` shifts `+0.6239` (FE) → `+0.5208` (`CCEP`) → `+0.5185` (`CCEMG`, `SE=0.0294`); `bis_dsr_growth_drag` moderates `-0.2350` → `-0.1818` (`CCEP`) → `-0.1393` (`CCEMG`); `phillips_curve` remains flat under `CCEP` (`-0.0285`) while `CCEMG` illustrates slope heterogeneity variance (`+0.2724`, `SE=0.2786`).
 - **Real-time macro revisions meaningfully shift levels and base-year regressions (`revisions.py`):**
   - Across `243` quarterly Philadelphia Fed RTDSM vintages (`1966:Q1–2026:Q3` vs `2026Q4` final), US real GDP growth is revised up by **`+0.4257 pp`** annualized (`bias p = 0.0007`, `MAE = 1.47 pp`, `7.0%` sign flips, `mixed`). Deflator (`+0.10 pp`, `corr_init = -0.198`) and consumption (`+0.19 pp`, `corr_init = -0.323`, `6.6%` sign flips) exhibit classic `noise` patterns.
   - On `india_rebase_gva` (`2011-12` vs `2022-23` NAS base), `deflator_inflation` flips sign from **`+0.3734` to `-0.5319`** (`Δ = -0.9053`, `Wald p = 0.0000`, `R²: 0.066 → 0.271`).
 - **Inflation targeting DID consensus and HonestDiD sensitivity:** Callaway–Sant'Anna (`ATT = -0.935`, `se = 0.154`) and Sun–Abraham IW (`ATT = -0.870`, `se = 0.260`, `p = 0.0008`) agree closely — yet the event study rejects pre-trends (`p = 1.8e-5`) and Rambachan–Roth HonestDiD returns breakdown **`M* = 0.0`**, quantifying Ball & Sheridan (2005) mean reversion.
-- **High-shift OOD transfer separates linear/invariant models from gradient-boosted trees (`bench.py`, `forecast.py`):** Across **14 real OOD tasks** (including adversarial `phillips_tail_surge` and `credit_crisis_shock`), `fixed_effects` and `anchor_cv` tie at **`RMSE = 3.2157`** (`median R² = +0.6048`) vs `hist_gbm` at **`3.8915`** (`median R² = +0.0738`, 95% CI `ΔRMSE = [+0.1122, +1.4102]`). Pooled conformal coverage tracks nominal levels (`50%→46.7%`, `70%→64.7%`, `80%→75.5%`, `90%→87.0%`, `95%→93.5%`).
-- **Synthetic `LucasBench` (12 worlds) median R² and clipped skill score resolve negative raw means:** `group_dro` ranks #1 in both RMSE (`1.5569`) and clipped skill (`+0.1964`, `median R² = +0.7139`), vs `anchor_cv` (`+0.1176`), `pooled_ols` (`+0.1176`), `irm_linear` (`-0.2042`), and `icp_ols` (`-0.4415`).
+- **Task-balanced OOD transfer (`v1.2.0` fix):** Replacing `v1.1.0`'s pooled-row tests (where `us_counties` accounted for `46.3%` of rows) with equal-weight (`1/K`) Wilcoxon signed-rank tests and per-task HLN DM win/tie/loss counts reveals that linear/invariant estimators are statistically indistinguishable from OLS across 14 tasks, while **`hist_gbm` is significantly worse** (`RMSE = 3.8915` vs `3.2158`, `Wilcoxon p = 0.0134`, `DM W/T/L = 1/5/8`, `95% CI [+0.1122, +1.4102]`). Macro-averaged conformal 90% coverage is **`83.1%`** (revealing real under-coverage under shift).
+- **AutoLaw (8 real-data discovery suites):** `eu_hicp_headline` recovers `0.02 + 0.38*food + 0.61*core` (`CEE` holdout **`R² = 0.916`**); `bis_taylor_rule` achieves `EM` holdout **`R² = 0.826`**; `india_headline_cpi` achieves **`R² = 0.810`**.
+- **Synthetic `LucasBench` (12 worlds):** `group_dro` ranks #1 in both RMSE (`1.5569`) and clipped skill (`+0.1964`, `median R² = +0.7139`), vs `anchor_cv` (`+0.1176`), `pooled_ols` (`+0.1176`), `irm_linear` (`-0.2042`), and `icp_ols` (`-0.4415`).
 - **Exchange-rate passthrough & credit tails:** 3 months after a `+1pp` NEER depreciation, CPI moves `+0.0101pp` in AE vs `+0.0764pp` in EM (`diff p = 0.000001`). `credit_gap_ae_em` shows `tail_instability_ratio = 4.72` (warning `>= 2.0`).
 
 <p align="center">
@@ -69,18 +70,18 @@ Everything runs on CPU with Python >= 3.11 and uses public, keyless datasets (no
 | `india_rebase_gva.csv` | 159 | Sectoral GVA across `2011-12` and `2022-23` bases | MoSPI eSankhyiki NAS |
 | `india_monthly.csv` | 156 | Monthly CPI, IIP, and RBI repo rate (`2013–2025`) | MoSPI eSankhyiki + BIS `M.IN` |
 
-## Real-data zero-shot OOD leaderboard (14 tasks)
+## Real-data zero-shot OOD leaderboard (14 tasks, equal task weight)
 
-| Model | Mean OOD RMSE | Mean OOD R² | Median R² | 90% Cov. | DM p vs OLS | 95% CI (ΔRMSE) |
-| --- | ---: | ---: | ---: | ---: | ---: | --- |
-| `fixed_effects` | 3.2157 | +0.4566 | +0.6048 | 0.830 | 0.0000 | `[-0.0019, 0.0016]` |
-| `anchor_cv` | 3.2157 | +0.4566 | +0.6048 | 0.830 | 0.0000 | `[-0.0017, 0.0013]` |
-| `pooled_ols` | 3.2158 | +0.4565 | +0.6054 | 0.831 | 1.0000 | `[0.0, 0.0]` |
-| `ridge` | 3.2162 | +0.4564 | +0.6054 | 0.831 | 0.0000 | `[-0.0001, 0.0011]` |
-| `group_dro` | 3.2249 | +0.4457 | +0.5799 | 0.825 | 0.0000 | `[-0.0194, 0.0538]` |
-| `irm_linear` | 3.2328 | +0.4516 | +0.6063 | 0.825 | 0.0000 | `[-0.0179, 0.0573]` |
-| `autolaw` | 3.2700 | +0.4454 | +0.6053 | 0.833 | 0.0000 | `[-0.0001, 0.1407]` |
-| `hist_gbm` | 3.8915 | +0.2073 | +0.0738 | 0.776 | 0.0000 | `[0.1122, 1.4102]` |
+| Model | Mean OOD RMSE | Mean OOD R² | Median R² | 90% Cov. | Wilcoxon p | DM W/T/L | 95% CI (ΔRMSE) |
+| --- | ---: | ---: | ---: | ---: | ---: | --- | --- |
+| `fixed_effects` | 3.2157 | +0.4566 | +0.6048 | 0.830 | 0.6121 | 2/10/2 | `[-0.0019, 0.0016]` |
+| `anchor_cv` | 3.2157 | +0.4566 | +0.6048 | 0.830 | 0.6121 | 2/10/2 | `[-0.0017, 0.0013]` |
+| `pooled_ols` | 3.2158 | +0.4565 | +0.6054 | 0.831 | 1.0000 | 0/0/0 | `[0.0, 0.0]` |
+| `ridge` | 3.2162 | +0.4564 | +0.6054 | 0.831 | 0.5754 | 5/5/4 | `[-0.0001, 0.0011]` |
+| `group_dro` | 3.2249 | +0.4457 | +0.5799 | 0.825 | 0.9515 | 5/5/4 | `[-0.0194, 0.0538]` |
+| `irm_linear` | 3.2328 | +0.4516 | +0.6063 | 0.825 | 0.5147 | 4/6/4 | `[-0.0179, 0.0573]` |
+| `autolaw` | 3.2700 | +0.4454 | +0.6053 | 0.833 | 0.1614 | 4/7/3 | `[-0.0001, 0.1407]` |
+| `hist_gbm` | 3.8915 | +0.2073 | +0.0738 | 0.776 | 0.0134 | 1/5/8 | `[0.1122, 1.4102]` |
 
 ## Synthetic benchmark (12 worlds, `seed=42`, `n_per_env=120`)
 
@@ -104,8 +105,11 @@ cd constance
 pip install -e ".[dev]"
 
 constance validate-laws --laws-dir laws --data-dir data
+constance formula --csv data/india_monthly.csv --formula "cpi_general_infl ~ lag_cpi_general_infl + cpi_food_infl | regime" --format md
+constance filter --csv data/rtdsm_vintages.csv --col defl_qoq_final --method markov
 constance spatial --csv data/eu_hicp.csv --target hicp_all --predictors hicp_energy,hicp_core --entity-col geo --time-col year
 constance revisions --csv data/rtdsm_vintages.csv --first gdp_qoq_first --final gdp_qoq_final --target-first cons_qoq_first --preds-first gdp_qoq_first --target-final cons_qoq_final --preds-final gdp_qoq_final
+constance drift --old-dir /tmp/old_data --new-dir data
 constance compare-forecasts --csv data/rtdsm_vintages.csv --target gdp_qoq_final --pred-a gdp_qoq_first --pred-b lag_gdp_qoq_final
 constance granger --csv data/india_monthly.csv --vars repo_rate,cpi_general_infl,cpi_food_infl --time-col time_index
 constance coint --csv data/india_monthly.csv --y cpi_general_infl --x cpi_food_infl
@@ -115,7 +119,7 @@ constance bench --n-per-env 120
 constance atlas --include-all --laws-dir laws --data-dir data --out docs/index.html --json-out docs/results.json
 constance report --results docs/results.json --out docs/RESEARCH_BRIEF.md
 python experiments/reproduce_report.py
-pytest -v
+ruff check src tests && mypy src/constance && pytest -v --cov=constance --cov-report=term-missing
 ```
 
 Refresh all 15 snapshots from public endpoints (install `.[rtdsm]` for Philadelphia Fed Excel parsing):
@@ -130,6 +134,7 @@ Every `v*` tag triggers `.github/workflows/release.yml`, which validates all law
 
 | Release | Highlights |
 | --- | --- |
+| `v1.2.0` | Task-balanced Wilcoxon/DM-WTL/macro calibration fix, `refresh.yml` `.[rtdsm]` + `drift`, `structural.py` (HP/Hamilton/Markov), `fit_ccemg`, `api.py` formula/format CLI, **83 laws**, 8 AutoLaw suites, `#tab=` atlas deep-links, `ruff`+`mypy`+`cov` CI, parity tests, community files |
 | `v1.1.0` | Full CLI/atlas/brief wiring (13 tabs, 7 CLI cmds), Pesaran CCE, Sun–Abraham, HonestDiD, `icp_robust`, `revisions.py`, RTDSM/BIS DSR/EU HICP (15 datasets), **67 laws**, 14-task OOD leaderboard with DM/CIs/calibration |
 | `v1.0.0` | Stable release, PEP 561 `py.typed`, `python -m constance`, `--version`, SPDX metadata |
 | `v0.9.0` | `spatial.py`, `forecast.py`, 40 laws, automated release workflow |
@@ -145,7 +150,9 @@ Every `v*` tag triggers `.github/workflows/release.yml`, which validates all law
 ## Modules (`src/constance/`)
 
 - `ols.py` — `fit_ols` (`hc1`/`hc3`/`hac`), `chow_test`, `sup_wald_test`
-- `panel.py` — `fit_panel_fe` (entity/time/twoway CGM/Driscoll-Kraay SEs), `fit_cce` (Pesaran 2006), `wild_cluster_bootstrap`, `fit_2sls`
+- `panel.py` — `fit_panel_fe` (entity/time/twoway CGM/Driscoll-Kraay SEs), `fit_cce` (Pesaran 2006 CCEP), `fit_ccemg` (heterogeneous Mean-Group CCE), `wild_cluster_bootstrap`, `fit_2sls`
+- `structural.py` — `hp_filter`, `hamilton_filter`, `markov_regime_switch_2state`
+- `api.py` — `parse_formula`, `audit_formula`, `format_records` (`json`/`csv`/`md`/`latex`/`table`)
 - `spatial.py` — `pesaran_cd_test`, `collinearity_diagnostics`, `build_group_leaveout_mean`
 - `did.py` — `event_study`, `callaway_santanna`, `sun_abraham`, `honest_did_bounds`
 - `revisions.py` — `revision_summary`, `revision_audit`, `compare_snapshots`

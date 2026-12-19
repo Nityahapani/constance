@@ -1,0 +1,31 @@
+name: Propose a new law spec
+description: Suggest an empirical macroeconomic relationship to add to laws/ and the Atlas.
+labels: ["enhancement", "law-spec"]
+body:
+  - type: input
+    id: name
+    attributes:
+      label: Law slug
+      placeholder: e.g. bis_dsr_inflation
+    validations:
+      required: true
+  - type: input
+    id: dataset
+    attributes:
+      label: Dataset file
+      description: Existing CSV under data/ (or a proposed keyless official source).
+      placeholder: bis_dsr.csv
+    validations:
+      required: true
+  - type: textarea
+    id: spec
+    attributes:
+      label: Specification & environments
+      description: Target, predictors, environment column, theory claim, and expected break or invariance mechanism.
+    validations:
+      required: true
+  - type: input
+    id: citation
+    attributes:
+      label: Reference / paper
+      placeholder: Author (Year), title, or central bank working paper

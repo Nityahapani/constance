@@ -7,7 +7,10 @@ def test_generate_research_brief(tmp_path: Path):
     out = tmp_path / "brief.md"
     dest = generate_research_brief(Path("docs/results.json"), out)
     text = dest.read_text(encoding="utf-8")
-    assert "67 macroeconomic relationships" in text
+    assert "83 macroeconomic relationships" in text
+    assert "Wilcoxon p" in text
+    assert "CCEMG" in text
+    assert "Assumptions and Limitations" in text
     assert "india_taylor_rule" in text
     assert "HonestDiD" in text
     assert "Pesaran CD" in text

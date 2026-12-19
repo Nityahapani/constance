@@ -3,9 +3,6 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Any
 
-import numpy as np
-import pandas as pd
-
 from constance.causality import granger_network, invariant_pc_skeleton
 from constance.coint import engle_granger_coint
 from constance.data import (

@@ -52,7 +52,7 @@ def jackknife_env_sensitivity(
     base = fit_ols(work[predictors].to_numpy(dtype=float), work[target].to_numpy(dtype=float), names=predictors, cov_type="hc1")
     b0 = float(base.coef[1])
 
-    rows = []
+    rows: list[dict[str, Any]] = []
     for env in pd.unique(work[env_col]):
         sub = work[work[env_col] != env]
         if len(sub) < len(predictors) + 8:

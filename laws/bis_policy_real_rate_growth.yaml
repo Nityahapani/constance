@@ -1,0 +1,17 @@
+id: bis_policy_real_rate_growth
+title: Real policy rate and GDP growth (AE vs EM)
+dataset: bis_policy_rates
+target: gdp_growth
+predictors:
+- real_policy_rate
+- inflation
+env_col: econ_group
+time_col: year
+expected_signs:
+  real_policy_rate: -1
+filters:
+  gdp_growth_min: -15
+  gdp_growth_max: 15
+  inflation_min: -5
+  inflation_max: 30
+notes: Tests monetary tightening drag on growth across advanced and emerging economies.

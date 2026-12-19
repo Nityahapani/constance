@@ -1,0 +1,14 @@
+id: bis_dsr_investment_drag
+title: BIS private debt-service ratio and investment share
+dataset: bis_dsr
+target: wb_investment_gdp
+predictors:
+- dsr_private
+env_col: econ_group
+time_col: time_index
+expected_signs:
+  dsr_private: -1
+filters:
+  quarter: 4
+notes: 'Debt-overhang channel: higher private DSR crowds out gross capital formation
+  (% GDP).'

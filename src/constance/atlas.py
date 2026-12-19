@@ -369,8 +369,11 @@ def _svg_honest_did(hd: dict[str, Any]) -> str:
     span = max(hi - lo, 1e-6)
     lo -= 0.1 * span
     hi += 0.1 * span
-    xp = lambda i: pl + (i / max(len(bnds) - 1, 1)) * pw
-    yp = lambda v: pt_pad + (1.0 - (v - lo) / (hi - lo)) * ph
+    def xp(i: int) -> float:
+        return pl + (i / max(len(bnds) - 1, 1)) * pw
+
+    def yp(v: float) -> float:
+        return pt_pad + (1.0 - (v - lo) / (hi - lo)) * ph
     y0 = yp(0.0)
     parts = [f'<svg viewBox="0 0 {w} {h}" width="100%" style="max-width:{w}px" role="img">']
     parts.append(f'<line x1="{pl}" y1="{y0:.1f}" x2="{w - pr}" y2="{y0:.1f}" stroke="#a4262c" stroke-dasharray="4,3"/>')
@@ -428,8 +431,11 @@ def _svg_calibration(cal_curves: dict[str, list[dict[str, Any]]]) -> str:
         return ""
     w, h, pl, pr, pt_pad, pb = 460, 260, 48, 22, 22, 36
     pw, ph = w - pl - pr, h - pt_pad - pb
-    xp = lambda v: pl + (v - 0.45) / 0.55 * pw
-    yp = lambda v: pt_pad + (1.0 - (v - 0.45) / 0.55) * ph
+    def xp(v: float) -> float:
+        return pl + (v - 0.45) / 0.55 * pw
+
+    def yp(v: float) -> float:
+        return pt_pad + (1.0 - (v - 0.45) / 0.55) * ph
     colors = {"pooled_ols": "#1f4f78", "fixed_effects": "#1f6f54", "anchor_cv": "#b36b00", "group_dro": "#6b3e99", "hist_gbm": "#a4262c"}
     parts = [f'<svg viewBox="0 0 {w} {h}" width="100%" style="max-width:{w}px" role="img">']
     parts.append(f'<line x1="{xp(0.5):.1f}" y1="{yp(0.5):.1f}" x2="{xp(0.95):.1f}" y2="{yp(0.95):.1f}" stroke="#888" stroke-dasharray="4,3"/>')
@@ -457,8 +463,11 @@ def _svg_revisions(series: list[dict[str, Any]]) -> str:
     vals = [r["first"] for r in series] + [r["final"] for r in series]
     lo, hi = max(min(vals), -15.0), min(max(vals), 15.0)
     span = max(hi - lo, 1e-6)
-    xp = lambda i: pl + (i / max(len(series) - 1, 1)) * pw
-    yp = lambda v: pt_pad + (1.0 - (max(lo, min(hi, v)) - lo) / span) * ph
+    def xp(i: int) -> float:
+        return pl + (i / max(len(series) - 1, 1)) * pw
+
+    def yp(v: float) -> float:
+        return pt_pad + (1.0 - (max(lo, min(hi, v)) - lo) / span) * ph
     f_pts = " ".join(f"{xp(i):.1f},{yp(r['first']):.1f}" for i, r in enumerate(series))
     l_pts = " ".join(f"{xp(i):.1f},{yp(r['final']):.1f}" for i, r in enumerate(series))
     parts = [f'<svg viewBox="0 0 {w} {h}" width="100%" style="max-width:{w}px" role="img">']
@@ -583,26 +592,45 @@ def render_atlas_html(
         bp_html = (
             '<h2>Bai-Perron multiple structural breaks (BIC-selected)</h2>'
             f'<table><thead><tr><th>series</th><th>n</th><th>optimal breaks</th><th>dates</th></tr></thead><tbody>{bp_rows}</tbody></table>'
-            '<h2>Multiple-testing corrections (heterogeneity p-value)</h2>'
+            + (
+                '<h2>Two-state Gaussian Markov regime switching (EM / Hamilton filter)</h2>'
+                '<table><thead><tr><th>series</th><th>low mean (SD)</th><th>high mean (SD)</th><th>exp. dur. (L/H)</th><th>high share</th><th>BIC</th></tr></thead><tbody>'
+                + "".join(
+                    f'<tr><td>{html.escape(mr["title"])}</td>'
+                    f'<td class="num">{mr["means"][0]:+.2f} ({mr["stds"][0]:.2f})</td>'
+                    f'<td class="num">{mr["means"][1]:+.2f} ({mr["stds"][1]:.2f})</td>'
+                    f'<td class="num">{mr["expected_durations"][0]:.1f} / {mr["expected_durations"][1]:.1f}</td>'
+                    f'<td class="num">{mr["regime_share_high"] * 100:.1f}%</td><td class="num">{mr["bic"]:.1f}</td></tr>'
+                    for mr in diagnostics.get("markov_regimes", [])
+                )
+                + '</tbody></table>'
+                if diagnostics.get("markov_regimes")
+                else ""
+            )
+            + '<h2>Multiple-testing corrections (heterogeneity p-value)</h2>'
             f'<table><thead><tr><th>law</th><th>raw p</th><th>BH q</th><th>Holm p</th><th>FDR &lt; 5%</th></tr></thead><tbody>{fdr_rows}</tbody></table>'
         )
 
     spatial_html = "<p>Run with <code>--include-diagnostics</code> to populate.</p>"
     rev_html = "<p>Run with <code>--include-diagnostics</code> to populate.</p>"
     if diagnostics:
-        sp_rows = "".join(
-            f'<tr><td class="mono small">{html.escape(s["name"])}</td><td class="mono small">{html.escape(s["focus"])}</td>'
-            f'<td class="num">{s["cd_stat"]:.2f}</td><td class="num">{s["avg_abs_corr"]:.3f}</td>'
-            f'<td>{"yes" if s["dependent_5pct"] else "no"}</td><td class="num">{s["max_vif"]:.2f}</td>'
-            f'<td class="num">{s["fe_coef"]:+.4f} ({s["fe_dk_se"]:.4f})</td>'
-            f'<td class="num">{s["cce_coef"]:+.4f} ({s["cce_dk_se"]:.4f})</td>'
-            f'<td class="num">{s["cce_shift_pct"]:+.1f}%</td></tr>'
-            for s in diagnostics.get("spatial_diagnostics", [])
-        )
+        sp_rows_list = []
+        for s in diagnostics.get("spatial_diagnostics", []):
+            mg_txt = f'{s["ccemg_coef"]:+.4f} ({s["ccemg_se"]:.4f})' if s.get("ccemg_coef") is not None else "n/a"
+            sp_rows_list.append(
+                f'<tr><td class="mono small">{html.escape(s["name"])}</td><td class="mono small">{html.escape(s["focus"])}</td>'
+                f'<td class="num">{s["cd_stat"]:.2f}</td><td class="num">{s["avg_abs_corr"]:.3f}</td>'
+                f'<td>{"yes" if s["dependent_5pct"] else "no"}</td><td class="num">{s["max_vif"]:.2f}</td>'
+                f'<td class="num">{s["fe_coef"]:+.4f} ({s["fe_dk_se"]:.4f})</td>'
+                f'<td class="num">{s["cce_coef"]:+.4f} ({s["cce_dk_se"]:.4f})</td>'
+                f'<td class="num">{mg_txt}</td>'
+                f'<td class="num">{s["cce_shift_pct"]:+.1f}%</td></tr>'
+            )
+        sp_rows = "".join(sp_rows_list)
         spatial_html = (
-            '<h2>Cross-sectional dependence (Pesaran CD), VIF, and Pesaran CCE vs FE</h2>'
-            '<p class="small">When Pesaran CD rejects (dependent=yes), IID/entity-only SEs understate uncertainty; Driscoll-Kraay SEs and CCE cross-sectional averages mitigate common-factor bias.</p>'
-            f'<table><thead><tr><th>law</th><th>focus</th><th>CD stat</th><th>avg |&rho;|</th><th>CD 5%</th><th>max VIF</th><th>FE (DK SE)</th><th>CCE (DK SE)</th><th>CCE shift</th></tr></thead><tbody>{sp_rows}</tbody></table>'
+            '<h2>Cross-sectional dependence (Pesaran CD), VIF, and Pesaran CCEP / CCEMG vs FE</h2>'
+            '<p class="small">When Pesaran CD rejects (dependent=yes), IID/entity-only SEs understate uncertainty; Driscoll-Kraay SEs and CCE (pooled or heterogeneous mean-group) mitigate common-factor bias.</p>'
+            f'<table><thead><tr><th>law</th><th>focus</th><th>CD stat</th><th>avg |&rho;|</th><th>CD 5%</th><th>max VIF</th><th>FE (DK SE)</th><th>CCEP (DK SE)</th><th>CCEMG (SE)</th><th>CCEP shift</th></tr></thead><tbody>{sp_rows}</tbody></table>'
         )
         revs = diagnostics.get("revisions") or {}
         rs_rows = "".join(
@@ -638,7 +666,8 @@ def render_atlas_html(
         s_rows = "".join(
             f"<tr><td>{html.escape(r['model'])}</td><td class=\"num\">{r['mean_ood_rmse']:.4f}</td>"
             f"<td class=\"num\">{r['mean_ood_r2']:+.4f}</td><td class=\"num\">{r.get('median_ood_r2', 0.0):+.4f}</td>"
-            f"<td class=\"num\">{r['mean_cov90']:.3f}</td><td class=\"num\">{r.get('dm_p_vs_ols', 1.0):.4f}</td>"
+            f"<td class=\"num\">{r['mean_cov90']:.3f}</td><td class=\"num\">{r.get('wilcoxon_p_vs_ols', 1.0):.4f}</td>"
+            f"<td class=\"num\">{html.escape(str(r.get('dm_wtl_vs_ols', '0/0/0')))}</td>"
             f"<td class=\"num small\">{r.get('rmse_diff_vs_ols_ci', [0, 0])}</td><td class=\"num\">{r['tasks']}</td></tr>"
             for r in leaderboard.get("summary", [])
         )
@@ -649,15 +678,15 @@ def render_atlas_html(
             for t in leaderboard.get("tasks", [])
         )
         lb_html = (
-            f'<h2>Real-data zero-shot OOD leaderboard ({len(leaderboard.get("tasks", []))} tasks)</h2>'
-            f'<table><thead><tr><th>model</th><th>mean rmse</th><th>mean r2</th><th>med r2</th><th>90% cov</th><th>DM p vs OLS</th><th>95% CI (&Delta;RMSE)</th><th>tasks</th></tr></thead><tbody>{s_rows}</tbody></table>'
+            f'<h2>Real-data zero-shot OOD leaderboard ({len(leaderboard.get("tasks", []))} tasks, equal task weight)</h2>'
+            f'<table><thead><tr><th>model</th><th>mean rmse</th><th>mean r2</th><th>med r2</th><th>90% cov</th><th>Wilcoxon p</th><th>DM W/T/L</th><th>95% CI (&Delta;RMSE)</th><th>tasks</th></tr></thead><tbody>{s_rows}</tbody></table>'
             f'<h3>Task winners</h3><table><thead><tr><th>task</th><th>train &rarr; test</th><th>winner</th><th>rmse</th><th>r2</th><th>90% cov</th></tr></thead><tbody>{t_rows}</tbody></table>'
         )
         forecast_html = (
-            '<h2>Forecast comparison (Diebold-Mariano) &amp; conformal calibration</h2>'
-            '<section class="card"><h3>Pairwise HLN Diebold-Mariano p-values (standardized pooled OOD errors)</h3>'
+            '<h2>Forecast comparison (task-balanced Wilcoxon) &amp; macro conformal calibration</h2>'
+            '<section class="card"><h3>Pairwise Wilcoxon signed-rank p-values across tasks (equal 1/K weight)</h3>'
             f'<div class="svg-wrap">{_svg_dm_heatmap(leaderboard.get("dm_matrix", {}))}</div></section>'
-            '<section class="card"><h3>Conformal coverage reliability curve (nominal 50%&ndash;95% vs empirical)</h3>'
+            '<section class="card"><h3>Macro-averaged conformal reliability curve (equal 1/K weight per task, 50%&ndash;95%)</h3>'
             f'<div class="svg-wrap">{_svg_calibration(leaderboard.get("calibration_curves", {}))}</div></section>'
         )
 
@@ -877,7 +906,13 @@ window.__CONSTANCE_DATA__ = {payload_json};
     panels.forEach(p => p.classList.remove('active'));
     btn.classList.add('active');
     document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+    history.replaceState(null, '', '#tab=' + btn.dataset.tab);
   }}));
+  const initHash = location.hash.match(/tab=([a-z]+)/);
+  if (initHash) {{
+    const targetBtn = document.querySelector('.tab[data-tab="' + initHash[1] + '"]');
+    if (targetBtn) targetBtn.click();
+  }}
 
   document.getElementById('themeBtn').addEventListener('click', () => document.body.classList.toggle('dark'));
   document.getElementById('dlJson').addEventListener('click', () => {{

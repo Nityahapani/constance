@@ -1,0 +1,11 @@
+id: rtdsm_defl_persistence_first
+title: US RTDSM GDP deflator persistence (first release)
+dataset: rtdsm_vintages
+target: defl_qoq_first
+predictors:
+- lag_defl_qoq_first
+env_col: period
+time_col: time_index
+expected_signs:
+  lag_defl_qoq_first: 1
+notes: First-release vintage counterpart to rtdsm_defl_persistence_final.

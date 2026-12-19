@@ -1,0 +1,16 @@
+id: bis_policy_taylor_periods
+title: BIS central-bank Taylor rule across historical periods
+dataset: bis_policy_rates
+target: policy_rate
+predictors:
+- inflation
+- gdp_growth
+env_col: period
+time_col: year
+expected_signs:
+  inflation: 1
+filters:
+  inflation_min: -5
+  inflation_max: 30
+  policy_rate_max: 40
+notes: Cross-period stability of central-bank reaction coefficients in 41 economies.

@@ -1,5 +1,25 @@
 # Changelog
 
+## 1.2.0 (2026-12-19)
+
+- **Critical statistical bug fixes:**
+  - **Task-balanced OOD testing (`bench.py`, `atlas.py`, `report.py`):** fixed `v1.1.0` pooled-row Diebold-Mariano/conformal domination by `us_counties_pre2020_to_post` (`17,987 / 38,840 = 46.3%` rows). Leaderboard now reports equal-weight (`1/K`) paired Wilcoxon signed-rank p-values, per-task HLN DM win/tie/loss counts, and macro-averaged conformal calibration curves (`pooled_ols` 90% coverage: `83.1%` macro vs `87.0%` pooled).
+  - **Monthly cron refresh (`refresh.yml`):** fixed missing `.[rtdsm]` (`openpyxl`) extra, added `constance drift` step summary, `constance report`, and `experiments/reproduce_report.py`.
+- **New econometric & API modules (`30` source modules total):**
+  - `structural.py`: Hodrick-Prescott filter (`hp_filter`), Hamilton (2018) regression filter (`hamilton_filter`), and 2-state Gaussian Markov regime switching (`markov_regime_switch_2state`, EM + Hamilton filter + Kim smoother).
+  - `panel.py`: Pesaran (2006) heterogeneous Mean-Group CCE (`fit_ccemg`) wired alongside `CCEP` and `FE-DK` in `Spatial & CCE`, `RESEARCH_BRIEF.md`, and `constance spatial`.
+  - `api.py`: compact formula API (`parse_formula`, `audit_formula`) and multi-format table exporter (`format_records`: `json`, `csv`, `md`, `latex`, `table`).
+- **CLI, Atlas, and Law expansion (`67 -> 83` laws):**
+  - Added 3 CLI subcommands (`constance drift`, `constance filter`, `constance formula --format ...`; **21 subcommands total**).
+  - Added URL hash deep-linking (`#tab=spatial`, `#tab=revisions`, etc.), `CCEMG` column, and Markov regime table to `docs/index.html`.
+  - Added 16 validated YAML law specs (`83` total: `41 conditional`, `20 fragile`, `20 spurious`, `2 unidentified`; `58/83` reject homogeneity at BH FDR < 5%).
+  - Expanded AutoLaw discovery suites from `4 -> 8` (`eu_hicp_headline` `R² = 0.916`, `bis_taylor_rule` `R² = 0.826`, `bis_dsr_growth`, `owid_emissions_growth`).
+  - Added **Section 13: Assumptions and Limitations** to `docs/RESEARCH_BRIEF.md` and `docs/methodology.md`.
+- **CI, testing, and governance:**
+  - Added `ruff check`, `mypy src/constance` (`0` errors across 30 files), and `pytest --cov=constance` to `.github/workflows/ci.yml` and configured `[tool.ruff]` / `[tool.mypy]` in `pyproject.toml`.
+  - Added `tests/test_reference_parity.py` (exact normal equations/HC1, HP FOC, Hamilton OLS projection, BH/Holm exact values, CCEMG recovery, ADF power) and `tests/test_v12.py`.
+  - Added `SECURITY.md`, `CODE_OF_CONDUCT.md`, and `.github/ISSUE_TEMPLATE/{bug_report,propose_law}.yml`.
+
 ## 1.1.0 (2026-12-19)
 
 - **Full CLI, Atlas, and Brief wiring:** added 7 CLI subcommands (`spatial`, `compare-forecasts`, `did`, `synth`, `coint`, `granger`, `revisions`), expanded `docs/index.html` to **13 tabs** (new `Spatial & CCE`, `Revisions`, and `Forecast & Cal` tabs + 4 pure-SVG charts: HonestDiD sensitivity fan, Diebold-Mariano p-value heatmap, conformal calibration reliability curve, RTDSM GDP vintage timeline), updated `docs/RESEARCH_BRIEF.md` to 12 sections, and exported 11 standalone SVGs.

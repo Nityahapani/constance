@@ -1,0 +1,26 @@
+name: Bug report
+description: Report a bug, numerical discrepancy, or broken dataset fetcher in constance.
+labels: ["bug"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: What happened?
+      description: Clear description of the bug or unexpected numerical result.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Minimal reproduction
+      description: CLI command or Python snippet reproducing the issue.
+      render: bash
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: Environment
+      description: Python version, OS, and constance version (e.g. Python 3.12, Linux, constance 1.2.0).
+    validations:
+      required: true

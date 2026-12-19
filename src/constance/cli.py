@@ -8,6 +8,7 @@ from typing import Any
 import pandas as pd
 
 from constance import __version__
+from constance.api import audit_formula, format_records
 from constance.atlas import write_atlas
 from constance.autolaw import discover_laws
 from constance.bench import (
@@ -57,11 +58,12 @@ from constance.did import callaway_santanna, event_study, honest_did_bounds, sun
 from constance.forecast import diebold_mariano_test
 from constance.invariance import audit_law
 from constance.laws import LawSpec, load_law_dir, validate_law_dir
-from constance.panel import fit_cce, fit_panel_fe
+from constance.panel import fit_cce, fit_ccemg, fit_panel_fe
 from constance.phase import phase_diagram, rolling_slope
 from constance.report import generate_research_brief
 from constance.revisions import compare_snapshots, revision_audit, revision_summary
 from constance.spatial import collinearity_diagnostics, pesaran_cd_test
+from constance.structural import hamilton_filter, hp_filter, markov_regime_switch_2state
 from constance.synth import synthetic_control
 
 
@@ -358,8 +360,16 @@ def _cmd_cases(args: argparse.Namespace) -> int:
     return 0
 
 
+def _json_default(o: Any) -> Any:
+    if hasattr(o, "tolist"):
+        return o.tolist()
+    if hasattr(o, "item"):
+        return o.item()
+    return str(o)
+
+
 def _emit(obj: Any, out: str | None = None) -> int:
-    text = json.dumps(obj, indent=2, default=lambda o: o.item() if hasattr(o, "item") else str(o))
+    text = json.dumps(obj, indent=2, default=_json_default)
     if out:
         Path(out).write_text(text, encoding="utf-8")
     else:
@@ -374,7 +384,57 @@ def _cmd_spatial(args: argparse.Namespace) -> int:
     vif = collinearity_diagnostics(df, preds)
     fe = fit_panel_fe(df, target=args.target, predictors=preds, entity_col=args.entity_col, time_col=args.time_col, cluster="driscoll_kraay")
     cce = fit_cce(df, target=args.target, predictors=preds, entity_col=args.entity_col, time_col=args.time_col, cluster="driscoll_kraay")
-    return _emit({"pesaran_cd": cd, "collinearity": vif, "fe_dk": fe.to_dict(), "cce_dk": cce}, args.out)
+    ccemg = fit_ccemg(df, target=args.target, predictors=preds, entity_col=args.entity_col, time_col=args.time_col)
+    return _emit({"pesaran_cd": cd, "collinearity": vif, "fe_dk": fe.to_dict(), "cce_dk": cce, "ccemg": ccemg}, args.out)
+
+
+def _cmd_drift(args: argparse.Namespace) -> int:
+    old_dir = Path(args.old_dir)
+    new_dir = Path(args.new_dir)
+    report: dict[str, Any] = {}
+    for p in sorted(new_dir.glob("*.csv")):
+        old_p = old_dir / p.name
+        if old_p.exists():
+            report[p.name] = compare_snapshots(pd.read_csv(old_p), pd.read_csv(p))
+        else:
+            report[p.name] = {"status": "new_file", "rows": int(len(pd.read_csv(p)))}
+    return _emit(report, args.out)
+
+
+def _cmd_filter(args: argparse.Namespace) -> int:
+    df = pd.read_csv(args.csv)
+    s = df[args.col].dropna().to_numpy(dtype=float)
+    if args.method == "hp":
+        res = hp_filter(s, lamb=args.lamb)
+    elif args.method == "hamilton":
+        res = hamilton_filter(s, h=args.h, p=args.p)
+    else:
+        res = markov_regime_switch_2state(s)
+    return _emit(res, args.out)
+
+
+def _cmd_formula(args: argparse.Namespace) -> int:
+    df = pd.read_csv(args.csv)
+    res = audit_formula(df, args.formula, time=args.time_col, name=args.name)
+    if args.format == "json":
+        return _emit(res.to_dict(), args.out)
+    rows = [
+        {
+            "name": res.name,
+            "verdict": res.verdict,
+            "autonomy": round(float(res.autonomy_score), 3),
+            "n_obs": res.n_obs,
+            "n_envs": res.n_envs,
+            "het_p": round(float(res.heterogeneity_p), 5),
+            "icp": str(res.icp.estimate if res.icp else None),
+        }
+    ]
+    text = format_records(rows, fmt=args.format)
+    if args.out:
+        Path(args.out).write_text(text, encoding="utf-8")
+    else:
+        print(text)
+    return 0
 
 
 def _cmd_compare_forecasts(args: argparse.Namespace) -> int:
@@ -617,6 +677,31 @@ def build_parser() -> argparse.ArgumentParser:
     p_rev.add_argument("--name", default=None)
     p_rev.add_argument("--out", default=None)
     p_rev.set_defaults(func=_cmd_revisions)
+
+    p_drift = sub.add_parser("drift", help="Compare two snapshot directories of CSVs for row/cell drift.")
+    p_drift.add_argument("--old-dir", required=True)
+    p_drift.add_argument("--new-dir", required=True)
+    p_drift.add_argument("--out", default=None)
+    p_drift.set_defaults(func=_cmd_drift)
+
+    p_flt = sub.add_parser("filter", help="Run HP, Hamilton, or 2-state Markov regime-switching filter on a CSV column.")
+    p_flt.add_argument("--csv", required=True)
+    p_flt.add_argument("--col", required=True)
+    p_flt.add_argument("--method", choices=["hp", "hamilton", "markov"], default="hp")
+    p_flt.add_argument("--lamb", type=float, default=1600.0)
+    p_flt.add_argument("--h", type=int, default=8)
+    p_flt.add_argument("--p", type=int, default=4)
+    p_flt.add_argument("--out", default=None)
+    p_flt.set_defaults(func=_cmd_filter)
+
+    p_fml = sub.add_parser("formula", help="Run invariance audit with compact formula syntax: 'y ~ x1 + x2 | env'.")
+    p_fml.add_argument("--csv", required=True)
+    p_fml.add_argument("--formula", required=True)
+    p_fml.add_argument("--time-col", default=None)
+    p_fml.add_argument("--name", default=None)
+    p_fml.add_argument("--format", choices=["json", "table", "csv", "md", "latex"], default="table")
+    p_fml.add_argument("--out", default=None)
+    p_fml.set_defaults(func=_cmd_formula)
 
     p_val = sub.add_parser("validate-laws", help="Validate YAML specs against bundled dataset schemas.")
     p_val.add_argument("--laws-dir", default="laws")

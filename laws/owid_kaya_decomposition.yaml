@@ -1,0 +1,14 @@
+id: owid_kaya_decomposition
+title: OWID CO2 Kaya elasticity (GDP per capita + energy intensity)
+dataset: owid_co2_panel
+target: log_co2_pc
+predictors:
+- log_gdp_pc
+- energy_per_gdp
+env_col: income_group
+time_col: year
+expected_signs:
+  log_gdp_pc: 1
+  energy_per_gdp: 1
+notes: Tests stability of income and energy-intensity elasticities of per-capita CO2
+  across income tiers.

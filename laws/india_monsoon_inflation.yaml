@@ -1,0 +1,13 @@
+id: india_monsoon_inflation
+title: India state monsoon/temperature anomalies and GSDP deflator inflation
+dataset: india_states
+target: deflator_inflation
+predictors:
+- monsoon_rain_anom_pct
+- temp_anom_c
+env_col: zone
+time_col: year
+expected_signs:
+  monsoon_rain_anom_pct: -1
+notes: Weather supply-shock channel on state-level deflator inflation across Indian
+  zones.

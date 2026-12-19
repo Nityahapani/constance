@@ -1,0 +1,11 @@
+id: rtdsm_gdp_persistence_first
+title: US RTDSM real GDP persistence (first release)
+dataset: rtdsm_vintages
+target: gdp_qoq_first
+predictors:
+- lag_gdp_qoq_first
+env_col: period
+time_col: time_index
+expected_signs:
+  lag_gdp_qoq_first: 1
+notes: First-release vintage counterpart to rtdsm_gdp_persistence_final (1966-2026).

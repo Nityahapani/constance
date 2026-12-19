@@ -1,0 +1,17 @@
+id: bis_credit_gap_real_rate
+title: Real interest rates and credit-to-GDP gaps
+dataset: bis_credit_gap
+target: credit_gap
+predictors:
+- wb_real_rate
+- wb_gdp_growth
+env_col: econ_group
+time_col: time_index
+expected_signs:
+  wb_real_rate: -1
+filters:
+  quarter: 4
+  credit_gap_min: -40
+  credit_gap_max: 60
+notes: 'Risk-taking channel: lower real interest rates are associated with wider credit
+  gaps.'

@@ -16,16 +16,30 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install -e .
-      - run: constance fetch --dataset all --data-dir data
-      - run: constance atlas --include-all --laws-dir laws --data-dir data --out docs/index.html --json-out docs/results.json
-      - run: python experiments/reproduce_report.py
-      - run: |
+      - name: Install package with RTDSM Excel support
+        run: pip install -e ".[rtdsm]"
+      - name: Snapshot previous data directory
+        run: cp -r data /tmp/old_data
+      - name: Refresh all official keyless datasets
+        run: constance fetch --dataset all --data-dir data
+      - name: Compute data-drift summary
+        run: |
+          echo "## Monthly Data Drift Summary" >> "$GITHUB_STEP_SUMMARY"
+          echo '```json' >> "$GITHUB_STEP_SUMMARY"
+          constance drift --old-dir /tmp/old_data --new-dir data >> "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+      - name: Rebuild atlas, research brief, and figures
+        run: |
+          constance atlas --include-all --laws-dir laws --data-dir data --out docs/index.html --json-out docs/results.json
+          constance report --results docs/results.json --out docs/RESEARCH_BRIEF.md
+          python experiments/reproduce_report.py
+      - name: Commit updated snapshots and docs
+        run: |
           if git diff --quiet; then
             exit 0
           fi
           git config user.name "Nityahapani"
           git config user.email "118457303+Nityahapani@users.noreply.github.com"
           git add data/ docs/
-          git commit -m "refresh macro panels and atlas"
+          git commit -m "refresh macro panels, atlas, and research brief"
           git push

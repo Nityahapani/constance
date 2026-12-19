@@ -549,3 +549,74 @@ def fit_cce(
         "within_r2": round(float(within_r2), 6),
         "rmse": round(float(np.sqrt(rss / max(n, 1))), 6),
     }
+
+
+def fit_ccemg(
+    df: pd.DataFrame,
+    target: str,
+    predictors: list[str],
+    entity_col: str,
+    time_col: str,
+) -> dict[str, Any]:
+    """Pesaran (2006) Common Correlated Effects Mean-Group (CCEMG) estimator.
+
+    Allows heterogeneous slope parameters beta_i across entities while projecting
+    out entity-specific loadings on leave-one-out cross-sectional time averages.
+    """
+    cols = list(dict.fromkeys([target, entity_col, time_col] + list(predictors)))
+    work = df[cols].dropna().copy()
+    y_cnt = work.groupby(time_col)[target].transform("count")
+    work = work[y_cnt >= 2].copy()
+    y_cnt = work.groupby(time_col)[target].transform("count")
+
+    cs_cols: list[str] = []
+    work["_cs_y"] = (work.groupby(time_col)[target].transform("sum") - work[target]) / (y_cnt - 1)
+    cs_cols.append("_cs_y")
+    for p in predictors:
+        cname = f"_cs_{p}"
+        work[cname] = (work.groupby(time_col)[p].transform("sum") - work[p]) / (y_cnt - 1)
+        cs_cols.append(cname)
+
+    min_t = len(cs_cols) + len(predictors) + 3
+    betas: list[np.ndarray] = []
+    for _, grp in work.groupby(entity_col, sort=True):
+        if len(grp) < min_t:
+            continue
+        Z = np.column_stack([np.ones(len(grp)), grp[cs_cols].to_numpy(dtype=float)])
+        yi = grp[target].to_numpy(dtype=float)
+        Xi = grp[predictors].to_numpy(dtype=float)
+        bz_y, _ = _solve_ls(Z, yi)
+        y_res = yi - Z @ bz_y
+        X_res = np.empty_like(Xi)
+        for j in range(Xi.shape[1]):
+            bz_x, _ = _solve_ls(Z, Xi[:, j])
+            X_res[:, j] = Xi[:, j] - Z @ bz_x
+        if np.min(np.std(X_res, axis=0)) < 1e-10:
+            continue
+        bi, _ = _solve_ls(X_res, y_res)
+        if np.all(np.isfinite(bi)):
+            betas.append(bi)
+
+    n_e = len(betas)
+    if n_e < 2:
+        raise ValueError(f"CCEMG needs >=2 entities with >= {min_t} complete periods each.")
+
+    mat = np.vstack(betas)
+    b_mg = np.mean(mat, axis=0)
+    # Pesaran (2006) Eq. (58) nonparametric MG covariance estimator
+    diff = mat - b_mg
+    var_mg = np.sum(diff ** 2, axis=0) / (n_e * (n_e - 1))
+    se_mg = np.sqrt(np.clip(var_mg, 0.0, None))
+    tstat = np.where(se_mg > 1e-12, b_mg / np.where(se_mg > 1e-12, se_mg, 1.0), 0.0)
+    pval = 2.0 * stats.t.sf(np.abs(tstat), df=max(n_e - 1, 1))
+    slope_sd = np.std(mat, axis=0, ddof=1)
+    return {
+        "names": list(predictors),
+        "coef": [round(float(v), 6) for v in b_mg],
+        "se": [round(float(v), 6) for v in se_mg],
+        "tstat": [round(float(v), 4) for v in tstat],
+        "pvalue": [round(float(v), 6) for v in pval],
+        "slope_std_across_entities": [round(float(v), 6) for v in slope_sd],
+        "n_entities": int(n_e),
+        "estimator": "ccemg",
+    }

@@ -154,7 +154,7 @@ def invariant_pc_skeleton(
         mat = work[work[env_col].astype(str) == env][variables].to_numpy(dtype=float)
         per_env[env] = skeleton_for(mat)
 
-    edge_rows = []
+    edge_rows: list[dict[str, Any]] = []
     for i in range(len(variables)):
         for j in range(i + 1, len(variables)):
             pair = (variables[i], variables[j])

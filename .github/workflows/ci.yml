@@ -16,11 +16,15 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python-version }}
-      - name: Install package
+      - name: Install package and dev checks
         run: pip install -e ".[dev]"
+      - name: Lint (ruff)
+        run: ruff check src tests
+      - name: Type check (mypy)
+        run: mypy src/constance
       - name: Validate law specs
         run: constance validate-laws --laws-dir laws --data-dir data
-      - name: Run tests
-        run: pytest -v
+      - name: Run tests with coverage
+        run: pytest -v --cov=constance --cov-report=term-missing
       - name: Build atlas smoke check
         run: constance atlas --include-all --laws-dir laws --data-dir data --out /tmp/atlas.html --json-out /tmp/results.json

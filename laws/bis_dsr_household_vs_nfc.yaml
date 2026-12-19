@@ -1,0 +1,17 @@
+id: bis_dsr_household_vs_nfc
+title: Household vs NFC debt-service drag across eras
+dataset: bis_dsr
+target: wb_gdp_growth
+predictors:
+- dsr_household
+- dsr_nfc
+env_col: era
+time_col: time_index
+expected_signs:
+  dsr_household: -1
+  dsr_nfc: -1
+filters:
+  quarter: 4
+  wb_gdp_growth_min: -15
+  wb_gdp_growth_max: 15
+notes: Compares household vs corporate debt-service drag on contemporaneous GDP growth.

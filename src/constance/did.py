@@ -342,6 +342,7 @@ def honest_did_bounds(
         diffs = [abs(float(pre[0]["coef"]))]
     max_pre_diff = float(max(diffs)) if diffs else 0.0
 
+    target_label: str | int
     if post_horizon < 0:
         est = float(np.mean([e["coef"] for e in post]))
         se = float(np.sqrt(np.mean([e["se"] ** 2 for e in post])))

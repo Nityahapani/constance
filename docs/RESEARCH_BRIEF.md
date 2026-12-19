@@ -4,10 +4,10 @@
 
 ## 1. Summary
 
-This brief audits **67 macroeconomic relationships** across **15 official keyless datasets** (World Bank, BIS, Philadelphia Fed RTDSM, US BEA, Eurostat, MoSPI eSankhyiki, NASA POWER, and Our World in Data).
+This brief audits **83 macroeconomic relationships** across **15 official keyless datasets** (World Bank, BIS, Philadelphia Fed RTDSM, US BEA, Eurostat, MoSPI eSankhyiki, NASA POWER, and Our World in Data).
 
-- Verdict distribution: `conditional`: 35, `fragile`: 16, `spurious`: 14, `unidentified`: 2.
-- Multiple testing (Benjamini-Hochberg on slope heterogeneity): **47 / 67** reject homogeneity at FDR < 5%.
+- Verdict distribution: `conditional`: 41, `fragile`: 20, `spurious`: 20, `unidentified`: 2.
+- Multiple testing (Benjamini-Hochberg on slope heterogeneity): **58 / 83** reject homogeneity at FDR < 5%.
 - Sign flips between pooled OLS and Anchor regression (`gamma=5`): **3** (`india_phillips_monthly`, `india_rebase_gva`, `trade_growth`).
 
 ## 2. Highest- and Lowest-Scoring Relationships
@@ -16,6 +16,7 @@ This brief audits **67 macroeconomic relationships** across **15 official keyles
 | --- | --- | --- | ---: | ---: | ---: | ---: | --- |
 | `india_taylor_rule` | `india_monthly` | conditional | 0.86 | 142 | +0.934 | 2022.33 | identified |
 | `bis_dsr_persistence` | `bis_dsr` | conditional | 0.80 | 3380 | +1.000 | 2020 | identified |
+| `eu_hicp_food_to_core` | `eu_hicp` | conditional | 0.75 | 853 | +0.527 | 2022 | rejected |
 | `eu_hicp_persistence` | `eu_hicp` | conditional | 0.75 | 961 | +0.543 | 2021 | rejected |
 | `taylor_rule_eras` | `bis_policy_rates` | conditional | 0.75 | 919 | +0.841 | 2008 | rejected |
 | `credit_gap_inflation` | `bis_credit_gap` | conditional | 0.71 | 892 | +0.439 | 2020.75 | rejected |
@@ -23,9 +24,8 @@ This brief audits **67 macroeconomic relationships** across **15 official keyles
 | `long_inflation_persistence` | `bis_long_cpi` | conditional | 0.69 | 9056 | +0.976 | 1995.92 | rejected |
 | `phillips_curve` | `world_panel` | conditional | 0.68 | 5503 | +0.472 | 2012 | rejected |
 | `eu_hicp_core_second_round` | `eu_hicp` | conditional | 0.65 | 862 | +0.736 | 2021 | rejected |
-| `eu_hicp_food_passthrough` | `eu_hicp` | conditional | 0.56 | 899 | +0.866 | 2013 | rejected |
-| `finance_growth` | `world_panel` | spurious | 0.09 | 6190 | -0.010 | 2009 | rejected |
 | `india_phillips_monthly` | `india_monthly` | spurious | 0.08 | 138 | -0.402 | 2018.25 | rejected |
+| `bis_policy_real_rate_growth` | `bis_policy_rates` | spurious | 0.05 | 954 | -0.159 | 2008 | rejected |
 | `wagner_law` | `world_panel` | spurious | 0.01 | 7814 | +0.018 | 2019 | rejected |
 | `co2_intensity_income` | `owid_co2_panel` | spurious | 0.00 | 9800 | -0.398 | 2002 | rejected |
 | `us_county_convergence` | `us_counties` | spurious | 0.00 | 35946 | -0.004 | 2021 | rejected |
@@ -38,6 +38,13 @@ This brief audits **67 macroeconomic relationships** across **15 official keyles
 | US CPI persistence (1970-2025) | 666 | 1 | 1980.58 |
 | India CPI persistence (1970-2025) | 663 | 0 | none |
 | Global Taylor rule (41 central banks, annual) | 919 | 2 | 2007, 2021 |
+
+### Two-State Gaussian Markov Regimes
+
+| Series | Low Mean (SD) | High Mean (SD) | Exp. Dur. (Low/High) | High Share | BIC |
+| --- | --- | --- | --- | ---: | ---: |
+| US GDP deflator QoQ (1966-2026) | +2.31 (1.07) | +6.59 (2.21) | 72.3 / 31.4 | 28.0% | 886.5 |
+| India headline CPI YoY (2013-2025) | +2.80 (0.95) | +5.76 (1.40) | 17.3 / 34.3 | 73.8% | 539.8 |
 
 ## 4. Dynamic Responses (Jorda Local Projections)
 
@@ -72,17 +79,17 @@ This brief audits **67 macroeconomic relationships** across **15 official keyles
 - **India monthly Granger network**: `repo_rate -> cpi_misc_infl` (p=0.0005); `cpi_misc_infl -> repo_rate` (p=0.0022); `cpi_general_infl -> repo_rate` (p=0.0050); `iip_general_growth -> cpi_misc_infl` (p=0.0079).
 - **Cointegration (5% Engle-Granger)**: passed = ['us_cpi_persistence', 'in_cpi_persistence']; failed = ['india_cpi_food', 'india_repo_cpi', 'ekc_ind', 'ekc_usa', 'ekc_chn'].
 
-## 8. Cross-Sectional Dependence (Pesaran CD), VIF, and CCE vs FE
+## 8. Cross-Sectional Dependence (Pesaran CD), VIF, and CCEP / CCEMG vs FE
 
-| Law | Focus | CD Stat | avg |rho| | CD 5% | max VIF | FE (DK SE) | CCE (DK SE) | CCE Shift |
-| --- | --- | ---: | ---: | --- | ---: | ---: | ---: | ---: |
-| `phillips_curve` | `unemployment` | 71.31 | 0.302 | yes | 1.00 | -0.0281 (0.0500) | -0.0285 (0.0353) | -1.3% |
-| `okun_law` | `gdp_growth` | 18.34 | 0.175 | yes | 1.00 | -0.0769 (0.0106) | -0.0608 (0.0057) | +21.0% |
-| `india_monsoon_gsdp` | `monsoon_rain_anom_pct` | 33.00 | 0.456 | yes | 1.07 | +0.0218 (0.0098) | -0.0014 (0.0083) | -106.6% |
-| `taylor_rule_global` | `lag_policy_rate` | 30.75 | 0.324 | yes | 1.47 | +0.6239 (0.0298) | +0.5208 (0.0412) | -16.5% |
-| `erpt_global` | `fx_dep_yoy` | 40.24 | 0.206 | yes | 1.11 | +0.0187 (0.0039) | +0.0249 (0.0037) | +33.4% |
-| `bis_dsr_growth_drag` | `dsr_private` | 48.05 | 0.572 | yes | 1.00 | -0.2350 (0.0632) | -0.1818 (0.0303) | +22.6% |
-| `eu_hicp_energy_passthrough` | `hicp_energy` | 37.37 | 0.390 | yes | 1.54 | +0.1257 (0.0065) | +0.1129 (0.0064) | -10.2% |
+| Law | Focus | CD Stat | avg |rho| | CD 5% | max VIF | FE (DK SE) | CCEP (DK SE) | CCEMG (SE) | CCEP Shift |
+| --- | --- | ---: | ---: | --- | ---: | ---: | ---: | ---: | ---: |
+| `phillips_curve` | `unemployment` | 71.31 | 0.302 | yes | 1.00 | -0.0281 (0.0500) | -0.0285 (0.0353) | +0.2724 (0.2786) | -1.3% |
+| `okun_law` | `gdp_growth` | 18.34 | 0.175 | yes | 1.00 | -0.0769 (0.0106) | -0.0608 (0.0057) | -0.0938 (0.0083) | +21.0% |
+| `india_monsoon_gsdp` | `monsoon_rain_anom_pct` | 33.00 | 0.456 | yes | 1.07 | +0.0218 (0.0098) | -0.0014 (0.0083) | -0.0059 (0.0138) | -106.6% |
+| `taylor_rule_global` | `lag_policy_rate` | 30.75 | 0.324 | yes | 1.47 | +0.6239 (0.0298) | +0.5208 (0.0412) | +0.5185 (0.0294) | -16.5% |
+| `erpt_global` | `fx_dep_yoy` | 40.24 | 0.206 | yes | 1.11 | +0.0187 (0.0039) | +0.0249 (0.0037) | +0.0213 (0.0053) | +33.4% |
+| `bis_dsr_growth_drag` | `dsr_private` | 48.05 | 0.572 | yes | 1.00 | -0.2350 (0.0632) | -0.1818 (0.0303) | -0.1393 (0.0685) | +22.6% |
+| `eu_hicp_energy_passthrough` | `hicp_energy` | 37.37 | 0.390 | yes | 1.54 | +0.1257 (0.0065) | +0.1129 (0.0064) | +0.1063 (0.0137) | -10.2% |
 
 ## 9. Real-Time Macro Revision Auditing (Philadelphia Fed RTDSM & India Rebase)
 
@@ -107,29 +114,33 @@ This brief audits **67 macroeconomic relationships** across **15 official keyles
 - **global_debt_growth** (holdout `Low income`): `0.1136 + 0.1352*(investment_gdp)` (RMSE = `4.84476`, R2 = `-0.14478`).
 - **india_headline_cpi** (holdout `post_2020_2025`): `0.1923 + 0.4665*(cpi_food_infl) + 0.3938*(cpi_misc_infl) + 0.1755*(cpi_fuel_infl)` (RMSE = `0.75282`, R2 = `0.81035`).
 - **india_state_gsdp** (holdout `South`): `5.989 + 4.218*(temp_anom_c)` (RMSE = `4.79349`, R2 = `-0.10317`).
+- **eu_hicp_headline** (holdout `CEE`): `0.02364 + 0.3839*(hicp_food) + 0.6133*(hicp_core)` (RMSE = `1.12612`, R2 = `0.91638`).
+- **bis_dsr_growth** (holdout `2020_2026`): `-1.517 + 0.3858*(dsr_household) - 0.5878*(hinge(dsr_household-10.6)) + 0.4464*(hinge(wb_real_rate-2.94))` (RMSE = `2.54537`, R2 = `-1.29456`).
+- **bis_taylor_rule** (holdout `EM`): `-0.5399 + 0.7855*(lag_policy_rate) + 0.2848*(inflation) + 0.1603*(gdp_growth)` (RMSE = `1.73489`, R2 = `0.82601`).
+- **owid_emissions_growth** (holdout `2016-2025`): `-0.03575 + 0.5587*(d_log_gdp_pc)` (RMSE = `8.48219`, R2 = `0.16367`).
 
-## 11. Real-Data Zero-Shot OOD Leaderboard (14 tasks)
+## 11. Real-Data Zero-Shot OOD Leaderboard (14 tasks, equal task weight)
 
-| Model | Mean OOD RMSE | Mean OOD R2 | Median R2 | 90% Cov. | DM p vs OLS | 95% CI (dRMSE) |
-| --- | ---: | ---: | ---: | ---: | ---: | --- |
-| `fixed_effects` | 3.2157 | +0.4566 | +0.6048 | 0.830 | 0.0000 | [-0.0019, 0.0016] |
-| `anchor_cv` | 3.2157 | +0.4566 | +0.6048 | 0.830 | 0.0000 | [-0.0017, 0.0013] |
-| `pooled_ols` | 3.2158 | +0.4565 | +0.6054 | 0.831 | 1.0000 | [0.0, 0.0] |
-| `ridge` | 3.2162 | +0.4564 | +0.6054 | 0.831 | 0.0000 | [-0.0001, 0.0011] |
-| `group_dro` | 3.2249 | +0.4457 | +0.5799 | 0.825 | 0.0000 | [-0.0194, 0.0538] |
-| `irm_linear` | 3.2328 | +0.4516 | +0.6063 | 0.825 | 0.0000 | [-0.0179, 0.0573] |
-| `autolaw` | 3.2700 | +0.4454 | +0.6053 | 0.833 | 0.0000 | [-0.0001, 0.1407] |
-| `hist_gbm` | 3.8915 | +0.2073 | +0.0738 | 0.776 | 0.0000 | [0.1122, 1.4102] |
+| Model | Mean OOD RMSE | Mean OOD R2 | Median R2 | 90% Cov. | Wilcoxon p | DM W/T/L | 95% CI (dRMSE) |
+| --- | ---: | ---: | ---: | ---: | ---: | --- | --- |
+| `fixed_effects` | 3.2157 | +0.4566 | +0.6048 | 0.830 | 0.6121 | 2/10/2 | [-0.0019, 0.0016] |
+| `anchor_cv` | 3.2157 | +0.4566 | +0.6048 | 0.830 | 0.6121 | 2/10/2 | [-0.0017, 0.0013] |
+| `pooled_ols` | 3.2158 | +0.4565 | +0.6054 | 0.831 | 1.0000 | 0/0/0 | [0.0, 0.0] |
+| `ridge` | 3.2162 | +0.4564 | +0.6054 | 0.831 | 0.5754 | 5/5/4 | [-0.0001, 0.0011] |
+| `group_dro` | 3.2249 | +0.4457 | +0.5799 | 0.825 | 0.9515 | 5/5/4 | [-0.0194, 0.0538] |
+| `irm_linear` | 3.2328 | +0.4516 | +0.6063 | 0.825 | 0.5147 | 4/6/4 | [-0.0179, 0.0573] |
+| `autolaw` | 3.2700 | +0.4454 | +0.6053 | 0.833 | 0.1614 | 4/7/3 | [-0.0001, 0.1407] |
+| `hist_gbm` | 3.8915 | +0.2073 | +0.0738 | 0.776 | 0.0134 | 1/5/8 | [0.1122, 1.4102] |
 
-### Conformal Coverage Calibration (Pooled Standardized OOD)
+### Conformal Coverage Calibration (Macro-Averaged 1/K per Task)
 
 | Model | 50% | 70% | 80% | 90% | 95% |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| `pooled_ols` | 46.7% | 64.7% | 75.5% | 87.0% | 93.5% |
-| `fixed_effects` | 46.7% | 64.8% | 75.5% | 87.0% | 93.5% |
-| `anchor_cv` | 46.7% | 64.8% | 75.5% | 87.0% | 93.5% |
-| `group_dro` | 46.6% | 64.3% | 74.8% | 86.6% | 93.5% |
-| `hist_gbm` | 44.0% | 63.0% | 73.9% | 86.0% | 92.9% |
+| `pooled_ols` | 40.3% | 58.9% | 70.6% | 83.1% | 89.6% |
+| `fixed_effects` | 40.2% | 59.0% | 70.7% | 83.0% | 89.6% |
+| `anchor_cv` | 40.2% | 59.0% | 70.7% | 83.0% | 89.6% |
+| `group_dro` | 41.3% | 59.5% | 70.5% | 82.5% | 89.3% |
+| `hist_gbm` | 35.7% | 52.7% | 63.1% | 77.6% | 84.5% |
 
 ## 12. Synthetic LucasBench (12 worlds)
 
@@ -144,6 +155,14 @@ This brief audits **67 macroeconomic relationships** across **15 official keyles
 | `hist_gbm` | 1.6075 | -0.9422 | +0.8143 | +0.1432 | 0.817 |
 | `irm_linear` | 1.8759 | -1.4160 | +0.4276 | -0.2042 | 0.817 |
 | `icp_ols` | 2.1510 | -1.6508 | -0.0162 | -0.4415 | 0.273 |
+
+## 13. Assumptions and Limitations
+
+- **Pooled vs task-balanced leaderboard tests:** earlier versions pooled raw OOD rows where `us_counties` accounted for 46.3% of observations; `v1.2.0` uses equal-weight (`1/K`) task-level Wilcoxon signed-rank tests, per-task HLN Diebold-Mariano win/tie/loss counts, and macro-averaged conformal calibration.
+- **`icp` vs `icp_robust`:** standard `icp` assumes IID residuals and can over-reject under serial or cross-sectional dependence; use `icp_robust` (KS + moving-block bootstrap) when Pesaran CD or HAC diagnostics trigger.
+- **`fit_cce` vs `fit_ccemg`:** `CCEP` assumes homogeneous slopes across entities; `CCEMG` relaxes homogeneity at the cost of requiring longer per-entity histories.
+- **`honest_did_bounds`:** implements a relative-magnitude `Delta^RM(M)` bound using the maximum consecutive pre-trend jump rather than full covariance-matrix FLCI optimization.
+- **`unidentified` verdicts:** reflect genuine ambiguity (multiple non-overlapping invariant sets or fewer than two environments meeting `min_env_obs`), not software errors.
 
 ## Reproducibility
 

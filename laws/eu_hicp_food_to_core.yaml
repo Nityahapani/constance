@@ -1,0 +1,16 @@
+id: eu_hicp_food_to_core
+title: EU HICP lagged food spillover into core inflation
+dataset: eu_hicp
+target: hicp_core
+predictors:
+- lag_hicp_food
+- lag_hicp_core
+env_col: eu_group
+time_col: year
+expected_signs:
+  lag_hicp_food: 1
+  lag_hicp_core: 1
+filters:
+  hicp_core_min: -5
+  hicp_core_max: 25
+notes: Second-round spillover from food inflation into core HICP across EU sub-regions.

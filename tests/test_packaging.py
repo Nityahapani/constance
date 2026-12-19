@@ -8,7 +8,7 @@ import constance
 
 
 def test_version_and_py_typed() -> None:
-    assert constance.__version__ == "1.1.0"
+    assert constance.__version__ == "1.2.0"
     pkg_dir = Path(constance.__file__).resolve().parent
     assert (pkg_dir / "py.typed").is_file()
 
@@ -28,5 +28,5 @@ def test_module_entrypoint_version_and_help() -> None:
         text=True,
         check=True,
     )
-    for cmd in ("audit", "discover", "validate-laws", "atlas", "report", "case-studies", "bench", "leaderboard"):
+    for cmd in ("audit", "discover", "validate-laws", "atlas", "report", "case-studies", "bench", "leaderboard", "drift", "filter", "formula"):
         assert cmd in hlp.stdout

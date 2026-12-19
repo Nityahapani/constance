@@ -2,17 +2,24 @@
 
 \begin{table}[ht]
 \centering
-\caption{Cross-environment invariance audit of 67 macroeconomic relationships.}
+\caption{Cross-environment invariance audit of 83 macroeconomic relationships.}
 \label{tab:audits}
 \begin{tabular}{lllrrcrl}
 \toprule
 Law & Dataset & Verdict & Score & $n$ & LOEO $R^2$ & Break & ICP \\
 \midrule
 balassa\_samuelson & world\_panel & fragile & 0.25 & 9048 & -1.189 & 2018 & rejected \\
+bis\_credit\_gap\_real\_rate & bis\_credit\_gap & spurious & 0.22 & 672 & -0.033 & 1998.75 & ambiguous \\
 bis\_dsr\_growth\_drag & bis\_dsr & fragile & 0.45 & 621 & -0.331 & 2007.75 & rejected \\
 bis\_dsr\_household\_drag & bis\_dsr & unidentified & 0.43 & 234 & -0.875 & 2007.75 & n/a \\
+bis\_dsr\_household\_vs\_nfc & bis\_dsr & spurious & 0.33 & 243 & -0.303 & 2008.75 & rejected \\
+bis\_dsr\_inflation & bis\_dsr & fragile & 0.28 & 592 & +0.002 & 2020.75 & rejected \\
+bis\_dsr\_investment\_drag & bis\_dsr & spurious & 0.23 & 643 & -0.332 & 2005.75 & rejected \\
 bis\_dsr\_nfc\_drag & bis\_dsr & unidentified & 0.18 & 144 & -1.499 & 2007.75 & n/a \\
 bis\_dsr\_persistence & bis\_dsr & conditional & 0.80 & 3380 & +1.000 & 2020 & identified \\
+bis\_policy\_real\_rate\_growth & bis\_policy\_rates & spurious & 0.05 & 954 & -0.159 & 2008 & rejected \\
+bis\_policy\_smoothing & bis\_policy\_rates & conditional & 0.57 & 919 & +0.820 & 2008 & rejected \\
+bis\_policy\_taylor\_periods & bis\_policy\_rates & conditional & 0.35 & 955 & +0.169 & 2008 & rejected \\
 carbon\_growth\_elasticity & owid\_co2\_panel & conditional & 0.35 & 9351 & +0.068 & 1974 & rejected \\
 child\_mortality\_income & world\_panel & fragile & 0.25 & 9741 & -0.795 & 1994 & rejected \\
 co2\_intensity\_income & owid\_co2\_panel & spurious & 0.00 & 9800 & -0.398 & 2002 & rejected \\
@@ -30,7 +37,9 @@ erpt\_eras & bis\_eer\_panel & conditional & 0.55 & 5562 & +0.975 & 2004.25 & re
 erpt\_global & bis\_eer\_panel & conditional & 0.55 & 5562 & +0.957 & 2004.25 & rejected \\
 eu\_hicp\_core\_second\_round & eu\_hicp & conditional & 0.65 & 862 & +0.736 & 2021 & rejected \\
 eu\_hicp\_energy\_passthrough & eu\_hicp & conditional & 0.55 & 899 & +0.928 & 2006 & rejected \\
+eu\_hicp\_energy\_to\_food & eu\_hicp & conditional & 0.42 & 915 & +0.280 & 2022 & rejected \\
 eu\_hicp\_food\_passthrough & eu\_hicp & conditional & 0.56 & 899 & +0.866 & 2013 & rejected \\
+eu\_hicp\_food\_to\_core & eu\_hicp & conditional & 0.75 & 853 & +0.527 & 2022 & rejected \\
 eu\_hicp\_persistence & eu\_hicp & conditional & 0.75 & 961 & +0.543 & 2021 & rejected \\
 eu\_nuts3\_convergence & eu\_nuts3 & spurious & 0.15 & 13246 & -0.069 & 2021 & rejected \\
 fdi\_growth & world\_panel & conditional & 0.23 & 7619 & +0.021 & 2008 & rejected \\
@@ -42,12 +51,14 @@ fx\_reserves\_inflation & world\_panel & conditional & 0.33 & 5384 & +0.139 & 19
 harrod\_domar\_growth & world\_panel & conditional & 0.46 & 8065 & +0.023 & 2009 & rejected \\
 human\_capital\_growth & world\_panel & conditional & 0.21 & 5476 & +0.029 & 1994 & rejected \\
 india\_cpi\_core\_food & india\_monthly & spurious & 0.13 & 142 & -0.459 & 2018.25 & rejected \\
+india\_cpi\_fuel\_misc & india\_monthly & spurious & 0.13 & 142 & -0.459 & 2018.25 & rejected \\
 india\_food\_passthrough & india\_monthly & conditional & 0.55 & 142 & +0.750 & 2018.75 & rejected \\
 india\_fuel\_food\_cpi & india\_monthly & spurious & 0.17 & 141 & -0.679 & 2023.67 & rejected \\
 india\_housing\_headline\_cpi & india\_monthly & fragile & 0.25 & 142 & -1.435 & 2023.50 & rejected \\
 india\_iip\_decomp & india\_monthly & conditional & 0.70 & 155 & +0.955 & 2015.33 & identified \\
 india\_iip\_mfg\_electricity & india\_monthly & fragile & 0.25 & 155 & -0.705 & 2020.17 & rejected \\
 india\_monsoon\_gsdp & india\_states & spurious & 0.14 & 360 & -0.007 & 2021 & ambiguous \\
+india\_monsoon\_inflation & india\_states & spurious & 0.34 & 390 & -0.031 & 2014 & identified \\
 india\_phillips\_monthly & india\_monthly & spurious & 0.08 & 138 & -0.402 & 2018.25 & rejected \\
 india\_rebase\_gva & india\_rebase\_gva & spurious & 0.33 & 99 & -0.019 & 2021 & rejected \\
 india\_state\_convergence & india\_states & spurious & 0.34 & 360 & -0.023 & 2021 & ambiguous \\
@@ -58,6 +69,7 @@ kuznets\_inequality & world\_panel & conditional & 0.25 & 1932 & +0.058 & 2000 &
 lending\_inflation\_fisher & world\_panel & conditional & 0.55 & 4327 & +0.531 & 2012 & rejected \\
 long\_inflation\_persistence & bis\_long\_cpi & conditional & 0.69 & 9056 & +0.976 & 1995.92 & rejected \\
 okun\_law & world\_panel & fragile & 0.25 & 6209 & -0.113 & 2014 & rejected \\
+owid\_kaya\_decomposition & owid\_co2\_panel & conditional & 0.52 & 7705 & +0.444 & 2002 & rejected \\
 phillips\_curve & world\_panel & conditional & 0.68 & 5503 & +0.472 & 2012 & rejected \\
 preston\_curve & world\_panel & conditional & 0.51 & 10475 & +0.428 & 1993 & rejected \\
 quantity\_theory & world\_panel & conditional & 0.41 & 6682 & +0.262 & 1999 & rejected \\
@@ -65,7 +77,11 @@ real\_rate\_growth & world\_panel & fragile & 0.19 & 4255 & -0.038 & 2009 & reje
 rtdsm\_cons\_gdp\_final & rtdsm\_vintages & conditional & 0.42 & 243 & +0.277 & 2017.25 & rejected \\
 rtdsm\_cons\_gdp\_first & rtdsm\_vintages & conditional & 0.41 & 243 & +0.263 & 2017 & rejected \\
 rtdsm\_defl\_persistence\_final & rtdsm\_vintages & conditional & 0.38 & 243 & +0.164 & 1981.25 & rejected \\
+rtdsm\_defl\_persistence\_first & rtdsm\_vintages & fragile & 0.19 & 243 & -0.185 & 1982 & rejected \\
 rtdsm\_gdp\_persistence\_final & rtdsm\_vintages & spurious & 0.39 & 243 & -0.199 & 2009.75 & rejected \\
+rtdsm\_gdp\_persistence\_first & rtdsm\_vintages & fragile & 0.26 & 243 & -0.257 & 2010.50 & rejected \\
+rtdsm\_output\_inflation\_final & rtdsm\_vintages & conditional & 0.31 & 243 & +0.201 & 1981.25 & rejected \\
+rtdsm\_output\_inflation\_first & rtdsm\_vintages & fragile & 0.19 & 243 & -0.212 & 1982 & rejected \\
 solow\_convergence & world\_panel & fragile & 0.17 & 7973 & +0.030 & 1995 & rejected \\
 taylor\_rule\_eras & bis\_policy\_rates & conditional & 0.75 & 919 & +0.841 & 2008 & rejected \\
 taylor\_rule\_global & bis\_policy\_rates & conditional & 0.55 & 919 & +0.818 & 2008 & rejected \\

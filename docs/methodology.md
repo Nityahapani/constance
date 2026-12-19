@@ -6,7 +6,9 @@
 
 - **OLS and HAC covariance (`ols.py`)**: SVD/QR least squares with `ols`, `hc1`, `hc3`, and Newey-West `hac` covariance matrices.
 - **Structural breaks (`ols.py`, `regimes.py`)**: Fixed-date `chow_test`, unknown-break `sup_wald_test`, and dynamic-programming multi-break `bai_perron_breaks` (up to `m=3`) with BIC model selection.
-- **Panel fixed effects, CCE, and IV (`panel.py`)**: One-way and two-way fixed effects with `hc1`, entity, time, Cameron-Gelbach-Miller two-way clustered, and Driscoll-Kraay SEs; Pesaran (2006) Common Correlated Effects (`fit_cce`) with entity-specific leave-one-out factor proxy projection; Rademacher/Webb `wild_cluster_bootstrap`; `fit_2sls` with first-stage F and weak-IV check.
+- **Panel fixed effects, CCE, and IV (`panel.py`)**: One-way and two-way fixed effects with `hc1`, entity, time, Cameron-Gelbach-Miller two-way clustered, and Driscoll-Kraay SEs; Pesaran (2006) pooled (`fit_cce`) and heterogeneous mean-group (`fit_ccemg`) Common Correlated Effects; Rademacher/Webb `wild_cluster_bootstrap`; `fit_2sls` with first-stage F and weak-IV check.
+- **Business-cycle filters and regime switching (`structural.py`)**: Hodrick-Prescott (`hp_filter`), Hamilton (2018) regression filter (`hamilton_filter`), and two-state Gaussian Markov regime switching (`markov_regime_switch_2state`, EM + Hamilton filter + Kim smoother).
+- **Formula & tabular API (`api.py`)**: Compact `y ~ x1 + x2 | env` formula parsing (`parse_formula`), one-line `audit_formula`, and multi-format table export (`format_records`: `json`, `csv`, `md`, `latex`, `table`).
 - **Spatial dependence and collinearity (`spatial.py`)**: Pesaran cross-sectional dependence test (`pesaran_cd_test`), predictor VIF / condition-number diagnostics (`collinearity_diagnostics`), and leave-one-out peer means (`build_group_leaveout_mean`).
 - **Difference-in-differences and sensitivity (`did.py`)**: Two-way FE `event_study` (with joint pre-trend Wald test), staggered `callaway_santanna` group-time `ATT(g, t)`, `sun_abraham` (2021) interaction-weighted estimator, and Rambachan-Roth (2023) `honest_did_bounds` with exact breakdown `M*`.
 - **Real-time macro revisions (`revisions.py`)**: First-release vs final-vintage `revision_summary` (bias, MAE/RMSE, AC1, sign flips, Mankiw-Shapiro news vs noise), HAC `revision_audit` for regression slope drift, and `compare_snapshots` drift detection.
@@ -21,7 +23,16 @@
 - **Conformal intervals and forecast tests (`conformal.py`, `forecast.py`)**: Split conformal and environment-weighted conformal intervals calibrated strictly on non-holdout observations, empirical coverage curves (`conformal_calibration_curve`), and Harvey-Leybourne-Newbold finite-sample `diebold_mariano_test`.
 - **AutoLaw (`autolaw.py`)**: Sparse/beam equation search with interactions, ratios, signed logs, lags/differences (`add_time_transforms`), training-only quantile hinges, unit-tag checks, and environment-stratified bootstrap selection frequencies.
 - **Phase diagrams and counterfactuals (`phase.py`, `counterfactual.py`)**: Rolling slopes, regime-binned stability diagrams, and pooled-vs-anchor counterfactual shock simulation.
-- **Case studies, benchmarks, and reporting (`case_studies.py`, `bench.py`, `report.py`, `atlas.py`)**: Live empirical policy audits, 12-world synthetic `LucasBench`, 10-task real-data OOD leaderboard, Markdown research brief generator (`docs/RESEARCH_BRIEF.md`), and zero-dependency single-file HTML atlas (`docs/index.html`).
+- **Case studies, benchmarks, and reporting (`case_studies.py`, `bench.py`, `report.py`, `atlas.py`)**: Live empirical policy audits, 12-world synthetic `LucasBench`, 14-task equal-weighted real-data OOD leaderboard (Wilcoxon signed-rank, per-task HLN DM win/tie/loss, macro conformal calibration), 8 AutoLaw discovery suites, Markdown research brief generator (`docs/RESEARCH_BRIEF.md`), and zero-dependency single-file HTML atlas (`docs/index.html` with `#tab=` deep-linking).
+
+## Assumptions and Limitations
+
+1. **Task-balanced vs pooled OOD testing**: `v1.1.0` pooled raw OOD residuals across tasks where `us_counties_pre2020_to_post` contributed `17,987 / 38,840` (`46.3%`) rows, causing tiny RMSE gaps to appear highly significant. `v1.2.0` weights every benchmark task equally (`1/K`) using paired Wilcoxon signed-rank tests, per-task HLN DM win/tie/loss tallies, and macro-averaged conformal calibration curves.
+2. **Dependence in ICP**: `icp` assumes IID residuals and can over-reject under serial/cross-sectional dependence; prefer `icp_robust` (KS + moving-block bootstrap) whenever Pesaran CD or HAC diagnostics reject independence.
+3. **Homogeneous vs heterogeneous CCE**: `fit_cce` (`CCEP`) pools factor-augmented slopes across units; `fit_ccemg` allows unit-specific slopes and computes Pesaran nonparametric mean-group SEs, which require sufficiently long entity time series (`T >= k + 2`).
+4. **HonestDiD approximation**: `honest_did_bounds` computes relative-magnitude `Delta^RM(M)` intervals from the largest consecutive pre-trend jump; it does not solve the full covariance-matrix FLCI/ARP linear program.
+5. **Filter caveats**: `hp_filter` suffers well-known end-point bias and spurious cycle properties (Hamilton 2018); both `hp_filter` and `hamilton_filter` are provided side-by-side so conclusions can be checked for filter sensitivity.
+6. **Data revisions & `unidentified` verdicts**: `unidentified` verdicts reflect genuine empirical ambiguity (disjoint invariant sets or under-powered environments), not implementation failures. Public snapshots reflect the fetch date and may shift on future statistical rebasing.
 
 ## Keyless data sources (`data/`, 15 datasets)
 

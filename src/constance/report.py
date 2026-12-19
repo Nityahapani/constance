@@ -46,7 +46,7 @@ def generate_research_brief(
         f"This brief audits **{n_laws} macroeconomic relationships** across **{len({a.get('dataset','') for a in audits})} official keyless datasets** "
         f"(World Bank, BIS, Philadelphia Fed RTDSM, US BEA, Eurostat, MoSPI eSankhyiki, NASA POWER, and Our World in Data).",
         "",
-        f"- Verdict distribution: " + ", ".join(f"`{k}`: {v}" for k, v in sorted(verdicts.items())) + ".",
+        "- Verdict distribution: " + ", ".join(f"`{k}`: {v}" for k, v in sorted(verdicts.items())) + ".",
         f"- Multiple testing (Benjamini-Hochberg on slope heterogeneity): **{n_fdr} / {len(fdr_rows)}** reject homogeneity at FDR < 5%.",
         f"- Sign flips between pooled OLS and Anchor regression (`gamma=5`): **{len(flips)}** (" + ", ".join(f"`{a['name']}`" for a in flips) + ").",
         "",
@@ -75,6 +75,22 @@ def generate_research_brief(
         for b in diag["bai_perron"]:
             ds = ", ".join(_fmt(x) for x in b["breaks"]) or "none"
             lines.append(f"| {b['title']} | {b['n_obs']} | {b['optimal_breaks']} | {ds} |")
+
+    if diag.get("markov_regimes"):
+        lines += [
+            "",
+            "### Two-State Gaussian Markov Regimes",
+            "",
+            "| Series | Low Mean (SD) | High Mean (SD) | Exp. Dur. (Low/High) | High Share | BIC |",
+            "| --- | --- | --- | --- | ---: | ---: |",
+        ]
+        for mr in diag["markov_regimes"]:
+            lines.append(
+                f"| {mr['title']} | {mr['means'][0]:+.2f} ({mr['stds'][0]:.2f}) | "
+                f"{mr['means'][1]:+.2f} ({mr['stds'][1]:.2f}) | "
+                f"{mr['expected_durations'][0]:.1f} / {mr['expected_durations'][1]:.1f} | "
+                f"{mr['regime_share_high'] * 100:.1f}% | {mr['bic']:.1f} |"
+            )
 
     if diag.get("local_projections"):
         lines += ["", "## 4. Dynamic Responses (Jorda Local Projections)", ""]
@@ -148,16 +164,18 @@ def generate_research_brief(
     if diag.get("spatial_diagnostics"):
         lines += [
             "",
-            "## 8. Cross-Sectional Dependence (Pesaran CD), VIF, and CCE vs FE",
+            "## 8. Cross-Sectional Dependence (Pesaran CD), VIF, and CCEP / CCEMG vs FE",
             "",
-            "| Law | Focus | CD Stat | avg |rho| | CD 5% | max VIF | FE (DK SE) | CCE (DK SE) | CCE Shift |",
-            "| --- | --- | ---: | ---: | --- | ---: | ---: | ---: | ---: |",
+            "| Law | Focus | CD Stat | avg |rho| | CD 5% | max VIF | FE (DK SE) | CCEP (DK SE) | CCEMG (SE) | CCEP Shift |",
+            "| --- | --- | ---: | ---: | --- | ---: | ---: | ---: | ---: | ---: |",
         ]
         for s in diag["spatial_diagnostics"]:
+            mg_txt = f"{s['ccemg_coef']:+.4f} ({s['ccemg_se']:.4f})" if s.get("ccemg_coef") is not None else "n/a"
             lines.append(
                 f"| `{s['name']}` | `{s['focus']}` | {s['cd_stat']:.2f} | {s['avg_abs_corr']:.3f} | "
                 f"{'yes' if s['dependent_5pct'] else 'no'} | {s['max_vif']:.2f} | "
-                f"{s['fe_coef']:+.4f} ({s['fe_dk_se']:.4f}) | {s['cce_coef']:+.4f} ({s['cce_dk_se']:.4f}) | {s['cce_shift_pct']:+.1f}% |"
+                f"{s['fe_coef']:+.4f} ({s['fe_dk_se']:.4f}) | {s['cce_coef']:+.4f} ({s['cce_dk_se']:.4f}) | "
+                f"{mg_txt} | {s['cce_shift_pct']:+.1f}% |"
             )
 
     revs = diag.get("revisions") or {}
@@ -201,20 +219,21 @@ def generate_research_brief(
     if lb.get("summary"):
         lines += [
             "",
-            f"## 11. Real-Data Zero-Shot OOD Leaderboard ({len(lb.get('tasks', []))} tasks)",
+            f"## 11. Real-Data Zero-Shot OOD Leaderboard ({len(lb.get('tasks', []))} tasks, equal task weight)",
             "",
-            "| Model | Mean OOD RMSE | Mean OOD R2 | Median R2 | 90% Cov. | DM p vs OLS | 95% CI (dRMSE) |",
-            "| --- | ---: | ---: | ---: | ---: | ---: | --- |",
+            "| Model | Mean OOD RMSE | Mean OOD R2 | Median R2 | 90% Cov. | Wilcoxon p | DM W/T/L | 95% CI (dRMSE) |",
+            "| --- | ---: | ---: | ---: | ---: | ---: | --- | --- |",
         ]
         for r in lb["summary"]:
             lines.append(
                 f"| `{r['model']}` | {r['mean_ood_rmse']:.4f} | {r['mean_ood_r2']:+.4f} | "
                 f"{r.get('median_ood_r2', 0.0):+.4f} | {r['mean_cov90']:.3f} | "
-                f"{r.get('dm_p_vs_ols', 1.0):.4f} | {r.get('rmse_diff_vs_ols_ci', [0, 0])} |"
+                f"{r.get('wilcoxon_p_vs_ols', 1.0):.4f} | {r.get('dm_wtl_vs_ols', '0/0/0')} | "
+                f"{r.get('rmse_diff_vs_ols_ci', [0, 0])} |"
             )
 
     if lb.get("calibration_curves"):
-        lines += ["", "### Conformal Coverage Calibration (Pooled Standardized OOD)", "", "| Model | 50% | 70% | 80% | 90% | 95% |", "| --- | ---: | ---: | ---: | ---: | ---: |"]
+        lines += ["", "### Conformal Coverage Calibration (Macro-Averaged 1/K per Task)", "", "| Model | 50% | 70% | 80% | 90% | 95% |", "| --- | ---: | ---: | ---: | ---: | ---: |"]
         for m, rows in lb["calibration_curves"].items():
             vals = {round(r["nominal"], 2): r["empirical"] * 100 for r in rows}
             lines.append(f"| `{m}` | {vals.get(0.5, 0):.1f}% | {vals.get(0.7, 0):.1f}% | {vals.get(0.8, 0):.1f}% | {vals.get(0.9, 0):.1f}% | {vals.get(0.95, 0):.1f}% |")
@@ -235,6 +254,14 @@ def generate_research_brief(
             )
 
     lines += [
+        "",
+        "## 13. Assumptions and Limitations",
+        "",
+        "- **Pooled vs task-balanced leaderboard tests:** earlier versions pooled raw OOD rows where `us_counties` accounted for 46.3% of observations; `v1.2.0` uses equal-weight (`1/K`) task-level Wilcoxon signed-rank tests, per-task HLN Diebold-Mariano win/tie/loss counts, and macro-averaged conformal calibration.",
+        "- **`icp` vs `icp_robust`:** standard `icp` assumes IID residuals and can over-reject under serial or cross-sectional dependence; use `icp_robust` (KS + moving-block bootstrap) when Pesaran CD or HAC diagnostics trigger.",
+        "- **`fit_cce` vs `fit_ccemg`:** `CCEP` assumes homogeneous slopes across entities; `CCEMG` relaxes homogeneity at the cost of requiring longer per-entity histories.",
+        "- **`honest_did_bounds`:** implements a relative-magnitude `Delta^RM(M)` bound using the maximum consecutive pre-trend jump rather than full covariance-matrix FLCI optimization.",
+        "- **`unidentified` verdicts:** reflect genuine ambiguity (multiple non-overlapping invariant sets or fewer than two environments meeting `min_env_obs`), not software errors.",
         "",
         "## Reproducibility",
         "",

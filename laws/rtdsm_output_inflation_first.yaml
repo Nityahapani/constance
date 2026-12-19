@@ -1,0 +1,10 @@
+id: rtdsm_output_inflation_first
+title: US RTDSM output-inflation tradeoff (first release)
+dataset: rtdsm_vintages
+target: defl_qoq_first
+predictors:
+- gdp_qoq_first
+- lag_defl_qoq_first
+env_col: period
+time_col: time_index
+notes: Real-time output-inflation relation using initial Philadelphia Fed releases.

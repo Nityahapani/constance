@@ -36,7 +36,6 @@ def pesaran_cd_test(
     counts = work.groupby(entity_col)[time_col].nunique().sort_values(ascending=False)
     keep = counts[counts >= min_overlap].head(max_entities).index
     piv = work[work[entity_col].isin(keep)].pivot_table(index=time_col, columns=entity_col, values="_resid", aggfunc="mean")
-    ents = list(piv.columns)
     vals = piv.to_numpy(dtype=float)
     m = vals.shape[1]
 

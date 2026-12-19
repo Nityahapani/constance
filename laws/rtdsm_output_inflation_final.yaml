@@ -1,0 +1,10 @@
+id: rtdsm_output_inflation_final
+title: US RTDSM output-inflation tradeoff (2026Q4 final)
+dataset: rtdsm_vintages
+target: defl_qoq_final
+predictors:
+- gdp_qoq_final
+- lag_defl_qoq_final
+env_col: period
+time_col: time_index
+notes: Revised 2026Q4 vintage counterpart to rtdsm_output_inflation_first.

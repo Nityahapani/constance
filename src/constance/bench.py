@@ -17,7 +17,6 @@ from constance.data import (
     load_bis_long_cpi,
     load_bis_policy_rates,
     load_eu_hicp,
-    load_eu_nuts3,
     load_india_monthly,
     load_india_rebase_gva,
     load_india_states,
@@ -30,12 +29,13 @@ from constance.forecast import conformal_calibration_curve, diebold_mariano_test
 from constance.invariant_ml import fit_group_dro_linear, fit_irm_linear
 from constance.invariance import audit_law, icp, nonlinear_icp, select_anchor_gamma
 from constance.ols import _solve_ls, fit_ols
-from constance.panel import fit_cce, fit_panel_fe
+from constance.panel import fit_cce, fit_ccemg, fit_panel_fe
 from constance.quantile import quantile_invariance_profile
 from constance.regimes import bai_perron_breaks, local_projections, state_dependent_lp
 from constance.revisions import revision_audit, revision_summary
 from constance.robustness import benjamini_hochberg, holm_bonferroni, spec_curve
 from constance.spatial import collinearity_diagnostics, pesaran_cd_test
+from constance.structural import markov_regime_switch_2state
 from pathlib import Path
 from sklearn.ensemble import HistGradientBoostingRegressor
 
@@ -240,10 +240,10 @@ def make_synthetic_worlds(seed: int = 42, n_per_env: int = 120) -> list[Syntheti
     # 7. Nonlinear threshold response: linear ICP rejects, nonlinear ICP identifies x.
     rows = []
     for env, mu_x in [("nl_lo", -1.5), ("nl_mid", 0.0), ("nl_hi", 1.8), ("nl_ext", 2.5)]:
-        x = rng.normal(mu_x, 1.0, size=n_per_env)
-        z = rng.normal(0.0, 1.0, size=n_per_env)
-        y = 0.2 * x + 1.8 * np.maximum(0.0, x) + rng.normal(0.0, 0.3, size=n_per_env)
-        for xi, zi, yi in zip(x, z, y):
+        xn = rng.normal(mu_x, 1.0, size=n_per_env)
+        zn = rng.normal(0.0, 1.0, size=n_per_env)
+        yn = 0.2 * xn + 1.8 * np.maximum(0.0, xn) + rng.normal(0.0, 0.3, size=n_per_env)
+        for xi, zi, yi in zip(xn, zn, yn):
             rows.append({"env": env, "x": xi, "z_noise": zi, "y": yi})
     worlds.append(
         SyntheticWorld(
@@ -264,10 +264,10 @@ def make_synthetic_worlds(seed: int = 42, n_per_env: int = 120) -> list[Syntheti
     # 8. Weak-instrument trap: tiny shift with strong confounding; audit abstains rather than trusting weak IV.
     rows = []
     for env, shift in [("w0", -0.05), ("w1", 0.0), ("w2", 0.05), ("w3", 0.1)]:
-        u = rng.normal(0.0, 1.2, size=n_per_env)
-        x = shift + 0.9 * u + rng.normal(0.0, 0.4, size=n_per_env)
-        y = 0.8 * x + 1.1 * u + rng.normal(0.0, 0.3, size=n_per_env)
-        for xi, yi in zip(x, y):
+        un = rng.normal(0.0, 1.2, size=n_per_env)
+        xn = shift + 0.9 * un + rng.normal(0.0, 0.4, size=n_per_env)
+        yn = 0.8 * xn + 1.1 * un + rng.normal(0.0, 0.3, size=n_per_env)
+        for xi, yi in zip(xn, yn):
             rows.append({"env": env, "x": xi, "y": yi})
     worlds.append(
         SyntheticWorld(
@@ -313,9 +313,9 @@ def make_synthetic_worlds(seed: int = 42, n_per_env: int = 120) -> list[Syntheti
     rows = []
     for env, fb, mu_ex in [("fb_pos", 1.2, -1.5), ("fb_flat", 0.1, 0.0), ("fb_neg", -0.9, 1.5), ("fb_rev", -1.4, 2.5)]:
         exog = rng.normal(mu_ex, 1.5, size=n_per_env)
-        y = 0.9 * exog + rng.normal(0.0, 0.4, size=n_per_env)
-        proxy = fb * y + rng.normal(0.0, 0.5, size=n_per_env)
-        for xi, pi, yi in zip(exog, proxy, y):
+        yn = 0.9 * exog + rng.normal(0.0, 0.4, size=n_per_env)
+        proxy = fb * yn + rng.normal(0.0, 0.5, size=n_per_env)
+        for xi, pi, yi in zip(exog, proxy, yn):
             rows.append({"env": env, "exog": xi, "feedback_proxy": pi, "y": yi})
     worlds.append(
         SyntheticWorld(
@@ -337,9 +337,9 @@ def make_synthetic_worlds(seed: int = 42, n_per_env: int = 120) -> list[Syntheti
     rows = []
     for env, sig_s, flip_s in [("v0", 0.25, 1.0), ("v1", 0.6, 1.0), ("v2", 1.5, 0.3), ("v_ood", 0.25, -1.0)]:
         xc = rng.normal(0.0, 1.2, size=n_per_env)
-        y = 1.4 * xc + rng.normal(0.0, 0.4, size=n_per_env)
-        xs = flip_s * y + rng.normal(0.0, sig_s, size=n_per_env)
-        for a, b, yi in zip(xc, xs, y):
+        yn = 1.4 * xc + rng.normal(0.0, 0.4, size=n_per_env)
+        xs = flip_s * yn + rng.normal(0.0, sig_s, size=n_per_env)
+        for a, b, yi in zip(xc, xs, yn):
             rows.append({"env": env, "causal_x": a, "spurious_s": b, "y": yi})
     worlds.append(
         SyntheticWorld(
@@ -360,10 +360,10 @@ def make_synthetic_worlds(seed: int = 42, n_per_env: int = 120) -> list[Syntheti
     # 12. Tail quantile shift: conditional median stays ~1.0 while upper-tail dispersion explodes.
     rows = []
     for env, scale in [("q_calm", 0.15), ("q_mild", 0.35), ("q_stress", 1.8), ("q_ext", 2.2)]:
-        x = rng.uniform(0.5, 3.0, size=n_per_env)
+        xn = rng.uniform(0.5, 3.0, size=n_per_env)
         eps = rng.exponential(1.0, size=n_per_env) - np.log(2.0)
-        y = 1.0 * x + scale * x * eps
-        for xi, yi in zip(x, y):
+        yn = 1.0 * xn + scale * xn * eps
+        for xi, yi in zip(xn, yn):
             rows.append({"env": env, "x": xi, "y": yi})
     worlds.append(
         SyntheticWorld(
@@ -543,7 +543,7 @@ def run_synthetic_benchmark(seed: int = 42, n_per_env: int = 120) -> dict[str, A
             "models": rows,
         })
 
-    summary = []
+    summary: list[dict[str, Any]] = []
     for model, items in agg.items():
         rmses = [x["holdout_rmse"] for x in items]
         r2s = [x["holdout_r2"] for x in items]
@@ -586,7 +586,7 @@ def _eval_transfer_task(
     X_te = te[predictors].to_numpy(dtype=float)
     y_te = te[target].to_numpy(dtype=float)
 
-    rows = []
+    rows: list[dict[str, Any]] = []
     raw_preds: dict[str, tuple[np.ndarray, np.ndarray]] = {}
 
     def record(model: str, pred_tr: np.ndarray, pred_te: np.ndarray) -> None:
@@ -842,71 +842,111 @@ def run_real_transfer_benchmark(data_dir: Path | str | None = None) -> dict[str,
             return_raw=True,
         ))
 
-    # Extract raw errors before stripping for JSON serialization
-    pooled_y: list[np.ndarray] = []
-    pooled_pred: dict[str, list[np.ndarray]] = {}
-    pooled_tr_res: dict[str, list[np.ndarray]] = {}
+    # Extract raw errors per task so every task gets equal weight (1/K), avoiding panel-size dominance.
+    from scipy import stats as scipy_stats
+
+    raw_by_task: list[tuple[str, np.ndarray, dict[str, tuple[np.ndarray, np.ndarray]]]] = []
     for t in tasks:
         y_te, preds = t.pop("_raw")
-        scale = max(float(np.std(y_te)), 1e-6)
-        pooled_y.append(y_te / scale)
-        for m, (tr_r, p_te) in preds.items():
-            pooled_pred.setdefault(m, []).append(p_te / scale)
-            pooled_tr_res.setdefault(m, []).append(tr_r / scale)
+        raw_by_task.append((t["task"], y_te, preds))
 
-    y_all = np.concatenate(pooled_y) if pooled_y else np.array([])
-    models = sorted(pooled_pred.keys())
-    pred_all = {m: np.concatenate(pooled_pred[m]) for m in models}
-    tr_res_all = {m: np.concatenate(pooled_tr_res[m]) for m in models}
+    models = sorted(raw_by_task[0][2].keys()) if raw_by_task else []
+    alphas = (0.05, 0.10, 0.20, 0.30, 0.50)
 
-    # Pairwise HLN Diebold-Mariano p-value matrix on standardized pooled OOD errors
+    # Task-level RMSE vectors for paired Wilcoxon signed-rank tests (equal weight per task)
+    task_rmse: dict[str, np.ndarray] = {
+        m: np.array(
+            [next(x["ood_rmse"] for x in t["models"] if x["model"] == m) for t in tasks],
+            dtype=float,
+        )
+        for m in models
+    }
+
+    # Pairwise task-level Wilcoxon signed-rank p-value matrix (1/K weight per task)
     dm_matrix: dict[str, dict[str, float]] = {}
     for ma in models:
         dm_matrix[ma] = {}
         for mb in models:
             if ma == mb:
                 dm_matrix[ma][mb] = 1.0
+                continue
+            d = task_rmse[ma] - task_rmse[mb]
+            if np.all(np.abs(d) < 1e-12):
+                dm_matrix[ma][mb] = 1.0
             else:
-                dm_matrix[ma][mb] = float(diebold_mariano_test(y_all, pred_all[ma], pred_all[mb], h=1)["pvalue"])
+                try:
+                    w_res = scipy_stats.wilcoxon(d, zero_method="wilcox")
+                    dm_matrix[ma][mb] = round(float(w_res.pvalue), 6)
+                except ValueError:
+                    dm_matrix[ma][mb] = 1.0
 
-    # Calibration curves for key representative models
+    # Per-task HLN Diebold-Mariano win/tie/loss counts vs pooled_ols (p < 0.05 within each task)
+    dm_wtl: dict[str, str] = {}
+    for m in models:
+        if m == "pooled_ols" or "pooled_ols" not in models:
+            dm_wtl[m] = "0/0/0"
+            continue
+        wins = ties = losses = 0
+        for _, y_te, preds in raw_by_task:
+            res_dm = diebold_mariano_test(y_te, preds[m][1], preds["pooled_ols"][1], h=1)
+            if res_dm["pvalue"] < 0.05:
+                if res_dm["better"] == "a":
+                    wins += 1
+                else:
+                    losses += 1
+            else:
+                ties += 1
+        dm_wtl[m] = f"{wins}/{ties}/{losses}"
+
+    # Macro-averaged conformal calibration curves (equal 1/K weight per task)
     calibration_curves: dict[str, list[dict[str, Any]]] = {}
     for m in ("pooled_ols", "fixed_effects", "anchor_cv", "group_dro", "hist_gbm"):
-        if m in pred_all:
-            calibration_curves[m] = conformal_calibration_curve(
-                tr_res_all[m], y_all, pred_all[m], alphas=(0.05, 0.10, 0.20, 0.30, 0.50)
-            )
+        if m not in models:
+            continue
+        per_task_curves = [
+            conformal_calibration_curve(preds[m][0], y_te, preds[m][1], alphas=alphas)
+            for _, y_te, preds in raw_by_task
+        ]
+        macro_rows = []
+        for idx, a in enumerate(alphas):
+            emp = float(np.mean([c[idx]["empirical"] for c in per_task_curves]))
+            nom = round(1.0 - a, 3)
+            macro_rows.append({
+                "alpha": float(a),
+                "nominal": nom,
+                "empirical": round(emp, 4),
+                "gap": round(emp - nom, 4),
+                "mean_width": round(float(np.mean([c[idx]["mean_width"] for c in per_task_curves])), 4),
+                "winkler": round(float(np.mean([c[idx]["winkler"] for c in per_task_curves])), 4),
+            })
+        calibration_curves[m] = macro_rows
 
     agg: dict[str, list[dict[str, Any]]] = {}
     for t in tasks:
         for m in t["models"]:
             agg.setdefault(m["model"], []).append(m)
 
-    ols_map = {t["task"]: next((m["ood_rmse"] for m in t["models"] if m["model"] == "pooled_ols"), None) for t in tasks}
     rng = np.random.default_rng(42)
 
-    summary = []
+    summary: list[dict[str, Any]] = []
     for model, items in agg.items():
         rmses = [x["ood_rmse"] for x in items]
         r2s = [x["ood_r2"] for x in items]
-        diffs = np.array([
-            next(m["ood_rmse"] for m in t["models"] if m["model"] == model) - ols_map[t["task"]]
-            for t in tasks if ols_map[t["task"]] is not None
-        ], dtype=float)
+        diffs = task_rmse[model] - task_rmse["pooled_ols"] if "pooled_ols" in task_rmse else np.zeros(len(items))
         if len(diffs) >= 2:
             b_means = np.mean(diffs[rng.integers(0, len(diffs), size=(500, len(diffs)))], axis=1)
             ci_lo, ci_hi = float(np.percentile(b_means, 2.5)), float(np.percentile(b_means, 97.5))
         else:
             ci_lo, ci_hi = 0.0, 0.0
-        dm_vs_ols = diebold_mariano_test(y_all, pred_all[model], pred_all["pooled_ols"], h=1) if ("pooled_ols" in pred_all and model != "pooled_ols") else {"dm_stat": 0.0, "pvalue": 1.0}
+        w_p = dm_matrix.get(model, {}).get("pooled_ols", 1.0)
         summary.append({
             "model": model,
             "mean_ood_rmse": round(float(np.mean(rmses)), 5),
             "mean_ood_r2": round(float(np.mean(r2s)), 5),
             "median_ood_r2": round(float(np.median(r2s)), 5),
             "mean_cov90": round(float(np.mean([x["cov90"] for x in items])), 4),
-            "dm_stat_vs_ols": dm_vs_ols["dm_stat"],
-            "dm_p_vs_ols": dm_vs_ols["pvalue"],
+            "wilcoxon_p_vs_ols": w_p,
+            "dm_wtl_vs_ols": dm_wtl.get(model, "0/0/0"),
             "rmse_diff_vs_ols_ci": [round(ci_lo, 4), round(ci_hi, 4)],
             "tasks": len(items),
         })
@@ -917,6 +957,7 @@ def run_real_transfer_benchmark(data_dir: Path | str | None = None) -> dict[str,
         "summary": summary,
         "dm_matrix": dm_matrix,
         "calibration_curves": calibration_curves,
+        "test_weighting": "equal_task_macro",
     }
 
 
@@ -974,6 +1015,61 @@ def run_real_discovery_suite(data_dir: Path | str | None = None) -> list[dict[st
             include_hinges=True,
         )
         out.append({"name": "india_state_gsdp", "holdout": "South", "best": r4["best"].to_dict(), "pareto": [p.to_dict() for p in r4["pareto"]]})
+
+    if (dd / "eu_hicp.csv").exists():
+        eu = load_eu_hicp(dd / "eu_hicp.csv")
+        r5 = discover_laws(
+            eu,
+            target="hicp_all",
+            predictors=["hicp_energy", "hicp_food", "hicp_core", "lag_hicp_all"],
+            env_col="eu_group",
+            holdout_envs=["CEE"],
+            max_terms=3,
+            include_hinges=False,
+        )
+        out.append({"name": "eu_hicp_headline", "holdout": "CEE", "best": r5["best"].to_dict(), "pareto": [p.to_dict() for p in r5["pareto"]]})
+
+    if (dd / "bis_dsr.csv").exists():
+        dsr = load_bis_dsr(dd / "bis_dsr.csv")
+        dsr_q = dsr[(dsr["quarter"] == 4) & dsr["fwd_gdp_growth"].between(-15, 15)]
+        r6 = discover_laws(
+            dsr_q,
+            target="fwd_gdp_growth",
+            predictors=["dsr_private", "dsr_household", "wb_inflation", "wb_real_rate"],
+            env_col="era",
+            holdout_envs=["2020_2026"],
+            max_terms=3,
+            include_hinges=True,
+        )
+        out.append({"name": "bis_dsr_growth", "holdout": "2020_2026", "best": r6["best"].to_dict(), "pareto": [p.to_dict() for p in r6["pareto"]]})
+
+    if (dd / "bis_policy_rates.csv").exists():
+        bis = load_bis_policy_rates(dd / "bis_policy_rates.csv")
+        bis_f = bis[bis["policy_rate"].between(-2, 40) & bis["inflation"].between(-5, 40) & bis["gdp_growth"].between(-20, 20)]
+        r7 = discover_laws(
+            bis_f,
+            target="policy_rate",
+            predictors=["lag_policy_rate", "inflation", "gdp_growth"],
+            env_col="econ_group",
+            holdout_envs=["EM"],
+            max_terms=3,
+            include_hinges=True,
+        )
+        out.append({"name": "bis_taylor_rule", "holdout": "EM", "best": r7["best"].to_dict(), "pareto": [p.to_dict() for p in r7["pareto"]]})
+
+    if (dd / "owid_co2_panel.csv").exists():
+        co = load_owid_co2(dd / "owid_co2_panel.csv")
+        co_f = co[co["d_log_co2_pc"].between(-40, 40) & co["d_log_gdp_pc"].between(-25, 25)]
+        r8 = discover_laws(
+            co_f,
+            target="d_log_co2_pc",
+            predictors=["d_log_gdp_pc", "log_gdp_pc", "energy_per_gdp"],
+            env_col="period",
+            holdout_envs=["2016-2025"],
+            max_terms=3,
+            include_hinges=False,
+        )
+        out.append({"name": "owid_emissions_growth", "holdout": "2016-2025", "best": r8["best"].to_dict(), "pareto": [p.to_dict() for p in r8["pareto"]]})
 
     return out
 
@@ -1141,6 +1237,11 @@ def run_real_diagnostics_suite(
             vif = collinearity_diagnostics(pdf, preds)
             fe = fit_panel_fe(pdf, target=tgt, predictors=preds, entity_col=ecol, time_col=tcol, twoway=False, cluster="driscoll_kraay")
             cce = fit_cce(pdf, target=tgt, predictors=preds, entity_col=ecol, time_col=tcol, cluster="driscoll_kraay")
+            try:
+                mg = fit_ccemg(pdf, target=tgt, predictors=preds, entity_col=ecol, time_col=tcol)
+                mg_coef, mg_se = round(float(mg["coef"][0]), 5), round(float(mg["se"][0]), 5)
+            except ValueError:
+                mg_coef, mg_se = None, None
             spatial_diags.append({
                 "name": pname,
                 "focus": preds[0],
@@ -1154,6 +1255,8 @@ def run_real_diagnostics_suite(
                 "fe_dk_se": round(float(fe.se[0]), 5),
                 "cce_coef": round(float(cce["coef"][0]), 5),
                 "cce_dk_se": round(float(cce["se"][0]), 5),
+                "ccemg_coef": mg_coef,
+                "ccemg_se": mg_se,
                 "cce_shift_pct": round(float((cce["coef"][0] - fe.coef[0]) / max(abs(fe.coef[0]), 1e-6) * 100.0), 1),
             })
         except Exception:
@@ -1217,6 +1320,19 @@ def run_real_diagnostics_suite(
                 "reject_fdr_05": bool(q_bh < 0.05),
             })
 
+    # Two-state Markov regime switching on flagship inflation series
+    markov_regimes: list[dict[str, Any]] = []
+    if (dd / "rtdsm_vintages.csv").exists():
+        rt_m = load_rtdsm_vintages(dd / "rtdsm_vintages.csv").dropna(subset=["defl_qoq_final"])
+        ms_us = markov_regime_switch_2state(rt_m["defl_qoq_final"].to_numpy(dtype=float))
+        ms_us.pop("smoothed_prob_high", None)
+        markov_regimes.append({"name": "us_rtdsm_deflator", "title": "US GDP deflator QoQ (1966-2026)", **ms_us})
+    if (dd / "india_monthly.csv").exists():
+        im_m = load_india_monthly(dd / "india_monthly.csv").dropna(subset=["cpi_general_infl"])
+        ms_in = markov_regime_switch_2state(im_m["cpi_general_infl"].to_numpy(dtype=float))
+        ms_in.pop("smoothed_prob_high", None)
+        markov_regimes.append({"name": "india_headline_cpi", "title": "India headline CPI YoY (2013-2025)", **ms_in})
+
     return {
         "local_projections": irfs,
         "bai_perron": breaks,
@@ -1225,4 +1341,5 @@ def run_real_diagnostics_suite(
         "multiple_testing": fdr_table,
         "spatial_diagnostics": spatial_diags,
         "revisions": revisions,
+        "markov_regimes": markov_regimes,
     }

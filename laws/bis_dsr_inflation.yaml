@@ -1,0 +1,17 @@
+id: bis_dsr_inflation
+title: BIS debt-service ratio and forward inflation across eras
+dataset: bis_dsr
+target: fwd_inflation
+predictors:
+- dsr_private
+- d_dsr_private_yoy
+env_col: era
+time_col: time_index
+expected_signs:
+  dsr_private: -1
+filters:
+  quarter: 4
+  fwd_inflation_min: -5
+  fwd_inflation_max: 30
+notes: Tests whether debt-service tightening predicts 1-year disinflation stably across
+  eras.
