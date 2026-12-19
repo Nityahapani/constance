@@ -28,8 +28,10 @@ def icp(
     alpha: float = 0.05,
     max_subset_size: int | None = None,
     min_env_size: int = 3,
+    demean_env: bool = False,
 ) -> ICPResult:
     # Peters, Buhlmann & Meinshausen (2016), Method II (mean t-test + variance F-test).
+    # When demean_env=True, env means are removed first to test slope invariance up to additive level shifts.
     X_arr = np.asarray(X, dtype=float)
     y_arr = np.asarray(y, dtype=float).reshape(-1)
     env_arr = np.asarray(envs)
@@ -57,6 +59,9 @@ def icp(
     X_use = X_arr[keep_mask]
     y_use = y_arr[keep_mask]
     env_use = env_arr[keep_mask]
+    if demean_env:
+        X_use = _demean_by_group(X_use, env_use)
+        y_use = _demean_by_group(y_use, env_use)
     groups = _env_groups(env_use, min_size=min_env_size)
     m_envs = len(groups)
 
@@ -255,6 +260,7 @@ def audit_law(
     min_env_obs: int = 5,
     run_icp: bool = True,
     max_icp_predictors: int = 8,
+    icp_demean: bool = False,
 ) -> LawAudit:
     cols = [target] + list(predictors) + [env_col]
     if time_col and time_col not in cols:
@@ -269,6 +275,12 @@ def audit_law(
 
     pooled = fit_ols(X, y, names=predictors, add_intercept=True, cov_type="hc1")
     pooled_slopes = np.array(pooled.coef[1:], dtype=float)
+    pooled_ts = np.array(pooled.tstat[1:], dtype=float)
+    if expected_signs:
+        sign_cols = [i for i, p in enumerate(predictors) if p in expected_signs and expected_signs[p] != 0]
+    else:
+        sig_cols = [i for i in range(len(predictors)) if abs(pooled_ts[i]) >= 2.0]
+        sign_cols = sig_cols if sig_cols else list(range(len(predictors)))
     ref_signs = {
         p: (int(np.sign(expected_signs[p])) if expected_signs and p in expected_signs else int(np.sign(pooled_slopes[i])))
         for i, p in enumerate(predictors)
@@ -295,15 +307,25 @@ def audit_law(
         fit_e = fit_ols(Xe, ye, names=predictors, add_intercept=True, cov_type="hc1")
         slopes_e = np.array(fit_e.coef[1:], dtype=float)
         ses_e = np.array(fit_e.se[1:], dtype=float)
-        match = float(np.mean([np.sign(slopes_e[i]) == ref_signs[p] for i, p in enumerate(predictors) if ref_signs[p] != 0]) if any(ref_signs.values()) else 1.0)
+        active = [i for i in sign_cols if ref_signs[predictors[i]] != 0]
+        match = float(np.mean([np.sign(slopes_e[i]) == ref_signs[predictors[i]] for i in active])) if active else 1.0
         sign_matches.append(match)
 
         # Leave-one-environment-out prediction on this environment
         train_mask = ~mask
-        b_tr, _ = _solve_ls(np.column_stack([np.ones(np.sum(train_mask)), X[train_mask]]), y[train_mask])
-        pred_e = b_tr[0] + Xe @ b_tr[1:]
-        rss_e = float(np.sum((ye - pred_e) ** 2))
-        tss_e = float(np.sum((ye - np.mean(ye)) ** 2))
+        if icp_demean:
+            X_tr_dm = _demean_by_group(X[train_mask], envs[train_mask])
+            y_tr_dm = _demean_by_group(y[train_mask], envs[train_mask])
+            b_tr_s, _ = _solve_ls(X_tr_dm, y_tr_dm)
+            ye_dm = ye - np.mean(ye)
+            pred_e = (Xe - np.mean(Xe, axis=0)) @ b_tr_s
+            rss_e = float(np.sum((ye_dm - pred_e) ** 2))
+            tss_e = float(np.sum(ye_dm ** 2))
+        else:
+            b_tr, _ = _solve_ls(np.column_stack([np.ones(np.sum(train_mask)), X[train_mask]]), y[train_mask])
+            pred_e = b_tr[0] + Xe @ b_tr[1:]
+            rss_e = float(np.sum((ye - pred_e) ** 2))
+            tss_e = float(np.sum((ye - np.mean(ye)) ** 2))
         loeo_r2 = 1.0 - rss_e / tss_e if tss_e > 0 else 0.0
         loeo_r2s.append(float(loeo_r2))
 
@@ -331,7 +353,9 @@ def audit_law(
 
     anchor_curve: list[dict[str, Any]] = []
     sign_flip_gamma: float | None = None
+    any_sig_flip_gamma: float | None = None
     base_signs = np.sign(pooled_slopes)
+    sig_any_cols = [i for i in range(len(predictors)) if abs(pooled_ts[i]) >= 2.0]
     if len(groups) >= 2:
         for g in gammas:
             ar = anchor_regression(X, y, envs, gamma=g, names=predictors)
@@ -343,13 +367,28 @@ def audit_law(
                     "worst_env_rmse": round(ar.worst_env_rmse, 5),
                 }
             )
-            if sign_flip_gamma is None and g > 1.0:
-                if np.any((np.sign(ar.coef) != base_signs) & (base_signs != 0)):
-                    sign_flip_gamma = float(g)
+            if g > 1.0:
+                cur_signs = np.sign(np.array(ar.coef, dtype=float))
+                if sign_flip_gamma is None and sign_cols:
+                    active_base = base_signs[sign_cols]
+                    if np.any((cur_signs[sign_cols] != active_base) & (active_base != 0)):
+                        sign_flip_gamma = float(g)
+                if any_sig_flip_gamma is None and sig_any_cols:
+                    sig_base = base_signs[sig_any_cols]
+                    if np.any((cur_signs[sig_any_cols] != sig_base) & (sig_base != 0)):
+                        any_sig_flip_gamma = float(g)
 
     icp_res = None
     if run_icp and len(predictors) <= max_icp_predictors and len(groups) >= 2:
-        icp_res = icp(X, y, envs, names=predictors, alpha=alpha, min_env_size=min(min_env_obs, 3))
+        icp_res = icp(
+            X,
+            y,
+            envs,
+            names=predictors,
+            alpha=alpha,
+            min_env_size=min(min_env_obs, 3),
+            demean_env=icp_demean,
+        )
 
     break_res = None
     if time_col is not None and len(sub) >= 2 * (len(predictors) + 4):
@@ -407,7 +446,11 @@ def audit_law(
         verdict = "unidentified"
     elif icp_res is not None and icp_res.status == "ambiguous" and loeo_mean > 0.05 and sign_agreement >= 0.7:
         verdict = "unidentified"
-    elif (not expected_ok) or (loeo_mean <= 0.0 and sign_agreement < 0.7) or (icp_res is not None and icp_res.status == "rejected" and sign_flip_gamma is not None and sign_flip_gamma <= 5.0):
+    elif (
+        (not expected_ok)
+        or (loeo_mean <= 0.0 and sign_agreement < 0.7)
+        or (icp_res is not None and icp_res.status == "rejected" and any_sig_flip_gamma is not None and any_sig_flip_gamma <= 5.0)
+    ):
         verdict = "spurious"
     elif (
         q_p >= 0.05

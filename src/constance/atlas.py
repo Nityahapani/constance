@@ -6,9 +6,16 @@ from pathlib import Path
 from typing import Any
 
 
-def _svg_bar(score: float) -> str:
+def _svg_bar(score: float, verdict: str = "") -> str:
     pct = max(0.0, min(1.0, score)) * 100.0
-    color = "#1f6f54" if score >= 0.72 else ("#9a6700" if score >= 0.45 else "#a4262c")
+    if verdict == "unidentified":
+        color = "#8b8b82"
+    elif score >= 0.72:
+        color = "#1f6f54"
+    elif score >= 0.45:
+        color = "#9a6700"
+    else:
+        color = "#a4262c"
     return (
         f'<svg width="110" height="10" viewBox="0 0 110 10" aria-hidden="true">'
         f'<rect x="0" y="1" width="110" height="8" rx="2" fill="#e6e6e2"/>'
@@ -80,7 +87,7 @@ def render_atlas_html(
             f"<tr>"
             f'<td><a href="#law-{html.escape(a["name"])}">{html.escape(a["name"])}</a></td>'
             f'<td><span class="tag tag-{verdict}">{verdict}</span></td>'
-            f'<td>{_svg_bar(score)} <span class="num">{score:.2f}</span></td>'
+            f'<td>{_svg_bar(score, verdict)} <span class="num">{score:.2f}</span></td>'
             f'<td class="num">{a["n_obs"]}</td>'
             f'<td class="num">{a["n_envs"]}</td>'
             f'<td class="num">{loeo:.3f}</td>'

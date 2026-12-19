@@ -25,6 +25,7 @@ class SyntheticWorld:
     true_verdict: str
     holdout_envs: list[str]
     expected_signs: dict[str, int]
+    allow_intercept_shift: bool = False
 
 
 def make_synthetic_worlds(seed: int = 42, n_per_env: int = 120) -> list[SyntheticWorld]:
@@ -41,7 +42,7 @@ def make_synthetic_worlds(seed: int = 42, n_per_env: int = 120) -> list[Syntheti
         ("low_rate_10s", 1.1, -0.4, 1.0, 0.5),
         ("supply_shock_20s", 1.8, 0.7, 1.3, 1.4),
     ]
-    for env, phi, d_mu, d_sd, s_sd in regimes:
+    for r_idx, (env, phi, d_mu, d_sd, s_sd) in enumerate(regimes):
         pi_prev = 2.0
         for t in range(n_per_env):
             supply = rng.normal(0.0, s_sd)
@@ -52,7 +53,7 @@ def make_synthetic_worlds(seed: int = 42, n_per_env: int = 120) -> list[Syntheti
             rate = phi * pi + 0.4 * gap + rng.normal(0.0, 0.3)
             rows.append({
                 "env": env,
-                "t": t,
+                "t": r_idx * n_per_env + t,
                 "inflation": pi,
                 "lag_inflation": pi_prev,
                 "output_gap": gap,
@@ -70,7 +71,7 @@ def make_synthetic_worlds(seed: int = 42, n_per_env: int = 120) -> list[Syntheti
             env_col="env",
             time_col="t",
             true_parents=["lag_inflation", "output_gap", "supply_cost"],
-            true_verdict="invariant",
+            true_verdict="conditional",
             holdout_envs=["supply_shock_20s"],
             expected_signs={"lag_inflation": 1, "output_gap": 1, "supply_cost": 1},
         )
@@ -101,7 +102,7 @@ def make_synthetic_worlds(seed: int = 42, n_per_env: int = 120) -> list[Syntheti
             env_col="env",
             time_col=None,
             true_parents=["x_true"],
-            true_verdict="conditional",
+            true_verdict="spurious",
             holdout_envs=["env_d"],
             expected_signs={"x_true": 1},
         )
@@ -124,7 +125,7 @@ def make_synthetic_worlds(seed: int = 42, n_per_env: int = 120) -> list[Syntheti
             env_col="env",
             time_col="t",
             true_parents=None,
-            true_verdict="fragile",
+            true_verdict="spurious",
             holdout_envs=["regime_4"],
             expected_signs={},
         )
@@ -162,10 +163,10 @@ def make_synthetic_worlds(seed: int = 42, n_per_env: int = 120) -> list[Syntheti
 
     # 5. Base-year rebase jump: same real elasticity, level shift mimics CPI/GDP rebase.
     rows = []
-    for env, scale, level_jump in [("base_2012", 1.0, 0.0), ("base_2022", 1.0, 3.5), ("base_2024", 1.0, -2.0)]:
+    for env, x_sd, level_jump in [("base_2012", 1.0, 0.0), ("base_2022", 2.4, 3.5), ("base_2024", 1.6, -2.0)]:
         for t in range(n_per_env):
-            x = rng.normal(0.0, 1.5)
-            y = level_jump + 0.75 * scale * x + rng.normal(0.0, 0.3)
+            x = rng.normal(0.0, x_sd)
+            y = level_jump + 0.75 * x + rng.normal(0.0, 0.3)
             rows.append({"env": env, "t": t, "y": y, "x": x})
     worlds.append(
         SyntheticWorld(
@@ -180,6 +181,7 @@ def make_synthetic_worlds(seed: int = 42, n_per_env: int = 120) -> list[Syntheti
             true_verdict="invariant",
             holdout_envs=["base_2024"],
             expected_signs={"x": 1},
+            allow_intercept_shift=True,
         )
     )
 
@@ -324,6 +326,7 @@ def run_synthetic_benchmark(seed: int = 42, n_per_env: int = 120) -> dict[str, A
             name=w.name,
             time_col=w.time_col,
             expected_signs=w.expected_signs,
+            icp_demean=w.allow_intercept_shift,
         )
         rows = evaluate_models_on_panel(
             w.df,

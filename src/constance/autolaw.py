@@ -106,8 +106,16 @@ def _evaluate_subset(
         Xe = Xs[mask]
         ye = y_all[mask]
         de = design[mask]
-        resid = ye - de @ beta_pool
-        env_mses.append(float(np.mean(resid ** 2)))
+        # Leave-one-environment-out residual for OOD penalty on training environments
+        if len(env_masks) >= 2:
+            train_m = ~mask
+            d_tr = design[train_m]
+            b_tr, _ = _solve_ls(d_tr, y_all[train_m])
+            loeo_resid = ye - de @ b_tr
+            env_mses.append(float(np.mean(loeo_resid ** 2)))
+        else:
+            resid = ye - de @ beta_pool
+            env_mses.append(float(np.mean(resid ** 2)))
         if Xe.shape[0] > len(idx) + 2:
             be, _ = _solve_ls(de, ye)
             env_betas.append(be[1:] * stds)

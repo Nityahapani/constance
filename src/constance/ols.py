@@ -224,12 +224,20 @@ def sup_wald_test(
     if hi <= lo:
         raise ValueError("Sample too small for sup-Wald test with given trim")
 
+    if time_values is not None and len(time_values) == n:
+        tv = np.asarray(time_values)
+        candidates = [idx for idx in range(lo, hi + 1) if tv[idx] != tv[idx - 1]]
+        if not candidates:
+            candidates = list(range(lo, hi + 1))
+    else:
+        candidates = list(range(lo, hi + 1))
+
     b_pool, _ = _solve_ls(design, y_arr)
     rss_pool = float(np.sum((y_arr - design @ b_pool) ** 2))
 
     best_stat = -1.0
-    best_idx = lo
-    for idx in range(lo, hi + 1):
+    best_idx = candidates[0]
+    for idx in candidates:
         b1, _ = _solve_ls(design[:idx], y_arr[:idx])
         b2, _ = _solve_ls(design[idx:], y_arr[idx:])
         rss_split = float(
