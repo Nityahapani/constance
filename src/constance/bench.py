@@ -8,7 +8,7 @@ import pandas as pd
 from sklearn.linear_model import Ridge
 
 from constance.autolaw import discover_laws
-from constance.conformal import split_conformal_interval
+from constance.conformal import adaptive_conformal_intervals, split_conformal_interval
 from constance.data import (
     DATA_DIR,
     load_bis_credit_gap,
@@ -593,16 +593,21 @@ def _eval_transfer_task(
     raw_preds: dict[str, tuple[np.ndarray, np.ndarray]] = {}
 
     def record(model: str, pred_tr: np.ndarray, pred_te: np.ndarray) -> None:
-        iv = split_conformal_interval(y_tr - pred_tr, pred_te, alpha=0.10)
+        res_tr = y_tr - pred_tr
+        iv = split_conformal_interval(res_tr, pred_te, alpha=0.10)
         cov = float(np.mean((y_te >= iv.lower) & (y_te <= iv.upper)))
         width = float(np.mean(iv.upper - iv.lower))
-        raw_preds[model] = (y_tr - pred_tr, pred_te)
+        aci = adaptive_conformal_intervals(res_tr, y_te, pred_te, alpha=0.10, gamma=0.05, window=60)
+        raw_preds[model] = (res_tr, pred_te)
         rows.append({
             "model": model,
             "ood_rmse": round(_rmse(y_te, pred_te), 5),
             "ood_r2": round(_r2(y_te, pred_te), 5),
             "cov90": round(cov, 4),
             "width90": round(width, 4),
+            "aci90": round(float(aci["aci_coverage"]), 4),
+            "aci_width90": round(float(aci["aci_mean_width"]), 4),
+            "aci_gain_pp": round(float(aci["aci_coverage"] - cov) * 100.0, 2),
         })
 
     ols = fit_ols(X_tr, y_tr, names=predictors)
@@ -995,12 +1000,18 @@ def run_real_transfer_benchmark(data_dir: Path | str | None = None) -> dict[str,
         else:
             ci_lo, ci_hi = 0.0, 0.0
         w_p = dm_matrix.get(model, {}).get("pooled_ols", 1.0)
+        mean_cov90 = float(np.mean([x["cov90"] for x in items]))
+        mean_aci90 = float(np.mean([x.get("aci90", x["cov90"]) for x in items]))
+        mean_aci_w = float(np.mean([x.get("aci_width90", x["width90"]) for x in items]))
         summary.append({
             "model": model,
             "mean_ood_rmse": round(float(np.mean(rmses)), 5),
             "mean_ood_r2": round(float(np.mean(r2s)), 5),
             "median_ood_r2": round(float(np.median(r2s)), 5),
-            "mean_cov90": round(float(np.mean([x["cov90"] for x in items])), 4),
+            "mean_cov90": round(mean_cov90, 4),
+            "mean_aci90": round(mean_aci90, 4),
+            "aci_gain_pp": round((mean_aci90 - mean_cov90) * 100.0, 2),
+            "mean_aci_width90": round(mean_aci_w, 4),
             "wilcoxon_p_vs_ols": w_p,
             "dm_wtl_vs_ols": dm_wtl.get(model, "0/0/0"),
             "rmse_diff_vs_ols_ci": [round(ci_lo, 4), round(ci_hi, 4)],
@@ -1008,11 +1019,26 @@ def run_real_transfer_benchmark(data_dir: Path | str | None = None) -> dict[str,
         })
     summary.sort(key=lambda r: r["mean_ood_rmse"])
 
+    aci_tasks: list[dict[str, Any]] = []
+    for t in tasks:
+        m_ols = next((x for x in t["models"] if x["model"] == "pooled_ols"), None)
+        m_gbm = next((x for x in t["models"] if x["model"] == "hist_gbm"), None)
+        if m_ols:
+            aci_tasks.append({
+                "task": t["task"],
+                "n_test": t["n_test"],
+                "ols_static90": m_ols["cov90"],
+                "ols_aci90": m_ols.get("aci90", m_ols["cov90"]),
+                "gbm_static90": m_gbm["cov90"] if m_gbm else None,
+                "gbm_aci90": m_gbm.get("aci90", m_gbm["cov90"]) if m_gbm else None,
+            })
+
     return {
         "tasks": tasks,
         "summary": summary,
         "dm_matrix": dm_matrix,
         "calibration_curves": calibration_curves,
+        "aci_tasks": aci_tasks,
         "test_weighting": "equal_task_macro",
     }
 

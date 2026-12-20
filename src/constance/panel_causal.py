@@ -115,6 +115,12 @@ def synthetic_did(
     se = float(np.std(placebo_taus, ddof=1)) if len(placebo_taus) >= 5 else 0.0
     pval = float(2.0 * stats.norm.sf(abs(tau_hat) / se)) if se > 1e-12 else 1.0
     top_donors = sorted(zip(ctrl_units, omega.tolist()), key=lambda x: -x[1])[:8]
+    all_cols = list(pre_cols) + list(post_cols)
+    tr_series = np.mean(np.hstack([Y_t_pre, Y_t_post]), axis=0)
+    sc_series = omega @ np.hstack([Y_c_pre, Y_c_post])
+    # Level-shift synthetic control by pre-period weighted mean difference (SDID intercept)
+    intercept_shift = float((np.mean(Y_t_pre, axis=0) - (omega @ Y_c_pre)) @ lam)
+    sc_shifted = sc_series + intercept_shift
     return {
         "method": "synthetic_did",
         "treat_time": t0,
@@ -127,6 +133,9 @@ def synthetic_did(
         "pvalue": round(pval, 6),
         "top_unit_weights": [(str(u), round(w, 4)) for u, w in top_donors if w > 0.005],
         "time_weights": {str(c): round(float(w), 4) for c, w in zip(pre_cols, lam) if w > 0.005},
+        "series_years": [float(c) for c in all_cols],
+        "series_treated": np.round(tr_series, 4).tolist(),
+        "series_synth": np.round(sc_shifted, 4).tolist(),
     }
 
 
@@ -137,8 +146,13 @@ def system_gmm_ab(
     entity_col: str,
     time_col: str,
     max_lag_iv: int = 3,
+    collapse: bool = False,
 ) -> dict[str, Any]:
-    """Two-step Arellano-Bond Difference GMM for dynamic panels with Hansen J & AR(1)/AR(2) tests."""
+    """Two-step Arellano-Bond Difference GMM for dynamic panels with Hansen J & AR(1)/AR(2) tests.
+
+    When ``collapse=True``, sums deep lag levels into one instrument per variable (Roodman 2009)
+    to limit instrument proliferation and stabilize Hansen J tests.
+    """
     cols = list(dict.fromkeys([target, entity_col, time_col] + list(predictors)))
     work = df[cols].dropna().sort_values([entity_col, time_col]).copy()
     g = work.groupby(entity_col, sort=False)
@@ -154,13 +168,25 @@ def system_gmm_ab(
     # Instrument matrix Z_it: lagged levels (t-2 .. t-1-max_lag_iv) of target and predictors
     iv_cols: list[str] = []
     for src in [target] + list(predictors):
-        for lag in range(2, 2 + max_lag_iv):
-            cname = f"_iv_{src}_l{lag}"
-            work[cname] = g[src].shift(lag)
+        if collapse:
+            cname = f"_ivc_{src}"
+            acc = np.zeros(len(work), dtype=float)
+            cnt = np.zeros(len(work), dtype=float)
+            for lag in range(2, 2 + max_lag_iv):
+                sv = g[src].shift(lag).to_numpy(dtype=float)
+                ok_s = np.isfinite(sv)
+                acc[ok_s] += sv[ok_s]
+                cnt[ok_s] += 1.0
+            work[cname] = np.where(cnt > 0, acc / np.maximum(cnt, 1.0), 0.0)
             iv_cols.append(cname)
+        else:
+            for lag in range(2, 2 + max_lag_iv):
+                cname = f"_iv_{src}_l{lag}"
+                work[cname] = g[src].shift(lag)
+                iv_cols.append(cname)
 
     sub = work.dropna(subset=["_dy"] + dx_cols).copy()
-    # Replace missing deep lags with 0 (Holtz-Eakin-Newey-Rosen GMM-style collapsing)
+    # Replace missing deep lags with 0 (Holtz-Eakin-Newey-Rosen GMM-style matrix)
     Z = sub[iv_cols].fillna(0.0).to_numpy(dtype=float)
     X = sub[dx_cols].to_numpy(dtype=float)
     y = sub["_dy"].to_numpy(dtype=float)
@@ -226,6 +252,7 @@ def system_gmm_ab(
         "n_obs": int(n),
         "n_entities": int(len(uniq_e)),
         "n_instruments": int(l_iv),
+        "collapsed": bool(collapse),
         "hansen_j": round(j_stat, 4),
         "hansen_df": int(df_j),
         "hansen_p": round(j_pval, 5),

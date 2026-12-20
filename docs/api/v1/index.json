@@ -1,13 +1,14 @@
 {
   "api_version": "v1",
-  "law_count": 150,
-  "dataset_count": 19,
-  "total_rows": 174414,
+  "law_count": 156,
+  "dataset_count": 20,
+  "total_rows": 179659,
   "endpoints": {
     "laws": "laws.json",
     "law_detail": "laws/{id}.json",
     "leaderboard": "leaderboard.json",
     "lucasbench": "lucasbench.json",
+    "lucasbench_v2": "lucasbench_v2.json",
     "diagnostics": "diagnostics.json",
     "cases": "cases.json",
     "advanced": "advanced.json",

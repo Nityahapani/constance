@@ -94,7 +94,7 @@
     "set_pvalues": {
       "<empty>": 2.4677450980660407e-44,
       "log_gdp_pc": 5.065494754189825e-82,
-      "log_gdp_pc_sq": 5.871931682059573e-77,
+      "log_gdp_pc_sq": 5.87193168205902e-77,
       "log_gdp_pc,log_gdp_pc_sq": 5.472379041946473e-66
     },
     "n_environments": 4,

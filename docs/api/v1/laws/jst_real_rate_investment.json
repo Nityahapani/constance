@@ -88,14 +88,14 @@
     "estimate": null,
     "accepted_sets": [],
     "predictor_pvalues": {
-      "real_ltrate": 1.1076504080747209e-177,
-      "gdp_growth": 1.3047479166217977e-179
+      "real_ltrate": 1.107650408074563e-177,
+      "gdp_growth": 1.30474791662176e-179
     },
     "set_pvalues": {
-      "<empty>": 1.0117731619689928e-185,
-      "real_ltrate": 1.3047479166217977e-179,
-      "gdp_growth": 1.1076504080747209e-177,
-      "real_ltrate,gdp_growth": 1.7783635346794793e-171
+      "<empty>": 1.0117731619689277e-185,
+      "real_ltrate": 1.30474791662176e-179,
+      "gdp_growth": 1.107650408074563e-177,
+      "real_ltrate,gdp_growth": 1.7783635346793768e-171
     },
     "n_environments": 5,
     "alpha": 0.05,

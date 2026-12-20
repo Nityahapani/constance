@@ -88,13 +88,13 @@
     "estimate": null,
     "accepted_sets": [],
     "predictor_pvalues": {
-      "cpi_food_infl": 5.327085454361988e-05,
+      "cpi_food_infl": 5.327085454362e-05,
       "cpi_misc_infl": 0.00023204790768922758
     },
     "set_pvalues": {
-      "<empty>": 2.7359705846352905e-06,
+      "<empty>": 2.735970584635291e-06,
       "cpi_food_infl": 0.00023204790768922758,
-      "cpi_misc_infl": 5.327085454361988e-05,
+      "cpi_misc_infl": 5.327085454362e-05,
       "cpi_food_infl,cpi_misc_infl": 4.993044187355032e-17
     },
     "n_environments": 3,

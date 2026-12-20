@@ -1,0 +1,218 @@
+{
+  "name": "ust_slope_persistence",
+  "target": "slope_10y_2y",
+  "predictors": [
+    "lag_slope_10y_2y"
+  ],
+  "env_col": "era",
+  "n_obs": 5244,
+  "n_envs": 4,
+  "verdict": "conditional",
+  "autonomy_score": 0.7926,
+  "score_components": {
+    "transfer": 1.0,
+    "sign_stability": 1.0,
+    "slope_constancy": 1.0,
+    "time_stability": 0.4261,
+    "icp_support": 0.0
+  },
+  "pooled": {
+    "names": [
+      "intercept",
+      "lag_slope_10y_2y"
+    ],
+    "coef": [
+      0.0009040429444016606,
+      0.9990994589472885
+    ],
+    "se": [
+      0.0007789390530211235,
+      0.0006536152732242541
+    ],
+    "tstat": [
+      1.1606080615618388,
+      1528.5742238224893
+    ],
+    "pvalue": [
+      0.24585417758396524,
+      0.0
+    ],
+    "cov_type": "hc1",
+    "n_obs": 5244,
+    "df_resid": 5242,
+    "r2": 0.9982515882062946,
+    "adj_r2": 0.9982512546672268,
+    "rss": 8.23817491188429,
+    "rmse": 0.039635483720676164
+  },
+  "fixed_effects": {
+    "names": [
+      "lag_slope_10y_2y"
+    ],
+    "coef": [
+      0.9970321337874372
+    ],
+    "se": [
+      0.0012103445584448495
+    ],
+    "tstat": [
+      823.7589261924771
+    ],
+    "pvalue": [
+      0.0
+    ],
+    "cov_type": "hc1",
+    "n_obs": 5244,
+    "df_resid": 5243,
+    "r2": 0.9941271048296594,
+    "adj_r2": 0.9941271048296594,
+    "rss": 8.226350742798259,
+    "rmse": 0.03960702930257591
+  },
+  "icp": {
+    "predictors": [
+      "lag_slope_10y_2y"
+    ],
+    "estimate": null,
+    "accepted_sets": [],
+    "predictor_pvalues": {
+      "lag_slope_10y_2y": 0.0
+    },
+    "set_pvalues": {
+      "<empty>": 0.0,
+      "lag_slope_10y_2y": 3.327866519134812e-63
+    },
+    "n_environments": 4,
+    "alpha": 0.05,
+    "status": "rejected"
+  },
+  "anchor_curve": [
+    {
+      "gamma": 0.0,
+      "coef": {
+        "lag_slope_10y_2y": 0.99703
+      },
+      "rmse_in": 0.03968,
+      "worst_env_rmse": 0.04399
+    },
+    {
+      "gamma": 0.5,
+      "coef": {
+        "lag_slope_10y_2y": 0.99863
+      },
+      "rmse_in": 0.03964,
+      "worst_env_rmse": 0.04392
+    },
+    {
+      "gamma": 1.0,
+      "coef": {
+        "lag_slope_10y_2y": 0.9991
+      },
+      "rmse_in": 0.03964,
+      "worst_env_rmse": 0.04392
+    },
+    {
+      "gamma": 2.0,
+      "coef": {
+        "lag_slope_10y_2y": 0.99946
+      },
+      "rmse_in": 0.03964,
+      "worst_env_rmse": 0.04392
+    },
+    {
+      "gamma": 5.0,
+      "coef": {
+        "lag_slope_10y_2y": 0.99974
+      },
+      "rmse_in": 0.03964,
+      "worst_env_rmse": 0.04392
+    },
+    {
+      "gamma": 10.0,
+      "coef": {
+        "lag_slope_10y_2y": 0.99985
+      },
+      "rmse_in": 0.03964,
+      "worst_env_rmse": 0.04392
+    },
+    {
+      "gamma": 25.0,
+      "coef": {
+        "lag_slope_10y_2y": 0.99993
+      },
+      "rmse_in": 0.03964,
+      "worst_env_rmse": 0.04392
+    },
+    {
+      "gamma": 100.0,
+      "coef": {
+        "lag_slope_10y_2y": 0.99996
+      },
+      "rmse_in": 0.03964,
+      "worst_env_rmse": 0.04392
+    }
+  ],
+  "sign_flip_gamma": null,
+  "break_test": {
+    "test": "sup_wald",
+    "stat": 9.641882056531408,
+    "pvalue": 0.0852286928267933,
+    "break_index": 2002,
+    "break_value": "2014.0027",
+    "critical_5pct": 10.92738430110867,
+    "n_obs": 5244,
+    "n_params": 2
+  },
+  "env_table": [
+    {
+      "env": "pre_gfc",
+      "n_obs": 751,
+      "r2": 0.9972,
+      "rmse": 0.0417,
+      "loeo_r2": 0.9972,
+      "sign_match": 1.0,
+      "coef_lag_slope_10y_2y": 0.99899,
+      "se_lag_slope_10y_2y": 0.00252
+    },
+    {
+      "env": "zlb_qe",
+      "n_obs": 1752,
+      "r2": 0.9916,
+      "rmse": 0.0439,
+      "loeo_r2": 0.9916,
+      "sign_match": 1.0,
+      "coef_lag_slope_10y_2y": 0.99629,
+      "se_lag_slope_10y_2y": 0.00201
+    },
+    {
+      "env": "normalization",
+      "n_obs": 1501,
+      "r2": 0.9947,
+      "rmse": 0.0292,
+      "loeo_r2": 0.9947,
+      "sign_match": 1.0,
+      "coef_lag_slope_10y_2y": 0.99683,
+      "se_lag_slope_10y_2y": 0.00184
+    },
+    {
+      "env": "tightening_2022_plus",
+      "n_obs": 1240,
+      "r2": 0.9922,
+      "rmse": 0.0427,
+      "loeo_r2": 0.9922,
+      "sign_match": 1.0,
+      "coef_lag_slope_10y_2y": 0.99512,
+      "se_lag_slope_10y_2y": 0.00279
+    }
+  ],
+  "loeo_r2_mean": 0.9939,
+  "loeo_r2_min": 0.9916,
+  "heterogeneity_q": 1.1839,
+  "heterogeneity_p": 0.756879,
+  "expected_signs": {
+    "lag_slope_10y_2y": 1
+  },
+  "title": "US Treasury 2s10s slope persistence across monetary eras",
+  "dataset": "ust_yield_curve",
+  "rolling": []
+}

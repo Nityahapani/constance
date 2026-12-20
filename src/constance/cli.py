@@ -42,6 +42,7 @@ from constance.data import (
     fetch_rtdsm_vintages,
     fetch_us_counties,
     fetch_us_county_income,
+    fetch_ust_yield_curve,
     fetch_wb_commodities,
     fetch_world_panel,
     load_bis_credit_gap,
@@ -61,6 +62,7 @@ from constance.data import (
     load_rtdsm_vintages,
     load_us_counties,
     load_us_county_income,
+    load_ust_yield_curve,
     load_wb_commodities,
     load_world_panel,
 )
@@ -138,6 +140,8 @@ def _load_dataset(name: str, data_dir: Path) -> pd.DataFrame:
         return load_bis_total_credit(data_dir / "bis_total_credit.csv")
     if name == "wb_commodities_monthly":
         return load_wb_commodities(data_dir / "wb_commodities_monthly.csv")
+    if name == "ust_yield_curve":
+        return load_ust_yield_curve(data_dir / "ust_yield_curve.csv")
     raise ValueError(f"Unknown dataset: {name!r}")
 
 
@@ -265,6 +269,9 @@ def _cmd_fetch(args: argparse.Namespace) -> int:
     if args.dataset in ("all", "commodities"):
         df_cm = fetch_wb_commodities(out_dir / "wb_commodities_monthly.csv")
         print(f"wb_commodities_monthly: {len(df_cm)} rows -> {out_dir / 'wb_commodities_monthly.csv'}")
+    if args.dataset in ("all", "ust"):
+        df_us = fetch_ust_yield_curve(out_dir / "ust_yield_curve.csv")
+        print(f"ust_yield_curve: {len(df_us)} rows -> {out_dir / 'ust_yield_curve.csv'}")
     return 0
 
 
@@ -648,7 +655,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_fetch = sub.add_parser("fetch", help="Download public macro panels (World Bank, MoSPI, NASA POWER, BEA, Eurostat).")
     p_fetch.add_argument(
         "--dataset",
-        choices=["all", "world", "india", "us", "eu", "rebase", "bis", "india_monthly", "credit_gap", "long_cpi", "eer", "co2", "us_income", "dsr", "eu_hicp", "rtdsm", "jst", "spp", "tc", "commodities"],
+        choices=["all", "world", "india", "us", "eu", "rebase", "bis", "india_monthly", "credit_gap", "long_cpi", "eer", "co2", "us_income", "dsr", "eu_hicp", "rtdsm", "jst", "spp", "tc", "commodities", "ust"],
         default="all",
     )
     p_fetch.add_argument("--data-dir", default=str(DATA_DIR))

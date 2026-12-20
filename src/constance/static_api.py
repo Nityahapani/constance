@@ -36,6 +36,7 @@ def write_static_api(
             "predictors": a.get("predictors"),
             "env_col": a.get("env_col"),
             "verdict": a.get("verdict"),
+            "score": a.get("autonomy_score"),
             "autonomy_score": a.get("autonomy_score"),
             "n_obs": a.get("n_obs"),
             "n_envs": a.get("n_envs"),
@@ -48,6 +49,7 @@ def write_static_api(
     _dump(base / "laws.json", {"count": len(law_index), "laws": law_index})
     _dump(base / "leaderboard.json", results.get("leaderboard") or {})
     _dump(base / "lucasbench.json", results.get("bench") or {})
+    _dump(base / "lucasbench_v2.json", (results.get("advanced") or {}).get("lucasbench_v2") or {})
     _dump(base / "diagnostics.json", results.get("diagnostics") or {})
     _dump(base / "cases.json", results.get("cases") or {})
     _dump(base / "advanced.json", results.get("advanced") or {})
@@ -67,6 +69,7 @@ def write_static_api(
             "law_detail": "laws/{id}.json",
             "leaderboard": "leaderboard.json",
             "lucasbench": "lucasbench.json",
+            "lucasbench_v2": "lucasbench_v2.json",
             "diagnostics": "diagnostics.json",
             "cases": "cases.json",
             "advanced": "advanced.json",

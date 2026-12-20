@@ -1,0 +1,11 @@
+id: ust_expectations_20d
+title: Campbell-Shiller 20-day 10Y change on term spread (2006-2026)
+dataset: ust_yield_curve
+target: fwd_d_10y_20d
+predictors:
+- slope_10y_2y
+env_col: era
+time_col: time_index
+expected_signs:
+  slope_10y_2y: -1
+notes: Test of the expectations hypothesis prediction of long-yield changes from 2s10s slope.

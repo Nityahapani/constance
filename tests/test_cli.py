@@ -55,7 +55,7 @@ def test_cli_bench_and_atlas(tmp_path: Path):
     assert "tab-revisions" in html_text
     assert "tab-forecast" in html_text
     assert "location.hash.match" in html_text
-    assert len(json.loads(json_out.read_text(encoding="utf-8"))["audits"]) == 150
+    assert len(json.loads(json_out.read_text(encoding="utf-8"))["audits"]) == 156
     if Path("docs/index.html").exists():
         full_html = Path("docs/index.html").read_text(encoding="utf-8")
         assert "CCEMG" in full_html

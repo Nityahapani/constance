@@ -76,10 +76,10 @@
     "estimate": null,
     "accepted_sets": [],
     "predictor_pvalues": {
-      "excess_money_growth": 2.9438000831232476e-22
+      "excess_money_growth": 2.94380008312325e-22
     },
     "set_pvalues": {
-      "<empty>": 2.9438000831232476e-22,
+      "<empty>": 2.94380008312325e-22,
       "excess_money_growth": 5.118404099825618e-28
     },
     "n_environments": 4,

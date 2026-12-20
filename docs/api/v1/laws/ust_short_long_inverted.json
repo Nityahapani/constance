@@ -1,0 +1,235 @@
+{
+  "name": "ust_short_long_inverted",
+  "target": "d_10y",
+  "predictors": [
+    "d_3m",
+    "d_2y"
+  ],
+  "env_col": "regime",
+  "n_obs": 5238,
+  "n_envs": 2,
+  "verdict": "conditional",
+  "autonomy_score": 0.7002,
+  "score_components": {
+    "transfer": 1.0,
+    "sign_stability": 1.0,
+    "slope_constancy": 0.0005,
+    "time_stability": 0.0012,
+    "icp_support": 1.0
+  },
+  "pooled": {
+    "names": [
+      "intercept",
+      "d_3m",
+      "d_2y"
+    ],
+    "coef": [
+      6.144357519846187e-05,
+      -0.08184638376544932,
+      0.8321393620001745
+    ],
+    "se": [
+      0.0005285155509433089,
+      0.015713411562587525,
+      0.02046883471236733
+    ],
+    "tstat": [
+      0.11625689175804896,
+      -5.208695988102261,
+      40.653968518168426
+    ],
+    "pvalue": [
+      0.9074534085787893,
+      1.9745466944141304e-07,
+      0.0
+    ],
+    "cov_type": "hc1",
+    "n_obs": 5238,
+    "df_resid": 5235,
+    "r2": 0.5469936802972278,
+    "adj_r2": 0.546820611980245,
+    "rss": 7.655262408383369,
+    "rmse": 0.038229383457274876
+  },
+  "fixed_effects": {
+    "names": [
+      "d_3m",
+      "d_2y"
+    ],
+    "coef": [
+      -0.08185207074326074,
+      0.832138974502206
+    ],
+    "se": [
+      0.015709601659151612,
+      0.02047267838438512
+    ],
+    "tstat": [
+      -5.210321211141462,
+      40.64631695366706
+    ],
+    "pvalue": [
+      1.957401823536614e-07,
+      0.0
+    ],
+    "cov_type": "hc1",
+    "n_obs": 5238,
+    "df_resid": 5236,
+    "r2": 0.5469428481902395,
+    "adj_r2": 0.5469428481902395,
+    "rss": 7.65526221676331,
+    "rmse": 0.03822938297881206
+  },
+  "icp": {
+    "predictors": [
+      "d_3m",
+      "d_2y"
+    ],
+    "estimate": [
+      "d_2y"
+    ],
+    "accepted_sets": [
+      [
+        "d_2y"
+      ],
+      [
+        "d_3m",
+        "d_2y"
+      ]
+    ],
+    "predictor_pvalues": {
+      "d_3m": 1.0,
+      "d_2y": 1.3249744061985685e-05
+    },
+    "set_pvalues": {
+      "<empty>": 2.1930488760840666e-06,
+      "d_3m": 1.3249744061985685e-05,
+      "d_2y": 1.0,
+      "d_3m,d_2y": 1.0
+    },
+    "n_environments": 2,
+    "alpha": 0.05,
+    "status": "identified"
+  },
+  "anchor_curve": [
+    {
+      "gamma": 0.0,
+      "coef": {
+        "d_3m": -0.08185,
+        "d_2y": 0.83214
+      },
+      "rmse_in": 0.03823,
+      "worst_env_rmse": 0.03855
+    },
+    {
+      "gamma": 0.5,
+      "coef": {
+        "d_3m": -0.08185,
+        "d_2y": 0.83214
+      },
+      "rmse_in": 0.03823,
+      "worst_env_rmse": 0.03855
+    },
+    {
+      "gamma": 1.0,
+      "coef": {
+        "d_3m": -0.08185,
+        "d_2y": 0.83214
+      },
+      "rmse_in": 0.03823,
+      "worst_env_rmse": 0.03855
+    },
+    {
+      "gamma": 2.0,
+      "coef": {
+        "d_3m": -0.08184,
+        "d_2y": 0.83214
+      },
+      "rmse_in": 0.03823,
+      "worst_env_rmse": 0.03855
+    },
+    {
+      "gamma": 5.0,
+      "coef": {
+        "d_3m": -0.08182,
+        "d_2y": 0.83214
+      },
+      "rmse_in": 0.03823,
+      "worst_env_rmse": 0.03855
+    },
+    {
+      "gamma": 10.0,
+      "coef": {
+        "d_3m": -0.0818,
+        "d_2y": 0.83214
+      },
+      "rmse_in": 0.03823,
+      "worst_env_rmse": 0.03855
+    },
+    {
+      "gamma": 25.0,
+      "coef": {
+        "d_3m": -0.08172,
+        "d_2y": 0.83215
+      },
+      "rmse_in": 0.03823,
+      "worst_env_rmse": 0.03855
+    },
+    {
+      "gamma": 100.0,
+      "coef": {
+        "d_3m": -0.08137,
+        "d_2y": 0.83217
+      },
+      "rmse_in": 0.03823,
+      "worst_env_rmse": 0.03856
+    }
+  ],
+  "sign_flip_gamma": null,
+  "break_test": {
+    "test": "sup_wald",
+    "stat": 92.70689944283409,
+    "pvalue": 0.00024993751562109475,
+    "break_index": 3941,
+    "break_value": "2021.7666",
+    "critical_5pct": 13.773675247871262,
+    "n_obs": 5238,
+    "n_params": 3
+  },
+  "env_table": [
+    {
+      "env": "normal",
+      "n_obs": 4459,
+      "r2": 0.5299,
+      "rmse": 0.0381,
+      "loeo_r2": 0.5086,
+      "sign_match": 1.0,
+      "coef_d_3m": -0.09811,
+      "se_d_3m": 0.0176,
+      "coef_d_2y": 0.88806,
+      "se_d_2y": 0.0215
+    },
+    {
+      "env": "inverted",
+      "n_obs": 779,
+      "r2": 0.6503,
+      "rmse": 0.0375,
+      "loeo_r2": 0.6093,
+      "sign_match": 1.0,
+      "coef_d_3m": -0.03361,
+      "se_d_3m": 0.05,
+      "coef_d_2y": 0.70449,
+      "se_d_2y": 0.03893
+    }
+  ],
+  "loeo_r2_mean": 0.559,
+  "loeo_r2_min": 0.5086,
+  "heterogeneity_q": 18.5199,
+  "heterogeneity_p": 9.5e-05,
+  "expected_signs": {
+    "d_2y": 1
+  },
+  "title": "Short-end 3M-to-10Y transmission (normal vs inverted curve)",
+  "dataset": "ust_yield_curve",
+  "rolling": []
+}

@@ -1,0 +1,11 @@
+id: ust_slope_persistence
+title: US Treasury 2s10s slope persistence across monetary eras
+dataset: ust_yield_curve
+target: slope_10y_2y
+predictors:
+- lag_slope_10y_2y
+env_col: era
+time_col: time_index
+expected_signs:
+  lag_slope_10y_2y: 1
+notes: Daily term-spread persistence (Estrella-Mishkin 1998; Campbell-Shiller 1991).

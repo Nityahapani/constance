@@ -88,14 +88,14 @@
     "estimate": null,
     "accepted_sets": [],
     "predictor_pvalues": {
-      "gross_savings_gdp": 1.9497951899755092e-60,
+      "gross_savings_gdp": 1.9497951899755902e-60,
       "investment_gdp": 1.4489748707129341e-05
     },
     "set_pvalues": {
-      "<empty>": 1.9497951899755092e-60,
+      "<empty>": 1.9497951899755902e-60,
       "gross_savings_gdp": 1.4489748707129341e-05,
       "investment_gdp": 5.371219869558052e-74,
-      "gross_savings_gdp,investment_gdp": 1.1410121167236698e-12
+      "gross_savings_gdp,investment_gdp": 1.1410121167236812e-12
     },
     "n_environments": 4,
     "alpha": 0.05,

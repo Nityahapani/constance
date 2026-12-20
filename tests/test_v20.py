@@ -210,4 +210,4 @@ def test_v20_cli_commands(tmp_path: Path, capsys) -> None:
     api_dir = tmp_path / "api"
     assert main(["static-api", "--results", "docs/results.json", "--out-dir", str(api_dir), "--manifest", "data/manifest.json"]) == 0
     assert (api_dir / "index.json").is_file()
-    assert constance.__version__ == "2.0.0"
+    assert constance.__version__ == "2.1.0"

@@ -88,14 +88,14 @@
     "estimate": null,
     "accepted_sets": [],
     "predictor_pvalues": {
-      "dsr_household": 4.3980133193967305e-06,
+      "dsr_household": 4.398013319396758e-06,
       "dsr_nfc": 4.288548422665799e-06
     },
     "set_pvalues": {
-      "<empty>": 3.3665523746625533e-06,
+      "<empty>": 3.366552374662551e-06,
       "dsr_household": 4.288548422665799e-06,
-      "dsr_nfc": 4.3980133193967305e-06,
-      "dsr_household,dsr_nfc": 4.7229499487256485e-06
+      "dsr_nfc": 4.398013319396758e-06,
+      "dsr_household,dsr_nfc": 4.722949948725661e-06
     },
     "n_environments": 3,
     "alpha": 0.05,

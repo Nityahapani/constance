@@ -89,11 +89,11 @@
     "accepted_sets": [],
     "predictor_pvalues": {
       "infant_mortality": 1.436535728229227e-179,
-      "log_gdp_pc": 1.5566187637107528e-174
+      "log_gdp_pc": 1.556618763710752e-174
     },
     "set_pvalues": {
       "<empty>": 0.0,
-      "infant_mortality": 1.5566187637107528e-174,
+      "infant_mortality": 1.556618763710752e-174,
       "log_gdp_pc": 1.436535728229227e-179,
       "infant_mortality,log_gdp_pc": 1.1995929852207636e-75
     },

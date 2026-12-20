@@ -93,9 +93,9 @@
     },
     "set_pvalues": {
       "<empty>": 5.790971502755846e-19,
-      "trade_gdp": 1.8980303731810745e-20,
+      "trade_gdp": 1.898030373181075e-20,
       "investment_gdp": 2.3083471477032476e-21,
-      "trade_gdp,investment_gdp": 8.457594931954016e-23
+      "trade_gdp,investment_gdp": 8.457594931954015e-23
     },
     "n_environments": 4,
     "alpha": 0.05,

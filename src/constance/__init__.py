@@ -16,7 +16,7 @@ from constance.did import callaway_santanna, event_study, honest_did_bounds, sun
 from constance.forecast import conformal_calibration_curve, diebold_mariano_test
 from constance.invariant_ml import fit_group_dro_linear, fit_irm_linear
 from constance.invariance import anchor_regression, audit_law, icp, icp_robust, nonlinear_icp, select_anchor_gamma
-from constance.lucasbench_v2 import make_lucasbench_v2_worlds, score_submission
+from constance.lucasbench_v2 import make_lucasbench_v2_worlds, run_lucasbench_v2_leaderboard, score_submission
 from constance.manifest import build_manifest, verify_manifest
 from constance.ols import chow_test, fit_ols, sup_wald_test
 from constance.panel import fit_2sls, fit_cce, fit_ccemg, fit_panel_fe, wild_cluster_bootstrap
@@ -30,10 +30,10 @@ from constance.spatial import build_group_leaveout_mean, collinearity_diagnostic
 from constance.statespace import dynamic_factor_nowcast, tvp_regression
 from constance.static_api import write_static_api
 from constance.structural import hamilton_filter, hp_filter, markov_regime_switch_2state
-from constance.svar import bvar_minnesota, fit_var, svar_cholesky, svar_proxy, svar_sign_restricted
+from constance.svar import bvar_minnesota, fit_var, svar_cholesky, svar_proxy, svar_proxy_panel, svar_sign_restricted
 from constance.synth import synthetic_control
 
-__version__ = "2.0.0"
+__version__ = "2.1.0"
 
 __all__ = [
     "__version__",
@@ -68,10 +68,12 @@ __all__ = [
     "revision_audit",
     "revision_summary",
     "run_advanced_econometrics_suite",
+    "run_lucasbench_v2_leaderboard",
     "score_submission",
     "sun_abraham",
     "svar_cholesky",
     "svar_proxy",
+    "svar_proxy_panel",
     "svar_sign_restricted",
     "synthetic_did",
     "system_gmm_ab",

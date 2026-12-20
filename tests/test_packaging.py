@@ -8,7 +8,7 @@ import constance
 
 
 def test_version_and_py_typed() -> None:
-    assert constance.__version__ == "2.0.0"
+    assert constance.__version__ == "2.1.0"
     pkg_dir = Path(constance.__file__).resolve().parent
     assert (pkg_dir / "py.typed").is_file()
 

@@ -15,9 +15,14 @@ Cross-environment invariance audits, structural break detection, local projectio
 
 Everything runs on CPU with Python >= 3.11 and uses public, keyless datasets (no API keys, no account signups, no paid services).
 
-## Key findings (`v2.0.0`, 150 laws across 19 datasets / 174,414 rows)
+## Key findings (`v2.1.0`, 156 laws across 20 datasets / 179,659 rows)
 
-- **105 of 150 macroeconomic relationships reject slope homogeneity at FDR < 5%** (`benjamini_hochberg`), with **64 `conditional`**, **47 `fragile`**, **37 `spurious`**, and **2 `unidentified`** verdicts.
+- **110 of 156 macroeconomic relationships reject slope homogeneity at FDR < 5%** (`benjamini_hochberg`), with **68 `conditional`**, **49 `fragile`**, **37 `spurious`**, and **2 `unidentified`** verdicts.
+- **18-task Adaptive Conformal Inference (ACI, Gibbs–Candès 2021) closes the entire real-world OOD calibration gap:** static split conformal 90% coverage averaged **`83.6%`** (`pooled_ols`) and **`78.9%`** (`hist_gbm`); online ACI lifts **every single model** to **`89.8%–89.9%`** (**`+6.20 pp`** to **`+11.01 pp`**).
+- **`LucasBench v2` full 42-world × 9-model leaderboard:** `pooled_ols` (`1.3930`, `skill=+0.4387`), `ridge` (`1.3948`), `autolaw` (`1.3992`), `group_dro` (`1.4306`), `anchor_cv` (`1.4638`), `fixed_effects` (`1.4820`), `hist_gbm` (`1.7479`), `irm_linear` (`2.1030`), `icp_ols` (`3.1765`).
+- **Pooled 17-economy Panel Proxy-SVAR (`JSTtrilemmaIV`, entity FE + Anderson–Rubin 95% CIs):** boosts first-stage strength from US-only **`n=41, F=3.05 (weak_iv=True)`** to **`n=1,923, F=260.79 (p=0.0, weak_iv=False)`** (`AR95 inflation=[0.4395, 1.1195]`, `gdp_growth=[0.8255, 1.4655]`).
+- **US Treasury daily par yield curve (`5,245` days, `2006–2026`):** `ust_slope_persistence` ranks **#3 overall (`score=0.79`, `loeo_r2=+0.994`)**.
+- **Arellano–Bond GMM specification check (Roodman 2009 collapsing):** collapsing 9 → 3 IVs lifts `Hansen J p` from `0.036 → 0.077`, and adding a 2nd lag lifts `AR(2) p` from `0.00064 → 0.0356`.
 - **Flagship Phase 2 econometrics (`advanced_suite.py`, Section 14 of `RESEARCH_BRIEF.md`):**
   - **India monthly SVAR/BVAR (`n=142`, `p=2`):** Cholesky SVAR is stable (`max_eig=0.964`, `AIC=-1.442`); RWZ Haar-QR sign restrictions accept **`61/600` (`10.2%`)** monetary tightening draws; Minnesota BVAR (`lam1=0.2`) is stable (`max_eig=0.964`).
   - **US 150-year Proxy-SVAR (`JSTtrilemmaIV`):** `n=41`, first-stage `F=3.05` (`p=0.0887`, appropriately flags `weak_iv_warning=True`).

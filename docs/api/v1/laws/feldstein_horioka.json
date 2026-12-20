@@ -76,10 +76,10 @@
     "estimate": null,
     "accepted_sets": [],
     "predictor_pvalues": {
-      "gross_savings_gdp": 3.070501350456576e-08
+      "gross_savings_gdp": 3.0705013504565526e-08
     },
     "set_pvalues": {
-      "<empty>": 3.070501350456576e-08,
+      "<empty>": 3.0705013504565526e-08,
       "gross_savings_gdp": 9.782572834315343e-09
     },
     "n_environments": 4,

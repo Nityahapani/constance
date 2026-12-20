@@ -93,11 +93,11 @@
       ]
     ],
     "predictor_pvalues": {
-      "wb_real_rate": 0.2443071034924381,
+      "wb_real_rate": 0.24430710349243806,
       "wb_gdp_growth": 0.32564687271661136
     },
     "set_pvalues": {
-      "<empty>": 0.2443071034924381,
+      "<empty>": 0.24430710349243806,
       "wb_real_rate": 0.32564687271661136,
       "wb_gdp_growth": 0.001128765403830434,
       "wb_real_rate,wb_gdp_growth": 0.0017890407484351546

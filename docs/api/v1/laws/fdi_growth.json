@@ -93,8 +93,8 @@
     },
     "set_pvalues": {
       "<empty>": 2.3522762011128816e-14,
-      "fdi_gdp": 2.1792057793528854e-14,
-      "investment_gdp": 1.124665187837718e-16,
+      "fdi_gdp": 2.1792057793528838e-14,
+      "investment_gdp": 1.1246651878377182e-16,
       "fdi_gdp,investment_gdp": 1.8393184800334143e-19
     },
     "n_environments": 7,

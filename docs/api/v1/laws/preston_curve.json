@@ -76,10 +76,10 @@
     "estimate": null,
     "accepted_sets": [],
     "predictor_pvalues": {
-      "log_gdp_pc": 2.8334506216898107e-257
+      "log_gdp_pc": 2.8334506216893216e-257
     },
     "set_pvalues": {
-      "<empty>": 2.8334506216898107e-257,
+      "<empty>": 2.8334506216893216e-257,
       "log_gdp_pc": 0.0
     },
     "n_environments": 4,

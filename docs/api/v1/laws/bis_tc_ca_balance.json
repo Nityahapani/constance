@@ -95,11 +95,11 @@
     ],
     "predictor_pvalues": {
       "d_total_credit_yoy": 0.07398597088348761,
-      "wb_investment_gdp": 0.02021075483056701
+      "wb_investment_gdp": 0.020210754830567005
     },
     "set_pvalues": {
-      "<empty>": 0.02021075483056701,
-      "d_total_credit_yoy": 0.019191791837103622,
+      "<empty>": 0.020210754830567005,
+      "d_total_credit_yoy": 0.01919179183710361,
       "wb_investment_gdp": 0.07398597088348761,
       "d_total_credit_yoy,wb_investment_gdp": 0.04716339221708789
     },

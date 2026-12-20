@@ -88,13 +88,13 @@
     "estimate": null,
     "accepted_sets": [],
     "predictor_pvalues": {
-      "lag_policy_rate": 1.1899728605260319e-14,
+      "lag_policy_rate": 1.1899728605260317e-14,
       "inflation": 2.525178519391746e-18
     },
     "set_pvalues": {
-      "<empty>": 2.7910196511711016e-44,
+      "<empty>": 2.791019651171003e-44,
       "lag_policy_rate": 2.525178519391746e-18,
-      "inflation": 1.1899728605260319e-14,
+      "inflation": 1.1899728605260317e-14,
       "lag_policy_rate,inflation": 3.5277479120222087e-13
     },
     "n_environments": 2,

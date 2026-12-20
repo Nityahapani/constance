@@ -88,14 +88,14 @@
     "estimate": null,
     "accepted_sets": [],
     "predictor_pvalues": {
-      "real_rate": 2.830348782666296e-13,
-      "inflation": 9.41211445486581e-13
+      "real_rate": 2.830348782666268e-13,
+      "inflation": 9.412114454865813e-13
     },
     "set_pvalues": {
-      "<empty>": 2.830348782666296e-13,
-      "real_rate": 9.41211445486581e-13,
-      "inflation": 2.8539759197015326e-14,
-      "real_rate,inflation": 1.0033573100092276e-13
+      "<empty>": 2.830348782666268e-13,
+      "real_rate": 9.412114454865813e-13,
+      "inflation": 2.8539759197015035e-14,
+      "real_rate,inflation": 1.0033573100092277e-13
     },
     "n_environments": 4,
     "alpha": 0.05,

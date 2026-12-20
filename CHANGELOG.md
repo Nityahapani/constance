@@ -1,5 +1,21 @@
 # Changelog
 
+## 2.1.0 (2026-12-19)
+
+Empirical gap-closing and Atlas UX/coverage release (`156` laws across `20` datasets / `179,659` rows):
+
+- **Empirical upgrades (closing every gap flagged in `v2.0.0`):**
+  - **18-task Adaptive Conformal Inference (`bench.py`, `atlas.py`, `report.py`):** integrated Gibbs–Candès (2021) online ACI across all 18 real OOD tasks and all 8 models. Macro 90% coverage jumps from **`83.6% → 89.8%` (`+6.20 pp`)** for `pooled_ols` and **`78.9% → 89.9%` (`+11.01 pp`)** for `hist_gbm` — every single model reaches `89.8%–89.9%` against the `90.0%` target.
+  - **`LucasBench v2` full 42-world × 9-model leaderboard (`lucasbench_v2.py`):** scored all 9 core baselines across all 42 worlds (7 shift families) with per-family breakdowns and a row-normalized RMSE heatmap (`pooled_ols` `1.3930` / `skill=+0.4387`, `ridge` `1.3948`, `autolaw` `1.3992`, `group_dro` `1.4306`, `anchor_cv` `1.4638`, `fixed_effects` `1.4820`, `hist_gbm` `1.7479`, `irm_linear` `2.1030`, `icp_ols` `3.1765`). Added second reference submission `submissions/example_anchor.py` (`1.3789` at `n_per_env=40`).
+  - **Pooled 17-economy Panel Proxy-SVAR (`svar.py`):** added `svar_proxy_panel` with within-entity fixed effects and **Anderson–Rubin weak-IV-robust 95% CIs**, lifting `JSTtrilemmaIV` first-stage power from US-only **`n=41, F=3.05 (weak_iv=True)`** to **`n=1,923, F=260.79 (p=0.0, weak_iv=False)`** (`AR95 inflation=[0.4395, 1.1195]`, `gdp_growth=[0.8255, 1.4655]`).
+  - **Arellano–Bond GMM collapsing & 2-lag check (`panel_causal.py`):** added `collapse=True` (Roodman 2009). On 150-year JST inflation, collapsing 9 → 3 IVs resolves `Hansen J` at 5% (`p: 0.036 → 0.077`), and a 2-lag collapsed spec lifts `AR(2)` p-value **`0.00064 → 0.0356`**.
+  - **New dataset #20 — US Treasury daily par yield curve (`data.py`, `manifest.py`, `cli.py`):** `ust_yield_curve.csv` (`5,245` trading days, `2006-01-03` to `2026-12-18`, `1M–30Y` + `2s10s`, `3m10y`, butterfly curvature, regime/era flags). Added 6 cited Treasury YAML laws (`150 → 156`: `68 conditional`, `49 fragile`, `37 spurious`, `2 unidentified`; `110/156` reject homogeneity at BH FDR < 5%; `ust_slope_persistence` ranks **#3 overall at `0.79`**).
+- **Atlas v2.1 UX, API polish, warning fix & test coverage:**
+  - Added 4 new pure-SVG diagnostic plots in `atlas.py`: DFM actual-vs-nowcast, Synthetic DiD treated-vs-control fit, 18-task Static-vs-ACI dumbbell chart, and 42-world × 9-model `LucasBench v2` RMSE heatmap, plus Panel Proxy-SVAR IRFs and `api/v1/laws/{id}.json` links on every law card.
+  - Added `docs/api/v1/lucasbench_v2.json` endpoint and `score` alias field in `static_api.py`, plus non-blocking progressive `fetch("api/v1/index.json")` status probe on `http(s):` origins (retaining 100% offline/sandbox inline fallback).
+  - Eliminated the `scipy` catastrophic-cancellation `RuntimeWarning` in `invariance.py` (`icp`) using a guarded direct Welch t-test on near-constant residual slices.
+  - Added `tests/test_v21.py` (offline `data.py` parser/mocked-fetch tests, all 19 `atlas.py` SVG XML-validity checks, `svar_proxy_panel`, GMM collapse, `run_lucasbench_v2_leaderboard`, and `example_anchor.py`).
+
 ## 2.0.0 (2026-12-19)
 
 Phases 1–3 expansion across data scale, flagship macroeconometrics, open benchmarking, registry expansion, and static JSON API (**zero paid backends, CPU-only, keyless**).

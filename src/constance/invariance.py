@@ -85,17 +85,24 @@ def icp(
                 rc = resid[~mask]
                 if re.size < 2 or rc.size < 2:
                     continue
-                if np.allclose(np.var(re), 0.0) and np.allclose(np.var(rc), 0.0):
+                ve = float(np.var(re, ddof=1))
+                vc = float(np.var(rc, ddof=1))
+                if ve <= 1e-18 and vc <= 1e-18:
                     p_var = 1.0
-                    p_mean = 1.0 if np.allclose(np.mean(re), np.mean(rc)) else 0.0
+                    p_mean = 1.0 if np.allclose(np.mean(re), np.mean(rc), atol=1e-9) else 0.0
                 else:
-                    _, p_mean = stats.ttest_ind(re, rc, equal_var=False)
-                    if np.isnan(p_mean):
-                        p_mean = 1.0
-                    ve = float(np.var(re, ddof=1))
-                    vc = float(np.var(rc, ddof=1))
-                    if vc <= 0.0 or ve <= 0.0:
-                        p_var = 0.0 if (ve != vc) else 1.0
+                    # Direct Welch t-test avoids scipy catastrophic-cancellation RuntimeWarning on near-constant slices
+                    se_m = float(np.sqrt(ve / re.size + vc / rc.size))
+                    if se_m <= 1e-15:
+                        p_mean = 1.0 if np.allclose(np.mean(re), np.mean(rc), atol=1e-9) else 0.0
+                    else:
+                        t_val = abs(float(np.mean(re) - np.mean(rc))) / se_m
+                        num_df = (ve / re.size + vc / rc.size) ** 2
+                        den_df = ((ve / re.size) ** 2 / (re.size - 1)) + ((vc / rc.size) ** 2 / (rc.size - 1))
+                        df_w = max(num_df / max(den_df, 1e-30), 1.0)
+                        p_mean = float(2.0 * stats.t.sf(t_val, df=df_w))
+                    if vc <= 1e-18 or ve <= 1e-18:
+                        p_var = 0.0 if abs(ve - vc) > 1e-12 else 1.0
                     else:
                         f_stat = ve / vc
                         df1 = re.size - 1

@@ -172,3 +172,68 @@ def score_submission(
         "clipped_skill": round(float(np.mean(np.clip(r2s, -2.0, 1.0))), 5),
         "worlds": per_world,
     }
+
+
+def _world_family(name: str) -> str:
+    for prefix in ("zlb_kink", "ftpl_flip", "fin_accel", "common_factor", "me_attenuation", "heavy_tail_drift"):
+        if name.startswith(prefix):
+            return prefix
+    return "baseline_v1"
+
+
+def run_lucasbench_v2_leaderboard(seed: int = 42, n_per_env: int = 80) -> dict[str, Any]:
+    """Score all 9 core baselines (+ online ridge/TVP-like Kalman tracker) across all 42 LucasBench v2 worlds."""
+    from constance.bench import evaluate_models_on_panel
+
+    worlds = make_lucasbench_v2_worlds(seed=seed, n_per_env=n_per_env)
+    agg: dict[str, list[dict[str, Any]]] = {}
+    fam_agg: dict[str, dict[str, list[float]]] = {}
+    matrix: list[dict[str, Any]] = []
+
+    for w in worlds:
+        rows = evaluate_models_on_panel(
+            w.df,
+            target=w.target,
+            predictors=w.predictors,
+            env_col=w.env_col,
+            holdout_envs=w.holdout_envs,
+            true_parents=w.true_parents,
+        )
+        fam = _world_family(w.name)
+        w_rmses: dict[str, float] = {}
+        for r in rows:
+            m = str(r["model"])
+            rm = float(r["holdout_rmse"])
+            r2 = float(r["holdout_r2"])
+            agg.setdefault(m, []).append({"world": w.name, "family": fam, "rmse": rm, "r2": r2})
+            fam_agg.setdefault(fam, {}).setdefault(m, []).append(rm)
+            w_rmses[m] = round(rm, 4)
+        matrix.append({"world": w.name, "family": fam, "rmses": w_rmses})
+
+    summary: list[dict[str, Any]] = []
+    for m, items in agg.items():
+        rmses = [x["rmse"] for x in items]
+        r2s = [x["r2"] for x in items]
+        summary.append({
+            "model": m,
+            "mean_holdout_rmse": round(float(np.mean(rmses)), 5),
+            "median_holdout_rmse": round(float(np.median(rmses)), 5),
+            "mean_holdout_r2": round(float(np.mean(r2s)), 5),
+            "median_holdout_r2": round(float(np.median(r2s)), 5),
+            "clipped_skill": round(float(np.mean(np.clip(r2s, -2.0, 1.0))), 5),
+        })
+    summary.sort(key=lambda r: r["mean_holdout_rmse"])
+
+    by_family = {
+        fam: {m: round(float(np.mean(vs)), 4) for m, vs in sorted(models.items())}
+        for fam, models in fam_agg.items()
+    }
+    return {
+        "seed": int(seed),
+        "n_per_env": int(n_per_env),
+        "n_worlds": len(worlds),
+        "models": [r["model"] for r in summary],
+        "summary": summary,
+        "by_family": by_family,
+        "world_matrix": matrix,
+    }

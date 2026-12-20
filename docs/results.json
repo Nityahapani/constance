@@ -1857,14 +1857,14 @@
         "estimate": null,
         "accepted_sets": [],
         "predictor_pvalues": {
-          "dsr_household": 4.3980133193967305e-06,
+          "dsr_household": 4.398013319396758e-06,
           "dsr_nfc": 4.288548422665799e-06
         },
         "set_pvalues": {
-          "<empty>": 3.3665523746625533e-06,
+          "<empty>": 3.366552374662551e-06,
           "dsr_household": 4.288548422665799e-06,
-          "dsr_nfc": 4.3980133193967305e-06,
-          "dsr_household,dsr_nfc": 4.7229499487256485e-06
+          "dsr_nfc": 4.398013319396758e-06,
+          "dsr_household,dsr_nfc": 4.722949948725661e-06
         },
         "n_environments": 3,
         "alpha": 0.05,
@@ -2258,11 +2258,11 @@
         "estimate": null,
         "accepted_sets": [],
         "predictor_pvalues": {
-          "dsr_private": 0.00013092305575246056,
+          "dsr_private": 0.00013092305575246053,
           "d_dsr_private_yoy": 0.00018632380577750745
         },
         "set_pvalues": {
-          "<empty>": 0.00013092305575246056,
+          "<empty>": 0.00013092305575246053,
           "dsr_private": 0.00018632380577750745,
           "d_dsr_private_yoy": 0.00010655387216615891,
           "dsr_private,d_dsr_private_yoy": 0.0001406926932653391
@@ -3256,10 +3256,10 @@
         ],
         "predictor_pvalues": {
           "lag_dsr_private": 3.653655198429771e-10,
-          "d_dsr_private_yoy": 1.1859507016121936e-11
+          "d_dsr_private_yoy": 1.1859507016121942e-11
         },
         "set_pvalues": {
-          "<empty>": 1.1859507016121936e-11,
+          "<empty>": 1.1859507016121942e-11,
           "lag_dsr_private": 1.0283679981108633e-45,
           "d_dsr_private_yoy": 3.653655198429771e-10,
           "lag_dsr_private,d_dsr_private_yoy": 1.0
@@ -11696,11 +11696,11 @@
           ]
         ],
         "predictor_pvalues": {
-          "wb_real_rate": 0.2443071034924381,
+          "wb_real_rate": 0.24430710349243806,
           "wb_gdp_growth": 0.32564687271661136
         },
         "set_pvalues": {
-          "<empty>": 0.2443071034924381,
+          "<empty>": 0.24430710349243806,
           "wb_real_rate": 0.32564687271661136,
           "wb_gdp_growth": 0.001128765403830434,
           "wb_real_rate,wb_gdp_growth": 0.0017890407484351546
@@ -18854,13 +18854,13 @@
         "estimate": null,
         "accepted_sets": [],
         "predictor_pvalues": {
-          "lag_policy_rate": 1.1899728605260319e-14,
+          "lag_policy_rate": 1.1899728605260317e-14,
           "inflation": 2.525178519391746e-18
         },
         "set_pvalues": {
-          "<empty>": 2.7910196511711016e-44,
+          "<empty>": 2.791019651171003e-44,
           "lag_policy_rate": 2.525178519391746e-18,
-          "inflation": 1.1899728605260319e-14,
+          "inflation": 1.1899728605260317e-14,
           "lag_policy_rate,inflation": 3.5277479120222087e-13
         },
         "n_environments": 2,
@@ -19623,11 +19623,11 @@
         ],
         "predictor_pvalues": {
           "d_total_credit_yoy": 0.07398597088348761,
-          "wb_investment_gdp": 0.02021075483056701
+          "wb_investment_gdp": 0.020210754830567005
         },
         "set_pvalues": {
-          "<empty>": 0.02021075483056701,
-          "d_total_credit_yoy": 0.019191791837103622,
+          "<empty>": 0.020210754830567005,
+          "d_total_credit_yoy": 0.01919179183710361,
           "wb_investment_gdp": 0.07398597088348761,
           "d_total_credit_yoy,wb_investment_gdp": 0.04716339221708789
         },
@@ -29047,14 +29047,14 @@
         "estimate": null,
         "accepted_sets": [],
         "predictor_pvalues": {
-          "gross_savings_gdp": 1.9497951899755092e-60,
+          "gross_savings_gdp": 1.9497951899755902e-60,
           "investment_gdp": 1.4489748707129341e-05
         },
         "set_pvalues": {
-          "<empty>": 1.9497951899755092e-60,
+          "<empty>": 1.9497951899755902e-60,
           "gross_savings_gdp": 1.4489748707129341e-05,
           "investment_gdp": 5.371219869558052e-74,
-          "gross_savings_gdp,investment_gdp": 1.1410121167236698e-12
+          "gross_savings_gdp,investment_gdp": 1.1410121167236812e-12
         },
         "n_environments": 4,
         "alpha": 0.05,
@@ -32376,7 +32376,7 @@
         "set_pvalues": {
           "<empty>": 2.4677450980660407e-44,
           "log_gdp_pc": 5.065494754189825e-82,
-          "log_gdp_pc_sq": 5.871931682059573e-77,
+          "log_gdp_pc_sq": 5.87193168205902e-77,
           "log_gdp_pc,log_gdp_pc_sq": 5.472379041946473e-66
         },
         "n_environments": 4,
@@ -43338,8 +43338,8 @@
         },
         "set_pvalues": {
           "<empty>": 2.3522762011128816e-14,
-          "fdi_gdp": 2.1792057793528854e-14,
-          "investment_gdp": 1.124665187837718e-16,
+          "fdi_gdp": 2.1792057793528838e-14,
+          "investment_gdp": 1.1246651878377182e-16,
           "fdi_gdp,investment_gdp": 1.8393184800334143e-19
         },
         "n_environments": 7,
@@ -44030,10 +44030,10 @@
         "estimate": null,
         "accepted_sets": [],
         "predictor_pvalues": {
-          "gross_savings_gdp": 3.070501350456576e-08
+          "gross_savings_gdp": 3.0705013504565526e-08
         },
         "set_pvalues": {
-          "<empty>": 3.070501350456576e-08,
+          "<empty>": 3.0705013504565526e-08,
           "gross_savings_gdp": 9.782572834315343e-09
         },
         "n_environments": 4,
@@ -46774,11 +46774,11 @@
         "accepted_sets": [],
         "predictor_pvalues": {
           "fx_reserves_months": 2.3064501141830675e-32,
-          "money_growth": 1.5306135986166652e-34
+          "money_growth": 1.5306135986167135e-34
         },
         "set_pvalues": {
-          "<empty>": 2.1580410421245413e-35,
-          "fx_reserves_months": 1.5306135986166652e-34,
+          "<empty>": 2.1580410421245405e-35,
+          "fx_reserves_months": 1.5306135986167135e-34,
           "money_growth": 2.3064501141830675e-32,
           "fx_reserves_months,money_growth": 1.3159891617983394e-29
         },
@@ -48796,12 +48796,12 @@
         "estimate": null,
         "accepted_sets": [],
         "predictor_pvalues": {
-          "cpi_food_infl": 1.8148816566476873e-06,
-          "cpi_fuel_infl": 1.8148816566476873e-06
+          "cpi_food_infl": 1.8148816566476945e-06,
+          "cpi_fuel_infl": 1.8148816566476945e-06
         },
         "set_pvalues": {
-          "<empty>": 1.8148816566476873e-06,
-          "cpi_food_infl": 8.29094259013689e-07,
+          "<empty>": 1.8148816566476945e-06,
+          "cpi_food_infl": 8.290942590136917e-07,
           "cpi_fuel_infl": 2.1735807808785163e-08,
           "cpi_food_infl,cpi_fuel_infl": 5.019273824518248e-08
         },
@@ -49077,13 +49077,13 @@
         "estimate": null,
         "accepted_sets": [],
         "predictor_pvalues": {
-          "cpi_fuel_infl": 1.8148816566476873e-06,
-          "cpi_food_infl": 1.8148816566476873e-06
+          "cpi_fuel_infl": 1.8148816566476945e-06,
+          "cpi_food_infl": 1.8148816566476945e-06
         },
         "set_pvalues": {
-          "<empty>": 1.8148816566476873e-06,
+          "<empty>": 1.8148816566476945e-06,
           "cpi_fuel_infl": 2.1735807808785163e-08,
-          "cpi_food_infl": 8.29094259013689e-07,
+          "cpi_food_infl": 8.290942590136917e-07,
           "cpi_fuel_infl,cpi_food_infl": 5.019273824518398e-08
         },
         "n_environments": 3,
@@ -49315,13 +49315,13 @@
         "estimate": null,
         "accepted_sets": [],
         "predictor_pvalues": {
-          "cpi_food_infl": 5.327085454361988e-05,
+          "cpi_food_infl": 5.327085454362e-05,
           "cpi_misc_infl": 0.00023204790768922758
         },
         "set_pvalues": {
-          "<empty>": 2.7359705846352905e-06,
+          "<empty>": 2.735970584635291e-06,
           "cpi_food_infl": 0.00023204790768922758,
-          "cpi_misc_infl": 5.327085454361988e-05,
+          "cpi_misc_infl": 5.327085454362e-05,
           "cpi_food_infl,cpi_misc_infl": 4.993044187355032e-17
         },
         "n_environments": 3,
@@ -49926,13 +49926,13 @@
         "estimate": null,
         "accepted_sets": [],
         "predictor_pvalues": {
-          "cpi_housing_infl": 5.327085454361988e-05,
-          "cpi_misc_infl": 2.7359705846352905e-06
+          "cpi_housing_infl": 5.327085454362e-05,
+          "cpi_misc_infl": 2.735970584635291e-06
         },
         "set_pvalues": {
-          "<empty>": 2.7359705846352905e-06,
-          "cpi_housing_infl": 1.1651858569239467e-09,
-          "cpi_misc_infl": 5.327085454361988e-05,
+          "<empty>": 2.735970584635291e-06,
+          "cpi_housing_infl": 1.1651858569239473e-09,
+          "cpi_misc_infl": 5.327085454362e-05,
           "cpi_housing_infl,cpi_misc_infl": 1.6200151902024544e-06
         },
         "n_environments": 3,
@@ -51509,7 +51509,7 @@
           "cpi_fuel_infl": 6.321131443172877e-05
         },
         "set_pvalues": {
-          "<empty>": 3.4646282041018325e-06,
+          "<empty>": 3.4646282041018456e-06,
           "lag_cpi_general_infl": 5.887299340980455e-05,
           "iip_general_growth": 4.276789953051055e-06,
           "cpi_fuel_infl": 3.1837860799658664e-08,
@@ -52860,7 +52860,7 @@
           "<empty>": 7.273319500582726e-24,
           "lag_repo_rate": 0.03360414893013647,
           "cpi_general_infl": 3.3033924177176823e-24,
-          "iip_general_growth": 1.256770668089628e-24,
+          "iip_general_growth": 1.2567706680896155e-24,
           "lag_repo_rate,cpi_general_infl": 0.08677275226721574,
           "lag_repo_rate,iip_general_growth": 0.03984215932780999,
           "cpi_general_infl,iip_general_growth": 5.477009328147385e-25,
@@ -70524,7 +70524,7 @@
         },
         "set_pvalues": {
           "<empty>": 1.9626777404077846e-176,
-          "inflation": 9.680962525972712e-180
+          "inflation": 9.680962525973242e-180
         },
         "n_environments": 5,
         "alpha": 0.05,
@@ -94563,14 +94563,14 @@
         "estimate": null,
         "accepted_sets": [],
         "predictor_pvalues": {
-          "real_ltrate": 1.1076504080747209e-177,
-          "gdp_growth": 1.3047479166217977e-179
+          "real_ltrate": 1.107650408074563e-177,
+          "gdp_growth": 1.30474791662176e-179
         },
         "set_pvalues": {
-          "<empty>": 1.0117731619689928e-185,
-          "real_ltrate": 1.3047479166217977e-179,
-          "gdp_growth": 1.1076504080747209e-177,
-          "real_ltrate,gdp_growth": 1.7783635346794793e-171
+          "<empty>": 1.0117731619689277e-185,
+          "real_ltrate": 1.30474791662176e-179,
+          "gdp_growth": 1.107650408074563e-177,
+          "real_ltrate,gdp_growth": 1.7783635346793768e-171
         },
         "n_environments": 5,
         "alpha": 0.05,
@@ -99169,8 +99169,8 @@
           "lag_stir": 4.252300987911492e-165
         },
         "set_pvalues": {
-          "<empty>": 2.494194423267754e-173,
-          "inflation": 2.2107772418439343e-176,
+          "<empty>": 2.494194423267979e-173,
+          "inflation": 2.2107772418437477e-176,
           "gdp_growth": 4.252300987911492e-165,
           "lag_stir": 6.104605806589887e-163,
           "inflation,gdp_growth": 1.2085970719087068e-166,
@@ -117886,11 +117886,11 @@
         "accepted_sets": [],
         "predictor_pvalues": {
           "log_gdp_pc": 0.0,
-          "energy_per_gdp": 6.298966704928442e-70
+          "energy_per_gdp": 6.298966704927877e-70
         },
         "set_pvalues": {
           "<empty>": 0.0,
-          "log_gdp_pc": 6.298966704928442e-70,
+          "log_gdp_pc": 6.298966704927877e-70,
           "energy_per_gdp": 0.0,
           "log_gdp_pc,energy_per_gdp": 3.1716401535502825e-94
         },
@@ -119143,10 +119143,10 @@
         "estimate": null,
         "accepted_sets": [],
         "predictor_pvalues": {
-          "log_gdp_pc": 2.8334506216898107e-257
+          "log_gdp_pc": 2.8334506216893216e-257
         },
         "set_pvalues": {
-          "<empty>": 2.8334506216898107e-257,
+          "<empty>": 2.8334506216893216e-257,
           "log_gdp_pc": 0.0
         },
         "n_environments": 4,
@@ -119816,10 +119816,10 @@
         "estimate": null,
         "accepted_sets": [],
         "predictor_pvalues": {
-          "excess_money_growth": 2.9438000831232476e-22
+          "excess_money_growth": 2.94380008312325e-22
         },
         "set_pvalues": {
-          "<empty>": 2.9438000831232476e-22,
+          "<empty>": 2.94380008312325e-22,
           "excess_money_growth": 5.118404099825618e-28
         },
         "n_environments": 4,
@@ -120570,14 +120570,14 @@
         "estimate": null,
         "accepted_sets": [],
         "predictor_pvalues": {
-          "real_rate": 2.830348782666296e-13,
-          "inflation": 9.41211445486581e-13
+          "real_rate": 2.830348782666268e-13,
+          "inflation": 9.412114454865813e-13
         },
         "set_pvalues": {
-          "<empty>": 2.830348782666296e-13,
-          "real_rate": 9.41211445486581e-13,
-          "inflation": 2.8539759197015326e-14,
-          "real_rate,inflation": 1.0033573100092276e-13
+          "<empty>": 2.830348782666268e-13,
+          "real_rate": 9.412114454865813e-13,
+          "inflation": 2.8539759197015035e-14,
+          "real_rate,inflation": 1.0033573100092277e-13
         },
         "n_environments": 4,
         "alpha": 0.05,
@@ -124240,9 +124240,9 @@
           "gdp_growth": 3.5277479120222087e-13
         },
         "set_pvalues": {
-          "<empty>": 2.7910196511711016e-44,
+          "<empty>": 2.791019651171003e-44,
           "lag_policy_rate": 2.525178519391746e-18,
-          "inflation": 1.1899728605260319e-14,
+          "inflation": 1.1899728605260317e-14,
           "gdp_growth": 6.076297334415006e-39,
           "lag_policy_rate,inflation": 3.5277479120222087e-13,
           "lag_policy_rate,gdp_growth": 1.871099858828846e-22,
@@ -124727,9 +124727,9 @@
         },
         "set_pvalues": {
           "<empty>": 5.790971502755846e-19,
-          "trade_gdp": 1.8980303731810745e-20,
+          "trade_gdp": 1.898030373181075e-20,
           "investment_gdp": 2.3083471477032476e-21,
-          "trade_gdp,investment_gdp": 8.457594931954016e-23
+          "trade_gdp,investment_gdp": 8.457594931954015e-23
         },
         "n_environments": 4,
         "alpha": 0.05,
@@ -126665,7 +126665,7 @@
         },
         "set_pvalues": {
           "<empty>": 2.537546305464952e-63,
-          "log_population": 1.8442221372336083e-78
+          "log_population": 1.8442221372336079e-78
         },
         "n_environments": 8,
         "alpha": 0.05,
@@ -126944,6 +126944,1362 @@
           "r2": 0.0201
         }
       ]
+    },
+    {
+      "name": "ust_butterfly_slope",
+      "target": "butterfly_2_5_10",
+      "predictors": [
+        "slope_10y_2y",
+        "slope_30y_10y"
+      ],
+      "env_col": "era",
+      "n_obs": 5219,
+      "n_envs": 4,
+      "verdict": "fragile",
+      "autonomy_score": 0.2501,
+      "score_components": {
+        "transfer": 0.0,
+        "sign_stability": 1.0,
+        "slope_constancy": 0.0,
+        "time_stability": 0.0012,
+        "icp_support": 0.0
+      },
+      "pooled": {
+        "names": [
+          "intercept",
+          "slope_10y_2y",
+          "slope_30y_10y"
+        ],
+        "coef": [
+          0.07579438669131587,
+          0.3628403698676337,
+          -0.9029943650586131
+        ],
+        "se": [
+          0.005508203834392499,
+          0.006471647907004331,
+          0.01717449112227789
+        ],
+        "tstat": [
+          13.760272671476988,
+          56.06614807874944,
+          -52.57764894630817
+        ],
+        "pvalue": [
+          2.4081901742690123e-42,
+          0.0,
+          0.0
+        ],
+        "cov_type": "hc1",
+        "n_obs": 5219,
+        "df_resid": 5216,
+        "r2": 0.5388551259174383,
+        "adj_r2": 0.5386783065638792,
+        "rss": 161.11893167257486,
+        "rmse": 0.17570318672185312
+      },
+      "fixed_effects": {
+        "names": [
+          "slope_10y_2y",
+          "slope_30y_10y"
+        ],
+        "coef": [
+          0.3960655271702814,
+          -1.0710884480104272
+        ],
+        "se": [
+          0.006721097869653617,
+          0.013673505235396883
+        ],
+        "tstat": [
+          58.928695110742865,
+          -78.33312889204727
+        ],
+        "pvalue": [
+          0.0,
+          0.0
+        ],
+        "cov_type": "hc1",
+        "n_obs": 5219,
+        "df_resid": 5217,
+        "r2": 0.6297344512896421,
+        "adj_r2": 0.6297344512896421,
+        "rss": 119.65134826738515,
+        "rmse": 0.15141369225349663
+      },
+      "icp": {
+        "predictors": [
+          "slope_10y_2y",
+          "slope_30y_10y"
+        ],
+        "estimate": null,
+        "accepted_sets": [],
+        "predictor_pvalues": {
+          "slope_10y_2y": 2.4605564883161445e-185,
+          "slope_30y_10y": 2.688759884956262e-214
+        },
+        "set_pvalues": {
+          "<empty>": 2.688759884956262e-214,
+          "slope_10y_2y": 1.1032054444786981e-269,
+          "slope_30y_10y": 2.4605564883161445e-185,
+          "slope_10y_2y,slope_30y_10y": 5.667196400235885e-300
+        },
+        "n_environments": 4,
+        "alpha": 0.05,
+        "status": "rejected"
+      },
+      "anchor_curve": [
+        {
+          "gamma": 0.0,
+          "coef": {
+            "slope_10y_2y": 0.39607,
+            "slope_30y_10y": -1.07109
+          },
+          "rmse_in": 0.17942,
+          "worst_env_rmse": 0.23913
+        },
+        {
+          "gamma": 0.5,
+          "coef": {
+            "slope_10y_2y": 0.38239,
+            "slope_30y_10y": -0.97498
+          },
+          "rmse_in": 0.17625,
+          "worst_env_rmse": 0.21918
+        },
+        {
+          "gamma": 1.0,
+          "coef": {
+            "slope_10y_2y": 0.36284,
+            "slope_30y_10y": -0.90299
+          },
+          "rmse_in": 0.1757,
+          "worst_env_rmse": 0.20508
+        },
+        {
+          "gamma": 2.0,
+          "coef": {
+            "slope_10y_2y": 0.32753,
+            "slope_30y_10y": -0.78957
+          },
+          "rmse_in": 0.17702,
+          "worst_env_rmse": 0.20672
+        },
+        {
+          "gamma": 5.0,
+          "coef": {
+            "slope_10y_2y": 0.25585,
+            "slope_30y_10y": -0.57382
+          },
+          "rmse_in": 0.18659,
+          "worst_env_rmse": 0.23901
+        },
+        {
+          "gamma": 10.0,
+          "coef": {
+            "slope_10y_2y": 0.19395,
+            "slope_30y_10y": -0.39171
+          },
+          "rmse_in": 0.20109,
+          "worst_env_rmse": 0.27068
+        },
+        {
+          "gamma": 25.0,
+          "coef": {
+            "slope_10y_2y": 0.12642,
+            "slope_30y_10y": -0.1946
+          },
+          "rmse_in": 0.22207,
+          "worst_env_rmse": 0.30813
+        },
+        {
+          "gamma": 100.0,
+          "coef": {
+            "slope_10y_2y": 0.07444,
+            "slope_30y_10y": -0.04339
+          },
+          "rmse_in": 0.24102,
+          "worst_env_rmse": 0.33845
+        }
+      ],
+      "sign_flip_gamma": null,
+      "break_test": {
+        "test": "sup_wald",
+        "stat": 5327.565079106957,
+        "pvalue": 0.00024993751562109475,
+        "break_index": 2049,
+        "break_value": "2014.2875",
+        "critical_5pct": 13.773675247871262,
+        "n_obs": 5219,
+        "n_params": 3
+      },
+      "env_table": [
+        {
+          "env": "pre_gfc",
+          "n_obs": 726,
+          "r2": 0.0764,
+          "rmse": 0.088,
+          "loeo_r2": -7.7504,
+          "sign_match": 1.0,
+          "coef_slope_10y_2y": 0.05945,
+          "se_slope_10y_2y": 0.01122,
+          "coef_slope_30y_10y": -0.11777,
+          "se_slope_30y_10y": 0.03148
+        },
+        {
+          "env": "zlb_qe",
+          "n_obs": 1752,
+          "r2": 0.847,
+          "rmse": 0.1387,
+          "loeo_r2": 0.3402,
+          "sign_match": 1.0,
+          "coef_slope_10y_2y": 0.33524,
+          "se_slope_10y_2y": 0.00526,
+          "coef_slope_30y_10y": -1.55818,
+          "se_slope_30y_10y": 0.02081
+        },
+        {
+          "env": "normalization",
+          "n_obs": 1501,
+          "r2": 0.6325,
+          "rmse": 0.0996,
+          "loeo_r2": -0.622,
+          "sign_match": 1.0,
+          "coef_slope_10y_2y": 0.37107,
+          "se_slope_10y_2y": 0.00982,
+          "coef_slope_30y_10y": -0.68588,
+          "se_slope_30y_10y": 0.01319
+        },
+        {
+          "env": "tightening_2022_plus",
+          "n_obs": 1240,
+          "r2": 0.6833,
+          "rmse": 0.1199,
+          "loeo_r2": 0.287,
+          "sign_match": 1.0,
+          "coef_slope_10y_2y": 0.62622,
+          "se_slope_10y_2y": 0.01165,
+          "coef_slope_30y_10y": -1.28963,
+          "se_slope_30y_10y": 0.02809
+        }
+      ],
+      "loeo_r2_mean": -1.9363,
+      "loeo_r2_min": -7.7504,
+      "heterogeneity_q": 3314.2095,
+      "heterogeneity_p": 0.0,
+      "expected_signs": {
+        "slope_10y_2y": 1
+      },
+      "title": "2-5-10Y butterfly curvature vs 2s10s slope (2006-2026)",
+      "dataset": "ust_yield_curve",
+      "rolling": []
+    },
+    {
+      "name": "ust_curve_30y_10y",
+      "target": "d_30y",
+      "predictors": [
+        "d_10y"
+      ],
+      "env_col": "era",
+      "n_obs": 5218,
+      "n_envs": 4,
+      "verdict": "conditional",
+      "autonomy_score": 0.5501,
+      "score_components": {
+        "transfer": 1.0,
+        "sign_stability": 1.0,
+        "slope_constancy": 0.0,
+        "time_stability": 0.0012,
+        "icp_support": 0.0
+      },
+      "pooled": {
+        "names": [
+          "intercept",
+          "d_10y"
+        ],
+        "coef": [
+          9.063668095269516e-05,
+          0.8796768154291684
+        ],
+        "se": [
+          0.00027617070527066946,
+          0.009273078568853586
+        ],
+        "tstat": [
+          0.3281907864335717,
+          94.86351365379635
+        ],
+        "pvalue": [
+          0.7427805870619754,
+          0.0
+        ],
+        "cov_type": "hc1",
+        "n_obs": 5218,
+        "df_resid": 5216,
+        "r2": 0.8630313962724707,
+        "adj_r2": 0.8630051369542714,
+        "rss": 2.0747809953168717,
+        "rmse": 0.019940410438088172
+      },
+      "fixed_effects": {
+        "names": [
+          "d_10y"
+        ],
+        "coef": [
+          0.8796315529204415
+        ],
+        "se": [
+          0.009282332219121598
+        ],
+        "tstat": [
+          94.76406706370636
+        ],
+        "pvalue": [
+          0.0
+        ],
+        "cov_type": "hc1",
+        "n_obs": 5218,
+        "df_resid": 5217,
+        "r2": 0.8629181538913722,
+        "adj_r2": 0.8629181538913722,
+        "rss": 2.074437845430752,
+        "rmse": 0.019938761388734603
+      },
+      "icp": {
+        "predictors": [
+          "d_10y"
+        ],
+        "estimate": null,
+        "accepted_sets": [],
+        "predictor_pvalues": {
+          "d_10y": 2.2361524782963424e-25
+        },
+        "set_pvalues": {
+          "<empty>": 2.2361524782963424e-25,
+          "d_10y": 2.1177049077398755e-17
+        },
+        "n_environments": 4,
+        "alpha": 0.05,
+        "status": "rejected"
+      },
+      "anchor_curve": [
+        {
+          "gamma": 0.0,
+          "coef": {
+            "d_10y": 0.87963
+          },
+          "rmse_in": 0.01994,
+          "worst_env_rmse": 0.02144
+        },
+        {
+          "gamma": 0.5,
+          "coef": {
+            "d_10y": 0.87965
+          },
+          "rmse_in": 0.01994,
+          "worst_env_rmse": 0.02144
+        },
+        {
+          "gamma": 1.0,
+          "coef": {
+            "d_10y": 0.87968
+          },
+          "rmse_in": 0.01994,
+          "worst_env_rmse": 0.02144
+        },
+        {
+          "gamma": 2.0,
+          "coef": {
+            "d_10y": 0.87972
+          },
+          "rmse_in": 0.01994,
+          "worst_env_rmse": 0.02144
+        },
+        {
+          "gamma": 5.0,
+          "coef": {
+            "d_10y": 0.87986
+          },
+          "rmse_in": 0.01994,
+          "worst_env_rmse": 0.02144
+        },
+        {
+          "gamma": 10.0,
+          "coef": {
+            "d_10y": 0.88008
+          },
+          "rmse_in": 0.01994,
+          "worst_env_rmse": 0.02144
+        },
+        {
+          "gamma": 25.0,
+          "coef": {
+            "d_10y": 0.88074
+          },
+          "rmse_in": 0.01994,
+          "worst_env_rmse": 0.02144
+        },
+        {
+          "gamma": 100.0,
+          "coef": {
+            "d_10y": 0.88374
+          },
+          "rmse_in": 0.01994,
+          "worst_env_rmse": 0.02142
+        }
+      ],
+      "sign_flip_gamma": null,
+      "break_test": {
+        "test": "sup_wald",
+        "stat": 70.23247737027347,
+        "pvalue": 0.00024993751562109475,
+        "break_index": 798,
+        "break_value": "2009.2984",
+        "critical_5pct": 10.92738430110867,
+        "n_obs": 5218,
+        "n_params": 2
+      },
+      "env_table": [
+        {
+          "env": "pre_gfc",
+          "n_obs": 725,
+          "r2": 0.8799,
+          "rmse": 0.0192,
+          "loeo_r2": 0.8705,
+          "sign_match": 1.0,
+          "coef_d_10y": 0.81102,
+          "se_d_10y": 0.01876
+        },
+        {
+          "env": "zlb_qe",
+          "n_obs": 1752,
+          "r2": 0.8681,
+          "rmse": 0.0213,
+          "loeo_r2": 0.8644,
+          "sign_match": 1.0,
+          "coef_d_10y": 0.91731,
+          "se_d_10y": 0.02037
+        },
+        {
+          "env": "normalization",
+          "n_obs": 1501,
+          "r2": 0.8603,
+          "rmse": 0.0168,
+          "loeo_r2": 0.85,
+          "sign_match": 1.0,
+          "coef_d_10y": 0.967,
+          "se_d_10y": 0.01764
+        },
+        {
+          "env": "tightening_2022_plus",
+          "n_obs": 1240,
+          "r2": 0.8626,
+          "rmse": 0.0206,
+          "loeo_r2": 0.8546,
+          "sign_match": 1.0,
+          "coef_d_10y": 0.82328,
+          "se_d_10y": 0.0121
+        }
+      ],
+      "loeo_r2_mean": 0.8599,
+      "loeo_r2_min": 0.85,
+      "heterogeneity_q": 60.1836,
+      "heterogeneity_p": 0.0,
+      "expected_signs": {
+        "d_10y": 1
+      },
+      "title": "Daily 10Y-to-30Y ultra-long duration passthrough (2006-2026)",
+      "dataset": "ust_yield_curve",
+      "rolling": []
+    },
+    {
+      "name": "ust_duration_passthrough",
+      "target": "d_10y",
+      "predictors": [
+        "d_2y"
+      ],
+      "env_col": "era",
+      "n_obs": 5244,
+      "n_envs": 4,
+      "verdict": "conditional",
+      "autonomy_score": 0.5501,
+      "score_components": {
+        "transfer": 1.0,
+        "sign_stability": 1.0,
+        "slope_constancy": 0.0,
+        "time_stability": 0.0012,
+        "icp_support": 0.0
+      },
+      "pooled": {
+        "names": [
+          "intercept",
+          "d_2y"
+        ],
+        "coef": [
+          4.385982114997228e-05,
+          0.8085087189139403
+        ],
+        "se": [
+          0.0005303009596306939,
+          0.019770429294986024
+        ],
+        "tstat": [
+          0.0827074142587195,
+          40.89484891048805
+        ],
+        "pvalue": [
+          0.9340873472047926,
+          0.0
+        ],
+        "cov_type": "hc1",
+        "n_obs": 5244,
+        "df_resid": 5242,
+        "r2": 0.5433839236329052,
+        "adj_r2": 0.5432968164073488,
+        "rss": 7.726231243147854,
+        "rmse": 0.03838420142432549
+      },
+      "fixed_effects": {
+        "names": [
+          "d_2y"
+        ],
+        "coef": [
+          0.8087305698307032
+        ],
+        "se": [
+          0.01984273200471749
+        ],
+        "tstat": [
+          40.757017211059065
+        ],
+        "pvalue": [
+          0.0
+        ],
+        "cov_type": "hc1",
+        "n_obs": 5244,
+        "df_resid": 5243,
+        "r2": 0.5430120847772302,
+        "adj_r2": 0.5430120847772302,
+        "rss": 7.725237190455998,
+        "rmse": 0.0383817320997021
+      },
+      "icp": {
+        "predictors": [
+          "d_2y"
+        ],
+        "estimate": null,
+        "accepted_sets": [],
+        "predictor_pvalues": {
+          "d_2y": 6.175627680667342e-53
+        },
+        "set_pvalues": {
+          "<empty>": 6.175627680667342e-53,
+          "d_2y": 1.1157652871921406e-46
+        },
+        "n_environments": 4,
+        "alpha": 0.05,
+        "status": "rejected"
+      },
+      "anchor_curve": [
+        {
+          "gamma": 0.0,
+          "coef": {
+            "d_2y": 0.80873
+          },
+          "rmse_in": 0.03838,
+          "worst_env_rmse": 0.04556
+        },
+        {
+          "gamma": 0.5,
+          "coef": {
+            "d_2y": 0.80862
+          },
+          "rmse_in": 0.03838,
+          "worst_env_rmse": 0.04556
+        },
+        {
+          "gamma": 1.0,
+          "coef": {
+            "d_2y": 0.80851
+          },
+          "rmse_in": 0.03838,
+          "worst_env_rmse": 0.04556
+        },
+        {
+          "gamma": 2.0,
+          "coef": {
+            "d_2y": 0.80829
+          },
+          "rmse_in": 0.03838,
+          "worst_env_rmse": 0.04556
+        },
+        {
+          "gamma": 5.0,
+          "coef": {
+            "d_2y": 0.80763
+          },
+          "rmse_in": 0.03838,
+          "worst_env_rmse": 0.04557
+        },
+        {
+          "gamma": 10.0,
+          "coef": {
+            "d_2y": 0.80655
+          },
+          "rmse_in": 0.03838,
+          "worst_env_rmse": 0.04558
+        },
+        {
+          "gamma": 25.0,
+          "coef": {
+            "d_2y": 0.80346
+          },
+          "rmse_in": 0.03839,
+          "worst_env_rmse": 0.04561
+        },
+        {
+          "gamma": 100.0,
+          "coef": {
+            "d_2y": 0.79047
+          },
+          "rmse_in": 0.0384,
+          "worst_env_rmse": 0.04576
+        }
+      ],
+      "sign_flip_gamma": null,
+      "break_test": {
+        "test": "sup_wald",
+        "stat": 76.14612547143454,
+        "pvalue": 0.00024993751562109475,
+        "break_index": 3981,
+        "break_value": "2021.9117",
+        "critical_5pct": 10.92738430110867,
+        "n_obs": 5244,
+        "n_params": 2
+      },
+      "env_table": [
+        {
+          "env": "pre_gfc",
+          "n_obs": 751,
+          "r2": 0.701,
+          "rmse": 0.0346,
+          "loeo_r2": 0.6604,
+          "sign_match": 1.0,
+          "coef_d_2y": 0.69434,
+          "se_d_2y": 0.02275
+        },
+        {
+          "env": "zlb_qe",
+          "n_obs": 1752,
+          "r2": 0.4782,
+          "rmse": 0.0431,
+          "loeo_r2": 0.3961,
+          "sign_match": 1.0,
+          "coef_d_2y": 1.26192,
+          "se_d_2y": 0.07709
+        },
+        {
+          "env": "normalization",
+          "n_obs": 1501,
+          "r2": 0.5414,
+          "rmse": 0.0292,
+          "loeo_r2": 0.5209,
+          "sign_match": 1.0,
+          "coef_d_2y": 0.9763,
+          "se_d_2y": 0.03258
+        },
+        {
+          "env": "tightening_2022_plus",
+          "n_obs": 1240,
+          "r2": 0.6416,
+          "rmse": 0.0376,
+          "loeo_r2": 0.6017,
+          "sign_match": 1.0,
+          "coef_d_2y": 0.70975,
+          "se_d_2y": 0.02869
+        }
+      ],
+      "loeo_r2_mean": 0.5448,
+      "loeo_r2_min": 0.3961,
+      "heterogeneity_q": 95.5115,
+      "heterogeneity_p": 0.0,
+      "expected_signs": {
+        "d_2y": 1
+      },
+      "title": "Daily 2Y-to-10Y Treasury duration passthrough (2006-2026)",
+      "dataset": "ust_yield_curve",
+      "rolling": []
+    },
+    {
+      "name": "ust_expectations_20d",
+      "target": "fwd_d_10y_20d",
+      "predictors": [
+        "slope_10y_2y"
+      ],
+      "env_col": "era",
+      "n_obs": 5225,
+      "n_envs": 4,
+      "verdict": "fragile",
+      "autonomy_score": 0.1876,
+      "score_components": {
+        "transfer": 0.0,
+        "sign_stability": 0.75,
+        "slope_constancy": 0.0,
+        "time_stability": 0.0012,
+        "icp_support": 0.0
+      },
+      "pooled": {
+        "names": [
+          "intercept",
+          "slope_10y_2y"
+        ],
+        "coef": [
+          0.028046621901066538,
+          -0.026611818475002495
+        ],
+        "se": [
+          0.005107868042614885,
+          0.004117868545737684
+        ],
+        "tstat": [
+          5.490866574287724,
+          -6.462522584055726
+        ],
+        "pvalue": [
+          4.188712307710442e-08,
+          1.1233026930143645e-10
+        ],
+        "cov_type": "hc1",
+        "n_obs": 5225,
+        "df_resid": 5223,
+        "r2": 0.010605785380661259,
+        "adj_r2": 0.010416355127048527,
+        "rss": 310.55880202835453,
+        "rmse": 0.2437972339820383
+      },
+      "fixed_effects": {
+        "names": [
+          "slope_10y_2y"
+        ],
+        "coef": [
+          -0.049474976751795394
+        ],
+        "se": [
+          0.008497658064126664
+        ],
+        "tstat": [
+          -5.822189640773704
+        ],
+        "pvalue": [
+          6.1546755299309526e-09
+        ],
+        "cov_type": "hc1",
+        "n_obs": 5225,
+        "df_resid": 5224,
+        "r2": 0.011107576267418873,
+        "adj_r2": 0.011107576267418873,
+        "rss": 305.1653614343202,
+        "rmse": 0.24167096197728802
+      },
+      "icp": {
+        "predictors": [
+          "slope_10y_2y"
+        ],
+        "estimate": null,
+        "accepted_sets": [],
+        "predictor_pvalues": {
+          "slope_10y_2y": 2.739587903845335e-41
+        },
+        "set_pvalues": {
+          "<empty>": 2.739587903845335e-41,
+          "slope_10y_2y": 9.462166512008417e-37
+        },
+        "n_environments": 4,
+        "alpha": 0.05,
+        "status": "rejected"
+      },
+      "anchor_curve": [
+        {
+          "gamma": 0.0,
+          "coef": {
+            "slope_10y_2y": -0.04947
+          },
+          "rmse_in": 0.24476,
+          "worst_env_rmse": 0.29891
+        },
+        {
+          "gamma": 0.5,
+          "coef": {
+            "slope_10y_2y": -0.03186
+          },
+          "rmse_in": 0.24385,
+          "worst_env_rmse": 0.29999
+        },
+        {
+          "gamma": 1.0,
+          "coef": {
+            "slope_10y_2y": -0.02661
+          },
+          "rmse_in": 0.2438,
+          "worst_env_rmse": 0.30046
+        },
+        {
+          "gamma": 2.0,
+          "coef": {
+            "slope_10y_2y": -0.02261
+          },
+          "rmse_in": 0.24383,
+          "worst_env_rmse": 0.30086
+        },
+        {
+          "gamma": 5.0,
+          "coef": {
+            "slope_10y_2y": -0.01946
+          },
+          "rmse_in": 0.24389,
+          "worst_env_rmse": 0.30121
+        },
+        {
+          "gamma": 10.0,
+          "coef": {
+            "slope_10y_2y": -0.01824
+          },
+          "rmse_in": 0.24393,
+          "worst_env_rmse": 0.30134
+        },
+        {
+          "gamma": 25.0,
+          "coef": {
+            "slope_10y_2y": -0.01745
+          },
+          "rmse_in": 0.24395,
+          "worst_env_rmse": 0.30144
+        },
+        {
+          "gamma": 100.0,
+          "coef": {
+            "slope_10y_2y": -0.01705
+          },
+          "rmse_in": 0.24397,
+          "worst_env_rmse": 0.30148
+        }
+      ],
+      "sign_flip_gamma": null,
+      "break_test": {
+        "test": "sup_wald",
+        "stat": 68.69606179044591,
+        "pvalue": 0.00024993751562109475,
+        "break_index": 794,
+        "break_value": "2009.1725",
+        "critical_5pct": 10.92738430110867,
+        "n_obs": 5225,
+        "n_params": 2
+      },
+      "env_table": [
+        {
+          "env": "pre_gfc",
+          "n_obs": 752,
+          "r2": 0.0795,
+          "rmse": 0.2871,
+          "loeo_r2": -0.0258,
+          "sign_match": 1.0,
+          "coef_slope_10y_2y": -0.10739,
+          "se_slope_10y_2y": 0.01951
+        },
+        {
+          "env": "zlb_qe",
+          "n_obs": 1752,
+          "r2": 0.0291,
+          "rmse": 0.2319,
+          "loeo_r2": -0.0744,
+          "sign_match": 1.0,
+          "coef_slope_10y_2y": -0.08364,
+          "se_slope_10y_2y": 0.01112
+        },
+        {
+          "env": "normalization",
+          "n_obs": 1501,
+          "r2": 0.0214,
+          "rmse": 0.191,
+          "loeo_r2": -0.0388,
+          "sign_match": 0.0,
+          "coef_slope_10y_2y": 0.07029,
+          "se_slope_10y_2y": 0.01298
+        },
+        {
+          "env": "tightening_2022_plus",
+          "n_obs": 1220,
+          "r2": 0.0003,
+          "rmse": 0.2688,
+          "loeo_r2": -0.0291,
+          "sign_match": 1.0,
+          "coef_slope_10y_2y": -0.0092,
+          "se_slope_10y_2y": 0.0152
+        }
+      ],
+      "loeo_r2_mean": -0.042,
+      "loeo_r2_min": -0.0744,
+      "heterogeneity_q": 100.436,
+      "heterogeneity_p": 0.0,
+      "expected_signs": {
+        "slope_10y_2y": -1
+      },
+      "title": "Campbell-Shiller 20-day 10Y change on term spread (2006-2026)",
+      "dataset": "ust_yield_curve",
+      "rolling": []
+    },
+    {
+      "name": "ust_short_long_inverted",
+      "target": "d_10y",
+      "predictors": [
+        "d_3m",
+        "d_2y"
+      ],
+      "env_col": "regime",
+      "n_obs": 5238,
+      "n_envs": 2,
+      "verdict": "conditional",
+      "autonomy_score": 0.7002,
+      "score_components": {
+        "transfer": 1.0,
+        "sign_stability": 1.0,
+        "slope_constancy": 0.0005,
+        "time_stability": 0.0012,
+        "icp_support": 1.0
+      },
+      "pooled": {
+        "names": [
+          "intercept",
+          "d_3m",
+          "d_2y"
+        ],
+        "coef": [
+          6.144357519846187e-05,
+          -0.08184638376544932,
+          0.8321393620001745
+        ],
+        "se": [
+          0.0005285155509433089,
+          0.015713411562587525,
+          0.02046883471236733
+        ],
+        "tstat": [
+          0.11625689175804896,
+          -5.208695988102261,
+          40.653968518168426
+        ],
+        "pvalue": [
+          0.9074534085787893,
+          1.9745466944141304e-07,
+          0.0
+        ],
+        "cov_type": "hc1",
+        "n_obs": 5238,
+        "df_resid": 5235,
+        "r2": 0.5469936802972278,
+        "adj_r2": 0.546820611980245,
+        "rss": 7.655262408383369,
+        "rmse": 0.038229383457274876
+      },
+      "fixed_effects": {
+        "names": [
+          "d_3m",
+          "d_2y"
+        ],
+        "coef": [
+          -0.08185207074326074,
+          0.832138974502206
+        ],
+        "se": [
+          0.015709601659151612,
+          0.02047267838438512
+        ],
+        "tstat": [
+          -5.210321211141462,
+          40.64631695366706
+        ],
+        "pvalue": [
+          1.957401823536614e-07,
+          0.0
+        ],
+        "cov_type": "hc1",
+        "n_obs": 5238,
+        "df_resid": 5236,
+        "r2": 0.5469428481902395,
+        "adj_r2": 0.5469428481902395,
+        "rss": 7.65526221676331,
+        "rmse": 0.03822938297881206
+      },
+      "icp": {
+        "predictors": [
+          "d_3m",
+          "d_2y"
+        ],
+        "estimate": [
+          "d_2y"
+        ],
+        "accepted_sets": [
+          [
+            "d_2y"
+          ],
+          [
+            "d_3m",
+            "d_2y"
+          ]
+        ],
+        "predictor_pvalues": {
+          "d_3m": 1.0,
+          "d_2y": 1.3249744061985685e-05
+        },
+        "set_pvalues": {
+          "<empty>": 2.1930488760840666e-06,
+          "d_3m": 1.3249744061985685e-05,
+          "d_2y": 1.0,
+          "d_3m,d_2y": 1.0
+        },
+        "n_environments": 2,
+        "alpha": 0.05,
+        "status": "identified"
+      },
+      "anchor_curve": [
+        {
+          "gamma": 0.0,
+          "coef": {
+            "d_3m": -0.08185,
+            "d_2y": 0.83214
+          },
+          "rmse_in": 0.03823,
+          "worst_env_rmse": 0.03855
+        },
+        {
+          "gamma": 0.5,
+          "coef": {
+            "d_3m": -0.08185,
+            "d_2y": 0.83214
+          },
+          "rmse_in": 0.03823,
+          "worst_env_rmse": 0.03855
+        },
+        {
+          "gamma": 1.0,
+          "coef": {
+            "d_3m": -0.08185,
+            "d_2y": 0.83214
+          },
+          "rmse_in": 0.03823,
+          "worst_env_rmse": 0.03855
+        },
+        {
+          "gamma": 2.0,
+          "coef": {
+            "d_3m": -0.08184,
+            "d_2y": 0.83214
+          },
+          "rmse_in": 0.03823,
+          "worst_env_rmse": 0.03855
+        },
+        {
+          "gamma": 5.0,
+          "coef": {
+            "d_3m": -0.08182,
+            "d_2y": 0.83214
+          },
+          "rmse_in": 0.03823,
+          "worst_env_rmse": 0.03855
+        },
+        {
+          "gamma": 10.0,
+          "coef": {
+            "d_3m": -0.0818,
+            "d_2y": 0.83214
+          },
+          "rmse_in": 0.03823,
+          "worst_env_rmse": 0.03855
+        },
+        {
+          "gamma": 25.0,
+          "coef": {
+            "d_3m": -0.08172,
+            "d_2y": 0.83215
+          },
+          "rmse_in": 0.03823,
+          "worst_env_rmse": 0.03855
+        },
+        {
+          "gamma": 100.0,
+          "coef": {
+            "d_3m": -0.08137,
+            "d_2y": 0.83217
+          },
+          "rmse_in": 0.03823,
+          "worst_env_rmse": 0.03856
+        }
+      ],
+      "sign_flip_gamma": null,
+      "break_test": {
+        "test": "sup_wald",
+        "stat": 92.70689944283409,
+        "pvalue": 0.00024993751562109475,
+        "break_index": 3941,
+        "break_value": "2021.7666",
+        "critical_5pct": 13.773675247871262,
+        "n_obs": 5238,
+        "n_params": 3
+      },
+      "env_table": [
+        {
+          "env": "normal",
+          "n_obs": 4459,
+          "r2": 0.5299,
+          "rmse": 0.0381,
+          "loeo_r2": 0.5086,
+          "sign_match": 1.0,
+          "coef_d_3m": -0.09811,
+          "se_d_3m": 0.0176,
+          "coef_d_2y": 0.88806,
+          "se_d_2y": 0.0215
+        },
+        {
+          "env": "inverted",
+          "n_obs": 779,
+          "r2": 0.6503,
+          "rmse": 0.0375,
+          "loeo_r2": 0.6093,
+          "sign_match": 1.0,
+          "coef_d_3m": -0.03361,
+          "se_d_3m": 0.05,
+          "coef_d_2y": 0.70449,
+          "se_d_2y": 0.03893
+        }
+      ],
+      "loeo_r2_mean": 0.559,
+      "loeo_r2_min": 0.5086,
+      "heterogeneity_q": 18.5199,
+      "heterogeneity_p": 9.5e-05,
+      "expected_signs": {
+        "d_2y": 1
+      },
+      "title": "Short-end 3M-to-10Y transmission (normal vs inverted curve)",
+      "dataset": "ust_yield_curve",
+      "rolling": []
+    },
+    {
+      "name": "ust_slope_persistence",
+      "target": "slope_10y_2y",
+      "predictors": [
+        "lag_slope_10y_2y"
+      ],
+      "env_col": "era",
+      "n_obs": 5244,
+      "n_envs": 4,
+      "verdict": "conditional",
+      "autonomy_score": 0.7926,
+      "score_components": {
+        "transfer": 1.0,
+        "sign_stability": 1.0,
+        "slope_constancy": 1.0,
+        "time_stability": 0.4261,
+        "icp_support": 0.0
+      },
+      "pooled": {
+        "names": [
+          "intercept",
+          "lag_slope_10y_2y"
+        ],
+        "coef": [
+          0.0009040429444016606,
+          0.9990994589472885
+        ],
+        "se": [
+          0.0007789390530211235,
+          0.0006536152732242541
+        ],
+        "tstat": [
+          1.1606080615618388,
+          1528.5742238224893
+        ],
+        "pvalue": [
+          0.24585417758396524,
+          0.0
+        ],
+        "cov_type": "hc1",
+        "n_obs": 5244,
+        "df_resid": 5242,
+        "r2": 0.9982515882062946,
+        "adj_r2": 0.9982512546672268,
+        "rss": 8.23817491188429,
+        "rmse": 0.039635483720676164
+      },
+      "fixed_effects": {
+        "names": [
+          "lag_slope_10y_2y"
+        ],
+        "coef": [
+          0.9970321337874372
+        ],
+        "se": [
+          0.0012103445584448495
+        ],
+        "tstat": [
+          823.7589261924771
+        ],
+        "pvalue": [
+          0.0
+        ],
+        "cov_type": "hc1",
+        "n_obs": 5244,
+        "df_resid": 5243,
+        "r2": 0.9941271048296594,
+        "adj_r2": 0.9941271048296594,
+        "rss": 8.226350742798259,
+        "rmse": 0.03960702930257591
+      },
+      "icp": {
+        "predictors": [
+          "lag_slope_10y_2y"
+        ],
+        "estimate": null,
+        "accepted_sets": [],
+        "predictor_pvalues": {
+          "lag_slope_10y_2y": 0.0
+        },
+        "set_pvalues": {
+          "<empty>": 0.0,
+          "lag_slope_10y_2y": 3.327866519134812e-63
+        },
+        "n_environments": 4,
+        "alpha": 0.05,
+        "status": "rejected"
+      },
+      "anchor_curve": [
+        {
+          "gamma": 0.0,
+          "coef": {
+            "lag_slope_10y_2y": 0.99703
+          },
+          "rmse_in": 0.03968,
+          "worst_env_rmse": 0.04399
+        },
+        {
+          "gamma": 0.5,
+          "coef": {
+            "lag_slope_10y_2y": 0.99863
+          },
+          "rmse_in": 0.03964,
+          "worst_env_rmse": 0.04392
+        },
+        {
+          "gamma": 1.0,
+          "coef": {
+            "lag_slope_10y_2y": 0.9991
+          },
+          "rmse_in": 0.03964,
+          "worst_env_rmse": 0.04392
+        },
+        {
+          "gamma": 2.0,
+          "coef": {
+            "lag_slope_10y_2y": 0.99946
+          },
+          "rmse_in": 0.03964,
+          "worst_env_rmse": 0.04392
+        },
+        {
+          "gamma": 5.0,
+          "coef": {
+            "lag_slope_10y_2y": 0.99974
+          },
+          "rmse_in": 0.03964,
+          "worst_env_rmse": 0.04392
+        },
+        {
+          "gamma": 10.0,
+          "coef": {
+            "lag_slope_10y_2y": 0.99985
+          },
+          "rmse_in": 0.03964,
+          "worst_env_rmse": 0.04392
+        },
+        {
+          "gamma": 25.0,
+          "coef": {
+            "lag_slope_10y_2y": 0.99993
+          },
+          "rmse_in": 0.03964,
+          "worst_env_rmse": 0.04392
+        },
+        {
+          "gamma": 100.0,
+          "coef": {
+            "lag_slope_10y_2y": 0.99996
+          },
+          "rmse_in": 0.03964,
+          "worst_env_rmse": 0.04392
+        }
+      ],
+      "sign_flip_gamma": null,
+      "break_test": {
+        "test": "sup_wald",
+        "stat": 9.641882056531408,
+        "pvalue": 0.0852286928267933,
+        "break_index": 2002,
+        "break_value": "2014.0027",
+        "critical_5pct": 10.92738430110867,
+        "n_obs": 5244,
+        "n_params": 2
+      },
+      "env_table": [
+        {
+          "env": "pre_gfc",
+          "n_obs": 751,
+          "r2": 0.9972,
+          "rmse": 0.0417,
+          "loeo_r2": 0.9972,
+          "sign_match": 1.0,
+          "coef_lag_slope_10y_2y": 0.99899,
+          "se_lag_slope_10y_2y": 0.00252
+        },
+        {
+          "env": "zlb_qe",
+          "n_obs": 1752,
+          "r2": 0.9916,
+          "rmse": 0.0439,
+          "loeo_r2": 0.9916,
+          "sign_match": 1.0,
+          "coef_lag_slope_10y_2y": 0.99629,
+          "se_lag_slope_10y_2y": 0.00201
+        },
+        {
+          "env": "normalization",
+          "n_obs": 1501,
+          "r2": 0.9947,
+          "rmse": 0.0292,
+          "loeo_r2": 0.9947,
+          "sign_match": 1.0,
+          "coef_lag_slope_10y_2y": 0.99683,
+          "se_lag_slope_10y_2y": 0.00184
+        },
+        {
+          "env": "tightening_2022_plus",
+          "n_obs": 1240,
+          "r2": 0.9922,
+          "rmse": 0.0427,
+          "loeo_r2": 0.9922,
+          "sign_match": 1.0,
+          "coef_lag_slope_10y_2y": 0.99512,
+          "se_lag_slope_10y_2y": 0.00279
+        }
+      ],
+      "loeo_r2_mean": 0.9939,
+      "loeo_r2_min": 0.9916,
+      "heterogeneity_q": 1.1839,
+      "heterogeneity_p": 0.756879,
+      "expected_signs": {
+        "lag_slope_10y_2y": 1
+      },
+      "title": "US Treasury 2s10s slope persistence across monetary eras",
+      "dataset": "ust_yield_curve",
+      "rolling": []
     },
     {
       "name": "wagner_law",
@@ -130907,11 +132263,11 @@
         "accepted_sets": [],
         "predictor_pvalues": {
           "infant_mortality": 1.436535728229227e-179,
-          "log_gdp_pc": 1.5566187637107528e-174
+          "log_gdp_pc": 1.556618763710752e-174
         },
         "set_pvalues": {
           "<empty>": 0.0,
-          "infant_mortality": 1.5566187637107528e-174,
+          "infant_mortality": 1.556618763710752e-174,
           "log_gdp_pc": 1.436535728229227e-179,
           "infant_mortality,log_gdp_pc": 1.1995929852207636e-75
         },
@@ -133486,56 +134842,80 @@
             "ood_rmse": 0.98772,
             "ood_r2": -0.08633,
             "cov90": 0.9112,
-            "width90": 3.114
+            "width90": 3.114,
+            "aci90": 0.8974,
+            "aci_width90": 3.2952,
+            "aci_gain_pp": -1.38
           },
           {
             "model": "group_dro",
             "ood_rmse": 1.00837,
             "ood_r2": -0.13223,
             "cov90": 0.9159,
-            "width90": 3.3183
+            "width90": 3.3183,
+            "aci90": 0.8971,
+            "aci_width90": 3.2788,
+            "aci_gain_pp": -1.88
           },
           {
             "model": "ridge",
             "ood_rmse": 1.01103,
             "ood_r2": -0.13821,
             "cov90": 0.9154,
-            "width90": 3.3113
+            "width90": 3.3113,
+            "aci90": 0.8974,
+            "aci_width90": 3.2777,
+            "aci_gain_pp": -1.8
           },
           {
             "model": "pooled_ols",
             "ood_rmse": 1.01104,
             "ood_r2": -0.13823,
             "cov90": 0.9154,
-            "width90": 3.3113
+            "width90": 3.3113,
+            "aci90": 0.8974,
+            "aci_width90": 3.2777,
+            "aci_gain_pp": -1.8
           },
           {
             "model": "fixed_effects",
             "ood_rmse": 1.01104,
             "ood_r2": -0.13823,
             "cov90": 0.9154,
-            "width90": 3.3113
+            "width90": 3.3113,
+            "aci90": 0.8974,
+            "aci_width90": 3.2777,
+            "aci_gain_pp": -1.8
           },
           {
             "model": "anchor_cv",
             "ood_rmse": 1.01104,
             "ood_r2": -0.13823,
             "cov90": 0.9154,
-            "width90": 3.3113
+            "width90": 3.3113,
+            "aci90": 0.8974,
+            "aci_width90": 3.2777,
+            "aci_gain_pp": -1.8
           },
           {
             "model": "irm_linear",
             "ood_rmse": 1.01104,
             "ood_r2": -0.13822,
             "cov90": 0.9154,
-            "width90": 3.3113
+            "width90": 3.3113,
+            "aci90": 0.8974,
+            "aci_width90": 3.2777,
+            "aci_gain_pp": -1.8
           },
           {
             "model": "autolaw",
             "ood_rmse": 1.01104,
             "ood_r2": -0.13823,
             "cov90": 0.9154,
-            "width90": 3.3113
+            "width90": 3.3113,
+            "aci90": 0.8974,
+            "aci_width90": 3.2777,
+            "aci_gain_pp": -1.8
           }
         ]
       },
@@ -133553,56 +134933,80 @@
             "ood_rmse": 4.75444,
             "ood_r2": 0.53811,
             "cov90": 0.911,
-            "width90": 13.3088
+            "width90": 13.3088,
+            "aci90": 0.8967,
+            "aci_width90": 14.7436,
+            "aci_gain_pp": -1.43
           },
           {
             "model": "ridge",
             "ood_rmse": 4.75444,
             "ood_r2": 0.53811,
             "cov90": 0.911,
-            "width90": 13.3088
+            "width90": 13.3088,
+            "aci90": 0.8967,
+            "aci_width90": 14.7436,
+            "aci_gain_pp": -1.43
           },
           {
             "model": "autolaw",
             "ood_rmse": 4.7553,
             "ood_r2": 0.53794,
             "cov90": 0.91,
-            "width90": 13.2884
+            "width90": 13.2884,
+            "aci90": 0.8967,
+            "aci_width90": 14.7506,
+            "aci_gain_pp": -1.33
           },
           {
             "model": "fixed_effects",
             "ood_rmse": 4.76113,
             "ood_r2": 0.53681,
             "cov90": 0.909,
-            "width90": 13.2961
+            "width90": 13.2961,
+            "aci90": 0.8967,
+            "aci_width90": 14.8031,
+            "aci_gain_pp": -1.23
           },
           {
             "model": "anchor_cv",
             "ood_rmse": 4.76113,
             "ood_r2": 0.53681,
             "cov90": 0.909,
-            "width90": 13.2961
+            "width90": 13.2961,
+            "aci90": 0.8967,
+            "aci_width90": 14.8031,
+            "aci_gain_pp": -1.23
           },
           {
             "model": "group_dro",
             "ood_rmse": 4.76782,
             "ood_r2": 0.53551,
             "cov90": 0.91,
-            "width90": 13.3001
+            "width90": 13.3001,
+            "aci90": 0.8967,
+            "aci_width90": 14.8042,
+            "aci_gain_pp": -1.33
           },
           {
             "model": "irm_linear",
             "ood_rmse": 4.82472,
             "ood_r2": 0.52435,
             "cov90": 0.909,
-            "width90": 13.5518
+            "width90": 13.5518,
+            "aci90": 0.8967,
+            "aci_width90": 15.5808,
+            "aci_gain_pp": -1.23
           },
           {
             "model": "hist_gbm",
             "ood_rmse": 4.8308,
             "ood_r2": 0.52315,
             "cov90": 0.8916,
-            "width90": 13.0144
+            "width90": 13.0144,
+            "aci90": 0.8978,
+            "aci_width90": 15.994,
+            "aci_gain_pp": 0.62
           }
         ]
       },
@@ -133620,56 +135024,80 @@
             "ood_rmse": 5.29178,
             "ood_r2": 0.6883,
             "cov90": 0.9221,
-            "width90": 15.7802
+            "width90": 15.7802,
+            "aci90": 0.8985,
+            "aci_width90": 17.1407,
+            "aci_gain_pp": -2.36
           },
           {
             "model": "hist_gbm",
             "ood_rmse": 5.3391,
             "ood_r2": 0.6827,
             "cov90": 0.9162,
-            "width90": 15.2625
+            "width90": 15.2625,
+            "aci90": 0.8971,
+            "aci_width90": 16.8576,
+            "aci_gain_pp": -1.91
           },
           {
             "model": "fixed_effects",
             "ood_rmse": 5.42248,
             "ood_r2": 0.67272,
             "cov90": 0.9176,
-            "width90": 16.3741
+            "width90": 16.3741,
+            "aci90": 0.8971,
+            "aci_width90": 17.8757,
+            "aci_gain_pp": -2.05
           },
           {
             "model": "anchor_cv",
             "ood_rmse": 5.42248,
             "ood_r2": 0.67272,
             "cov90": 0.9176,
-            "width90": 16.3741
+            "width90": 16.3741,
+            "aci90": 0.8971,
+            "aci_width90": 17.8757,
+            "aci_gain_pp": -2.05
           },
           {
             "model": "pooled_ols",
             "ood_rmse": 5.42338,
             "ood_r2": 0.67261,
             "cov90": 0.9191,
-            "width90": 16.362
+            "width90": 16.362,
+            "aci90": 0.8971,
+            "aci_width90": 17.8796,
+            "aci_gain_pp": -2.2
           },
           {
             "model": "ridge",
             "ood_rmse": 5.42338,
             "ood_r2": 0.67261,
             "cov90": 0.9191,
-            "width90": 16.3618
+            "width90": 16.3618,
+            "aci90": 0.8971,
+            "aci_width90": 17.8796,
+            "aci_gain_pp": -2.2
           },
           {
             "model": "autolaw",
             "ood_rmse": 5.42345,
             "ood_r2": 0.6726,
             "cov90": 0.9191,
-            "width90": 16.3507
+            "width90": 16.3507,
+            "aci90": 0.8971,
+            "aci_width90": 17.8778,
+            "aci_gain_pp": -2.2
           },
           {
             "model": "group_dro",
             "ood_rmse": 5.42601,
             "ood_r2": 0.67229,
             "cov90": 0.9176,
-            "width90": 16.3872
+            "width90": 16.3872,
+            "aci90": 0.8971,
+            "aci_width90": 17.9042,
+            "aci_gain_pp": -2.05
           }
         ]
       },
@@ -133688,56 +135116,80 @@
             "ood_rmse": 9.46375,
             "ood_r2": 0.19077,
             "cov90": 0.8445,
-            "width90": 22.1519
+            "width90": 22.1519,
+            "aci90": 0.8989,
+            "aci_width90": 31.9738,
+            "aci_gain_pp": 5.44
           },
           {
             "model": "hist_gbm",
             "ood_rmse": 9.49816,
             "ood_r2": 0.18487,
             "cov90": 0.8438,
-            "width90": 21.8826
+            "width90": 21.8826,
+            "aci90": 0.897,
+            "aci_width90": 32.4713,
+            "aci_gain_pp": 5.33
           },
           {
             "model": "fixed_effects",
             "ood_rmse": 9.51525,
             "ood_r2": 0.18194,
             "cov90": 0.8449,
-            "width90": 22.4866
+            "width90": 22.4866,
+            "aci90": 0.8989,
+            "aci_width90": 32.2574,
+            "aci_gain_pp": 5.4
           },
           {
             "model": "anchor_cv",
             "ood_rmse": 9.51525,
             "ood_r2": 0.18194,
             "cov90": 0.8449,
-            "width90": 22.4866
+            "width90": 22.4866,
+            "aci90": 0.8989,
+            "aci_width90": 32.2574,
+            "aci_gain_pp": 5.4
           },
           {
             "model": "irm_linear",
             "ood_rmse": 9.52066,
             "ood_r2": 0.18101,
             "cov90": 0.8457,
-            "width90": 22.5621
+            "width90": 22.5621,
+            "aci90": 0.8989,
+            "aci_width90": 32.2817,
+            "aci_gain_pp": 5.32
           },
           {
             "model": "pooled_ols",
             "ood_rmse": 9.5234,
             "ood_r2": 0.18053,
             "cov90": 0.8453,
-            "width90": 22.5558
+            "width90": 22.5558,
+            "aci90": 0.8989,
+            "aci_width90": 32.2845,
+            "aci_gain_pp": 5.36
           },
           {
             "model": "ridge",
             "ood_rmse": 9.5234,
             "ood_r2": 0.18053,
             "cov90": 0.8453,
-            "width90": 22.5557
+            "width90": 22.5557,
+            "aci90": 0.8989,
+            "aci_width90": 32.2845,
+            "aci_gain_pp": 5.36
           },
           {
             "model": "autolaw",
             "ood_rmse": 9.5234,
             "ood_r2": 0.18053,
             "cov90": 0.8453,
-            "width90": 22.5557
+            "width90": 22.5557,
+            "aci90": 0.8989,
+            "aci_width90": 32.2845,
+            "aci_gain_pp": 5.36
           }
         ]
       },
@@ -133755,56 +135207,80 @@
             "ood_rmse": 1.71664,
             "ood_r2": 0.82965,
             "cov90": 0.7969,
-            "width90": 3.2347
+            "width90": 3.2347,
+            "aci90": 0.8993,
+            "aci_width90": 5.6805,
+            "aci_gain_pp": 10.24
           },
           {
             "model": "ridge",
             "ood_rmse": 1.73405,
             "ood_r2": 0.82618,
             "cov90": 0.7951,
-            "width90": 3.2314
+            "width90": 3.2314,
+            "aci90": 0.8993,
+            "aci_width90": 5.622,
+            "aci_gain_pp": 10.42
           },
           {
             "model": "pooled_ols",
             "ood_rmse": 1.73489,
             "ood_r2": 0.82601,
             "cov90": 0.7951,
-            "width90": 3.2346
+            "width90": 3.2346,
+            "aci90": 0.8993,
+            "aci_width90": 5.6239,
+            "aci_gain_pp": 10.42
           },
           {
             "model": "fixed_effects",
             "ood_rmse": 1.73489,
             "ood_r2": 0.82601,
             "cov90": 0.7951,
-            "width90": 3.2346
+            "width90": 3.2346,
+            "aci90": 0.8993,
+            "aci_width90": 5.6239,
+            "aci_gain_pp": 10.42
           },
           {
             "model": "anchor_cv",
             "ood_rmse": 1.73489,
             "ood_r2": 0.82601,
             "cov90": 0.7951,
-            "width90": 3.2346
+            "width90": 3.2346,
+            "aci90": 0.8993,
+            "aci_width90": 5.6239,
+            "aci_gain_pp": 10.42
           },
           {
             "model": "irm_linear",
             "ood_rmse": 1.73489,
             "ood_r2": 0.82601,
             "cov90": 0.7951,
-            "width90": 3.2346
+            "width90": 3.2346,
+            "aci90": 0.8993,
+            "aci_width90": 5.6239,
+            "aci_gain_pp": 10.42
           },
           {
             "model": "autolaw",
             "ood_rmse": 1.73489,
             "ood_r2": 0.82601,
             "cov90": 0.7951,
-            "width90": 3.2346
+            "width90": 3.2346,
+            "aci90": 0.8993,
+            "aci_width90": 5.6239,
+            "aci_gain_pp": 10.42
           },
           {
             "model": "hist_gbm",
             "ood_rmse": 2.58264,
             "ood_r2": 0.61442,
             "cov90": 0.6198,
-            "width90": 2.4797
+            "width90": 2.4797,
+            "aci90": 0.8993,
+            "aci_width90": 8.2485,
+            "aci_gain_pp": 27.95
           }
         ]
       },
@@ -133822,56 +135298,80 @@
             "ood_rmse": 0.15881,
             "ood_r2": 0.97803,
             "cov90": 0.8696,
-            "width90": 0.4656
+            "width90": 0.4656,
+            "aci90": 0.8986,
+            "aci_width90": 0.6514,
+            "aci_gain_pp": 2.9
           },
           {
             "model": "fixed_effects",
             "ood_rmse": 0.16641,
             "ood_r2": 0.97588,
             "cov90": 0.8406,
-            "width90": 0.4535
+            "width90": 0.4535,
+            "aci90": 0.8986,
+            "aci_width90": 0.6962,
+            "aci_gain_pp": 5.8
           },
           {
             "model": "anchor_cv",
             "ood_rmse": 0.16641,
             "ood_r2": 0.97588,
             "cov90": 0.8406,
-            "width90": 0.4535
+            "width90": 0.4535,
+            "aci90": 0.8986,
+            "aci_width90": 0.6962,
+            "aci_gain_pp": 5.8
           },
           {
             "model": "pooled_ols",
             "ood_rmse": 0.16644,
             "ood_r2": 0.97587,
             "cov90": 0.8406,
-            "width90": 0.4541
+            "width90": 0.4541,
+            "aci90": 0.8986,
+            "aci_width90": 0.6965,
+            "aci_gain_pp": 5.8
           },
           {
             "model": "ridge",
             "ood_rmse": 0.17077,
             "ood_r2": 0.97459,
             "cov90": 0.8406,
-            "width90": 0.462
+            "width90": 0.462,
+            "aci90": 0.913,
+            "aci_width90": 0.5879,
+            "aci_gain_pp": 7.24
           },
           {
             "model": "autolaw",
             "ood_rmse": 0.17879,
             "ood_r2": 0.97215,
             "cov90": 0.8841,
-            "width90": 0.4302
+            "width90": 0.4302,
+            "aci90": 0.8986,
+            "aci_width90": 0.7153,
+            "aci_gain_pp": 1.45
           },
           {
             "model": "group_dro",
             "ood_rmse": 0.18016,
             "ood_r2": 0.97172,
             "cov90": 0.8116,
-            "width90": 0.4442
+            "width90": 0.4442,
+            "aci90": 0.8986,
+            "aci_width90": 0.7132,
+            "aci_gain_pp": 8.7
           },
           {
             "model": "hist_gbm",
             "ood_rmse": 1.10183,
             "ood_r2": -0.05766,
             "cov90": 0.5072,
-            "width90": 0.8648
+            "width90": 0.8648,
+            "aci90": 0.913,
+            "aci_width90": 3.7099,
+            "aci_gain_pp": 40.58
           }
         ]
       },
@@ -133889,56 +135389,80 @@
             "ood_rmse": 6.31322,
             "ood_r2": -0.02387,
             "cov90": 0.8926,
-            "width90": 19.9977
+            "width90": 19.9977,
+            "aci90": 0.8989,
+            "aci_width90": 21.9636,
+            "aci_gain_pp": 0.63
           },
           {
             "model": "group_dro",
             "ood_rmse": 6.32638,
             "ood_r2": -0.02814,
             "cov90": 0.8925,
-            "width90": 19.9951
+            "width90": 19.9951,
+            "aci90": 0.8989,
+            "aci_width90": 22.1087,
+            "aci_gain_pp": 0.64
           },
           {
             "model": "pooled_ols",
             "ood_rmse": 6.32706,
             "ood_r2": -0.02836,
             "cov90": 0.8925,
-            "width90": 19.9971
+            "width90": 19.9971,
+            "aci90": 0.8989,
+            "aci_width90": 22.148,
+            "aci_gain_pp": 0.64
           },
           {
             "model": "fixed_effects",
             "ood_rmse": 6.32706,
             "ood_r2": -0.02836,
             "cov90": 0.8925,
-            "width90": 19.9971
+            "width90": 19.9971,
+            "aci90": 0.8989,
+            "aci_width90": 22.148,
+            "aci_gain_pp": 0.64
           },
           {
             "model": "ridge",
             "ood_rmse": 6.32706,
             "ood_r2": -0.02836,
             "cov90": 0.8925,
-            "width90": 19.9972
+            "width90": 19.9972,
+            "aci90": 0.8989,
+            "aci_width90": 22.148,
+            "aci_gain_pp": 0.64
           },
           {
             "model": "anchor_cv",
             "ood_rmse": 6.32706,
             "ood_r2": -0.02836,
             "cov90": 0.8925,
-            "width90": 19.9971
+            "width90": 19.9971,
+            "aci90": 0.8989,
+            "aci_width90": 22.148,
+            "aci_gain_pp": 0.64
           },
           {
             "model": "irm_linear",
             "ood_rmse": 6.32706,
             "ood_r2": -0.02836,
             "cov90": 0.8925,
-            "width90": 19.9971
+            "width90": 19.9971,
+            "aci90": 0.8989,
+            "aci_width90": 22.148,
+            "aci_gain_pp": 0.64
           },
           {
             "model": "hist_gbm",
             "ood_rmse": 6.35453,
             "ood_r2": -0.03731,
             "cov90": 0.8886,
-            "width90": 19.7759
+            "width90": 19.7759,
+            "aci90": 0.899,
+            "aci_width90": 22.0987,
+            "aci_gain_pp": 1.04
           }
         ]
       },
@@ -133956,56 +135480,80 @@
             "ood_rmse": 0.80404,
             "ood_r2": 0.97615,
             "cov90": 0.7768,
-            "width90": 1.2033
+            "width90": 1.2033,
+            "aci90": 0.8967,
+            "aci_width90": 2.2452,
+            "aci_gain_pp": 11.99
           },
           {
             "model": "fixed_effects",
             "ood_rmse": 0.80404,
             "ood_r2": 0.97615,
             "cov90": 0.7768,
-            "width90": 1.2033
+            "width90": 1.2033,
+            "aci90": 0.8967,
+            "aci_width90": 2.2452,
+            "aci_gain_pp": 11.99
           },
           {
             "model": "anchor_cv",
             "ood_rmse": 0.80404,
             "ood_r2": 0.97615,
             "cov90": 0.7768,
-            "width90": 1.2033
+            "width90": 1.2033,
+            "aci90": 0.8967,
+            "aci_width90": 2.2452,
+            "aci_gain_pp": 11.99
           },
           {
             "model": "irm_linear",
             "ood_rmse": 0.80404,
             "ood_r2": 0.97615,
             "cov90": 0.7768,
-            "width90": 1.2033
+            "width90": 1.2033,
+            "aci90": 0.8967,
+            "aci_width90": 2.2452,
+            "aci_gain_pp": 11.99
           },
           {
             "model": "ridge",
             "ood_rmse": 0.80408,
             "ood_r2": 0.97614,
             "cov90": 0.7771,
-            "width90": 1.203
+            "width90": 1.203,
+            "aci90": 0.8967,
+            "aci_width90": 2.2452,
+            "aci_gain_pp": 11.96
           },
           {
             "model": "group_dro",
             "ood_rmse": 0.80949,
             "ood_r2": 0.97582,
             "cov90": 0.7737,
-            "width90": 1.2083
+            "width90": 1.2083,
+            "aci90": 0.897,
+            "aci_width90": 2.2563,
+            "aci_gain_pp": 12.33
           },
           {
             "model": "autolaw",
             "ood_rmse": 0.81671,
             "ood_r2": 0.97539,
             "cov90": 0.7775,
-            "width90": 1.2184
+            "width90": 1.2184,
+            "aci90": 0.897,
+            "aci_width90": 2.2778,
+            "aci_gain_pp": 11.95
           },
           {
             "model": "hist_gbm",
             "ood_rmse": 3.52686,
             "ood_r2": 0.54103,
             "cov90": 0.6994,
-            "width90": 1.1692
+            "width90": 1.1692,
+            "aci90": 0.8956,
+            "aci_width90": 6.0679,
+            "aci_gain_pp": 19.62
           }
         ]
       },
@@ -134025,56 +135573,80 @@
             "ood_rmse": 0.70021,
             "ood_r2": 0.97639,
             "cov90": 0.9682,
-            "width90": 2.7644
+            "width90": 2.7644,
+            "aci90": 0.8982,
+            "aci_width90": 1.8718,
+            "aci_gain_pp": -7.0
           },
           {
             "model": "anchor_cv",
             "ood_rmse": 0.70021,
             "ood_r2": 0.97639,
             "cov90": 0.9682,
-            "width90": 2.7644
+            "width90": 2.7644,
+            "aci90": 0.8982,
+            "aci_width90": 1.8718,
+            "aci_gain_pp": -7.0
           },
           {
             "model": "group_dro",
             "ood_rmse": 0.70031,
             "ood_r2": 0.97639,
             "cov90": 0.9679,
-            "width90": 2.7565
+            "width90": 2.7565,
+            "aci90": 0.898,
+            "aci_width90": 1.8864,
+            "aci_gain_pp": -6.99
           },
           {
             "model": "ridge",
             "ood_rmse": 0.7004,
             "ood_r2": 0.97638,
             "cov90": 0.9673,
-            "width90": 2.7434
+            "width90": 2.7434,
+            "aci90": 0.898,
+            "aci_width90": 1.8807,
+            "aci_gain_pp": -6.93
           },
           {
             "model": "pooled_ols",
             "ood_rmse": 0.70041,
             "ood_r2": 0.97638,
             "cov90": 0.9673,
-            "width90": 2.7434
+            "width90": 2.7434,
+            "aci90": 0.898,
+            "aci_width90": 1.8807,
+            "aci_gain_pp": -6.93
           },
           {
             "model": "autolaw",
             "ood_rmse": 0.70041,
             "ood_r2": 0.97638,
             "cov90": 0.9673,
-            "width90": 2.7434
+            "width90": 2.7434,
+            "aci90": 0.898,
+            "aci_width90": 1.8807,
+            "aci_gain_pp": -6.93
           },
           {
             "model": "irm_linear",
             "ood_rmse": 0.70064,
             "ood_r2": 0.97636,
             "cov90": 0.9675,
-            "width90": 2.7408
+            "width90": 2.7408,
+            "aci90": 0.8978,
+            "aci_width90": 1.8875,
+            "aci_gain_pp": -6.97
           },
           {
             "model": "hist_gbm",
             "ood_rmse": 0.73474,
             "ood_r2": 0.97401,
             "cov90": 0.9671,
-            "width90": 2.787
+            "width90": 2.787,
+            "aci90": 0.8978,
+            "aci_width90": 2.0075,
+            "aci_gain_pp": -6.93
           }
         ]
       },
@@ -134093,56 +135665,80 @@
             "ood_rmse": 0.71297,
             "ood_r2": 0.79424,
             "cov90": 0.9438,
-            "width90": 2.5059
+            "width90": 2.5059,
+            "aci90": 0.8919,
+            "aci_width90": 2.0841,
+            "aci_gain_pp": -5.19
           },
           {
             "model": "anchor_cv",
             "ood_rmse": 0.71297,
             "ood_r2": 0.79424,
             "cov90": 0.9438,
-            "width90": 2.5059
+            "width90": 2.5059,
+            "aci90": 0.8919,
+            "aci_width90": 2.0841,
+            "aci_gain_pp": -5.19
           },
           {
             "model": "pooled_ols",
             "ood_rmse": 0.71535,
             "ood_r2": 0.79286,
             "cov90": 0.9438,
-            "width90": 2.5053
+            "width90": 2.5053,
+            "aci90": 0.8923,
+            "aci_width90": 2.0893,
+            "aci_gain_pp": -5.15
           },
           {
             "model": "ridge",
             "ood_rmse": 0.71767,
             "ood_r2": 0.79151,
             "cov90": 0.9434,
-            "width90": 2.5055
+            "width90": 2.5055,
+            "aci90": 0.8923,
+            "aci_width90": 2.0993,
+            "aci_gain_pp": -5.11
           },
           {
             "model": "hist_gbm",
             "ood_rmse": 0.73675,
             "ood_r2": 0.78028,
             "cov90": 0.9211,
-            "width90": 2.4088
+            "width90": 2.4088,
+            "aci90": 0.8923,
+            "aci_width90": 2.1642,
+            "aci_gain_pp": -2.88
           },
           {
             "model": "irm_linear",
             "ood_rmse": 0.80628,
             "ood_r2": 0.73685,
             "cov90": 0.9292,
-            "width90": 2.7187
+            "width90": 2.7187,
+            "aci90": 0.8943,
+            "aci_width90": 2.2742,
+            "aci_gain_pp": -3.49
           },
           {
             "model": "autolaw",
             "ood_rmse": 0.86309,
             "ood_r2": 0.69846,
             "cov90": 0.8967,
-            "width90": 2.6477
+            "width90": 2.6477,
+            "aci90": 0.8902,
+            "aci_width90": 2.5395,
+            "aci_gain_pp": -0.65
           },
           {
             "model": "group_dro",
             "ood_rmse": 0.96328,
             "ood_r2": 0.62439,
             "cov90": 0.8449,
-            "width90": 2.6549
+            "width90": 2.6549,
+            "aci90": 0.8882,
+            "aci_width90": 2.8502,
+            "aci_gain_pp": 4.33
           }
         ]
       },
@@ -134160,56 +135756,80 @@
             "ood_rmse": 4.16818,
             "ood_r2": -0.10304,
             "cov90": 0.7004,
-            "width90": 8.3904
+            "width90": 8.3904,
+            "aci90": 0.8988,
+            "aci_width90": 14.8283,
+            "aci_gain_pp": 19.84
           },
           {
             "model": "pooled_ols",
             "ood_rmse": 4.16835,
             "ood_r2": -0.10313,
             "cov90": 0.7004,
-            "width90": 8.4062
+            "width90": 8.4062,
+            "aci90": 0.8988,
+            "aci_width90": 14.8291,
+            "aci_gain_pp": 19.84
           },
           {
             "model": "fixed_effects",
             "ood_rmse": 4.16835,
             "ood_r2": -0.10313,
             "cov90": 0.7004,
-            "width90": 8.4062
+            "width90": 8.4062,
+            "aci90": 0.8988,
+            "aci_width90": 14.8291,
+            "aci_gain_pp": 19.84
           },
           {
             "model": "ridge",
             "ood_rmse": 4.16835,
             "ood_r2": -0.10313,
             "cov90": 0.7004,
-            "width90": 8.4062
+            "width90": 8.4062,
+            "aci90": 0.8988,
+            "aci_width90": 14.8291,
+            "aci_gain_pp": 19.84
           },
           {
             "model": "anchor_cv",
             "ood_rmse": 4.16835,
             "ood_r2": -0.10313,
             "cov90": 0.7004,
-            "width90": 8.4062
+            "width90": 8.4062,
+            "aci90": 0.8988,
+            "aci_width90": 14.8291,
+            "aci_gain_pp": 19.84
           },
           {
             "model": "irm_linear",
             "ood_rmse": 4.16835,
             "ood_r2": -0.10313,
             "cov90": 0.7004,
-            "width90": 8.4062
+            "width90": 8.4062,
+            "aci90": 0.8988,
+            "aci_width90": 14.8291,
+            "aci_gain_pp": 19.84
           },
           {
             "model": "autolaw",
             "ood_rmse": 4.16835,
             "ood_r2": -0.10313,
             "cov90": 0.7004,
-            "width90": 8.4062
+            "width90": 8.4062,
+            "aci90": 0.8988,
+            "aci_width90": 14.8291,
+            "aci_gain_pp": 19.84
           },
           {
             "model": "hist_gbm",
             "ood_rmse": 4.22109,
             "ood_r2": -0.13122,
             "cov90": 0.6632,
-            "width90": 7.737
+            "width90": 7.737,
+            "aci90": 0.9008,
+            "aci_width90": 14.6195,
+            "aci_gain_pp": 23.76
           }
         ]
       },
@@ -134227,56 +135847,80 @@
             "ood_rmse": 5.53085,
             "ood_r2": -0.12398,
             "cov90": 0.5424,
-            "width90": 9.1509
+            "width90": 9.1509,
+            "aci90": 0.8983,
+            "aci_width90": 20.7253,
+            "aci_gain_pp": 35.59
           },
           {
             "model": "pooled_ols",
             "ood_rmse": 5.531,
             "ood_r2": -0.12404,
             "cov90": 0.5424,
-            "width90": 9.1285
+            "width90": 9.1285,
+            "aci90": 0.8983,
+            "aci_width90": 20.6224,
+            "aci_gain_pp": 35.59
           },
           {
             "model": "fixed_effects",
             "ood_rmse": 5.531,
             "ood_r2": -0.12404,
             "cov90": 0.5424,
-            "width90": 9.1285
+            "width90": 9.1285,
+            "aci90": 0.8983,
+            "aci_width90": 20.6224,
+            "aci_gain_pp": 35.59
           },
           {
             "model": "ridge",
             "ood_rmse": 5.531,
             "ood_r2": -0.12404,
             "cov90": 0.5424,
-            "width90": 9.1285
+            "width90": 9.1285,
+            "aci90": 0.8983,
+            "aci_width90": 20.6224,
+            "aci_gain_pp": 35.59
           },
           {
             "model": "anchor_cv",
             "ood_rmse": 5.531,
             "ood_r2": -0.12404,
             "cov90": 0.5424,
-            "width90": 9.1285
+            "width90": 9.1285,
+            "aci90": 0.8983,
+            "aci_width90": 20.6224,
+            "aci_gain_pp": 35.59
           },
           {
             "model": "irm_linear",
             "ood_rmse": 5.53101,
             "ood_r2": -0.12404,
             "cov90": 0.5424,
-            "width90": 9.1284
+            "width90": 9.1284,
+            "aci90": 0.8983,
+            "aci_width90": 20.6224,
+            "aci_gain_pp": 35.59
           },
           {
             "model": "group_dro",
             "ood_rmse": 5.53113,
             "ood_r2": -0.12409,
             "cov90": 0.5424,
-            "width90": 9.1268
+            "width90": 9.1268,
+            "aci90": 0.8983,
+            "aci_width90": 20.6249,
+            "aci_gain_pp": 35.59
           },
           {
             "model": "hist_gbm",
             "ood_rmse": 5.58243,
             "ood_r2": -0.14504,
             "cov90": 0.5085,
-            "width90": 8.4651
+            "width90": 8.4651,
+            "aci90": 0.8983,
+            "aci_width90": 20.9336,
+            "aci_gain_pp": 38.98
           }
         ]
       },
@@ -134294,56 +135938,80 @@
             "ood_rmse": 3.62285,
             "ood_r2": -0.13541,
             "cov90": 0.7791,
-            "width90": 8.4131
+            "width90": 8.4131,
+            "aci90": 0.8985,
+            "aci_width90": 12.4261,
+            "aci_gain_pp": 11.94
           },
           {
             "model": "fixed_effects",
             "ood_rmse": 3.62285,
             "ood_r2": -0.13541,
             "cov90": 0.7791,
-            "width90": 8.4131
+            "width90": 8.4131,
+            "aci90": 0.8985,
+            "aci_width90": 12.4261,
+            "aci_gain_pp": 11.94
           },
           {
             "model": "anchor_cv",
             "ood_rmse": 3.62285,
             "ood_r2": -0.13541,
             "cov90": 0.7791,
-            "width90": 8.4131
+            "width90": 8.4131,
+            "aci90": 0.8985,
+            "aci_width90": 12.4261,
+            "aci_gain_pp": 11.94
           },
           {
             "model": "autolaw",
             "ood_rmse": 3.62285,
             "ood_r2": -0.13541,
             "cov90": 0.7791,
-            "width90": 8.4131
+            "width90": 8.4131,
+            "aci90": 0.8985,
+            "aci_width90": 12.4261,
+            "aci_gain_pp": 11.94
           },
           {
             "model": "irm_linear",
             "ood_rmse": 3.62286,
             "ood_r2": -0.13542,
             "cov90": 0.7791,
-            "width90": 8.4132
+            "width90": 8.4132,
+            "aci90": 0.8985,
+            "aci_width90": 12.4262,
+            "aci_gain_pp": 11.94
           },
           {
             "model": "ridge",
             "ood_rmse": 3.62288,
             "ood_r2": -0.13543,
             "cov90": 0.7791,
-            "width90": 8.4132
+            "width90": 8.4132,
+            "aci90": 0.8985,
+            "aci_width90": 12.4262,
+            "aci_gain_pp": 11.94
           },
           {
             "model": "group_dro",
             "ood_rmse": 3.62435,
             "ood_r2": -0.13635,
             "cov90": 0.7761,
-            "width90": 8.4156
+            "width90": 8.4156,
+            "aci90": 0.8985,
+            "aci_width90": 12.4303,
+            "aci_gain_pp": 12.24
           },
           {
             "model": "hist_gbm",
             "ood_rmse": 4.21515,
             "ood_r2": -0.53702,
             "cov90": 0.6687,
-            "width90": 8.1043
+            "width90": 8.1043,
+            "aci90": 0.8985,
+            "aci_width90": 14.0171,
+            "aci_gain_pp": 22.98
           }
         ]
       },
@@ -134361,56 +136029,80 @@
             "ood_rmse": 0.4627,
             "ood_r2": 0.98679,
             "cov90": 0.8552,
-            "width90": 1.1076
+            "width90": 1.1076,
+            "aci90": 0.9034,
+            "aci_width90": 1.4833,
+            "aci_gain_pp": 4.82
           },
           {
             "model": "ridge",
             "ood_rmse": 0.53866,
             "ood_r2": 0.9821,
             "cov90": 0.8,
-            "width90": 0.9822
+            "width90": 0.9822,
+            "aci90": 0.9,
+            "aci_width90": 1.7647,
+            "aci_gain_pp": 10.0
           },
           {
             "model": "pooled_ols",
             "ood_rmse": 0.53881,
             "ood_r2": 0.98209,
             "cov90": 0.8,
-            "width90": 0.9831
+            "width90": 0.9831,
+            "aci90": 0.9,
+            "aci_width90": 1.7651,
+            "aci_gain_pp": 10.0
           },
           {
             "model": "fixed_effects",
             "ood_rmse": 0.54265,
             "ood_r2": 0.98183,
             "cov90": 0.7931,
-            "width90": 0.992
+            "width90": 0.992,
+            "aci90": 0.9,
+            "aci_width90": 1.858,
+            "aci_gain_pp": 10.69
           },
           {
             "model": "anchor_cv",
             "ood_rmse": 0.54265,
             "ood_r2": 0.98183,
             "cov90": 0.7931,
-            "width90": 0.992
+            "width90": 0.992,
+            "aci90": 0.9,
+            "aci_width90": 1.858,
+            "aci_gain_pp": 10.69
           },
           {
             "model": "irm_linear",
             "ood_rmse": 0.75718,
             "ood_r2": 0.96463,
             "cov90": 0.7069,
-            "width90": 0.9949
+            "width90": 0.9949,
+            "aci90": 0.9034,
+            "aci_width90": 2.4032,
+            "aci_gain_pp": 19.65
           },
           {
             "model": "autolaw",
             "ood_rmse": 1.13835,
             "ood_r2": 0.92005,
             "cov90": 0.8379,
-            "width90": 2.608
+            "width90": 2.608,
+            "aci90": 0.9034,
+            "aci_width90": 3.3851,
+            "aci_gain_pp": 6.55
           },
           {
             "model": "hist_gbm",
             "ood_rmse": 4.76882,
             "ood_r2": -0.40316,
             "cov90": 0.8517,
-            "width90": 3.6406
+            "width90": 3.6406,
+            "aci90": 0.9,
+            "aci_width90": 12.3996,
+            "aci_gain_pp": 4.83
           }
         ]
       },
@@ -134428,56 +136120,80 @@
             "ood_rmse": 1.48679,
             "ood_r2": -0.3839,
             "cov90": 0.9957,
-            "width90": 11.4593
+            "width90": 11.4593,
+            "aci90": 0.9017,
+            "aci_width90": 4.8471,
+            "aci_gain_pp": -9.4
           },
           {
             "model": "ridge",
             "ood_rmse": 2.57902,
             "ood_r2": -3.16404,
             "cov90": 1.0,
-            "width90": 18.4374
+            "width90": 18.4374,
+            "aci90": 0.9017,
+            "aci_width90": 7.4071,
+            "aci_gain_pp": -9.83
           },
           {
             "model": "pooled_ols",
             "ood_rmse": 2.57903,
             "ood_r2": -3.16407,
             "cov90": 1.0,
-            "width90": 18.4372
+            "width90": 18.4372,
+            "aci90": 0.9017,
+            "aci_width90": 7.4071,
+            "aci_gain_pp": -9.83
           },
           {
             "model": "fixed_effects",
             "ood_rmse": 2.59973,
             "ood_r2": -3.2312,
             "cov90": 1.0,
-            "width90": 18.5426
+            "width90": 18.5426,
+            "aci90": 0.9017,
+            "aci_width90": 7.4851,
+            "aci_gain_pp": -9.83
           },
           {
             "model": "anchor_cv",
             "ood_rmse": 2.59973,
             "ood_r2": -3.2312,
             "cov90": 1.0,
-            "width90": 18.5426
+            "width90": 18.5426,
+            "aci90": 0.9017,
+            "aci_width90": 7.4851,
+            "aci_gain_pp": -9.83
           },
           {
             "model": "irm_linear",
             "ood_rmse": 2.69576,
             "ood_r2": -3.54955,
             "cov90": 1.0,
-            "width90": 18.4037
+            "width90": 18.4037,
+            "aci90": 0.9017,
+            "aci_width90": 8.1534,
+            "aci_gain_pp": -9.83
           },
           {
             "model": "autolaw",
             "ood_rmse": 2.78608,
             "ood_r2": -3.85955,
             "cov90": 1.0,
-            "width90": 19.5516
+            "width90": 19.5516,
+            "aci90": 0.9017,
+            "aci_width90": 7.9687,
+            "aci_gain_pp": -9.83
           },
           {
             "model": "group_dro",
             "ood_rmse": 2.84201,
             "ood_r2": -4.05661,
             "cov90": 1.0,
-            "width90": 19.1505
+            "width90": 19.1505,
+            "aci90": 0.906,
+            "aci_width90": 8.5048,
+            "aci_gain_pp": -9.4
           }
         ]
       },
@@ -134495,56 +136211,80 @@
             "ood_rmse": 1.05862,
             "ood_r2": 0.26151,
             "cov90": 0.9221,
-            "width90": 3.6923
+            "width90": 3.6923,
+            "aci90": 0.8918,
+            "aci_width90": 3.0718,
+            "aci_gain_pp": -3.03
           },
           {
             "model": "irm_linear",
             "ood_rmse": 1.07242,
             "ood_r2": 0.24214,
             "cov90": 0.9264,
-            "width90": 3.8169
+            "width90": 3.8169,
+            "aci90": 0.8918,
+            "aci_width90": 3.0199,
+            "aci_gain_pp": -3.46
           },
           {
             "model": "pooled_ols",
             "ood_rmse": 1.07257,
             "ood_r2": 0.24191,
             "cov90": 0.9264,
-            "width90": 3.7947
+            "width90": 3.7947,
+            "aci90": 0.8918,
+            "aci_width90": 3.0456,
+            "aci_gain_pp": -3.46
           },
           {
             "model": "ridge",
             "ood_rmse": 1.07257,
             "ood_r2": 0.24191,
             "cov90": 0.9264,
-            "width90": 3.7946
+            "width90": 3.7946,
+            "aci90": 0.8918,
+            "aci_width90": 3.0456,
+            "aci_gain_pp": -3.46
           },
           {
             "model": "autolaw",
             "ood_rmse": 1.07257,
             "ood_r2": 0.24191,
             "cov90": 0.9264,
-            "width90": 3.7947
+            "width90": 3.7947,
+            "aci90": 0.8918,
+            "aci_width90": 3.0456,
+            "aci_gain_pp": -3.46
           },
           {
             "model": "fixed_effects",
             "ood_rmse": 1.07376,
             "ood_r2": 0.24024,
             "cov90": 0.9264,
-            "width90": 3.8425
+            "width90": 3.8425,
+            "aci90": 0.8918,
+            "aci_width90": 3.1733,
+            "aci_gain_pp": -3.46
           },
           {
             "model": "anchor_cv",
             "ood_rmse": 1.07376,
             "ood_r2": 0.24024,
             "cov90": 0.9264,
-            "width90": 3.8425
+            "width90": 3.8425,
+            "aci90": 0.8918,
+            "aci_width90": 3.1733,
+            "aci_gain_pp": -3.46
           },
           {
             "model": "group_dro",
             "ood_rmse": 1.07426,
             "ood_r2": 0.23953,
             "cov90": 0.9264,
-            "width90": 3.8553
+            "width90": 3.8553,
+            "aci90": 0.8918,
+            "aci_width90": 3.175,
+            "aci_gain_pp": -3.46
           }
         ]
       },
@@ -134562,56 +136302,80 @@
             "ood_rmse": 7.0534,
             "ood_r2": 0.15522,
             "cov90": 0.8693,
-            "width90": 19.1125
+            "width90": 19.1125,
+            "aci90": 0.8988,
+            "aci_width90": 23.8049,
+            "aci_gain_pp": 2.95
           },
           {
             "model": "group_dro",
             "ood_rmse": 7.17663,
             "ood_r2": 0.12545,
             "cov90": 0.8788,
-            "width90": 20.8237
+            "width90": 20.8237,
+            "aci90": 0.8988,
+            "aci_width90": 24.3751,
+            "aci_gain_pp": 2.0
           },
           {
             "model": "ridge",
             "ood_rmse": 7.18178,
             "ood_r2": 0.12419,
             "cov90": 0.8788,
-            "width90": 20.823
+            "width90": 20.823,
+            "aci90": 0.8988,
+            "aci_width90": 24.7998,
+            "aci_gain_pp": 2.0
           },
           {
             "model": "pooled_ols",
             "ood_rmse": 7.18179,
             "ood_r2": 0.12419,
             "cov90": 0.8788,
-            "width90": 20.8229
+            "width90": 20.8229,
+            "aci90": 0.8988,
+            "aci_width90": 24.7998,
+            "aci_gain_pp": 2.0
           },
           {
             "model": "fixed_effects",
             "ood_rmse": 7.18179,
             "ood_r2": 0.12419,
             "cov90": 0.8788,
-            "width90": 20.8229
+            "width90": 20.8229,
+            "aci90": 0.8988,
+            "aci_width90": 24.7998,
+            "aci_gain_pp": 2.0
           },
           {
             "model": "anchor_cv",
             "ood_rmse": 7.18179,
             "ood_r2": 0.12419,
             "cov90": 0.8788,
-            "width90": 20.8229
+            "width90": 20.8229,
+            "aci90": 0.8988,
+            "aci_width90": 24.7998,
+            "aci_gain_pp": 2.0
           },
           {
             "model": "irm_linear",
             "ood_rmse": 7.18179,
             "ood_r2": 0.12419,
             "cov90": 0.8788,
-            "width90": 20.8229
+            "width90": 20.8229,
+            "aci90": 0.8988,
+            "aci_width90": 24.7998,
+            "aci_gain_pp": 2.0
           },
           {
             "model": "autolaw",
             "ood_rmse": 7.18179,
             "ood_r2": 0.12419,
             "cov90": 0.8788,
-            "width90": 20.8229
+            "width90": 20.8229,
+            "aci90": 0.8988,
+            "aci_width90": 24.7998,
+            "aci_gain_pp": 2.0
           }
         ]
       },
@@ -134629,56 +136393,80 @@
             "ood_rmse": 4.18558,
             "ood_r2": -0.28542,
             "cov90": 0.6107,
-            "width90": 6.8605
+            "width90": 6.8605,
+            "aci90": 0.9023,
+            "aci_width90": 13.7106,
+            "aci_gain_pp": 29.16
           },
           {
             "model": "group_dro",
             "ood_rmse": 4.19792,
             "ood_r2": -0.29301,
             "cov90": 0.6133,
-            "width90": 6.9159
+            "width90": 6.9159,
+            "aci90": 0.9023,
+            "aci_width90": 13.7394,
+            "aci_gain_pp": 28.9
           },
           {
             "model": "pooled_ols",
             "ood_rmse": 4.19816,
             "ood_r2": -0.29316,
             "cov90": 0.6133,
-            "width90": 6.9143
+            "width90": 6.9143,
+            "aci90": 0.9023,
+            "aci_width90": 13.7403,
+            "aci_gain_pp": 28.9
           },
           {
             "model": "fixed_effects",
             "ood_rmse": 4.19816,
             "ood_r2": -0.29316,
             "cov90": 0.6133,
-            "width90": 6.9143
+            "width90": 6.9143,
+            "aci90": 0.9023,
+            "aci_width90": 13.7403,
+            "aci_gain_pp": 28.9
           },
           {
             "model": "ridge",
             "ood_rmse": 4.19816,
             "ood_r2": -0.29315,
             "cov90": 0.6133,
-            "width90": 6.9143
+            "width90": 6.9143,
+            "aci90": 0.9023,
+            "aci_width90": 13.7403,
+            "aci_gain_pp": 28.9
           },
           {
             "model": "anchor_cv",
             "ood_rmse": 4.19816,
             "ood_r2": -0.29316,
             "cov90": 0.6133,
-            "width90": 6.9143
+            "width90": 6.9143,
+            "aci90": 0.9023,
+            "aci_width90": 13.7403,
+            "aci_gain_pp": 28.9
           },
           {
             "model": "irm_linear",
             "ood_rmse": 4.19816,
             "ood_r2": -0.29316,
             "cov90": 0.6133,
-            "width90": 6.9143
+            "width90": 6.9143,
+            "aci90": 0.9023,
+            "aci_width90": 13.7403,
+            "aci_gain_pp": 28.9
           },
           {
             "model": "hist_gbm",
             "ood_rmse": 4.2718,
             "ood_r2": -0.33892,
             "cov90": 0.5495,
-            "width90": 5.9471
+            "width90": 5.9471,
+            "aci90": 0.901,
+            "aci_width90": 13.9386,
+            "aci_gain_pp": 35.15
           }
         ]
       }
@@ -134690,6 +136478,9 @@
         "mean_ood_r2": 0.18335,
         "median_ood_r2": 0.21122,
         "mean_cov90": 0.836,
+        "mean_aci90": 0.898,
+        "aci_gain_pp": 6.2,
+        "mean_aci_width90": 11.1947,
         "wilcoxon_p_vs_ols": 1.0,
         "dm_wtl_vs_ols": "0/0/0",
         "rmse_diff_vs_ols_ci": [
@@ -134704,6 +136495,9 @@
         "mean_ood_r2": 0.18322,
         "median_ood_r2": 0.21122,
         "mean_cov90": 0.836,
+        "mean_aci90": 0.8988,
+        "aci_gain_pp": 6.28,
+        "mean_aci_width90": 11.1891,
         "wilcoxon_p_vs_ols": 0.798859,
         "dm_wtl_vs_ols": "7/7/4",
         "rmse_diff_vs_ols_ci": [
@@ -134718,6 +136512,9 @@
         "mean_ood_r2": 0.1796,
         "median_ood_r2": 0.21109,
         "mean_cov90": 0.8354,
+        "mean_aci90": 0.898,
+        "aci_gain_pp": 6.26,
+        "mean_aci_width90": 11.2121,
         "wilcoxon_p_vs_ols": 0.678402,
         "dm_wtl_vs_ols": "2/13/3",
         "rmse_diff_vs_ols_ci": [
@@ -134732,6 +136529,9 @@
         "mean_ood_r2": 0.1796,
         "median_ood_r2": 0.21109,
         "mean_cov90": 0.8354,
+        "mean_aci90": 0.898,
+        "aci_gain_pp": 6.26,
+        "mean_aci_width90": 11.2121,
         "wilcoxon_p_vs_ols": 0.678402,
         "dm_wtl_vs_ols": "2/13/3",
         "rmse_diff_vs_ols_ci": [
@@ -134746,6 +136546,9 @@
         "mean_ood_r2": 0.15812,
         "median_ood_r2": 0.21158,
         "mean_cov90": 0.8317,
+        "mean_aci90": 0.8984,
+        "aci_gain_pp": 6.67,
+        "mean_aci_width90": 11.2836,
         "wilcoxon_p_vs_ols": 0.423596,
         "dm_wtl_vs_ols": "5/8/5",
         "rmse_diff_vs_ols_ci": [
@@ -134760,6 +136563,9 @@
         "mean_ood_r2": 0.12527,
         "median_ood_r2": 0.21515,
         "mean_cov90": 0.8316,
+        "mean_aci90": 0.8982,
+        "aci_gain_pp": 6.66,
+        "mean_aci_width90": 11.2565,
         "wilcoxon_p_vs_ols": 0.733727,
         "dm_wtl_vs_ols": "7/6/5",
         "rmse_diff_vs_ols_ci": [
@@ -134774,6 +136580,9 @@
         "mean_ood_r2": 0.13645,
         "median_ood_r2": 0.21122,
         "mean_cov90": 0.8377,
+        "mean_aci90": 0.8981,
+        "aci_gain_pp": 6.04,
+        "mean_aci_width90": 11.3379,
         "wilcoxon_p_vs_ols": 0.168807,
         "dm_wtl_vs_ols": "6/7/5",
         "rmse_diff_vs_ols_ci": [
@@ -134788,6 +136597,9 @@
         "mean_ood_r2": 0.14426,
         "median_ood_r2": 0.05895,
         "mean_cov90": 0.7886,
+        "mean_aci90": 0.8987,
+        "aci_gain_pp": 11.01,
+        "mean_aci_width90": 12.2526,
         "wilcoxon_p_vs_ols": 0.09874,
         "dm_wtl_vs_ols": "2/8/8",
         "rmse_diff_vs_ols_ci": [
@@ -135091,6 +136903,152 @@
         }
       ]
     },
+    "aci_tasks": [
+      {
+        "task": "okun_high_to_em",
+        "n_test": 4112,
+        "ols_static90": 0.9154,
+        "ols_aci90": 0.8974,
+        "gbm_static90": 0.9112,
+        "gbm_aci90": 0.8974
+      },
+      {
+        "task": "phillips_pre2020_to_post",
+        "n_test": 978,
+        "ols_static90": 0.911,
+        "ols_aci90": 0.8967,
+        "gbm_static90": 0.8916,
+        "gbm_aci90": 0.8978
+      },
+      {
+        "task": "phillips_tail_surge",
+        "n_test": 680,
+        "ols_static90": 0.9191,
+        "ols_aci90": 0.8971,
+        "gbm_static90": 0.9162,
+        "gbm_aci90": 0.8971
+      },
+      {
+        "task": "qtm_high_to_low",
+        "n_test": 2592,
+        "ols_static90": 0.8453,
+        "ols_aci90": 0.8989,
+        "gbm_static90": 0.8438,
+        "gbm_aci90": 0.897
+      },
+      {
+        "task": "taylor_ae_to_em",
+        "n_test": 576,
+        "ols_static90": 0.7951,
+        "ols_aci90": 0.8993,
+        "gbm_static90": 0.6198,
+        "gbm_aci90": 0.8993
+      },
+      {
+        "task": "india_repo_pre2020_to_post",
+        "n_test": 69,
+        "ols_static90": 0.8406,
+        "ols_aci90": 0.8986,
+        "gbm_static90": 0.5072,
+        "gbm_aci90": 0.913
+      },
+      {
+        "task": "us_counties_pre2020_to_post",
+        "n_test": 17987,
+        "ols_static90": 0.8925,
+        "ols_aci90": 0.8989,
+        "gbm_static90": 0.8886,
+        "gbm_aci90": 0.899
+      },
+      {
+        "task": "erpt_ae_to_em",
+        "n_test": 2894,
+        "ols_static90": 0.7768,
+        "ols_aci90": 0.8967,
+        "gbm_static90": 0.6994,
+        "gbm_aci90": 0.8956
+      },
+      {
+        "task": "long_cpi_pre2000_to_post",
+        "n_test": 4773,
+        "ols_static90": 0.9673,
+        "ols_aci90": 0.898,
+        "gbm_static90": 0.9671,
+        "gbm_aci90": 0.8978
+      },
+      {
+        "task": "ekc_pre2005_to_post",
+        "n_test": 2952,
+        "ols_static90": 0.9438,
+        "ols_aci90": 0.8923,
+        "gbm_static90": 0.9211,
+        "gbm_aci90": 0.8923
+      },
+      {
+        "task": "credit_ae_to_em",
+        "n_test": 484,
+        "ols_static90": 0.7004,
+        "ols_aci90": 0.8988,
+        "gbm_static90": 0.6632,
+        "gbm_aci90": 0.9008
+      },
+      {
+        "task": "credit_crisis_shock",
+        "n_test": 118,
+        "ols_static90": 0.5424,
+        "ols_aci90": 0.8983,
+        "gbm_static90": 0.5085,
+        "gbm_aci90": 0.8983
+      },
+      {
+        "task": "bis_dsr_ae_to_em",
+        "n_test": 335,
+        "ols_static90": 0.7791,
+        "ols_aci90": 0.8985,
+        "gbm_static90": 0.6687,
+        "gbm_aci90": 0.8985
+      },
+      {
+        "task": "eu_hicp_core_to_cee",
+        "n_test": 290,
+        "ols_static90": 0.8,
+        "ols_aci90": 0.9,
+        "gbm_static90": 0.8517,
+        "gbm_aci90": 0.9
+      },
+      {
+        "task": "jst_phillips_gold_to_fiat",
+        "n_test": 234,
+        "ols_static90": 1.0,
+        "ols_aci90": 0.9017,
+        "gbm_static90": 0.9957,
+        "gbm_aci90": 0.9017
+      },
+      {
+        "task": "jst_okun_pre_to_post_gfc",
+        "n_test": 231,
+        "ols_static90": 0.9264,
+        "ols_aci90": 0.8918,
+        "gbm_static90": 0.9221,
+        "gbm_aci90": 0.8918
+      },
+      {
+        "task": "bis_hpp_ae_to_em",
+        "n_test": 949,
+        "ols_static90": 0.8788,
+        "ols_aci90": 0.8988,
+        "gbm_static90": 0.8693,
+        "gbm_aci90": 0.8988
+      },
+      {
+        "task": "bis_tc_ae_to_em",
+        "n_test": 768,
+        "ols_static90": 0.6133,
+        "ols_aci90": 0.9023,
+        "gbm_static90": 0.5495,
+        "gbm_aci90": 0.901
+      }
+    ],
     "test_weighting": "equal_task_macro"
   },
   "discoveries": [
@@ -140573,14 +142531,14 @@
       {
         "name": "bis_credit_gap_real_rate",
         "het_p": 0.144521,
-        "bh_q": 0.185283,
+        "bh_q": 0.184797,
         "holm_p": 1.0,
         "reject_fdr_05": false
       },
       {
         "name": "bis_dsr_growth_drag",
         "het_p": 0.260905,
-        "bh_q": 0.318177,
+        "bh_q": 0.317978,
         "holm_p": 1.0,
         "reject_fdr_05": false
       },
@@ -140594,22 +142552,22 @@
       {
         "name": "bis_dsr_household_vs_nfc",
         "het_p": 0.447405,
-        "bh_q": 0.508415,
+        "bh_q": 0.509454,
         "holm_p": 1.0,
         "reject_fdr_05": false
       },
       {
         "name": "bis_dsr_inflation",
         "het_p": 0.025239,
-        "bh_q": 0.036402,
+        "bh_q": 0.036122,
         "holm_p": 1.0,
         "reject_fdr_05": true
       },
       {
         "name": "bis_dsr_investment_drag",
         "het_p": 0.003809,
-        "bh_q": 0.006458,
-        "holm_p": 0.239967,
+        "bh_q": 0.006359,
+        "holm_p": 0.243776,
         "reject_fdr_05": true
       },
       {
@@ -140630,27 +142588,27 @@
         "name": "bis_eer_cpi_era",
         "het_p": 5e-06,
         "bh_q": 1.1e-05,
-        "holm_p": 0.000405,
+        "holm_p": 0.000415,
         "reject_fdr_05": true
       },
       {
         "name": "bis_hpp_gdp_growth",
         "het_p": 0.945023,
-        "bh_q": 0.97761,
+        "bh_q": 0.976315,
         "holm_p": 1.0,
         "reject_fdr_05": false
       },
       {
         "name": "bis_hpp_inflation",
         "het_p": 0.412734,
-        "bh_q": 0.476145,
+        "bh_q": 0.476937,
         "holm_p": 1.0,
         "reject_fdr_05": false
       },
       {
         "name": "bis_hpp_investment",
         "het_p": 0.797214,
-        "bh_q": 0.866537,
+        "bh_q": 0.863648,
         "holm_p": 1.0,
         "reject_fdr_05": false
       },
@@ -140664,71 +142622,71 @@
       {
         "name": "bis_hpp_persistence_era",
         "het_p": 0.175781,
-        "bh_q": 0.221573,
+        "bh_q": 0.221144,
         "holm_p": 1.0,
         "reject_fdr_05": false
       },
       {
         "name": "bis_hpp_persistence_group",
         "het_p": 0.00885,
-        "bh_q": 0.014122,
-        "holm_p": 0.50445,
+        "bh_q": 0.013945,
+        "holm_p": 0.5133,
         "reject_fdr_05": true
       },
       {
         "name": "bis_hpp_real_rate",
         "het_p": 0.001552,
-        "bh_q": 0.002771,
-        "holm_p": 0.103984,
+        "bh_q": 0.00272,
+        "holm_p": 0.105536,
         "reject_fdr_05": true
       },
       {
         "name": "bis_long_cpi_mom",
         "het_p": 0.105075,
-        "bh_q": 0.138257,
+        "bh_q": 0.137745,
         "holm_p": 1.0,
         "reject_fdr_05": false
       },
       {
         "name": "bis_policy_real_rate_growth",
         "het_p": 0.048543,
-        "bh_q": 0.067421,
+        "bh_q": 0.067015,
         "holm_p": 1.0,
         "reject_fdr_05": false
       },
       {
         "name": "bis_policy_smoothing",
         "het_p": 0.016528,
-        "bh_q": 0.024792,
-        "holm_p": 0.842928,
+        "bh_q": 0.024556,
+        "holm_p": 0.859456,
         "reject_fdr_05": true
       },
       {
         "name": "bis_policy_taylor_periods",
         "het_p": 3.8e-05,
-        "bh_q": 7.6e-05,
-        "holm_p": 0.002926,
+        "bh_q": 7.5e-05,
+        "holm_p": 0.003002,
         "reject_fdr_05": true
       },
       {
         "name": "bis_tc_ca_balance",
         "het_p": 0.014373,
-        "bh_q": 0.021777,
-        "holm_p": 0.747396,
+        "bh_q": 0.02156,
+        "holm_p": 0.761769,
         "reject_fdr_05": true
       },
       {
         "name": "bis_tc_growth_drag",
         "het_p": 0.019644,
-        "bh_q": 0.028816,
-        "holm_p": 0.962556,
+        "bh_q": 0.028581,
+        "holm_p": 0.9822,
         "reject_fdr_05": true
       },
       {
         "name": "bis_tc_growth_era",
         "het_p": 0.000134,
-        "bh_q": 0.000264,
-        "holm_p": 0.01005,
+        "bh_q": 0.000258,
+        "holm_p": 0.010184,
         "reject_fdr_05": true
       },
       {
@@ -140741,35 +142699,35 @@
       {
         "name": "bis_tc_investment",
         "het_p": 3e-06,
-        "bh_q": 7e-06,
-        "holm_p": 0.000249,
+        "bh_q": 6e-06,
+        "holm_p": 0.000255,
         "reject_fdr_05": true
       },
       {
         "name": "bis_tc_lag_drag",
         "het_p": 0.046729,
-        "bh_q": 0.065508,
+        "bh_q": 0.065087,
         "holm_p": 1.0,
         "reject_fdr_05": false
       },
       {
         "name": "bis_tc_persistence",
         "het_p": 0.928513,
-        "bh_q": 0.97761,
+        "bh_q": 0.976315,
         "holm_p": 1.0,
         "reject_fdr_05": false
       },
       {
         "name": "bis_tc_real_rate",
         "het_p": 0.006435,
-        "bh_q": 0.010492,
-        "holm_p": 0.379665,
+        "bh_q": 0.010349,
+        "holm_p": 0.3861,
         "reject_fdr_05": true
       },
       {
         "name": "carbon_growth_elasticity",
         "het_p": 0.060164,
-        "bh_q": 0.082042,
+        "bh_q": 0.081614,
         "holm_p": 1.0,
         "reject_fdr_05": false
       },
@@ -140790,14 +142748,14 @@
       {
         "name": "credit_boom_slowdown",
         "het_p": 0.006933,
-        "bh_q": 0.011182,
-        "holm_p": 0.402114,
+        "bh_q": 0.011036,
+        "holm_p": 0.409047,
         "reject_fdr_05": true
       },
       {
         "name": "credit_gap_ae_em",
         "het_p": 0.856392,
-        "bh_q": 0.917563,
+        "bh_q": 0.915049,
         "holm_p": 1.0,
         "reject_fdr_05": false
       },
@@ -140825,21 +142783,21 @@
       {
         "name": "debt_growth",
         "het_p": 0.001061,
-        "bh_q": 0.001965,
-        "holm_p": 0.07427,
+        "bh_q": 0.001925,
+        "holm_p": 0.075331,
         "reject_fdr_05": true
       },
       {
         "name": "demographic_growth",
         "het_p": 0.161588,
-        "bh_q": 0.205408,
+        "bh_q": 0.204941,
         "holm_p": 1.0,
         "reject_fdr_05": false
       },
       {
         "name": "energy_growth_elasticity",
         "het_p": 0.060164,
-        "bh_q": 0.082042,
+        "bh_q": 0.081614,
         "holm_p": 1.0,
         "reject_fdr_05": false
       },
@@ -140874,7 +142832,7 @@
       {
         "name": "eu_hicp_core_second_round",
         "het_p": 0.098796,
-        "bh_q": 0.131145,
+        "bh_q": 0.130612,
         "holm_p": 1.0,
         "reject_fdr_05": false
       },
@@ -140889,27 +142847,27 @@
         "name": "eu_hicp_energy_to_food",
         "het_p": 6e-06,
         "bh_q": 1.2e-05,
-        "holm_p": 0.00048,
+        "holm_p": 0.000492,
         "reject_fdr_05": true
       },
       {
         "name": "eu_hicp_food_passthrough",
         "het_p": 0.006062,
-        "bh_q": 0.009992,
-        "holm_p": 0.36372,
+        "bh_q": 0.009851,
+        "holm_p": 0.369782,
         "reject_fdr_05": true
       },
       {
         "name": "eu_hicp_food_to_core",
         "het_p": 0.729894,
-        "bh_q": 0.80503,
+        "bh_q": 0.807542,
         "holm_p": 1.0,
         "reject_fdr_05": false
       },
       {
         "name": "eu_hicp_persistence",
         "het_p": 0.790928,
-        "bh_q": 0.86598,
+        "bh_q": 0.862831,
         "holm_p": 1.0,
         "reject_fdr_05": false
       },
@@ -140965,15 +142923,15 @@
       {
         "name": "harrod_domar_growth",
         "het_p": 0.237892,
-        "bh_q": 0.294907,
+        "bh_q": 0.294533,
         "holm_p": 1.0,
         "reject_fdr_05": false
       },
       {
         "name": "human_capital_growth",
         "het_p": 0.009554,
-        "bh_q": 0.015085,
-        "holm_p": 0.535024,
+        "bh_q": 0.014904,
+        "holm_p": 0.544578,
         "reject_fdr_05": true
       },
       {
@@ -140994,7 +142952,7 @@
         "name": "india_food_passthrough",
         "het_p": 2e-06,
         "bh_q": 4e-06,
-        "holm_p": 0.00017,
+        "holm_p": 0.000174,
         "reject_fdr_05": true
       },
       {
@@ -141008,35 +142966,35 @@
         "name": "india_housing_headline_cpi",
         "het_p": 1e-06,
         "bh_q": 2e-06,
-        "holm_p": 9.1e-05,
+        "holm_p": 9.3e-05,
         "reject_fdr_05": true
       },
       {
         "name": "india_iip_decomp",
         "het_p": 0.003832,
-        "bh_q": 0.006458,
-        "holm_p": 0.239967,
+        "bh_q": 0.006359,
+        "holm_p": 0.243776,
         "reject_fdr_05": true
       },
       {
         "name": "india_iip_mfg_electricity",
         "het_p": 0.000395,
-        "bh_q": 0.00075,
-        "holm_p": 0.02844,
+        "bh_q": 0.000734,
+        "holm_p": 0.028835,
         "reject_fdr_05": true
       },
       {
         "name": "india_monsoon_gsdp",
         "het_p": 0.000302,
-        "bh_q": 0.000581,
-        "holm_p": 0.022046,
+        "bh_q": 0.000568,
+        "holm_p": 0.022348,
         "reject_fdr_05": true
       },
       {
         "name": "india_monsoon_inflation",
         "het_p": 0.004655,
-        "bh_q": 0.007758,
-        "holm_p": 0.283955,
+        "bh_q": 0.007644,
+        "holm_p": 0.28861,
         "reject_fdr_05": true
       },
       {
@@ -141049,70 +143007,70 @@
       {
         "name": "india_rebase_gva",
         "het_p": 0.550251,
-        "bh_q": 0.620584,
+        "bh_q": 0.622023,
         "holm_p": 1.0,
         "reject_fdr_05": false
       },
       {
         "name": "india_state_convergence",
         "het_p": 0.83663,
-        "bh_q": 0.902838,
+        "bh_q": 0.900098,
         "holm_p": 1.0,
         "reject_fdr_05": false
       },
       {
         "name": "india_state_inflation_persist",
         "het_p": 0.415833,
-        "bh_q": 0.476145,
+        "bh_q": 0.476985,
         "holm_p": 1.0,
         "reject_fdr_05": false
       },
       {
         "name": "india_taylor_rule",
         "het_p": 0.258708,
-        "bh_q": 0.318084,
+        "bh_q": 0.317783,
         "holm_p": 1.0,
         "reject_fdr_05": false
       },
       {
         "name": "inflation_growth_tobin",
         "het_p": 0.019787,
-        "bh_q": 0.028816,
-        "holm_p": 0.962556,
+        "bh_q": 0.028581,
+        "holm_p": 0.9822,
         "reject_fdr_05": true
       },
       {
         "name": "jst_bond_return_inflation",
         "het_p": 0.002814,
-        "bh_q": 0.004908,
-        "holm_p": 0.18291,
+        "bh_q": 0.004824,
+        "holm_p": 0.185724,
         "reject_fdr_05": true
       },
       {
         "name": "jst_cons_gdp_eras",
         "het_p": 0.000147,
-        "bh_q": 0.000286,
-        "holm_p": 0.010878,
+        "bh_q": 0.00028,
+        "holm_p": 0.011025,
         "reject_fdr_05": true
       },
       {
         "name": "jst_convergence_eras",
         "het_p": 0.010497,
-        "bh_q": 0.016232,
-        "holm_p": 0.566838,
+        "bh_q": 0.016054,
+        "holm_p": 0.577335,
         "reject_fdr_05": true
       },
       {
         "name": "jst_credit_boom_slowdown",
         "het_p": 8e-06,
         "bh_q": 1.6e-05,
-        "holm_p": 0.000624,
+        "holm_p": 0.00064,
         "reject_fdr_05": true
       },
       {
         "name": "jst_credit_crisis_lpm",
         "het_p": 0.612517,
-        "bh_q": 0.680574,
+        "bh_q": 0.682519,
         "holm_p": 1.0,
         "reject_fdr_05": false
       },
@@ -141126,21 +143084,21 @@
       {
         "name": "jst_debt_growth_eras",
         "het_p": 0.001679,
-        "bh_q": 0.002963,
-        "holm_p": 0.110814,
+        "bh_q": 0.00291,
+        "holm_p": 0.112493,
         "reject_fdr_05": true
       },
       {
         "name": "jst_equity_return_growth",
         "het_p": 1e-06,
         "bh_q": 2e-06,
-        "holm_p": 9.1e-05,
+        "holm_p": 9.3e-05,
         "reject_fdr_05": true
       },
       {
         "name": "jst_fiscal_balance_growth",
         "het_p": 0.036518,
-        "bh_q": 0.051676,
+        "bh_q": 0.051323,
         "holm_p": 1.0,
         "reject_fdr_05": false
       },
@@ -141176,14 +143134,14 @@
         "name": "jst_housing_gdp_eras",
         "het_p": 1e-06,
         "bh_q": 2e-06,
-        "holm_p": 9.1e-05,
+        "holm_p": 9.3e-05,
         "reject_fdr_05": true
       },
       {
         "name": "jst_housing_return_credit",
         "het_p": 1e-06,
         "bh_q": 2e-06,
-        "holm_p": 9.1e-05,
+        "holm_p": 9.3e-05,
         "reject_fdr_05": true
       },
       {
@@ -141196,7 +143154,7 @@
       {
         "name": "jst_inflation_persist_peg",
         "het_p": 0.295055,
-        "bh_q": 0.356921,
+        "bh_q": 0.356811,
         "holm_p": 1.0,
         "reject_fdr_05": false
       },
@@ -141217,8 +143175,8 @@
       {
         "name": "jst_mortgage_boom_slowdown",
         "het_p": 0.00112,
-        "bh_q": 0.002049,
-        "holm_p": 0.07728,
+        "bh_q": 0.002008,
+        "holm_p": 0.0784,
         "reject_fdr_05": true
       },
       {
@@ -141231,8 +143189,8 @@
       {
         "name": "jst_okun_peg",
         "het_p": 0.009947,
-        "bh_q": 0.015542,
-        "holm_p": 0.547085,
+        "bh_q": 0.015364,
+        "holm_p": 0.557032,
         "reject_fdr_05": true
       },
       {
@@ -141259,7 +143217,7 @@
       {
         "name": "jst_qtm_peg",
         "het_p": 0.323274,
-        "bh_q": 0.38485,
+        "bh_q": 0.384968,
         "holm_p": 1.0,
         "reject_fdr_05": false
       },
@@ -141301,14 +143259,14 @@
       {
         "name": "jst_term_spread_eras",
         "het_p": 0.608869,
-        "bh_q": 0.680574,
+        "bh_q": 0.682519,
         "holm_p": 1.0,
         "reject_fdr_05": false
       },
       {
         "name": "jst_term_spread_peg",
         "het_p": 0.939303,
-        "bh_q": 0.97761,
+        "bh_q": 0.976315,
         "holm_p": 1.0,
         "reject_fdr_05": false
       },
@@ -141344,7 +143302,7 @@
         "name": "kuznets_inequality",
         "het_p": 1e-06,
         "bh_q": 2e-06,
-        "holm_p": 9.1e-05,
+        "holm_p": 9.3e-05,
         "reject_fdr_05": true
       },
       {
@@ -141357,7 +143315,7 @@
       {
         "name": "long_inflation_persistence",
         "het_p": 0.142137,
-        "bh_q": 0.185139,
+        "bh_q": 0.184588,
         "holm_p": 1.0,
         "reject_fdr_05": false
       },
@@ -141378,7 +143336,7 @@
       {
         "name": "phillips_curve",
         "het_p": 0.143174,
-        "bh_q": 0.185139,
+        "bh_q": 0.184588,
         "holm_p": 1.0,
         "reject_fdr_05": false
       },
@@ -141393,14 +143351,14 @@
         "name": "quantity_theory",
         "het_p": 2e-06,
         "bh_q": 4e-06,
-        "holm_p": 0.00017,
+        "holm_p": 0.000174,
         "reject_fdr_05": true
       },
       {
         "name": "real_rate_growth",
         "het_p": 0.001359,
-        "bh_q": 0.002456,
-        "holm_p": 0.092412,
+        "bh_q": 0.002409,
+        "holm_p": 0.093771,
         "reject_fdr_05": true
       },
       {
@@ -141420,43 +143378,43 @@
       {
         "name": "rtdsm_defl_persistence_final",
         "het_p": 0.033839,
-        "bh_q": 0.048341,
+        "bh_q": 0.04799,
         "holm_p": 1.0,
         "reject_fdr_05": true
       },
       {
         "name": "rtdsm_defl_persistence_first",
         "het_p": 3.8e-05,
-        "bh_q": 7.6e-05,
-        "holm_p": 0.002926,
+        "bh_q": 7.5e-05,
+        "holm_p": 0.003002,
         "reject_fdr_05": true
       },
       {
         "name": "rtdsm_gdp_persistence_final",
         "het_p": 0.38042,
-        "bh_q": 0.445805,
+        "bh_q": 0.446207,
         "holm_p": 1.0,
         "reject_fdr_05": false
       },
       {
         "name": "rtdsm_gdp_persistence_first",
         "het_p": 0.072365,
-        "bh_q": 0.096917,
+        "bh_q": 0.096487,
         "holm_p": 1.0,
         "reject_fdr_05": false
       },
       {
         "name": "rtdsm_output_inflation_final",
         "het_p": 0.000452,
-        "bh_q": 0.000847,
-        "holm_p": 0.032092,
+        "bh_q": 0.00083,
+        "holm_p": 0.032544,
         "reject_fdr_05": true
       },
       {
         "name": "rtdsm_output_inflation_first",
         "het_p": 3e-06,
-        "bh_q": 7e-06,
-        "holm_p": 0.000249,
+        "bh_q": 6e-06,
+        "holm_p": 0.000255,
         "reject_fdr_05": true
       },
       {
@@ -141469,7 +143427,7 @@
       {
         "name": "taylor_rule_eras",
         "het_p": 0.378544,
-        "bh_q": 0.445805,
+        "bh_q": 0.446207,
         "holm_p": 1.0,
         "reject_fdr_05": false
       },
@@ -141477,14 +143435,14 @@
         "name": "taylor_rule_global",
         "het_p": 6e-06,
         "bh_q": 1.2e-05,
-        "holm_p": 0.00048,
+        "holm_p": 0.000492,
         "reject_fdr_05": true
       },
       {
         "name": "trade_growth",
         "het_p": 0.011104,
-        "bh_q": 0.016996,
-        "holm_p": 0.588512,
+        "bh_q": 0.016818,
+        "holm_p": 0.599616,
         "reject_fdr_05": true
       },
       {
@@ -141516,10 +143474,52 @@
         "reject_fdr_05": true
       },
       {
+        "name": "ust_butterfly_slope",
+        "het_p": 0.0,
+        "bh_q": 0.0,
+        "holm_p": 0.0,
+        "reject_fdr_05": true
+      },
+      {
+        "name": "ust_curve_30y_10y",
+        "het_p": 0.0,
+        "bh_q": 0.0,
+        "holm_p": 0.0,
+        "reject_fdr_05": true
+      },
+      {
+        "name": "ust_duration_passthrough",
+        "het_p": 0.0,
+        "bh_q": 0.0,
+        "holm_p": 0.0,
+        "reject_fdr_05": true
+      },
+      {
+        "name": "ust_expectations_20d",
+        "het_p": 0.0,
+        "bh_q": 0.0,
+        "holm_p": 0.0,
+        "reject_fdr_05": true
+      },
+      {
+        "name": "ust_short_long_inverted",
+        "het_p": 9.5e-05,
+        "bh_q": 0.000185,
+        "holm_p": 0.007315,
+        "reject_fdr_05": true
+      },
+      {
+        "name": "ust_slope_persistence",
+        "het_p": 0.756879,
+        "bh_q": 0.831501,
+        "holm_p": 1.0,
+        "reject_fdr_05": false
+      },
+      {
         "name": "wagner_law",
         "het_p": 1e-06,
         "bh_q": 2e-06,
-        "holm_p": 9.1e-05,
+        "holm_p": 9.3e-05,
         "reject_fdr_05": true
       },
       {
@@ -141532,8 +143532,8 @@
       {
         "name": "wb_cmd_energy_fertilizer",
         "het_p": 0.003297,
-        "bh_q": 0.005684,
-        "holm_p": 0.211008,
+        "bh_q": 0.005591,
+        "holm_p": 0.214305,
         "reject_fdr_05": true
       },
       {
@@ -141546,21 +143546,21 @@
       {
         "name": "wb_cmd_energy_metals",
         "het_p": 0.404319,
-        "bh_q": 0.470138,
+        "bh_q": 0.4707,
         "holm_p": 1.0,
         "reject_fdr_05": false
       },
       {
         "name": "wb_cmd_fertilizer_grains",
         "het_p": 0.017272,
-        "bh_q": 0.025651,
-        "holm_p": 0.8636,
+        "bh_q": 0.025419,
+        "holm_p": 0.880872,
         "reject_fdr_05": true
       },
       {
         "name": "wb_cmd_grains_energy",
         "het_p": 0.196496,
-        "bh_q": 0.24562,
+        "bh_q": 0.245227,
         "holm_p": 1.0,
         "reject_fdr_05": false
       },
@@ -141574,21 +143574,21 @@
       {
         "name": "wb_cmd_non_energy_energy",
         "het_p": 0.065038,
-        "bh_q": 0.087889,
+        "bh_q": 0.087465,
         "holm_p": 1.0,
         "reject_fdr_05": false
       },
       {
         "name": "wb_cmd_precious_persist",
         "het_p": 0.938309,
-        "bh_q": 0.97761,
+        "bh_q": 0.976315,
         "holm_p": 1.0,
         "reject_fdr_05": false
       },
       {
         "name": "wb_cmd_total_persist",
         "het_p": 0.940683,
-        "bh_q": 0.97761,
+        "bh_q": 0.976315,
         "holm_p": 1.0,
         "reject_fdr_05": false
       },
@@ -148550,6 +150550,98 @@
         ]
       ]
     },
+    "proxy_svar_panel_jst": {
+      "method": "panel_proxy_svar",
+      "names": [
+        "stir",
+        "inflation",
+        "gdp_growth"
+      ],
+      "shock_var": "stir",
+      "p": 2,
+      "n_entities": 17,
+      "n_obs": 1923,
+      "horizon": 10,
+      "first_stage_f": 260.7908,
+      "first_stage_p": 0.0,
+      "weak_iv_warning": false,
+      "impact_vector": [
+        1.0,
+        0.77949,
+        1.1255
+      ],
+      "ar_ci_95": {
+        "stir": [
+          1.0,
+          1.0
+        ],
+        "inflation": [
+          0.4395,
+          1.1195
+        ],
+        "gdp_growth": [
+          0.8255,
+          1.4655
+        ]
+      },
+      "irf": [
+        [
+          1.0,
+          0.77949,
+          1.1255
+        ],
+        [
+          0.948667,
+          0.90941,
+          -0.167016
+        ],
+        [
+          0.877799,
+          0.691504,
+          0.163713
+        ],
+        [
+          0.823564,
+          0.533428,
+          0.065318
+        ],
+        [
+          0.762694,
+          0.445122,
+          0.082072
+        ],
+        [
+          0.704887,
+          0.382795,
+          0.06788
+        ],
+        [
+          0.649664,
+          0.338225,
+          0.063546
+        ],
+        [
+          0.598086,
+          0.30332,
+          0.057502
+        ],
+        [
+          0.550154,
+          0.274714,
+          0.052756
+        ],
+        [
+          0.505842,
+          0.250243,
+          0.048312
+        ],
+        [
+          0.464973,
+          0.228757,
+          0.044333
+        ]
+      ]
+    },
     "gmm_jst_inflation": {
       "method": "arellano_bond_gmm",
       "names": [
@@ -148575,11 +150667,81 @@
       "n_obs": 2540,
       "n_entities": 18,
       "n_instruments": 9,
+      "collapsed": false,
       "hansen_j": 15.0192,
       "hansen_df": 7,
       "hansen_p": 0.03575,
       "ar1_p": 0.0681,
       "ar2_p": 0.00064
+    },
+    "gmm_jst_inflation_collapsed": {
+      "method": "arellano_bond_gmm",
+      "names": [
+        "lag_inflation",
+        "gdp_growth"
+      ],
+      "coef": [
+        0.479291,
+        0.097357
+      ],
+      "se": [
+        0.063276,
+        0.266427
+      ],
+      "tstat": [
+        7.5746,
+        0.3654
+      ],
+      "pvalue": [
+        0.0,
+        0.7148
+      ],
+      "n_obs": 2540,
+      "n_entities": 18,
+      "n_instruments": 3,
+      "collapsed": true,
+      "hansen_j": 3.1271,
+      "hansen_df": 1,
+      "hansen_p": 0.077,
+      "ar1_p": 0.20273,
+      "ar2_p": 0.017
+    },
+    "gmm_jst_inflation_ar2": {
+      "method": "arellano_bond_gmm",
+      "names": [
+        "lag_inflation",
+        "lag2_inflation",
+        "gdp_growth"
+      ],
+      "coef": [
+        0.444591,
+        -0.089623,
+        -0.268917
+      ],
+      "se": [
+        0.066066,
+        0.06609,
+        0.266862
+      ],
+      "tstat": [
+        6.7295,
+        -1.3561,
+        -1.0077
+      ],
+      "pvalue": [
+        0.0,
+        0.175076,
+        0.313598
+      ],
+      "n_obs": 2522,
+      "n_entities": 18,
+      "n_instruments": 4,
+      "collapsed": true,
+      "hansen_j": 4.2928,
+      "hansen_df": 1,
+      "hansen_p": 0.03827,
+      "ar1_p": 0.17012,
+      "ar2_p": 0.03562
     },
     "dml_jst_credit_growth": {
       "method": "dml_plr",
@@ -148732,7 +150894,898 @@
         "1999": 0.0588,
         "2000": 0.0588,
         "2001": 0.0588
-      }
+      },
+      "series_years": [
+        1985.0,
+        1986.0,
+        1987.0,
+        1988.0,
+        1989.0,
+        1990.0,
+        1991.0,
+        1992.0,
+        1993.0,
+        1994.0,
+        1995.0,
+        1996.0,
+        1997.0,
+        1998.0,
+        1999.0,
+        2000.0,
+        2001.0,
+        2002.0,
+        2003.0,
+        2004.0,
+        2005.0,
+        2006.0,
+        2007.0,
+        2008.0,
+        2009.0,
+        2010.0,
+        2011.0,
+        2012.0
+      ],
+      "series_treated": [
+        15.9704,
+        10.8123,
+        11.6243,
+        14.2852,
+        13.7087,
+        16.0151,
+        16.3195,
+        11.694,
+        9.8347,
+        9.636,
+        9.7059,
+        8.9672,
+        7.9501,
+        8.1621,
+        4.6703,
+        4.9161,
+        5.2001,
+        4.0273,
+        3.6058,
+        3.0892,
+        3.6712,
+        4.0227,
+        4.1756,
+        7.3901,
+        4.0337,
+        3.3793,
+        3.7258,
+        3.5198
+      ],
+      "series_synth": [
+        11.0388,
+        10.3301,
+        9.9967,
+        11.0569,
+        10.9398,
+        12.1445,
+        12.6144,
+        11.3435,
+        10.6661,
+        14.1586,
+        12.7471,
+        10.3698,
+        9.3574,
+        8.607,
+        7.7126,
+        8.2894,
+        8.0993,
+        7.7023,
+        7.9374,
+        8.1486,
+        8.957,
+        8.8847,
+        9.3161,
+        13.9971,
+        8.1162,
+        7.8371,
+        10.0681,
+        9.286
+      ]
+    },
+    "lucasbench_v2": {
+      "seed": 42,
+      "n_per_env": 80,
+      "n_worlds": 42,
+      "models": [
+        "pooled_ols",
+        "ridge",
+        "autolaw",
+        "group_dro",
+        "anchor_cv",
+        "fixed_effects",
+        "hist_gbm",
+        "irm_linear",
+        "icp_ols"
+      ],
+      "summary": [
+        {
+          "model": "pooled_ols",
+          "mean_holdout_rmse": 1.393,
+          "median_holdout_rmse": 1.15678,
+          "mean_holdout_r2": 0.08528,
+          "median_holdout_r2": 0.6093,
+          "clipped_skill": 0.43869
+        },
+        {
+          "model": "ridge",
+          "mean_holdout_rmse": 1.39476,
+          "median_holdout_rmse": 1.16088,
+          "mean_holdout_r2": 0.08473,
+          "median_holdout_r2": 0.60914,
+          "clipped_skill": 0.43808
+        },
+        {
+          "model": "autolaw",
+          "mean_holdout_rmse": 1.3992,
+          "median_holdout_rmse": 1.17068,
+          "mean_holdout_r2": 0.06089,
+          "median_holdout_r2": 0.60405,
+          "clipped_skill": 0.43703
+        },
+        {
+          "model": "group_dro",
+          "mean_holdout_rmse": 1.43062,
+          "median_holdout_rmse": 1.16867,
+          "mean_holdout_r2": 0.02739,
+          "median_holdout_r2": 0.56946,
+          "clipped_skill": 0.41645
+        },
+        {
+          "model": "anchor_cv",
+          "mean_holdout_rmse": 1.46378,
+          "median_holdout_rmse": 1.16856,
+          "mean_holdout_r2": 0.01795,
+          "median_holdout_r2": 0.57687,
+          "clipped_skill": 0.36812
+        },
+        {
+          "model": "fixed_effects",
+          "mean_holdout_rmse": 1.482,
+          "median_holdout_rmse": 1.25422,
+          "mean_holdout_r2": 0.04777,
+          "median_holdout_r2": 0.56448,
+          "clipped_skill": 0.3852
+        },
+        {
+          "model": "hist_gbm",
+          "mean_holdout_rmse": 1.74794,
+          "median_holdout_rmse": 1.25139,
+          "mean_holdout_r2": -0.12415,
+          "median_holdout_r2": 0.47718,
+          "clipped_skill": 0.23301
+        },
+        {
+          "model": "irm_linear",
+          "mean_holdout_rmse": 2.10302,
+          "median_holdout_rmse": 1.5133,
+          "mean_holdout_r2": -1.0398,
+          "median_holdout_r2": 0.42793,
+          "clipped_skill": -0.10772
+        },
+        {
+          "model": "icp_ols",
+          "mean_holdout_rmse": 3.17651,
+          "median_holdout_rmse": 2.29251,
+          "mean_holdout_r2": -2.13067,
+          "median_holdout_r2": -0.08491,
+          "clipped_skill": -0.69229
+        }
+      ],
+      "by_family": {
+        "baseline_v1": {
+          "anchor_cv": 1.7859,
+          "autolaw": 1.7331,
+          "fixed_effects": 1.7425,
+          "group_dro": 1.7237,
+          "hist_gbm": 1.8502,
+          "icp_ols": 2.3715,
+          "irm_linear": 2.0701,
+          "pooled_ols": 1.7305,
+          "ridge": 1.7317
+        },
+        "zlb_kink": {
+          "anchor_cv": 1.8977,
+          "autolaw": 1.4777,
+          "fixed_effects": 2.0114,
+          "group_dro": 2.0232,
+          "hist_gbm": 2.7007,
+          "icp_ols": 6.6063,
+          "irm_linear": 4.3298,
+          "pooled_ols": 1.4784,
+          "ridge": 1.4838
+        },
+        "ftpl_flip": {
+          "anchor_cv": 0.4927,
+          "autolaw": 0.5065,
+          "fixed_effects": 0.4892,
+          "group_dro": 0.4856,
+          "hist_gbm": 0.5434,
+          "icp_ols": 1.0043,
+          "irm_linear": 0.5046,
+          "pooled_ols": 0.4908,
+          "ridge": 0.4908
+        },
+        "fin_accel": {
+          "anchor_cv": 1.2565,
+          "autolaw": 1.2321,
+          "fixed_effects": 1.176,
+          "group_dro": 1.2363,
+          "hist_gbm": 1.0827,
+          "icp_ols": 2.4143,
+          "irm_linear": 2.6887,
+          "pooled_ols": 1.2321,
+          "ridge": 1.2321
+        },
+        "common_factor": {
+          "anchor_cv": 1.8491,
+          "autolaw": 1.8584,
+          "fixed_effects": 2.0697,
+          "group_dro": 1.6847,
+          "hist_gbm": 3.3398,
+          "icp_ols": 6.7455,
+          "irm_linear": 1.8337,
+          "pooled_ols": 1.8276,
+          "ridge": 1.8338
+        },
+        "me_attenuation": {
+          "anchor_cv": 1.2062,
+          "autolaw": 1.2059,
+          "fixed_effects": 1.207,
+          "group_dro": 1.1705,
+          "hist_gbm": 1.2098,
+          "icp_ols": 1.7293,
+          "irm_linear": 1.1969,
+          "pooled_ols": 1.2059,
+          "ridge": 1.2042
+        },
+        "heavy_tail_drift": {
+          "anchor_cv": 1.3073,
+          "autolaw": 1.3133,
+          "fixed_effects": 1.3135,
+          "group_dro": 1.2798,
+          "hist_gbm": 1.3658,
+          "icp_ols": 2.4915,
+          "irm_linear": 2.1435,
+          "pooled_ols": 1.3133,
+          "ridge": 1.3152
+        }
+      },
+      "world_matrix": [
+        {
+          "world": "nk_phillips_taylor",
+          "family": "baseline_v1",
+          "rmses": {
+            "pooled_ols": 0.2944,
+            "fixed_effects": 0.2948,
+            "ridge": 0.2914,
+            "anchor_cv": 0.2616,
+            "irm_linear": 0.2577,
+            "group_dro": 0.3154,
+            "hist_gbm": 0.6527,
+            "icp_ols": 0.2568,
+            "autolaw": 0.2568
+          }
+        },
+        {
+          "world": "spurious_confounded",
+          "family": "baseline_v1",
+          "rmses": {
+            "pooled_ols": 4.7189,
+            "fixed_effects": 4.5296,
+            "ridge": 4.7185,
+            "anchor_cv": 4.6753,
+            "irm_linear": 4.8782,
+            "group_dro": 5.1026,
+            "hist_gbm": 4.7455,
+            "icp_ols": 4.2525,
+            "autolaw": 4.9664
+          }
+        },
+        {
+          "world": "mechanism_break",
+          "family": "baseline_v1",
+          "rmses": {
+            "pooled_ols": 2.0752,
+            "fixed_effects": 2.0667,
+            "ridge": 2.0742,
+            "anchor_cv": 2.4129,
+            "irm_linear": 1.5242,
+            "group_dro": 1.759,
+            "hist_gbm": 2.1479,
+            "icp_ols": 1.5177,
+            "autolaw": 2.0752
+          }
+        },
+        {
+          "world": "euler_consumption",
+          "family": "baseline_v1",
+          "rmses": {
+            "pooled_ols": 0.3348,
+            "fixed_effects": 0.3337,
+            "ridge": 0.3351,
+            "anchor_cv": 0.335,
+            "irm_linear": 0.3408,
+            "group_dro": 0.3353,
+            "hist_gbm": 0.8325,
+            "icp_ols": 0.3345,
+            "autolaw": 0.3345
+          }
+        },
+        {
+          "world": "rebase_jump",
+          "family": "baseline_v1",
+          "rmses": {
+            "pooled_ols": 3.8005,
+            "fixed_effects": 3.8048,
+            "ridge": 3.8004,
+            "anchor_cv": 3.8048,
+            "irm_linear": 3.8011,
+            "group_dro": 3.7998,
+            "hist_gbm": 3.8096,
+            "icp_ols": 3.8755,
+            "autolaw": 3.8005
+          }
+        },
+        {
+          "world": "unidentifiable_control",
+          "family": "baseline_v1",
+          "rmses": {
+            "pooled_ols": 0.4144,
+            "fixed_effects": 0.4115,
+            "ridge": 0.4116,
+            "anchor_cv": 0.4115,
+            "irm_linear": 0.4019,
+            "group_dro": 0.4151,
+            "hist_gbm": 0.4551,
+            "icp_ols": 1.0429,
+            "autolaw": 0.4319
+          }
+        },
+        {
+          "world": "nonlinear_threshold",
+          "family": "baseline_v1",
+          "rmses": {
+            "pooled_ols": 1.1674,
+            "fixed_effects": 1.3962,
+            "ridge": 1.1721,
+            "anchor_cv": 1.3962,
+            "irm_linear": 4.3,
+            "group_dro": 1.2892,
+            "hist_gbm": 1.0825,
+            "icp_ols": 4.3115,
+            "autolaw": 1.1674
+          }
+        },
+        {
+          "world": "weak_instrument_trap",
+          "family": "baseline_v1",
+          "rmses": {
+            "pooled_ols": 0.4949,
+            "fixed_effects": 0.4953,
+            "ridge": 0.4943,
+            "anchor_cv": 0.4953,
+            "irm_linear": 0.4947,
+            "group_dro": 0.4936,
+            "hist_gbm": 0.8247,
+            "icp_ols": 2.2854,
+            "autolaw": 0.4949
+          }
+        },
+        {
+          "world": "debt_growth_cliff",
+          "family": "baseline_v1",
+          "rmses": {
+            "pooled_ols": 1.1303,
+            "fixed_effects": 1.2456,
+            "ridge": 1.1303,
+            "anchor_cv": 1.3069,
+            "irm_linear": 2.4087,
+            "group_dro": 0.9842,
+            "hist_gbm": 0.9798,
+            "icp_ols": 2.5093,
+            "autolaw": 1.1303
+          }
+        },
+        {
+          "world": "policy_feedback_reverse",
+          "family": "baseline_v1",
+          "rmses": {
+            "pooled_ols": 0.4244,
+            "fixed_effects": 0.4087,
+            "ridge": 0.4249,
+            "anchor_cv": 0.4087,
+            "irm_linear": 0.4161,
+            "group_dro": 0.4687,
+            "hist_gbm": 0.7382,
+            "icp_ols": 0.4171,
+            "autolaw": 0.4171
+          }
+        },
+        {
+          "world": "irm_variance_shift",
+          "family": "baseline_v1",
+          "rmses": {
+            "pooled_ols": 0.5882,
+            "fixed_effects": 0.5939,
+            "ridge": 0.604,
+            "anchor_cv": 0.5939,
+            "irm_linear": 0.3958,
+            "group_dro": 0.4428,
+            "hist_gbm": 0.6104,
+            "icp_ols": 2.0255,
+            "autolaw": 0.4001
+          }
+        },
+        {
+          "world": "tail_quantile_shift",
+          "family": "baseline_v1",
+          "rmses": {
+            "pooled_ols": 5.322,
+            "fixed_effects": 5.3289,
+            "ridge": 5.3234,
+            "anchor_cv": 5.3289,
+            "irm_linear": 5.6216,
+            "group_dro": 5.2791,
+            "hist_gbm": 5.3238,
+            "icp_ols": 5.6288,
+            "autolaw": 5.322
+          }
+        },
+        {
+          "world": "zlb_kink_1",
+          "family": "zlb_kink",
+          "rmses": {
+            "pooled_ols": 1.1234,
+            "fixed_effects": 1.6208,
+            "ridge": 1.1292,
+            "anchor_cv": 0.9296,
+            "irm_linear": 2.0424,
+            "group_dro": 1.7124,
+            "hist_gbm": 2.4567,
+            "icp_ols": 7.1424,
+            "autolaw": 1.1216
+          }
+        },
+        {
+          "world": "zlb_kink_2",
+          "family": "zlb_kink",
+          "rmses": {
+            "pooled_ols": 2.3543,
+            "fixed_effects": 3.1894,
+            "ridge": 2.3604,
+            "anchor_cv": 2.7748,
+            "irm_linear": 8.4013,
+            "group_dro": 3.0007,
+            "hist_gbm": 3.5155,
+            "icp_ols": 8.7327,
+            "autolaw": 2.3519
+          }
+        },
+        {
+          "world": "zlb_kink_3",
+          "family": "zlb_kink",
+          "rmses": {
+            "pooled_ols": 0.7937,
+            "fixed_effects": 1.1537,
+            "ridge": 0.7979,
+            "anchor_cv": 1.1067,
+            "irm_linear": 1.2355,
+            "group_dro": 1.147,
+            "hist_gbm": 2.2147,
+            "icp_ols": 1.0709,
+            "autolaw": 0.7877
+          }
+        },
+        {
+          "world": "zlb_kink_4",
+          "family": "zlb_kink",
+          "rmses": {
+            "pooled_ols": 1.1729,
+            "fixed_effects": 1.3479,
+            "ridge": 1.1778,
+            "anchor_cv": 1.932,
+            "irm_linear": 6.829,
+            "group_dro": 1.764,
+            "hist_gbm": 2.2671,
+            "icp_ols": 7.1196,
+            "autolaw": 1.174
+          }
+        },
+        {
+          "world": "zlb_kink_5",
+          "family": "zlb_kink",
+          "rmses": {
+            "pooled_ols": 1.9479,
+            "fixed_effects": 2.7452,
+            "ridge": 1.9537,
+            "anchor_cv": 2.7452,
+            "irm_linear": 3.1408,
+            "group_dro": 2.492,
+            "hist_gbm": 3.0493,
+            "icp_ols": 8.9659,
+            "autolaw": 1.9532
+          }
+        },
+        {
+          "world": "ftpl_flip_1",
+          "family": "ftpl_flip",
+          "rmses": {
+            "pooled_ols": 0.4323,
+            "fixed_effects": 0.4344,
+            "ridge": 0.4323,
+            "anchor_cv": 0.4323,
+            "irm_linear": 0.431,
+            "group_dro": 0.425,
+            "hist_gbm": 0.4927,
+            "icp_ols": 0.9113,
+            "autolaw": 0.4469
+          }
+        },
+        {
+          "world": "ftpl_flip_2",
+          "family": "ftpl_flip",
+          "rmses": {
+            "pooled_ols": 0.5275,
+            "fixed_effects": 0.5263,
+            "ridge": 0.5274,
+            "anchor_cv": 0.5263,
+            "irm_linear": 0.5531,
+            "group_dro": 0.5251,
+            "hist_gbm": 0.5524,
+            "icp_ols": 0.991,
+            "autolaw": 0.5474
+          }
+        },
+        {
+          "world": "ftpl_flip_3",
+          "family": "ftpl_flip",
+          "rmses": {
+            "pooled_ols": 0.3817,
+            "fixed_effects": 0.3828,
+            "ridge": 0.3818,
+            "anchor_cv": 0.3828,
+            "irm_linear": 0.4058,
+            "group_dro": 0.3959,
+            "hist_gbm": 0.4286,
+            "icp_ols": 0.9593,
+            "autolaw": 0.3878
+          }
+        },
+        {
+          "world": "ftpl_flip_4",
+          "family": "ftpl_flip",
+          "rmses": {
+            "pooled_ols": 0.4929,
+            "fixed_effects": 0.4918,
+            "ridge": 0.4928,
+            "anchor_cv": 0.492,
+            "irm_linear": 0.4903,
+            "group_dro": 0.4855,
+            "hist_gbm": 0.5503,
+            "icp_ols": 1.0099,
+            "autolaw": 0.5035
+          }
+        },
+        {
+          "world": "ftpl_flip_5",
+          "family": "ftpl_flip",
+          "rmses": {
+            "pooled_ols": 0.6195,
+            "fixed_effects": 0.6108,
+            "ridge": 0.6196,
+            "anchor_cv": 0.63,
+            "irm_linear": 0.6428,
+            "group_dro": 0.5965,
+            "hist_gbm": 0.6927,
+            "icp_ols": 1.1499,
+            "autolaw": 0.6467
+          }
+        },
+        {
+          "world": "fin_accel_1",
+          "family": "fin_accel",
+          "rmses": {
+            "pooled_ols": 0.9316,
+            "fixed_effects": 0.8339,
+            "ridge": 0.9316,
+            "anchor_cv": 1.0823,
+            "irm_linear": 1.4068,
+            "group_dro": 1.0031,
+            "hist_gbm": 0.8503,
+            "icp_ols": 0.9525,
+            "autolaw": 0.9315
+          }
+        },
+        {
+          "world": "fin_accel_2",
+          "family": "fin_accel",
+          "rmses": {
+            "pooled_ols": 1.1871,
+            "fixed_effects": 1.1528,
+            "ridge": 1.1872,
+            "anchor_cv": 1.1528,
+            "irm_linear": 2.6819,
+            "group_dro": 1.1278,
+            "hist_gbm": 0.9856,
+            "icp_ols": 2.8502,
+            "autolaw": 1.1871
+          }
+        },
+        {
+          "world": "fin_accel_3",
+          "family": "fin_accel",
+          "rmses": {
+            "pooled_ols": 1.4819,
+            "fixed_effects": 1.3836,
+            "ridge": 1.4819,
+            "anchor_cv": 1.3836,
+            "irm_linear": 3.2785,
+            "group_dro": 1.4548,
+            "hist_gbm": 1.2105,
+            "icp_ols": 3.3819,
+            "autolaw": 1.482
+          }
+        },
+        {
+          "world": "fin_accel_4",
+          "family": "fin_accel",
+          "rmses": {
+            "pooled_ols": 1.0236,
+            "fixed_effects": 0.9782,
+            "ridge": 1.0237,
+            "anchor_cv": 1.1319,
+            "irm_linear": 2.251,
+            "group_dro": 0.9856,
+            "hist_gbm": 0.9352,
+            "icp_ols": 1.0873,
+            "autolaw": 1.0236
+          }
+        },
+        {
+          "world": "fin_accel_5",
+          "family": "fin_accel",
+          "rmses": {
+            "pooled_ols": 1.5364,
+            "fixed_effects": 1.5317,
+            "ridge": 1.5363,
+            "anchor_cv": 1.5317,
+            "irm_linear": 3.8253,
+            "group_dro": 1.6105,
+            "hist_gbm": 1.4321,
+            "icp_ols": 3.7998,
+            "autolaw": 1.5363
+          }
+        },
+        {
+          "world": "common_factor_1",
+          "family": "common_factor",
+          "rmses": {
+            "pooled_ols": 1.3414,
+            "fixed_effects": 1.505,
+            "ridge": 1.3478,
+            "anchor_cv": 1.4585,
+            "irm_linear": 1.3784,
+            "group_dro": 1.4792,
+            "hist_gbm": 2.9708,
+            "icp_ols": 5.5278,
+            "autolaw": 1.3414
+          }
+        },
+        {
+          "world": "common_factor_2",
+          "family": "common_factor",
+          "rmses": {
+            "pooled_ols": 1.6417,
+            "fixed_effects": 1.7803,
+            "ridge": 1.647,
+            "anchor_cv": 1.7389,
+            "irm_linear": 1.5454,
+            "group_dro": 1.3887,
+            "hist_gbm": 2.9315,
+            "icp_ols": 6.8334,
+            "autolaw": 1.6417
+          }
+        },
+        {
+          "world": "common_factor_3",
+          "family": "common_factor",
+          "rmses": {
+            "pooled_ols": 3.2637,
+            "fixed_effects": 3.752,
+            "ridge": 3.2715,
+            "anchor_cv": 3.4799,
+            "irm_linear": 3.4684,
+            "group_dro": 2.9168,
+            "hist_gbm": 4.1969,
+            "icp_ols": 7.5549,
+            "autolaw": 3.2637
+          }
+        },
+        {
+          "world": "common_factor_4",
+          "family": "common_factor",
+          "rmses": {
+            "pooled_ols": 1.0955,
+            "fixed_effects": 1.2981,
+            "ridge": 1.1003,
+            "anchor_cv": 1.0955,
+            "irm_linear": 1.0295,
+            "group_dro": 1.0754,
+            "hist_gbm": 3.0619,
+            "icp_ols": 7.1857,
+            "autolaw": 1.2494
+          }
+        },
+        {
+          "world": "common_factor_5",
+          "family": "common_factor",
+          "rmses": {
+            "pooled_ols": 1.7958,
+            "fixed_effects": 2.0129,
+            "ridge": 1.8024,
+            "anchor_cv": 1.4728,
+            "irm_linear": 1.747,
+            "group_dro": 1.5637,
+            "hist_gbm": 3.5381,
+            "icp_ols": 6.6256,
+            "autolaw": 1.7958
+          }
+        },
+        {
+          "world": "me_attenuation_1",
+          "family": "me_attenuation",
+          "rmses": {
+            "pooled_ols": 1.2628,
+            "fixed_effects": 1.2642,
+            "ridge": 1.2612,
+            "anchor_cv": 1.2642,
+            "irm_linear": 1.2436,
+            "group_dro": 1.2362,
+            "hist_gbm": 1.2938,
+            "icp_ols": 1.8605,
+            "autolaw": 1.2628
+          }
+        },
+        {
+          "world": "me_attenuation_2",
+          "family": "me_attenuation",
+          "rmses": {
+            "pooled_ols": 1.0372,
+            "fixed_effects": 1.038,
+            "ridge": 1.0357,
+            "anchor_cv": 1.038,
+            "irm_linear": 1.024,
+            "group_dro": 1.0029,
+            "hist_gbm": 1.0375,
+            "icp_ols": 1.3467,
+            "autolaw": 1.0372
+          }
+        },
+        {
+          "world": "me_attenuation_3",
+          "family": "me_attenuation",
+          "rmses": {
+            "pooled_ols": 1.2641,
+            "fixed_effects": 1.2629,
+            "ridge": 1.2622,
+            "anchor_cv": 1.2629,
+            "irm_linear": 1.2599,
+            "group_dro": 1.2715,
+            "hist_gbm": 1.2751,
+            "icp_ols": 2.2996,
+            "autolaw": 1.2641
+          }
+        },
+        {
+          "world": "me_attenuation_4",
+          "family": "me_attenuation",
+          "rmses": {
+            "pooled_ols": 0.9558,
+            "fixed_effects": 0.9562,
+            "ridge": 0.954,
+            "anchor_cv": 0.9526,
+            "irm_linear": 0.9546,
+            "group_dro": 0.8888,
+            "hist_gbm": 0.9667,
+            "icp_ols": 1.5162,
+            "autolaw": 0.9558
+          }
+        },
+        {
+          "world": "me_attenuation_5",
+          "family": "me_attenuation",
+          "rmses": {
+            "pooled_ols": 1.5096,
+            "fixed_effects": 1.5135,
+            "ridge": 1.5079,
+            "anchor_cv": 1.5135,
+            "irm_linear": 1.5024,
+            "group_dro": 1.4532,
+            "hist_gbm": 1.4758,
+            "icp_ols": 1.6233,
+            "autolaw": 1.5096
+          }
+        },
+        {
+          "world": "heavy_tail_drift_1",
+          "family": "heavy_tail_drift",
+          "rmses": {
+            "pooled_ols": 1.1832,
+            "fixed_effects": 1.1843,
+            "ridge": 1.1829,
+            "anchor_cv": 1.1843,
+            "irm_linear": 1.2628,
+            "group_dro": 1.1903,
+            "hist_gbm": 1.266,
+            "icp_ols": 1.853,
+            "autolaw": 1.1832
+          }
+        },
+        {
+          "world": "heavy_tail_drift_2",
+          "family": "heavy_tail_drift",
+          "rmses": {
+            "pooled_ols": 1.0042,
+            "fixed_effects": 1.0112,
+            "ridge": 1.0051,
+            "anchor_cv": 0.9812,
+            "irm_linear": 1.8405,
+            "group_dro": 0.9726,
+            "hist_gbm": 0.974,
+            "icp_ols": 2.0066,
+            "autolaw": 1.0042
+          }
+        },
+        {
+          "world": "heavy_tail_drift_3",
+          "family": "heavy_tail_drift",
+          "rmses": {
+            "pooled_ols": 1.6365,
+            "fixed_effects": 1.6347,
+            "ridge": 1.6381,
+            "anchor_cv": 1.6347,
+            "irm_linear": 1.7377,
+            "group_dro": 1.6226,
+            "hist_gbm": 1.6973,
+            "icp_ols": 2.5451,
+            "autolaw": 1.6365
+          }
+        },
+        {
+          "world": "heavy_tail_drift_4",
+          "family": "heavy_tail_drift",
+          "rmses": {
+            "pooled_ols": 1.1461,
+            "fixed_effects": 1.1431,
+            "ridge": 1.1497,
+            "anchor_cv": 1.1431,
+            "irm_linear": 2.5033,
+            "group_dro": 1.1423,
+            "hist_gbm": 1.2367,
+            "icp_ols": 2.6759,
+            "autolaw": 1.1461
+          }
+        },
+        {
+          "world": "heavy_tail_drift_5",
+          "family": "heavy_tail_drift",
+          "rmses": {
+            "pooled_ols": 1.5963,
+            "fixed_effects": 1.5944,
+            "ridge": 1.6001,
+            "anchor_cv": 1.5933,
+            "irm_linear": 3.3731,
+            "group_dro": 1.471,
+            "hist_gbm": 1.6547,
+            "icp_ols": 3.3771,
+            "autolaw": 1.5963
+          }
+        }
+      ]
     }
   }
 }

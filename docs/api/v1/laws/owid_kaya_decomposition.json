@@ -89,11 +89,11 @@
     "accepted_sets": [],
     "predictor_pvalues": {
       "log_gdp_pc": 0.0,
-      "energy_per_gdp": 6.298966704928442e-70
+      "energy_per_gdp": 6.298966704927877e-70
     },
     "set_pvalues": {
       "<empty>": 0.0,
-      "log_gdp_pc": 6.298966704928442e-70,
+      "log_gdp_pc": 6.298966704927877e-70,
       "energy_per_gdp": 0.0,
       "log_gdp_pc,energy_per_gdp": 3.1716401535502825e-94
     },

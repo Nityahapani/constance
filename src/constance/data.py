@@ -1429,3 +1429,95 @@ def load_wb_commodities(path: Path | str | None = None) -> pd.DataFrame:
     if not src.exists():
         raise FileNotFoundError(f"WB commodities snapshot not found at {src}.")
     return pd.read_csv(src)
+
+
+UST_YIELD_URL = (
+    "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/"
+    "daily-treasury-rates.csv/{year}/all?type=daily_treasury_yield_curve&field_tdr_date_value={year}&page&_format=csv"
+)
+
+
+def parse_ust_yield_csv(text: str) -> pd.DataFrame:
+    """Parse one US Treasury daily par yield curve CSV into standardized columns."""
+    raw = pd.read_csv(io.StringIO(text))
+    rename_map = {
+        "Date": "date_str",
+        "1 Mo": "y_1m",
+        "2 Mo": "y_2m",
+        "3 Mo": "y_3m",
+        "6 Mo": "y_6m",
+        "1 Yr": "y_1y",
+        "2 Yr": "y_2y",
+        "3 Yr": "y_3y",
+        "5 Yr": "y_5y",
+        "7 Yr": "y_7y",
+        "10 Yr": "y_10y",
+        "20 Yr": "y_20y",
+        "30 Yr": "y_30y",
+    }
+    keep = [c for c in rename_map if c in raw.columns]
+    df = raw[keep].rename(columns=rename_map).copy()
+    for col in rename_map.values():
+        if col != "date_str" and col not in df.columns:
+            df[col] = np.nan
+        elif col != "date_str":
+            df[col] = pd.to_numeric(df[col], errors="coerce")
+    dt = pd.to_datetime(df["date_str"], errors="coerce")
+    df["date"] = dt.dt.strftime("%Y-%m-%d")
+    df["year"] = dt.dt.year
+    df["month"] = dt.dt.month
+    df["time_index"] = np.round(dt.dt.year + (dt.dt.dayofyear - 1) / 365.25, 4)
+    return df.dropna(subset=["date", "y_10y"])
+
+
+def _finalize_ust_yields(frames: list[pd.DataFrame]) -> pd.DataFrame:
+    out = pd.concat(frames, ignore_index=True).sort_values("date").drop_duplicates(subset=["date"]).reset_index(drop=True)
+    out["slope_10y_2y"] = (out["y_10y"] - out["y_2y"]).round(4)
+    out["slope_10y_3m"] = (out["y_10y"] - out["y_3m"]).round(4)
+    out["slope_30y_10y"] = (out["y_30y"] - out["y_10y"]).round(4)
+    out["butterfly_2_5_10"] = (2.0 * out["y_5y"] - out["y_2y"] - out["y_10y"]).round(4)
+    out["d_10y"] = out["y_10y"].diff().round(4)
+    out["d_2y"] = out["y_2y"].diff().round(4)
+    out["d_3m"] = out["y_3m"].diff().round(4)
+    out["d_30y"] = out["y_30y"].diff().round(4)
+    out["d_slope_10_2"] = out["slope_10y_2y"].diff().round(4)
+    out["lag_y_10y"] = out["y_10y"].shift(1).round(4)
+    out["lag_slope_10y_2y"] = out["slope_10y_2y"].shift(1).round(4)
+    out["fwd_d_10y_20d"] = (out["y_10y"].shift(-20) - out["y_10y"]).round(4)
+    out["inverted_10_2"] = (out["slope_10y_2y"] < 0.0).astype(int)
+    out["era"] = np.select(
+        [out["year"] < 2009, out["year"] < 2016, out["year"] < 2022],
+        ["pre_gfc", "zlb_qe", "normalization"],
+        default="tightening_2022_plus",
+    )
+    out["regime"] = np.where(out["inverted_10_2"] == 1, "inverted", "normal")
+    return out
+
+
+def fetch_ust_yield_curve(
+    out_path: Path | str | None = None,
+    start_year: int = 2006,
+    end_year: int = 2026,
+) -> pd.DataFrame:
+    """Fetch keyless daily US Treasury par yield curve CSVs across start_year..end_year."""
+    frames: list[pd.DataFrame] = []
+    for yr in range(start_year, end_year + 1):
+        resp = _http_get(UST_YIELD_URL.format(year=yr), timeout=30)
+        parsed = parse_ust_yield_csv(resp.text)
+        if not parsed.empty:
+            frames.append(parsed)
+    if not frames:
+        raise RuntimeError("No US Treasury yield curve rows fetched.")
+    out = _finalize_ust_yields(frames)
+    if out_path is not None:
+        dest = Path(out_path)
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        out.to_csv(dest, index=False)
+    return out
+
+
+def load_ust_yield_curve(path: Path | str | None = None) -> pd.DataFrame:
+    src = Path(path) if path else DATA_DIR / "ust_yield_curve.csv"
+    if not src.exists():
+        raise FileNotFoundError(f"US Treasury yield curve snapshot not found at {src}.")
+    return pd.read_csv(src)

@@ -1,0 +1,12 @@
+id: ust_short_long_inverted
+title: Short-end 3M-to-10Y transmission (normal vs inverted curve)
+dataset: ust_yield_curve
+target: d_10y
+predictors:
+- d_3m
+- d_2y
+env_col: regime
+time_col: time_index
+expected_signs:
+  d_2y: 1
+notes: Compares daily yield transmission during normal vs inverted 2s10s curve regimes.

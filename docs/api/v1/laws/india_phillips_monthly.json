@@ -105,7 +105,7 @@
       "cpi_fuel_infl": 6.321131443172877e-05
     },
     "set_pvalues": {
-      "<empty>": 3.4646282041018325e-06,
+      "<empty>": 3.4646282041018456e-06,
       "lag_cpi_general_infl": 5.887299340980455e-05,
       "iip_general_growth": 4.276789953051055e-06,
       "cpi_fuel_infl": 3.1837860799658664e-08,

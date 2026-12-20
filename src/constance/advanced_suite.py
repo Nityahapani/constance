@@ -18,10 +18,11 @@ from constance.data import (
     load_world_panel,
 )
 from constance.did import event_study
+from constance.lucasbench_v2 import run_lucasbench_v2_leaderboard
 from constance.ols import fit_ols
 from constance.panel_causal import dml_cate, honest_did_flci, synthetic_did, system_gmm_ab
 from constance.statespace import dynamic_factor_nowcast, tvp_regression
-from constance.svar import bvar_minnesota, svar_cholesky, svar_proxy, svar_sign_restricted
+from constance.svar import bvar_minnesota, svar_cholesky, svar_proxy, svar_proxy_panel, svar_sign_restricted
 
 
 def run_advanced_econometrics_suite(data_dir: Path | str | None = None) -> dict[str, Any]:
@@ -88,8 +89,25 @@ def run_advanced_econometrics_suite(data_dir: Path | str | None = None) -> dict[
                 names=["stir", "inflation", "gdp_growth"],
                 horizon=10,
             )
-        # Dynamic panel Arellano-Bond GMM on 150-year inflation persistence & Phillips slope
-        gmm_sub = jst[jst["inflation"].between(-20, 30) & jst["gdp_growth"].between(-20, 20)]
+        # Pooled 18-economy Panel Proxy-SVAR (within-entity FE + Anderson-Rubin 95% CIs)
+        p_sub = jst[jst["inflation"].between(-20, 30) & jst["gdp_growth"].between(-20, 20)]
+        try:
+            out["proxy_svar_panel_jst"] = svar_proxy_panel(
+                p_sub,
+                vars_cols=["stir", "inflation", "gdp_growth"],
+                instrument_col="JSTtrilemmaIV",
+                entity_col="iso",
+                time_col="year",
+                shock_idx=0,
+                p=2,
+                horizon=10,
+            )
+        except Exception as exc:
+            out["proxy_svar_panel_jst"] = {"error": str(exc)}
+        # Dynamic panel Arellano-Bond GMM: 1-lag baseline, 1-lag collapsed, and 2-lag collapsed
+        gmm_sub = jst[jst["inflation"].between(-20, 30) & jst["gdp_growth"].between(-20, 20)].copy()
+        gmm_sub = gmm_sub.sort_values(["iso", "year"])
+        gmm_sub["lag2_inflation"] = gmm_sub.groupby("iso")["inflation"].shift(2)
         try:
             out["gmm_jst_inflation"] = system_gmm_ab(
                 gmm_sub,
@@ -98,6 +116,25 @@ def run_advanced_econometrics_suite(data_dir: Path | str | None = None) -> dict[
                 entity_col="iso",
                 time_col="year",
                 max_lag_iv=3,
+                collapse=False,
+            )
+            out["gmm_jst_inflation_collapsed"] = system_gmm_ab(
+                gmm_sub,
+                target="inflation",
+                predictors=["lag_inflation", "gdp_growth"],
+                entity_col="iso",
+                time_col="year",
+                max_lag_iv=3,
+                collapse=True,
+            )
+            out["gmm_jst_inflation_ar2"] = system_gmm_ab(
+                gmm_sub,
+                target="inflation",
+                predictors=["lag_inflation", "lag2_inflation", "gdp_growth"],
+                entity_col="iso",
+                time_col="year",
+                max_lag_iv=3,
+                collapse=True,
             )
         except Exception as exc:
             out["gmm_jst_inflation"] = {"error": str(exc)}
@@ -131,5 +168,8 @@ def run_advanced_econometrics_suite(data_dir: Path | str | None = None) -> dict[
             out["synthetic_did_it"] = synthetic_did(sd_sub, outcome="inflation", unit_col="iso3", time_col="year", cohort_col="cohort", treat_time=2002, n_placebo=60, seed=42)
         except Exception as exc:
             out["synthetic_did_it"] = {"error": str(exc)}
+
+    # 5. Full LucasBench v2 42-world leaderboard across all 9 baselines
+    out["lucasbench_v2"] = run_lucasbench_v2_leaderboard(seed=42, n_per_env=80)
 
     return out

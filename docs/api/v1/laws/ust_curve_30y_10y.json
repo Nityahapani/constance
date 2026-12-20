@@ -1,0 +1,218 @@
+{
+  "name": "ust_curve_30y_10y",
+  "target": "d_30y",
+  "predictors": [
+    "d_10y"
+  ],
+  "env_col": "era",
+  "n_obs": 5218,
+  "n_envs": 4,
+  "verdict": "conditional",
+  "autonomy_score": 0.5501,
+  "score_components": {
+    "transfer": 1.0,
+    "sign_stability": 1.0,
+    "slope_constancy": 0.0,
+    "time_stability": 0.0012,
+    "icp_support": 0.0
+  },
+  "pooled": {
+    "names": [
+      "intercept",
+      "d_10y"
+    ],
+    "coef": [
+      9.063668095269516e-05,
+      0.8796768154291684
+    ],
+    "se": [
+      0.00027617070527066946,
+      0.009273078568853586
+    ],
+    "tstat": [
+      0.3281907864335717,
+      94.86351365379635
+    ],
+    "pvalue": [
+      0.7427805870619754,
+      0.0
+    ],
+    "cov_type": "hc1",
+    "n_obs": 5218,
+    "df_resid": 5216,
+    "r2": 0.8630313962724707,
+    "adj_r2": 0.8630051369542714,
+    "rss": 2.0747809953168717,
+    "rmse": 0.019940410438088172
+  },
+  "fixed_effects": {
+    "names": [
+      "d_10y"
+    ],
+    "coef": [
+      0.8796315529204415
+    ],
+    "se": [
+      0.009282332219121598
+    ],
+    "tstat": [
+      94.76406706370636
+    ],
+    "pvalue": [
+      0.0
+    ],
+    "cov_type": "hc1",
+    "n_obs": 5218,
+    "df_resid": 5217,
+    "r2": 0.8629181538913722,
+    "adj_r2": 0.8629181538913722,
+    "rss": 2.074437845430752,
+    "rmse": 0.019938761388734603
+  },
+  "icp": {
+    "predictors": [
+      "d_10y"
+    ],
+    "estimate": null,
+    "accepted_sets": [],
+    "predictor_pvalues": {
+      "d_10y": 2.2361524782963424e-25
+    },
+    "set_pvalues": {
+      "<empty>": 2.2361524782963424e-25,
+      "d_10y": 2.1177049077398755e-17
+    },
+    "n_environments": 4,
+    "alpha": 0.05,
+    "status": "rejected"
+  },
+  "anchor_curve": [
+    {
+      "gamma": 0.0,
+      "coef": {
+        "d_10y": 0.87963
+      },
+      "rmse_in": 0.01994,
+      "worst_env_rmse": 0.02144
+    },
+    {
+      "gamma": 0.5,
+      "coef": {
+        "d_10y": 0.87965
+      },
+      "rmse_in": 0.01994,
+      "worst_env_rmse": 0.02144
+    },
+    {
+      "gamma": 1.0,
+      "coef": {
+        "d_10y": 0.87968
+      },
+      "rmse_in": 0.01994,
+      "worst_env_rmse": 0.02144
+    },
+    {
+      "gamma": 2.0,
+      "coef": {
+        "d_10y": 0.87972
+      },
+      "rmse_in": 0.01994,
+      "worst_env_rmse": 0.02144
+    },
+    {
+      "gamma": 5.0,
+      "coef": {
+        "d_10y": 0.87986
+      },
+      "rmse_in": 0.01994,
+      "worst_env_rmse": 0.02144
+    },
+    {
+      "gamma": 10.0,
+      "coef": {
+        "d_10y": 0.88008
+      },
+      "rmse_in": 0.01994,
+      "worst_env_rmse": 0.02144
+    },
+    {
+      "gamma": 25.0,
+      "coef": {
+        "d_10y": 0.88074
+      },
+      "rmse_in": 0.01994,
+      "worst_env_rmse": 0.02144
+    },
+    {
+      "gamma": 100.0,
+      "coef": {
+        "d_10y": 0.88374
+      },
+      "rmse_in": 0.01994,
+      "worst_env_rmse": 0.02142
+    }
+  ],
+  "sign_flip_gamma": null,
+  "break_test": {
+    "test": "sup_wald",
+    "stat": 70.23247737027347,
+    "pvalue": 0.00024993751562109475,
+    "break_index": 798,
+    "break_value": "2009.2984",
+    "critical_5pct": 10.92738430110867,
+    "n_obs": 5218,
+    "n_params": 2
+  },
+  "env_table": [
+    {
+      "env": "pre_gfc",
+      "n_obs": 725,
+      "r2": 0.8799,
+      "rmse": 0.0192,
+      "loeo_r2": 0.8705,
+      "sign_match": 1.0,
+      "coef_d_10y": 0.81102,
+      "se_d_10y": 0.01876
+    },
+    {
+      "env": "zlb_qe",
+      "n_obs": 1752,
+      "r2": 0.8681,
+      "rmse": 0.0213,
+      "loeo_r2": 0.8644,
+      "sign_match": 1.0,
+      "coef_d_10y": 0.91731,
+      "se_d_10y": 0.02037
+    },
+    {
+      "env": "normalization",
+      "n_obs": 1501,
+      "r2": 0.8603,
+      "rmse": 0.0168,
+      "loeo_r2": 0.85,
+      "sign_match": 1.0,
+      "coef_d_10y": 0.967,
+      "se_d_10y": 0.01764
+    },
+    {
+      "env": "tightening_2022_plus",
+      "n_obs": 1240,
+      "r2": 0.8626,
+      "rmse": 0.0206,
+      "loeo_r2": 0.8546,
+      "sign_match": 1.0,
+      "coef_d_10y": 0.82328,
+      "se_d_10y": 0.0121
+    }
+  ],
+  "loeo_r2_mean": 0.8599,
+  "loeo_r2_min": 0.85,
+  "heterogeneity_q": 60.1836,
+  "heterogeneity_p": 0.0,
+  "expected_signs": {
+    "d_10y": 1
+  },
+  "title": "Daily 10Y-to-30Y ultra-long duration passthrough (2006-2026)",
+  "dataset": "ust_yield_curve",
+  "rolling": []
+}

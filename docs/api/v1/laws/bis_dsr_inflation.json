@@ -88,11 +88,11 @@
     "estimate": null,
     "accepted_sets": [],
     "predictor_pvalues": {
-      "dsr_private": 0.00013092305575246056,
+      "dsr_private": 0.00013092305575246053,
       "d_dsr_private_yoy": 0.00018632380577750745
     },
     "set_pvalues": {
-      "<empty>": 0.00013092305575246056,
+      "<empty>": 0.00013092305575246053,
       "dsr_private": 0.00018632380577750745,
       "d_dsr_private_yoy": 0.00010655387216615891,
       "dsr_private,d_dsr_private_yoy": 0.0001406926932653391

@@ -44,7 +44,7 @@ def generate_research_brief(
         "## 1. Summary",
         "",
         f"This brief audits **{n_laws} macroeconomic relationships** across **{len({a.get('dataset','') for a in audits})} official keyless datasets** "
-        f"(World Bank, BIS, Philadelphia Fed RTDSM, US BEA, Eurostat, MoSPI eSankhyiki, NASA POWER, and Our World in Data).",
+        f"(World Bank, BIS, Philadelphia Fed RTDSM, US Treasury, JST Macrohistory, US BEA, Eurostat, MoSPI eSankhyiki, NASA POWER, and Our World in Data).",
         "",
         "- Verdict distribution: " + ", ".join(f"`{k}`: {v}" for k, v in sorted(verdicts.items())) + ".",
         f"- Multiple testing (Benjamini-Hochberg on slope heterogeneity): **{n_fdr} / {len(fdr_rows)}** reject homogeneity at FDR < 5%.",
@@ -221,13 +221,14 @@ def generate_research_brief(
             "",
             f"## 11. Real-Data Zero-Shot OOD Leaderboard ({len(lb.get('tasks', []))} tasks, equal task weight)",
             "",
-            "| Model | Mean OOD RMSE | Mean OOD R2 | Median R2 | 90% Cov. | Wilcoxon p | DM W/T/L | 95% CI (dRMSE) |",
-            "| --- | ---: | ---: | ---: | ---: | ---: | --- | --- |",
+            "| Model | Mean OOD RMSE | Mean OOD R2 | Median R2 | Static 90% | ACI 90% | ACI d(pp) | Wilcoxon p | DM W/T/L | 95% CI (dRMSE) |",
+            "| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- | --- |",
         ]
         for r in lb["summary"]:
             lines.append(
                 f"| `{r['model']}` | {r['mean_ood_rmse']:.4f} | {r['mean_ood_r2']:+.4f} | "
                 f"{r.get('median_ood_r2', 0.0):+.4f} | {r['mean_cov90']:.3f} | "
+                f"{r.get('mean_aci90', r['mean_cov90']):.3f} | {r.get('aci_gain_pp', 0.0):+.2f} | "
                 f"{r.get('wilcoxon_p_vs_ols', 1.0):.4f} | {r.get('dm_wtl_vs_ols', '0/0/0')} | "
                 f"{r.get('rmse_diff_vs_ols_ci', [0, 0])} |"
             )
@@ -276,6 +277,9 @@ def generate_research_brief(
         if adv.get("proxy_svar_us_jst"):
             ps = adv["proxy_svar_us_jst"]
             lines.append(f"- **US 150-year Proxy-SVAR (`JSTtrilemmaIV`)**: `n={ps['n_obs']}`, first-stage `F={ps['first_stage_f']}` (`p={ps['first_stage_p']}`, weak_iv=`{ps['weak_iv_warning']}`).")
+        if adv.get("proxy_svar_panel_jst") and "first_stage_f" in adv["proxy_svar_panel_jst"]:
+            pp = adv["proxy_svar_panel_jst"]
+            lines.append(f"- **Pooled 18-Economy Panel Proxy-SVAR (`JSTtrilemmaIV`, entity FE + AR 95% CI)**: `n={pp['n_obs']}`, `entities={pp['n_entities']}`, first-stage `F={pp['first_stage_f']}` (`p={pp['first_stage_p']}`, weak_iv=`{pp['weak_iv_warning']}`), `impact={pp['impact_vector']}`, `AR95={pp['ar_ci_95']}`.")
         if adv.get("bvar_india"):
             bv = adv["bvar_india"]
             lines.append(f"- **India Minnesota BVAR (`lam1={bv['lam1']}`)**: stable=`{bv['stable']}` (`max_eig={bv['max_eig']}`), RMSE={bv['in_sample_rmse']}.")
@@ -296,7 +300,27 @@ def generate_research_brief(
             lines.append(f"- **HonestDiD FLCI (`Delta^SD(M)`, IT)**: `point={hf['point_est']}`, `se={hf['se']}`, breakdown `M*_SD={hf['breakdown_m_sd']}`.")
         if adv.get("gmm_jst_inflation") and "coef" in adv["gmm_jst_inflation"]:
             gm = adv["gmm_jst_inflation"]
-            lines.append(f"- **Arellano-Bond Difference GMM (150-yr JST inflation)**: `n={gm['n_obs']}`, `entities={gm['n_entities']}`, `coefs={dict(zip(gm['names'], gm['coef']))}`, `Hansen J={gm['hansen_j']}` (`p={gm['hansen_p']}`), `AR(1) p={gm['ar1_p']}`, `AR(2) p={gm['ar2_p']}`.")
+            lines.append(f"- **Arellano-Bond Difference GMM (1-lag full IV, 150-yr JST inflation)**: `n={gm['n_obs']}`, `entities={gm['n_entities']}`, `iv={gm['n_instruments']}`, `coefs={dict(zip(gm['names'], gm['coef']))}`, `Hansen J={gm['hansen_j']}` (`p={gm['hansen_p']}`), `AR(1) p={gm['ar1_p']}`, `AR(2) p={gm['ar2_p']}`.")
+        if adv.get("gmm_jst_inflation_collapsed") and "coef" in adv["gmm_jst_inflation_collapsed"]:
+            gmc = adv["gmm_jst_inflation_collapsed"]
+            lines.append(f"- **Arellano-Bond GMM (1-lag collapsed IV, Roodman 2009)**: `iv={gmc['n_instruments']}`, `coefs={dict(zip(gmc['names'], gmc['coef']))}`, `Hansen J={gmc['hansen_j']}` (`p={gmc['hansen_p']}`), `AR(1) p={gmc['ar1_p']}`, `AR(2) p={gmc['ar2_p']}`.")
+        if adv.get("gmm_jst_inflation_ar2") and "coef" in adv["gmm_jst_inflation_ar2"]:
+            gm2 = adv["gmm_jst_inflation_ar2"]
+            lines.append(f"- **Arellano-Bond GMM (2-lag collapsed IV)**: `iv={gm2['n_instruments']}`, `coefs={dict(zip(gm2['names'], gm2['coef']))}`, `Hansen J={gm2['hansen_j']}` (`p={gm2['hansen_p']}`), `AR(1) p={gm2['ar1_p']}`, `AR(2) p={gm2['ar2_p']}`.")
+        if adv.get("lucasbench_v2") and adv["lucasbench_v2"].get("summary"):
+            lb2 = adv["lucasbench_v2"]
+            lines += [
+                "",
+                f"### LucasBench v2 Full Leaderboard ({lb2['n_worlds']} worlds, 7 shift families)",
+                "",
+                "| Model | Mean OOD RMSE | Median RMSE | Mean R2 | Median R2 | Skill (clip) |",
+                "| --- | ---: | ---: | ---: | ---: | ---: |",
+            ]
+            for r in lb2["summary"]:
+                lines.append(
+                    f"| `{r['model']}` | {r['mean_holdout_rmse']:.4f} | {r['median_holdout_rmse']:.4f} | "
+                    f"{r['mean_holdout_r2']:+.4f} | {r['median_holdout_r2']:+.4f} | {r['clipped_skill']:+.4f} |"
+                )
         if adv.get("dml_jst_credit_growth"):
             dm = adv["dml_jst_credit_growth"]
             lines.append(f"- **DML + Linear CATE (150-yr credit growth -> fwd GDP)**: `ATE={dm['ate']}` (`se={dm['se']}`, `p={dm['pvalue']}`), debt/GDP moderator interaction `{dm.get('cate_interaction_std')}` (`p={dm.get('cate_interaction_p')}`).")

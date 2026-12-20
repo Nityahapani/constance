@@ -1,0 +1,11 @@
+id: ust_curve_30y_10y
+title: Daily 10Y-to-30Y ultra-long duration passthrough (2006-2026)
+dataset: ust_yield_curve
+target: d_30y
+predictors:
+- d_10y
+env_col: era
+time_col: time_index
+expected_signs:
+  d_10y: 1
+notes: Long-end bond comovement across QE, normalization, and tightening regimes.

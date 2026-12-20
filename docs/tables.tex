@@ -2,7 +2,7 @@
 
 \begin{table}[ht]
 \centering
-\caption{Cross-environment invariance audit of 150 macroeconomic relationships.}
+\caption{Cross-environment invariance audit of 156 macroeconomic relationships.}
 \label{tab:audits}
 \begin{tabular}{lllrrcrl}
 \toprule
@@ -144,6 +144,12 @@ us\_county\_convergence & us\_counties & spurious & 0.00 & 35946 & -0.004 & 2021
 us\_county\_income\_conv\_57yr & us\_county\_income & fragile & 0.19 & 34140 & -1.289 & 1995 & rejected \\
 us\_county\_pop\_growth & us\_county\_income & conditional & 0.51 & 34140 & +0.433 & 2000 & rejected \\
 us\_county\_pop\_income & us\_county\_income & fragile & 0.25 & 37319 & +0.002 & 1990 & rejected \\
+ust\_butterfly\_slope & ust\_yield\_curve & fragile & 0.25 & 5219 & -1.936 & 2014.29 & rejected \\
+ust\_curve\_30y\_10y & ust\_yield\_curve & conditional & 0.55 & 5218 & +0.860 & 2009.30 & rejected \\
+ust\_duration\_passthrough & ust\_yield\_curve & conditional & 0.55 & 5244 & +0.545 & 2021.91 & rejected \\
+ust\_expectations\_20d & ust\_yield\_curve & fragile & 0.19 & 5225 & -0.042 & 2009.17 & rejected \\
+ust\_short\_long\_inverted & ust\_yield\_curve & conditional & 0.70 & 5238 & +0.559 & 2021.77 & identified \\
+ust\_slope\_persistence & ust\_yield\_curve & conditional & 0.79 & 5244 & +0.994 & 2014.00 & rejected \\
 wagner\_law & world\_panel & spurious & 0.01 & 7814 & +0.018 & 2019 & rejected \\
 wb\_cmd\_decomp & wb\_commodities\_monthly & conditional & 0.55 & 768 & +0.779 & 1976 & rejected \\
 wb\_cmd\_energy\_fertilizer & wb\_commodities\_monthly & conditional & 0.55 & 767 & +0.870 & 1975.25 & rejected \\

@@ -89,11 +89,11 @@
     "accepted_sets": [],
     "predictor_pvalues": {
       "fx_reserves_months": 2.3064501141830675e-32,
-      "money_growth": 1.5306135986166652e-34
+      "money_growth": 1.5306135986167135e-34
     },
     "set_pvalues": {
-      "<empty>": 2.1580410421245413e-35,
-      "fx_reserves_months": 1.5306135986166652e-34,
+      "<empty>": 2.1580410421245405e-35,
+      "fx_reserves_months": 1.5306135986167135e-34,
       "money_growth": 2.3064501141830675e-32,
       "fx_reserves_months,money_growth": 1.3159891617983394e-29
     },

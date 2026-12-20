@@ -97,10 +97,10 @@
     ],
     "predictor_pvalues": {
       "lag_dsr_private": 3.653655198429771e-10,
-      "d_dsr_private_yoy": 1.1859507016121936e-11
+      "d_dsr_private_yoy": 1.1859507016121942e-11
     },
     "set_pvalues": {
-      "<empty>": 1.1859507016121936e-11,
+      "<empty>": 1.1859507016121942e-11,
       "lag_dsr_private": 1.0283679981108633e-45,
       "d_dsr_private_yoy": 3.653655198429771e-10,
       "lag_dsr_private,d_dsr_private_yoy": 1.0

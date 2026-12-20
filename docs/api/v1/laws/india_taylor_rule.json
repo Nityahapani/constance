@@ -121,7 +121,7 @@
       "<empty>": 7.273319500582726e-24,
       "lag_repo_rate": 0.03360414893013647,
       "cpi_general_infl": 3.3033924177176823e-24,
-      "iip_general_growth": 1.256770668089628e-24,
+      "iip_general_growth": 1.2567706680896155e-24,
       "lag_repo_rate,cpi_general_infl": 0.08677275226721574,
       "lag_repo_rate,iip_general_growth": 0.03984215932780999,
       "cpi_general_infl,iip_general_growth": 5.477009328147385e-25,

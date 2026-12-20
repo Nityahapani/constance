@@ -5,6 +5,7 @@ from __future__ import annotations
 from typing import Any
 
 import numpy as np
+import pandas as pd
 from scipy import stats
 
 from constance.ols import _solve_ls
@@ -292,6 +293,110 @@ def svar_proxy(
         "first_stage_p": round(f_p, 6),
         "weak_iv_warning": bool(f_stat < 10.0),
         "impact_vector": rel.round(6).tolist(),
+        "irf": irf_all.round(6).tolist(),
+    }
+
+
+def svar_proxy_panel(
+    df: pd.DataFrame,
+    vars_cols: list[str],
+    instrument_col: str,
+    entity_col: str,
+    time_col: str,
+    shock_idx: int = 0,
+    p: int = 2,
+    horizon: int = 10,
+    alpha: float = 0.05,
+) -> dict[str, Any]:
+    """Pooled within-entity Panel Proxy-SVAR with Anderson-Rubin weak-IV-robust CIs."""
+    req = list(dict.fromkeys([entity_col, time_col, instrument_col] + list(vars_cols)))
+    work = df[req].dropna().sort_values([entity_col, time_col]).copy()
+    k = len(vars_cols)
+    X_list, Y_list, z_list = [], [], []
+    n_entities = 0
+    for _, grp in work.groupby(entity_col, sort=False):
+        if len(grp) <= p + 4:
+            continue
+        arr = grp[vars_cols].to_numpy(dtype=float)
+        # Within-entity demeaning (fixed effects)
+        arr_dm = arr - np.mean(arr, axis=0, keepdims=True)
+        zv = grp[instrument_col].to_numpy(dtype=float)
+        zv_dm = zv - np.mean(zv)
+        Xg, Yg = _build_var_matrices(arr_dm, p)
+        X_list.append(Xg[:, 1:])  # drop per-entity intercept (already demeaned)
+        Y_list.append(Yg)
+        z_list.append(zv_dm[p:])
+        n_entities += 1
+
+    if not X_list:
+        raise ValueError("Insufficient panel histories for Panel Proxy-SVAR.")
+    X_all = np.vstack(X_list)
+    Y_all = np.vstack(Y_list)
+    z_all = np.concatenate(z_list)
+    n_obs = len(Y_all)
+
+    B = np.column_stack([_solve_ls(X_all, Y_all[:, j])[0] for j in range(k)])  # (k*p, k)
+    U = Y_all - X_all @ B
+    A_mats = [B[lag * k : (lag + 1) * k].T for lag in range(p)]
+
+    # First stage: u_shock ~ z
+    z_c = z_all - np.mean(z_all)
+    u_s = U[:, shock_idx]
+    Xz = np.column_stack([np.ones(n_obs), z_c])
+    b1, _ = _solve_ls(Xz, u_s)
+    r1 = u_s - Xz @ b1
+    rss_u = float(r1 @ r1)
+    rss_r = float(np.sum((u_s - np.mean(u_s)) ** 2))
+    df2 = max(n_obs - 2, 1)
+    f_stat = float(((rss_r - rss_u) / 1.0) / max(rss_u / df2, 1e-12))
+    f_p = float(stats.f.sf(f_stat, 1, df2))
+
+    cov_uz = np.mean((U - np.mean(U, axis=0, keepdims=True)) * z_c[:, None], axis=0)
+    denom = cov_uz[shock_idx] if abs(cov_uz[shock_idx]) > 1e-12 else 1e-12
+    rel = cov_uz / denom
+
+    # Anderson-Rubin weak-IV-robust (1-alpha) CI for each impact ratio beta_j = cov(u_j, z)/cov(u_s, z)
+    c_crit = float(stats.chi2.ppf(1.0 - alpha, df=1))
+    ar_cis: dict[str, list[float]] = {}
+    zz = float(z_c @ z_c)
+    for j, nm in enumerate(vars_cols):
+        if j == shock_idx:
+            ar_cis[nm] = [1.0, 1.0]
+            continue
+        uj = U[:, j] - np.mean(U[:, j])
+        us = u_s - np.mean(u_s)
+        # Quadratic AR(beta): (z'(uj - beta*us))^2 / (s_rr(beta) * zz) <= c_crit
+        # Grid bracket around point estimate with wide range
+        b0 = float(rel[j])
+        grid = np.linspace(b0 - 8.0, b0 + 8.0, 801)
+        valid = []
+        for g in grid:
+            rg = uj - g * us
+            sig2 = float(np.sum((rg - (float(z_c @ rg) / max(zz, 1e-12)) * z_c) ** 2)) / max(n_obs - 2, 1)
+            ar_stat = (float(z_c @ rg) ** 2) / max(zz * sig2, 1e-12)
+            if ar_stat <= c_crit:
+                valid.append(float(g))
+        if valid:
+            ar_cis[nm] = [round(min(valid), 4), round(max(valid), 4)]
+        else:
+            ar_cis[nm] = [float("-inf"), float("inf")]
+
+    B0_fake = np.zeros((k, k), dtype=float)
+    B0_fake[:, 0] = rel
+    irf_all = _companion_irfs(A_mats, B0_fake, horizon)[:, :, 0]
+    return {
+        "method": "panel_proxy_svar",
+        "names": list(vars_cols),
+        "shock_var": vars_cols[shock_idx],
+        "p": int(p),
+        "n_entities": int(n_entities),
+        "n_obs": int(n_obs),
+        "horizon": int(horizon),
+        "first_stage_f": round(f_stat, 4),
+        "first_stage_p": round(f_p, 6),
+        "weak_iv_warning": bool(f_stat < 10.0),
+        "impact_vector": rel.round(6).tolist(),
+        "ar_ci_95": ar_cis,
         "irf": irf_all.round(6).tolist(),
     }
 

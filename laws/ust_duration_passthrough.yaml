@@ -1,0 +1,11 @@
+id: ust_duration_passthrough
+title: Daily 2Y-to-10Y Treasury duration passthrough (2006-2026)
+dataset: ust_yield_curve
+target: d_10y
+predictors:
+- d_2y
+env_col: era
+time_col: time_index
+expected_signs:
+  d_2y: 1
+notes: Litterman-Scheinkman (1991) daily level/slope comovement across monetary eras.

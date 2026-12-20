@@ -4902,14 +4902,14 @@
     {
       "name": "bis_credit_gap_real_rate",
       "het_p": 0.144521,
-      "bh_q": 0.185283,
+      "bh_q": 0.184797,
       "holm_p": 1.0,
       "reject_fdr_05": false
     },
     {
       "name": "bis_dsr_growth_drag",
       "het_p": 0.260905,
-      "bh_q": 0.318177,
+      "bh_q": 0.317978,
       "holm_p": 1.0,
       "reject_fdr_05": false
     },
@@ -4923,22 +4923,22 @@
     {
       "name": "bis_dsr_household_vs_nfc",
       "het_p": 0.447405,
-      "bh_q": 0.508415,
+      "bh_q": 0.509454,
       "holm_p": 1.0,
       "reject_fdr_05": false
     },
     {
       "name": "bis_dsr_inflation",
       "het_p": 0.025239,
-      "bh_q": 0.036402,
+      "bh_q": 0.036122,
       "holm_p": 1.0,
       "reject_fdr_05": true
     },
     {
       "name": "bis_dsr_investment_drag",
       "het_p": 0.003809,
-      "bh_q": 0.006458,
-      "holm_p": 0.239967,
+      "bh_q": 0.006359,
+      "holm_p": 0.243776,
       "reject_fdr_05": true
     },
     {
@@ -4959,27 +4959,27 @@
       "name": "bis_eer_cpi_era",
       "het_p": 5e-06,
       "bh_q": 1.1e-05,
-      "holm_p": 0.000405,
+      "holm_p": 0.000415,
       "reject_fdr_05": true
     },
     {
       "name": "bis_hpp_gdp_growth",
       "het_p": 0.945023,
-      "bh_q": 0.97761,
+      "bh_q": 0.976315,
       "holm_p": 1.0,
       "reject_fdr_05": false
     },
     {
       "name": "bis_hpp_inflation",
       "het_p": 0.412734,
-      "bh_q": 0.476145,
+      "bh_q": 0.476937,
       "holm_p": 1.0,
       "reject_fdr_05": false
     },
     {
       "name": "bis_hpp_investment",
       "het_p": 0.797214,
-      "bh_q": 0.866537,
+      "bh_q": 0.863648,
       "holm_p": 1.0,
       "reject_fdr_05": false
     },
@@ -4993,71 +4993,71 @@
     {
       "name": "bis_hpp_persistence_era",
       "het_p": 0.175781,
-      "bh_q": 0.221573,
+      "bh_q": 0.221144,
       "holm_p": 1.0,
       "reject_fdr_05": false
     },
     {
       "name": "bis_hpp_persistence_group",
       "het_p": 0.00885,
-      "bh_q": 0.014122,
-      "holm_p": 0.50445,
+      "bh_q": 0.013945,
+      "holm_p": 0.5133,
       "reject_fdr_05": true
     },
     {
       "name": "bis_hpp_real_rate",
       "het_p": 0.001552,
-      "bh_q": 0.002771,
-      "holm_p": 0.103984,
+      "bh_q": 0.00272,
+      "holm_p": 0.105536,
       "reject_fdr_05": true
     },
     {
       "name": "bis_long_cpi_mom",
       "het_p": 0.105075,
-      "bh_q": 0.138257,
+      "bh_q": 0.137745,
       "holm_p": 1.0,
       "reject_fdr_05": false
     },
     {
       "name": "bis_policy_real_rate_growth",
       "het_p": 0.048543,
-      "bh_q": 0.067421,
+      "bh_q": 0.067015,
       "holm_p": 1.0,
       "reject_fdr_05": false
     },
     {
       "name": "bis_policy_smoothing",
       "het_p": 0.016528,
-      "bh_q": 0.024792,
-      "holm_p": 0.842928,
+      "bh_q": 0.024556,
+      "holm_p": 0.859456,
       "reject_fdr_05": true
     },
     {
       "name": "bis_policy_taylor_periods",
       "het_p": 3.8e-05,
-      "bh_q": 7.6e-05,
-      "holm_p": 0.002926,
+      "bh_q": 7.5e-05,
+      "holm_p": 0.003002,
       "reject_fdr_05": true
     },
     {
       "name": "bis_tc_ca_balance",
       "het_p": 0.014373,
-      "bh_q": 0.021777,
-      "holm_p": 0.747396,
+      "bh_q": 0.02156,
+      "holm_p": 0.761769,
       "reject_fdr_05": true
     },
     {
       "name": "bis_tc_growth_drag",
       "het_p": 0.019644,
-      "bh_q": 0.028816,
-      "holm_p": 0.962556,
+      "bh_q": 0.028581,
+      "holm_p": 0.9822,
       "reject_fdr_05": true
     },
     {
       "name": "bis_tc_growth_era",
       "het_p": 0.000134,
-      "bh_q": 0.000264,
-      "holm_p": 0.01005,
+      "bh_q": 0.000258,
+      "holm_p": 0.010184,
       "reject_fdr_05": true
     },
     {
@@ -5070,35 +5070,35 @@
     {
       "name": "bis_tc_investment",
       "het_p": 3e-06,
-      "bh_q": 7e-06,
-      "holm_p": 0.000249,
+      "bh_q": 6e-06,
+      "holm_p": 0.000255,
       "reject_fdr_05": true
     },
     {
       "name": "bis_tc_lag_drag",
       "het_p": 0.046729,
-      "bh_q": 0.065508,
+      "bh_q": 0.065087,
       "holm_p": 1.0,
       "reject_fdr_05": false
     },
     {
       "name": "bis_tc_persistence",
       "het_p": 0.928513,
-      "bh_q": 0.97761,
+      "bh_q": 0.976315,
       "holm_p": 1.0,
       "reject_fdr_05": false
     },
     {
       "name": "bis_tc_real_rate",
       "het_p": 0.006435,
-      "bh_q": 0.010492,
-      "holm_p": 0.379665,
+      "bh_q": 0.010349,
+      "holm_p": 0.3861,
       "reject_fdr_05": true
     },
     {
       "name": "carbon_growth_elasticity",
       "het_p": 0.060164,
-      "bh_q": 0.082042,
+      "bh_q": 0.081614,
       "holm_p": 1.0,
       "reject_fdr_05": false
     },
@@ -5119,14 +5119,14 @@
     {
       "name": "credit_boom_slowdown",
       "het_p": 0.006933,
-      "bh_q": 0.011182,
-      "holm_p": 0.402114,
+      "bh_q": 0.011036,
+      "holm_p": 0.409047,
       "reject_fdr_05": true
     },
     {
       "name": "credit_gap_ae_em",
       "het_p": 0.856392,
-      "bh_q": 0.917563,
+      "bh_q": 0.915049,
       "holm_p": 1.0,
       "reject_fdr_05": false
     },
@@ -5154,21 +5154,21 @@
     {
       "name": "debt_growth",
       "het_p": 0.001061,
-      "bh_q": 0.001965,
-      "holm_p": 0.07427,
+      "bh_q": 0.001925,
+      "holm_p": 0.075331,
       "reject_fdr_05": true
     },
     {
       "name": "demographic_growth",
       "het_p": 0.161588,
-      "bh_q": 0.205408,
+      "bh_q": 0.204941,
       "holm_p": 1.0,
       "reject_fdr_05": false
     },
     {
       "name": "energy_growth_elasticity",
       "het_p": 0.060164,
-      "bh_q": 0.082042,
+      "bh_q": 0.081614,
       "holm_p": 1.0,
       "reject_fdr_05": false
     },
@@ -5203,7 +5203,7 @@
     {
       "name": "eu_hicp_core_second_round",
       "het_p": 0.098796,
-      "bh_q": 0.131145,
+      "bh_q": 0.130612,
       "holm_p": 1.0,
       "reject_fdr_05": false
     },
@@ -5218,27 +5218,27 @@
       "name": "eu_hicp_energy_to_food",
       "het_p": 6e-06,
       "bh_q": 1.2e-05,
-      "holm_p": 0.00048,
+      "holm_p": 0.000492,
       "reject_fdr_05": true
     },
     {
       "name": "eu_hicp_food_passthrough",
       "het_p": 0.006062,
-      "bh_q": 0.009992,
-      "holm_p": 0.36372,
+      "bh_q": 0.009851,
+      "holm_p": 0.369782,
       "reject_fdr_05": true
     },
     {
       "name": "eu_hicp_food_to_core",
       "het_p": 0.729894,
-      "bh_q": 0.80503,
+      "bh_q": 0.807542,
       "holm_p": 1.0,
       "reject_fdr_05": false
     },
     {
       "name": "eu_hicp_persistence",
       "het_p": 0.790928,
-      "bh_q": 0.86598,
+      "bh_q": 0.862831,
       "holm_p": 1.0,
       "reject_fdr_05": false
     },
@@ -5294,15 +5294,15 @@
     {
       "name": "harrod_domar_growth",
       "het_p": 0.237892,
-      "bh_q": 0.294907,
+      "bh_q": 0.294533,
       "holm_p": 1.0,
       "reject_fdr_05": false
     },
     {
       "name": "human_capital_growth",
       "het_p": 0.009554,
-      "bh_q": 0.015085,
-      "holm_p": 0.535024,
+      "bh_q": 0.014904,
+      "holm_p": 0.544578,
       "reject_fdr_05": true
     },
     {
@@ -5323,7 +5323,7 @@
       "name": "india_food_passthrough",
       "het_p": 2e-06,
       "bh_q": 4e-06,
-      "holm_p": 0.00017,
+      "holm_p": 0.000174,
       "reject_fdr_05": true
     },
     {
@@ -5337,35 +5337,35 @@
       "name": "india_housing_headline_cpi",
       "het_p": 1e-06,
       "bh_q": 2e-06,
-      "holm_p": 9.1e-05,
+      "holm_p": 9.3e-05,
       "reject_fdr_05": true
     },
     {
       "name": "india_iip_decomp",
       "het_p": 0.003832,
-      "bh_q": 0.006458,
-      "holm_p": 0.239967,
+      "bh_q": 0.006359,
+      "holm_p": 0.243776,
       "reject_fdr_05": true
     },
     {
       "name": "india_iip_mfg_electricity",
       "het_p": 0.000395,
-      "bh_q": 0.00075,
-      "holm_p": 0.02844,
+      "bh_q": 0.000734,
+      "holm_p": 0.028835,
       "reject_fdr_05": true
     },
     {
       "name": "india_monsoon_gsdp",
       "het_p": 0.000302,
-      "bh_q": 0.000581,
-      "holm_p": 0.022046,
+      "bh_q": 0.000568,
+      "holm_p": 0.022348,
       "reject_fdr_05": true
     },
     {
       "name": "india_monsoon_inflation",
       "het_p": 0.004655,
-      "bh_q": 0.007758,
-      "holm_p": 0.283955,
+      "bh_q": 0.007644,
+      "holm_p": 0.28861,
       "reject_fdr_05": true
     },
     {
@@ -5378,70 +5378,70 @@
     {
       "name": "india_rebase_gva",
       "het_p": 0.550251,
-      "bh_q": 0.620584,
+      "bh_q": 0.622023,
       "holm_p": 1.0,
       "reject_fdr_05": false
     },
     {
       "name": "india_state_convergence",
       "het_p": 0.83663,
-      "bh_q": 0.902838,
+      "bh_q": 0.900098,
       "holm_p": 1.0,
       "reject_fdr_05": false
     },
     {
       "name": "india_state_inflation_persist",
       "het_p": 0.415833,
-      "bh_q": 0.476145,
+      "bh_q": 0.476985,
       "holm_p": 1.0,
       "reject_fdr_05": false
     },
     {
       "name": "india_taylor_rule",
       "het_p": 0.258708,
-      "bh_q": 0.318084,
+      "bh_q": 0.317783,
       "holm_p": 1.0,
       "reject_fdr_05": false
     },
     {
       "name": "inflation_growth_tobin",
       "het_p": 0.019787,
-      "bh_q": 0.028816,
-      "holm_p": 0.962556,
+      "bh_q": 0.028581,
+      "holm_p": 0.9822,
       "reject_fdr_05": true
     },
     {
       "name": "jst_bond_return_inflation",
       "het_p": 0.002814,
-      "bh_q": 0.004908,
-      "holm_p": 0.18291,
+      "bh_q": 0.004824,
+      "holm_p": 0.185724,
       "reject_fdr_05": true
     },
     {
       "name": "jst_cons_gdp_eras",
       "het_p": 0.000147,
-      "bh_q": 0.000286,
-      "holm_p": 0.010878,
+      "bh_q": 0.00028,
+      "holm_p": 0.011025,
       "reject_fdr_05": true
     },
     {
       "name": "jst_convergence_eras",
       "het_p": 0.010497,
-      "bh_q": 0.016232,
-      "holm_p": 0.566838,
+      "bh_q": 0.016054,
+      "holm_p": 0.577335,
       "reject_fdr_05": true
     },
     {
       "name": "jst_credit_boom_slowdown",
       "het_p": 8e-06,
       "bh_q": 1.6e-05,
-      "holm_p": 0.000624,
+      "holm_p": 0.00064,
       "reject_fdr_05": true
     },
     {
       "name": "jst_credit_crisis_lpm",
       "het_p": 0.612517,
-      "bh_q": 0.680574,
+      "bh_q": 0.682519,
       "holm_p": 1.0,
       "reject_fdr_05": false
     },
@@ -5455,21 +5455,21 @@
     {
       "name": "jst_debt_growth_eras",
       "het_p": 0.001679,
-      "bh_q": 0.002963,
-      "holm_p": 0.110814,
+      "bh_q": 0.00291,
+      "holm_p": 0.112493,
       "reject_fdr_05": true
     },
     {
       "name": "jst_equity_return_growth",
       "het_p": 1e-06,
       "bh_q": 2e-06,
-      "holm_p": 9.1e-05,
+      "holm_p": 9.3e-05,
       "reject_fdr_05": true
     },
     {
       "name": "jst_fiscal_balance_growth",
       "het_p": 0.036518,
-      "bh_q": 0.051676,
+      "bh_q": 0.051323,
       "holm_p": 1.0,
       "reject_fdr_05": false
     },
@@ -5505,14 +5505,14 @@
       "name": "jst_housing_gdp_eras",
       "het_p": 1e-06,
       "bh_q": 2e-06,
-      "holm_p": 9.1e-05,
+      "holm_p": 9.3e-05,
       "reject_fdr_05": true
     },
     {
       "name": "jst_housing_return_credit",
       "het_p": 1e-06,
       "bh_q": 2e-06,
-      "holm_p": 9.1e-05,
+      "holm_p": 9.3e-05,
       "reject_fdr_05": true
     },
     {
@@ -5525,7 +5525,7 @@
     {
       "name": "jst_inflation_persist_peg",
       "het_p": 0.295055,
-      "bh_q": 0.356921,
+      "bh_q": 0.356811,
       "holm_p": 1.0,
       "reject_fdr_05": false
     },
@@ -5546,8 +5546,8 @@
     {
       "name": "jst_mortgage_boom_slowdown",
       "het_p": 0.00112,
-      "bh_q": 0.002049,
-      "holm_p": 0.07728,
+      "bh_q": 0.002008,
+      "holm_p": 0.0784,
       "reject_fdr_05": true
     },
     {
@@ -5560,8 +5560,8 @@
     {
       "name": "jst_okun_peg",
       "het_p": 0.009947,
-      "bh_q": 0.015542,
-      "holm_p": 0.547085,
+      "bh_q": 0.015364,
+      "holm_p": 0.557032,
       "reject_fdr_05": true
     },
     {
@@ -5588,7 +5588,7 @@
     {
       "name": "jst_qtm_peg",
       "het_p": 0.323274,
-      "bh_q": 0.38485,
+      "bh_q": 0.384968,
       "holm_p": 1.0,
       "reject_fdr_05": false
     },
@@ -5630,14 +5630,14 @@
     {
       "name": "jst_term_spread_eras",
       "het_p": 0.608869,
-      "bh_q": 0.680574,
+      "bh_q": 0.682519,
       "holm_p": 1.0,
       "reject_fdr_05": false
     },
     {
       "name": "jst_term_spread_peg",
       "het_p": 0.939303,
-      "bh_q": 0.97761,
+      "bh_q": 0.976315,
       "holm_p": 1.0,
       "reject_fdr_05": false
     },
@@ -5673,7 +5673,7 @@
       "name": "kuznets_inequality",
       "het_p": 1e-06,
       "bh_q": 2e-06,
-      "holm_p": 9.1e-05,
+      "holm_p": 9.3e-05,
       "reject_fdr_05": true
     },
     {
@@ -5686,7 +5686,7 @@
     {
       "name": "long_inflation_persistence",
       "het_p": 0.142137,
-      "bh_q": 0.185139,
+      "bh_q": 0.184588,
       "holm_p": 1.0,
       "reject_fdr_05": false
     },
@@ -5707,7 +5707,7 @@
     {
       "name": "phillips_curve",
       "het_p": 0.143174,
-      "bh_q": 0.185139,
+      "bh_q": 0.184588,
       "holm_p": 1.0,
       "reject_fdr_05": false
     },
@@ -5722,14 +5722,14 @@
       "name": "quantity_theory",
       "het_p": 2e-06,
       "bh_q": 4e-06,
-      "holm_p": 0.00017,
+      "holm_p": 0.000174,
       "reject_fdr_05": true
     },
     {
       "name": "real_rate_growth",
       "het_p": 0.001359,
-      "bh_q": 0.002456,
-      "holm_p": 0.092412,
+      "bh_q": 0.002409,
+      "holm_p": 0.093771,
       "reject_fdr_05": true
     },
     {
@@ -5749,43 +5749,43 @@
     {
       "name": "rtdsm_defl_persistence_final",
       "het_p": 0.033839,
-      "bh_q": 0.048341,
+      "bh_q": 0.04799,
       "holm_p": 1.0,
       "reject_fdr_05": true
     },
     {
       "name": "rtdsm_defl_persistence_first",
       "het_p": 3.8e-05,
-      "bh_q": 7.6e-05,
-      "holm_p": 0.002926,
+      "bh_q": 7.5e-05,
+      "holm_p": 0.003002,
       "reject_fdr_05": true
     },
     {
       "name": "rtdsm_gdp_persistence_final",
       "het_p": 0.38042,
-      "bh_q": 0.445805,
+      "bh_q": 0.446207,
       "holm_p": 1.0,
       "reject_fdr_05": false
     },
     {
       "name": "rtdsm_gdp_persistence_first",
       "het_p": 0.072365,
-      "bh_q": 0.096917,
+      "bh_q": 0.096487,
       "holm_p": 1.0,
       "reject_fdr_05": false
     },
     {
       "name": "rtdsm_output_inflation_final",
       "het_p": 0.000452,
-      "bh_q": 0.000847,
-      "holm_p": 0.032092,
+      "bh_q": 0.00083,
+      "holm_p": 0.032544,
       "reject_fdr_05": true
     },
     {
       "name": "rtdsm_output_inflation_first",
       "het_p": 3e-06,
-      "bh_q": 7e-06,
-      "holm_p": 0.000249,
+      "bh_q": 6e-06,
+      "holm_p": 0.000255,
       "reject_fdr_05": true
     },
     {
@@ -5798,7 +5798,7 @@
     {
       "name": "taylor_rule_eras",
       "het_p": 0.378544,
-      "bh_q": 0.445805,
+      "bh_q": 0.446207,
       "holm_p": 1.0,
       "reject_fdr_05": false
     },
@@ -5806,14 +5806,14 @@
       "name": "taylor_rule_global",
       "het_p": 6e-06,
       "bh_q": 1.2e-05,
-      "holm_p": 0.00048,
+      "holm_p": 0.000492,
       "reject_fdr_05": true
     },
     {
       "name": "trade_growth",
       "het_p": 0.011104,
-      "bh_q": 0.016996,
-      "holm_p": 0.588512,
+      "bh_q": 0.016818,
+      "holm_p": 0.599616,
       "reject_fdr_05": true
     },
     {
@@ -5845,10 +5845,52 @@
       "reject_fdr_05": true
     },
     {
+      "name": "ust_butterfly_slope",
+      "het_p": 0.0,
+      "bh_q": 0.0,
+      "holm_p": 0.0,
+      "reject_fdr_05": true
+    },
+    {
+      "name": "ust_curve_30y_10y",
+      "het_p": 0.0,
+      "bh_q": 0.0,
+      "holm_p": 0.0,
+      "reject_fdr_05": true
+    },
+    {
+      "name": "ust_duration_passthrough",
+      "het_p": 0.0,
+      "bh_q": 0.0,
+      "holm_p": 0.0,
+      "reject_fdr_05": true
+    },
+    {
+      "name": "ust_expectations_20d",
+      "het_p": 0.0,
+      "bh_q": 0.0,
+      "holm_p": 0.0,
+      "reject_fdr_05": true
+    },
+    {
+      "name": "ust_short_long_inverted",
+      "het_p": 9.5e-05,
+      "bh_q": 0.000185,
+      "holm_p": 0.007315,
+      "reject_fdr_05": true
+    },
+    {
+      "name": "ust_slope_persistence",
+      "het_p": 0.756879,
+      "bh_q": 0.831501,
+      "holm_p": 1.0,
+      "reject_fdr_05": false
+    },
+    {
       "name": "wagner_law",
       "het_p": 1e-06,
       "bh_q": 2e-06,
-      "holm_p": 9.1e-05,
+      "holm_p": 9.3e-05,
       "reject_fdr_05": true
     },
     {
@@ -5861,8 +5903,8 @@
     {
       "name": "wb_cmd_energy_fertilizer",
       "het_p": 0.003297,
-      "bh_q": 0.005684,
-      "holm_p": 0.211008,
+      "bh_q": 0.005591,
+      "holm_p": 0.214305,
       "reject_fdr_05": true
     },
     {
@@ -5875,21 +5917,21 @@
     {
       "name": "wb_cmd_energy_metals",
       "het_p": 0.404319,
-      "bh_q": 0.470138,
+      "bh_q": 0.4707,
       "holm_p": 1.0,
       "reject_fdr_05": false
     },
     {
       "name": "wb_cmd_fertilizer_grains",
       "het_p": 0.017272,
-      "bh_q": 0.025651,
-      "holm_p": 0.8636,
+      "bh_q": 0.025419,
+      "holm_p": 0.880872,
       "reject_fdr_05": true
     },
     {
       "name": "wb_cmd_grains_energy",
       "het_p": 0.196496,
-      "bh_q": 0.24562,
+      "bh_q": 0.245227,
       "holm_p": 1.0,
       "reject_fdr_05": false
     },
@@ -5903,21 +5945,21 @@
     {
       "name": "wb_cmd_non_energy_energy",
       "het_p": 0.065038,
-      "bh_q": 0.087889,
+      "bh_q": 0.087465,
       "holm_p": 1.0,
       "reject_fdr_05": false
     },
     {
       "name": "wb_cmd_precious_persist",
       "het_p": 0.938309,
-      "bh_q": 0.97761,
+      "bh_q": 0.976315,
       "holm_p": 1.0,
       "reject_fdr_05": false
     },
     {
       "name": "wb_cmd_total_persist",
       "het_p": 0.940683,
-      "bh_q": 0.97761,
+      "bh_q": 0.976315,
       "holm_p": 1.0,
       "reject_fdr_05": false
     },

@@ -1,0 +1,12 @@
+id: ust_butterfly_slope
+title: 2-5-10Y butterfly curvature vs 2s10s slope (2006-2026)
+dataset: ust_yield_curve
+target: butterfly_2_5_10
+predictors:
+- slope_10y_2y
+- slope_30y_10y
+env_col: era
+time_col: time_index
+expected_signs:
+  slope_10y_2y: 1
+notes: Litterman-Scheinkman (1991) curvature factor linkage across yield-curve regimes.

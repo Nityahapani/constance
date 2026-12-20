@@ -88,13 +88,13 @@
     "estimate": null,
     "accepted_sets": [],
     "predictor_pvalues": {
-      "cpi_fuel_infl": 1.8148816566476873e-06,
-      "cpi_food_infl": 1.8148816566476873e-06
+      "cpi_fuel_infl": 1.8148816566476945e-06,
+      "cpi_food_infl": 1.8148816566476945e-06
     },
     "set_pvalues": {
-      "<empty>": 1.8148816566476873e-06,
+      "<empty>": 1.8148816566476945e-06,
       "cpi_fuel_infl": 2.1735807808785163e-08,
-      "cpi_food_infl": 8.29094259013689e-07,
+      "cpi_food_infl": 8.290942590136917e-07,
       "cpi_fuel_infl,cpi_food_infl": 5.019273824518398e-08
     },
     "n_environments": 3,

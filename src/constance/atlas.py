@@ -550,6 +550,127 @@ def _svg_tvp_path(times: list[float], beta: list[float], se: list[float], label:
     )
 
 
+def _svg_dfm_nowcast(actual: list[float], pred: list[float]) -> str:
+    if len(actual) < 4 or len(actual) != len(pred):
+        return ""
+    w, h, pl, pr, pt_pad, pb = 620, 190, 46, 14, 22, 26
+    pw, ph = w - pl - pr, h - pt_pad - pb
+    vals = list(actual) + list(pred) + [0.0]
+    lo, hi = min(vals), max(vals)
+    span = max(hi - lo, 1e-6)
+
+    def xp(i: int) -> float:
+        return pl + (i / max(len(actual) - 1, 1)) * pw
+
+    def yp(v: float) -> float:
+        return pt_pad + (1.0 - (v - lo) / span) * ph
+
+    a_pts = " ".join(f"{xp(i):.1f},{yp(v):.1f}" for i, v in enumerate(actual))
+    p_pts = " ".join(f"{xp(i):.1f},{yp(v):.1f}" for i, v in enumerate(pred))
+    return (
+        f'<svg viewBox="0 0 {w} {h}" width="100%" style="max-width:{w}px" role="img">'
+        f'<line x1="{pl}" y1="{yp(0.0):.1f}" x2="{w - pr}" y2="{yp(0.0):.1f}" stroke="#bbb" stroke-dasharray="3,2"/>'
+        f'<polyline fill="none" stroke="#1f4f78" stroke-width="1.8" points="{a_pts}"/>'
+        f'<polyline fill="none" stroke="#c06c00" stroke-width="1.6" stroke-dasharray="4,2" points="{p_pts}"/>'
+        f'<text x="{w - pr}" y="{pt_pad + 10}" text-anchor="end" font-size="9.5" fill="#1f4f78">Final GDP (solid) vs <tspan fill="#c06c00">DFM nowcast (dashed)</tspan></text>'
+        f'<text x="{pl - 5}" y="{pt_pad + 8}" text-anchor="end" font-size="8.5" fill="var(--muted)">{hi:.1f}</text>'
+        f'<text x="{pl - 5}" y="{pt_pad + ph}" text-anchor="end" font-size="8.5" fill="var(--muted)">{lo:.1f}</text>'
+        "</svg>"
+    )
+
+
+def _svg_sdid_fit(years: list[float], treated: list[float], synth: list[float], treat_time: float) -> str:
+    if len(years) < 4 or len(years) != len(treated) or len(years) != len(synth):
+        return ""
+    w, h, pl, pr, pt_pad, pb = 620, 200, 46, 16, 22, 28
+    pw, ph = w - pl - pr, h - pt_pad - pb
+    vals = list(treated) + list(synth)
+    lo, hi = min(vals), max(vals)
+    span = max(hi - lo, 1e-6)
+    x0, x1 = min(years), max(years)
+    xspan = max(x1 - x0, 1e-6)
+
+    def xp(yr: float) -> float:
+        return pl + (yr - x0) / xspan * pw
+
+    def yp(v: float) -> float:
+        return pt_pad + (1.0 - (v - lo) / span) * ph
+
+    t_pts = " ".join(f"{xp(y):.1f},{yp(v):.1f}" for y, v in zip(years, treated))
+    s_pts = " ".join(f"{xp(y):.1f},{yp(v):.1f}" for y, v in zip(years, synth))
+    tx = xp(treat_time)
+    return (
+        f'<svg viewBox="0 0 {w} {h}" width="100%" style="max-width:{w}px" role="img">'
+        f'<line x1="{tx:.1f}" y1="{pt_pad}" x2="{tx:.1f}" y2="{pt_pad + ph}" stroke="#a4262c" stroke-dasharray="4,2"/>'
+        f'<polyline fill="none" stroke="#1f4f78" stroke-width="2" points="{t_pts}"/>'
+        f'<polyline fill="none" stroke="#c06c00" stroke-width="1.8" stroke-dasharray="4,2" points="{s_pts}"/>'
+        f'<text x="{w - pr}" y="{pt_pad + 10}" text-anchor="end" font-size="9.5" fill="#1f4f78">Treated avg (solid) vs <tspan fill="#c06c00">SDID control (dashed)</tspan></text>'
+        f'<text x="{tx + 4:.1f}" y="{pt_pad + 22}" font-size="8.5" fill="#a4262c">t0={treat_time:.0f}</text>'
+        f'<text x="{pl - 5}" y="{pt_pad + 8}" text-anchor="end" font-size="8.5" fill="var(--muted)">{hi:.1f}</text>'
+        f'<text x="{pl - 5}" y="{pt_pad + ph}" text-anchor="end" font-size="8.5" fill="var(--muted)">{lo:.1f}</text>'
+        f'<text x="{pl}" y="{h - 7}" font-size="8.5" fill="var(--muted)">{x0:.0f}</text>'
+        f'<text x="{w - pr}" y="{h - 7}" text-anchor="end" font-size="8.5" fill="var(--muted)">{x1:.0f}</text>'
+        "</svg>"
+    )
+
+
+def _svg_aci_tasks(aci_tasks: list[dict[str, Any]]) -> str:
+    if not aci_tasks:
+        return ""
+    rh = 20
+    w, h, pl, pr, pt_pad, pb = 680, len(aci_tasks) * rh + 48, 220, 24, 24, 24
+    pw = w - pl - pr
+
+    def xp(c: float) -> float:
+        return pl + max(0.0, min(1.0, c)) * pw
+
+    parts = [f'<svg viewBox="0 0 {w} {h}" width="100%" style="max-width:{w}px" role="img">']
+    parts.append(f'<line x1="{xp(0.9):.1f}" y1="{pt_pad - 6}" x2="{xp(0.9):.1f}" y2="{h - pb}" stroke="#a4262c" stroke-dasharray="3,2"/>')
+    parts.append(f'<text x="{xp(0.9):.1f}" y="{pt_pad - 10}" text-anchor="middle" font-size="8.5" fill="#a4262c">90% target</text>')
+    for i, t in enumerate(aci_tasks):
+        yc = pt_pad + i * rh + rh * 0.5
+        s90 = float(t["ols_static90"])
+        a90 = float(t["ols_aci90"])
+        parts.append(f'<text x="{pl - 8}" y="{yc + 3:.1f}" text-anchor="end" font-size="9" fill="var(--ink)">{html.escape(t["task"])}</text>')
+        parts.append(f'<line x1="{xp(s90):.1f}" y1="{yc:.1f}" x2="{xp(a90):.1f}" y2="{yc:.1f}" stroke="#888" stroke-width="2"/>')
+        parts.append(f'<circle cx="{xp(s90):.1f}" cy="{yc:.1f}" r="3.5" fill="#c06c00"/>')
+        parts.append(f'<circle cx="{xp(a90):.1f}" cy="{yc:.1f}" r="3.5" fill="#1f6f54"/>')
+    parts.append(f'<text x="{pl}" y="{h - 7}" font-size="8.5" fill="var(--muted)">0%</text>')
+    parts.append(f'<text x="{w - pr}" y="{h - 7}" text-anchor="end" font-size="8.5" fill="var(--muted)">100% | <tspan fill="#c06c00">Static</tspan> vs <tspan fill="#1f6f54">ACI (gamma=0.05)</tspan></text>')
+    parts.append("</svg>")
+    return "".join(parts)
+
+
+def _svg_lb2_heatmap(lb2: dict[str, Any]) -> str:
+    models = lb2.get("models", [])
+    matrix = lb2.get("world_matrix", [])
+    if not models or not matrix:
+        return ""
+    cw, rh = 58, 14
+    pl, pt_pad = 152, 62
+    w = pl + len(models) * cw + 12
+    h = pt_pad + len(matrix) * rh + 14
+    parts = [f'<svg viewBox="0 0 {w} {h}" width="100%" style="max-width:{w}px" role="img">']
+    for j, m in enumerate(models):
+        cx = pl + j * cw + cw * 0.5
+        parts.append(f'<text x="{cx:.1f}" y="{pt_pad - 6}" text-anchor="end" font-size="8.5" fill="var(--ink)" transform="rotate(-35 {cx:.1f} {pt_pad - 6})">{html.escape(m)}</text>')
+    for i, row in enumerate(matrix):
+        ry = pt_pad + i * rh
+        parts.append(f'<text x="{pl - 6}" y="{ry + 10:.1f}" text-anchor="end" font-size="8" fill="var(--muted)">{html.escape(row["world"])}</text>')
+        vals = [float(row["rmses"].get(m, 0.0)) for m in models]
+        lo, hi = min(vals), max(vals)
+        span = max(hi - lo, 1e-6)
+        for j, v in enumerate(vals):
+            frac = (v - lo) / span
+            # Low RMSE = deep teal/green; high RMSE = warm coral
+            rr = int(31 + frac * 175)
+            gg = int(125 - frac * 65)
+            bb = int(105 - frac * 65)
+            parts.append(f'<rect x="{pl + j * cw}" y="{ry}" width="{cw - 1}" height="{rh - 1}" fill="rgb({rr},{gg},{bb})"><title>{html.escape(row["world"])} | {html.escape(models[j])}: {v:.3f}</title></rect>')
+    parts.append("</svg>")
+    return "".join(parts)
+
+
 def render_atlas_html(
     audits: list[dict[str, Any]],
     bench: dict[str, Any] | None = None,
@@ -619,7 +740,7 @@ def render_atlas_html(
         )
         details_html.append(
             f'<section class="card law-card" id="law-{html.escape(a["name"])}" data-dataset="{dataset}" data-verdict="{verdict}" data-law="{html.escape(a["name"].lower())}">'
-            f'<div class="card-head"><h3>{html.escape(a["name"])}</h3><span class="tag tag-{verdict}">{verdict} ({score:.2f})</span></div>'
+            f'<div class="card-head"><h3>{html.escape(a["name"])}</h3><span><a class="small mono" href="api/v1/laws/{html.escape(a["name"])}.json">json</a> <span class="tag tag-{verdict}">{verdict} ({score:.2f})</span></span></div>'
             f'<p class="mono small">{dataset} | {html.escape(a["target"])} ~ {html.escape(" + ".join(a["predictors"]))} | env: {html.escape(a["env_col"])}</p>'
             f'<div class="svg-wrap">{forest}</div>{phase_html}{anchor_html}{rolling_html}'
             f'<table><thead><tr><th>env</th><th>n</th><th>coef</th><th>se</th><th>r2</th><th>loeo r2</th></tr></thead><tbody>{env_rows}</tbody></table></section>'
@@ -734,7 +855,8 @@ def render_atlas_html(
         s_rows = "".join(
             f"<tr><td>{html.escape(r['model'])}</td><td class=\"num\">{r['mean_ood_rmse']:.4f}</td>"
             f"<td class=\"num\">{r['mean_ood_r2']:+.4f}</td><td class=\"num\">{r.get('median_ood_r2', 0.0):+.4f}</td>"
-            f"<td class=\"num\">{r['mean_cov90']:.3f}</td><td class=\"num\">{r.get('wilcoxon_p_vs_ols', 1.0):.4f}</td>"
+            f"<td class=\"num\">{r['mean_cov90']:.3f}</td><td class=\"num\">{r.get('mean_aci90', r['mean_cov90']):.3f}</td>"
+            f"<td class=\"num\">{r.get('aci_gain_pp', 0.0):+.2f}</td><td class=\"num\">{r.get('wilcoxon_p_vs_ols', 1.0):.4f}</td>"
             f"<td class=\"num\">{html.escape(str(r.get('dm_wtl_vs_ols', '0/0/0')))}</td>"
             f"<td class=\"num small\">{r.get('rmse_diff_vs_ols_ci', [0, 0])}</td><td class=\"num\">{r['tasks']}</td></tr>"
             for r in leaderboard.get("summary", [])
@@ -742,20 +864,23 @@ def render_atlas_html(
         t_rows = "".join(
             f"<tr><td>{html.escape(t['task'])}</td><td class=\"num\">{t['n_train']} &rarr; {t['n_test']}</td>"
             f"<td>{html.escape(t['models'][0]['model'])}</td><td class=\"num\">{t['models'][0]['ood_rmse']:.4f}</td>"
-            f"<td class=\"num\">{t['models'][0]['ood_r2']:+.3f}</td><td class=\"num\">{t['models'][0]['cov90']:.3f}</td></tr>"
+            f"<td class=\"num\">{t['models'][0]['ood_r2']:+.3f}</td><td class=\"num\">{t['models'][0]['cov90']:.3f}</td>"
+            f"<td class=\"num\">{t['models'][0].get('aci90', t['models'][0]['cov90']):.3f}</td></tr>"
             for t in leaderboard.get("tasks", [])
         )
         lb_html = (
             f'<h2>Real-data zero-shot OOD leaderboard ({len(leaderboard.get("tasks", []))} tasks, equal task weight)</h2>'
-            f'<table><thead><tr><th>model</th><th>mean rmse</th><th>mean r2</th><th>med r2</th><th>90% cov</th><th>Wilcoxon p</th><th>DM W/T/L</th><th>95% CI (&Delta;RMSE)</th><th>tasks</th></tr></thead><tbody>{s_rows}</tbody></table>'
-            f'<h3>Task winners</h3><table><thead><tr><th>task</th><th>train &rarr; test</th><th>winner</th><th>rmse</th><th>r2</th><th>90% cov</th></tr></thead><tbody>{t_rows}</tbody></table>'
+            f'<table><thead><tr><th>model</th><th>mean rmse</th><th>mean r2</th><th>med r2</th><th>static 90%</th><th>aci 90%</th><th>&Delta; pp</th><th>Wilcoxon p</th><th>DM W/T/L</th><th>95% CI (&Delta;RMSE)</th><th>tasks</th></tr></thead><tbody>{s_rows}</tbody></table>'
+            f'<h3>Task winners</h3><table><thead><tr><th>task</th><th>train &rarr; test</th><th>winner</th><th>rmse</th><th>r2</th><th>static 90%</th><th>aci 90%</th></tr></thead><tbody>{t_rows}</tbody></table>'
         )
+        aci_svg = _svg_aci_tasks(leaderboard.get("aci_tasks", []))
         forecast_html = (
             '<h2>Forecast comparison (task-balanced Wilcoxon) &amp; macro conformal calibration</h2>'
             '<section class="card"><h3>Pairwise Wilcoxon signed-rank p-values across tasks (equal 1/K weight)</h3>'
             f'<div class="svg-wrap">{_svg_dm_heatmap(leaderboard.get("dm_matrix", {}))}</div></section>'
             '<section class="card"><h3>Macro-averaged conformal reliability curve (equal 1/K weight per task, 50%&ndash;95%)</h3>'
             f'<div class="svg-wrap">{_svg_calibration(leaderboard.get("calibration_curves", {}))}</div></section>'
+            + (f'<section class="card"><h3>18-task Static vs Adaptive Conformal Inference (ACI 90% coverage, pooled OLS)</h3><div class="svg-wrap">{aci_svg}</div></section>' if aci_svg else "")
         )
 
     disc_html = "<p>Run with <code>--include-discover</code> to populate.</p>"
@@ -790,8 +915,23 @@ def render_atlas_html(
                 f"<td class=\"mono small\">{html.escape(str(w['icp_estimate']) + nl_txt)}</td></tr>"
             )
         w_rows_html = "".join(w_rows)
+        lb2_html = ""
+        if advanced and advanced.get("lucasbench_v2", {}).get("summary"):
+            lb2 = advanced["lucasbench_v2"]
+            l2_rows = "".join(
+                f"<tr><td>{html.escape(r['model'])}</td><td class=\"num\">{r['mean_holdout_rmse']:.4f}</td>"
+                f"<td class=\"num\">{r['median_holdout_rmse']:.4f}</td><td class=\"num\">{r['mean_holdout_r2']:+.4f}</td>"
+                f"<td class=\"num\">{r['median_holdout_r2']:+.4f}</td><td class=\"num\">{r['clipped_skill']:+.4f}</td></tr>"
+                for r in lb2["summary"]
+            )
+            lb2_html = (
+                f'<h2>LucasBench v2 ({lb2["n_worlds"]} worlds, 7 shift families)</h2>'
+                f'<table><thead><tr><th>model</th><th>mean rmse</th><th>med rmse</th><th>mean r2</th><th>med r2</th><th>skill (clip)</th></tr></thead><tbody>{l2_rows}</tbody></table>'
+                f'<section class="card"><h3>42-world &times; 9-model row-normalized RMSE heatmap (teal = best, coral = worst)</h3><div class="svg-wrap">{_svg_lb2_heatmap(lb2)}</div></section>'
+            )
         bench_html = (
-            f'<h2>Synthetic benchmark ({len(bench.get("worlds", []))} worlds)</h2>'
+            lb2_html
+            + f'<h2>Synthetic benchmark v1 ({len(bench.get("worlds", []))} worlds)</h2>'
             f'<table><thead><tr><th>model</th><th>mean ood rmse</th><th>mean ood r2</th><th>med ood r2</th><th>skill (clip)</th><th>mean parent f1</th></tr></thead><tbody>{b_rows}</tbody></table>'
             f'<h3>Per-world audit</h3><table><thead><tr><th>world</th><th>expected</th><th>audit</th><th>score</th><th>icp status</th><th>icp set</th></tr></thead><tbody>{w_rows_html}</tbody></table>'
         )
@@ -885,6 +1025,18 @@ def render_atlas_html(
                 f'<section class="card"><h3>US 150-year External-Instrument Proxy-SVAR (JSTtrilemmaIV)</h3>'
                 f'<p class="small mono">n={ps["n_obs"]} | first-stage F={ps["first_stage_f"]} (p={ps["first_stage_p"]}) | weak_iv={ps["weak_iv_warning"]} | impact={ps["impact_vector"]}</p></section>'
             )
+        pp = advanced.get("proxy_svar_panel_jst") or {}
+        if pp.get("names") and pp.get("irf"):
+            pp_irf = pp["irf"]
+            sv_cards.append(
+                f'<section class="card"><h3>Pooled 18-Economy Panel Proxy-SVAR (JSTtrilemmaIV, Entity FE + AR 95% CI)</h3>'
+                f'<p class="small mono">n={pp["n_obs"]} | entities={pp["n_entities"]} | first-stage F={pp["first_stage_f"]} (p={pp["first_stage_p"]}) | weak_iv={pp["weak_iv_warning"]} | AR95={html.escape(str(pp["ar_ci_95"]))}</p>'
+                + "".join(
+                    f'<div class="svg-wrap">{_svg_svar_irf([pp_irf[h][ri] for h in range(len(pp_irf))], [pp_irf[h][ri] for h in range(len(pp_irf))], [pp_irf[h][ri] for h in range(len(pp_irf))], f"Panel Proxy IRF: {nm}")}</div>'
+                    for ri, nm in enumerate(pp["names"])
+                )
+                + "</section>"
+            )
         if bv.get("names"):
             sv_cards.append(
                 f'<section class="card"><h3>Minnesota-prior Bayesian VAR (India monthly)</h3>'
@@ -907,9 +1059,12 @@ def render_atlas_html(
                 f'<div class="svg-wrap">{_svg_tvp_path(ts, [r[idx_lag] for r in bp], [r[idx_lag] for r in sp], "lag_defl persistence beta_t")}</div></section>'
             )
         if dfm.get("oos_rmse_dfm") is not None:
+            dfm_svg = _svg_dfm_nowcast(dfm.get("test_actual", []), dfm.get("test_pred", []))
             tvp_parts.append(
-                '<section class="card"><h3>Dynamic Factor Model (DFM) Nowcast — US Real GDP</h3>'
-                f'<p class="small mono">var_exp={dfm["factor_var_explained"]} | AR(1)={dfm["factor_ar1"]} | OOS RMSE={dfm["oos_rmse_dfm"]} vs mean baseline {dfm["oos_rmse_mean_baseline"]} (R2={dfm["oos_r2_dfm"]})</p></section>'
+                '<section class="card"><h3>Dynamic Factor Model (DFM) Nowcast — US Real GDP (first-release indicators &rarr; final)</h3>'
+                f'<p class="small mono">var_exp={dfm["factor_var_explained"]} | AR(1)={dfm["factor_ar1"]} | OOS RMSE={dfm["oos_rmse_dfm"]} vs mean baseline {dfm["oos_rmse_mean_baseline"]} (R2={dfm["oos_r2_dfm"]})</p>'
+                + (f'<div class="svg-wrap">{dfm_svg}</div>' if dfm_svg else "")
+                + "</section>"
             )
         if aci.get("aci_coverage") is not None:
             tvp_parts.append(
@@ -932,14 +1087,25 @@ def render_atlas_html(
             f'<tr><td class="mono small">{html.escape(eq["lhs"])}</td><td class="mono small">{html.escape(eq["expression"])}</td><td class="num">{eq["worst_env_rmse"]:.4f}</td></tr>'
             for eq in si_m.get("equations", [])
         )
+        sd_svg = _svg_sdid_fit(sd.get("series_years", []), sd.get("series_treated", []), sd.get("series_synth", []), float(sd.get("treat_time", 2002))) if sd.get("series_years") else ""
+        gmc = advanced.get("gmm_jst_inflation_collapsed") or {}
+        gm2 = advanced.get("gmm_jst_inflation_ar2") or {}
+        gmm_rows = "".join(
+            f'<tr><td>{lbl}</td><td class="num">{g.get("n_instruments", "n/a")}</td><td class="mono small">{g.get("coef", "n/a")}</td>'
+            f'<td class="num">{g.get("hansen_j", "n/a")} ({g.get("hansen_p", "n/a")})</td><td class="num">{g.get("ar1_p", "n/a")}</td><td class="num">{g.get("ar2_p", "n/a")}</td></tr>'
+            for lbl, g in [("1-lag full IV", gm), ("1-lag collapsed IV", gmc), ("2-lag collapsed IV", gm2)]
+            if g.get("coef") is not None
+        )
         pcausal_html = (
             '<h2>Modern Panel Causal, PCMCI Lagged Discovery &amp; SINDy Dynamics</h2>'
             f'<section class="card"><h3>Synthetic DiD (Inflation Targeting, Arkhangelsky et al. 2021)</h3>'
-            f'<p class="small mono">treated={sd.get("n_treated", "n/a")} | controls={sd.get("n_control", "n/a")} | ATT={sd.get("att", "n/a")} | placebo SE={sd.get("se_placebo", "n/a")} | p={sd.get("pvalue", "n/a")}</p></section>'
+            f'<p class="small mono">treated={sd.get("n_treated", "n/a")} | controls={sd.get("n_control", "n/a")} | ATT={sd.get("att", "n/a")} | placebo SE={sd.get("se_placebo", "n/a")} | p={sd.get("pvalue", "n/a")}</p>'
+            + (f'<div class="svg-wrap">{sd_svg}</div>' if sd_svg else "")
+            + "</section>"
             f'<section class="card"><h3>HonestDiD FLCI (&Delta;<sup>SD</sup>(M) smoothness, IT)</h3>'
             f'<p class="small mono">point={hf.get("point_est", "n/a")} | se={hf.get("se", "n/a")} | breakdown M*_SD={hf.get("breakdown_m_sd", "n/a")}</p></section>'
-            f'<section class="card"><h3>Arellano-Bond Difference GMM (150-yr JST inflation)</h3>'
-            f'<p class="small mono">n={gm.get("n_obs", "n/a")} | entities={gm.get("n_entities", "n/a")} | coefs={gm.get("coef", "n/a")} | Hansen J={gm.get("hansen_j", "n/a")} (p={gm.get("hansen_p", "n/a")}) | AR(1) p={gm.get("ar1_p", "n/a")} | AR(2) p={gm.get("ar2_p", "n/a")}</p></section>'
+            '<section class="card"><h3>Arellano-Bond Difference GMM (150-yr JST inflation — specification check)</h3>'
+            f'<table><thead><tr><th>spec</th><th>IVs</th><th>coefs</th><th>Hansen J (p)</th><th>AR(1) p</th><th>AR(2) p</th></tr></thead><tbody>{gmm_rows}</tbody></table></section>'
             f'<section class="card"><h3>Double/Debiased ML + Linear CATE (150-yr credit growth &rarr; fwd GDP)</h3>'
             f'<p class="small mono">n={dm.get("n_obs", "n/a")} | ATE={dm.get("ate", "n/a")} (se={dm.get("se", "n/a")}, p={dm.get("pvalue", "n/a")}) | moderator={html.escape(str(dm.get("cate_moderator", "n/a")))} interaction={dm.get("cate_interaction_std", "n/a")} (p={dm.get("cate_interaction_p", "n/a")})</p></section>'
             '<h3>PCMCI invariant lagged causal edges (India monthly)</h3>'
@@ -958,8 +1124,8 @@ def render_atlas_html(
     api_html = (
         '<h2>Static JSON API (<code>docs/api/v1/</code>), Data Manifest &amp; LucasBench v2 Submissions</h2>'
         '<section class="card"><h3>REST-like static endpoints (zero backend)</h3>'
-        '<ul class="small mono"><li>api/v1/index.json</li><li>api/v1/laws.json</li><li>api/v1/laws/{id}.json</li><li>api/v1/leaderboard.json</li><li>api/v1/lucasbench.json</li><li>api/v1/diagnostics.json</li><li>api/v1/advanced.json</li><li>api/v1/manifest.json</li></ul>'
-        '<p class="small">Score any external model on 42 synthetic macro worlds: <code>constance score-submission --path submissions/example_ridge.py</code></p></section>'
+        '<ul class="small mono"><li>api/v1/index.json</li><li>api/v1/laws.json</li><li>api/v1/laws/{id}.json</li><li>api/v1/leaderboard.json</li><li>api/v1/lucasbench.json</li><li>api/v1/lucasbench_v2.json</li><li>api/v1/diagnostics.json</li><li>api/v1/cases.json</li><li>api/v1/advanced.json</li><li>api/v1/manifest.json</li></ul>'
+        '<p class="small">Score any external model on 42 synthetic macro worlds: <code>constance score-submission --path submissions/example_anchor.py</code></p><p class="small mono" id="apiLiveStatus"></p></section>'
         f'<h3>SHA-256 dataset manifest ({manifest.get("dataset_count", 0) if manifest else 0} datasets, {manifest.get("total_rows", 0) if manifest else 0:,} rows)</h3>'
         f'<table><thead><tr><th>file</th><th>rows</th><th>cols</th><th>size</th><th>sha256</th><th>source</th></tr></thead><tbody>{man_rows}</tbody></table>'
     )
@@ -1099,6 +1265,12 @@ window.__CONSTANCE_DATA__ = {payload_json};
   if (initHash) {{
     const targetBtn = document.querySelector('.tab[data-tab="' + initHash[1] + '"]');
     if (targetBtn) targetBtn.click();
+  }}
+  if (location.protocol.startsWith('http')) {{
+    fetch('api/v1/index.json').then(r => r.ok ? r.json() : null).then(idx => {{
+      const el = document.getElementById('apiLiveStatus');
+      if (idx && el) el.textContent = 'Live API v1 online: ' + idx.law_count + ' laws | ' + idx.dataset_count + ' datasets | ' + idx.total_rows.toLocaleString() + ' rows';
+    }}).catch(() => {{}});
   }}
 
   document.getElementById('themeBtn').addEventListener('click', () => document.body.classList.toggle('dark'));

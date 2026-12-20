@@ -80,7 +80,7 @@
     },
     "set_pvalues": {
       "<empty>": 2.537546305464952e-63,
-      "log_population": 1.8442221372336083e-78
+      "log_population": 1.8442221372336079e-78
     },
     "n_environments": 8,
     "alpha": 0.05,

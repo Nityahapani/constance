@@ -30,6 +30,7 @@ SOURCES: dict[str, str] = {
     "rtdsm_vintages.csv": "Philadelphia Fed RTDSM (ROUTPUT/P/RCON, 1966-2026)",
     "jst_macrohistory.csv": "Jorda-Schularick-Taylor Macrohistory DB R6 (1870-2020, 18 AEs)",
     "wb_commodities_monthly.csv": "World Bank Pink Sheet monthly commodity price indices (1960-2024)",
+    "ust_yield_curve.csv": "US Treasury daily par yield curve rates (1M-30Y, 2006-2026)",
 }
 
 

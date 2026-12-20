@@ -88,13 +88,13 @@
     "estimate": null,
     "accepted_sets": [],
     "predictor_pvalues": {
-      "cpi_housing_infl": 5.327085454361988e-05,
-      "cpi_misc_infl": 2.7359705846352905e-06
+      "cpi_housing_infl": 5.327085454362e-05,
+      "cpi_misc_infl": 2.735970584635291e-06
     },
     "set_pvalues": {
-      "<empty>": 2.7359705846352905e-06,
-      "cpi_housing_infl": 1.1651858569239467e-09,
-      "cpi_misc_infl": 5.327085454361988e-05,
+      "<empty>": 2.735970584635291e-06,
+      "cpi_housing_infl": 1.1651858569239473e-09,
+      "cpi_misc_infl": 5.327085454362e-05,
       "cpi_housing_infl,cpi_misc_infl": 1.6200151902024544e-06
     },
     "n_environments": 3,
